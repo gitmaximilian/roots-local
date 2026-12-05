@@ -157,7 +157,7 @@ test("variant rows name medical findings only after the medical opt-in", async (
   if (await menu.isVisible()) await menu.click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Variants" }).click();
   const table = page.locator(".variant-table");
-  await expect(table).toContainText("Lactase");
+  await expect(table).toContainText("Milk");
   await expect(table).not.toContainText("Factor V Leiden");
   await expect(table).toContainText("Medical finding, hidden");
   // Genotype letters are readable as text, not only as coloured chips.

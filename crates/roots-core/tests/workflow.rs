@@ -144,9 +144,12 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
             "actn3",
             "alcohol",
             "bitter",
+            "caffeine",
+            "cilantro",
             "clotting-study",
             "diabetes",
             "earwax",
+            "eye",
             "iron",
             "lactase",
             "lactase-evolution",
@@ -160,13 +163,21 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
     );
     assert_eq!(by_id("lactase").confidence, Some(Confidence::Moderate));
     assert_eq!(
+        by_id("lactase").headline.as_deref(),
+        Some("Du verträgst Milch wahrscheinlich gut")
+    );
+    assert!(by_id("lactase").share.is_some_and(|s| s > 0.5 && s < 1.0));
+    assert!(by_id("lactase").tip.is_none());
+    assert!(by_id("slco").tip.is_some());
+    assert!(by_id("diabetes").tip.is_some());
+    assert_eq!(
         by_id("earwax").conclusion.as_deref(),
         Some("Trockenes Ohrenschmalz")
     );
     assert_eq!(by_id("slco").dosage, Some(1));
     assert_eq!(by_id("alcohol").dosage, Some(0));
     assert_eq!(by_id("diabetes").dosage, Some(1));
-    assert!(by_id("caffeine").conclusion.is_none());
+    assert!(by_id("caffeine").conclusion.is_some() && by_id("caffeine").headline.is_some());
     assert!(by_id("cyp2c19-clopidogrel").dosage.is_none());
     let model = report::Model::new(analysis::summary(&data), catalog.version, findings, true);
     assert_eq!(
@@ -186,7 +197,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
             .iter()
             .filter(|x| x.status == Status::Research)
             .count(),
-        3
+        0
     );
 }
 
@@ -216,7 +227,7 @@ fn curated_hair_associations_match_supported_builds_and_alleles() {
                 "AT",
                 "AA",
                 "AC",
-                Status::Research,
+                Status::Personal,
             ),
         ] {
             for (marker, coordinate, call, expected) in [
@@ -599,14 +610,14 @@ fn verify_pdf_contents(pdf: &mut report::Model, input: &import::Import, python: 
             Language::En,
             "Raw score 1.25",
             "2 / 2 model positions",
-            "Lactase activity in adulthood",
+            "Digesting milk as an adult",
             "A raw score requires complete coverage",
         ),
         (
             Language::De,
             "Rohscore 1.25",
             "2 / 2 Modellpositionen",
-            "Laktaseaktivität im Erwachsenenalter",
+            "Milch vertragen als Erwachsener",
             "Kein Rohscore bei unvollständiger Abdeckung",
         ),
     ] {
@@ -692,6 +703,17 @@ fn verify_pdf_contents(pdf: &mut report::Model, input: &import::Import, python: 
                         include_clinical,
                         "Medical conclusion gating failed in {language:?}"
                     );
+                    // The everyday headline and the tip follow the same gate.
+                    for gated in [
+                        language.select("Slightly raised diabetes risk", "Leicht erhöhtes Diabetesrisiko"),
+                        language.select("regularly at your check-ups", "Vorsorgeuntersuchung regelmäßig"),
+                    ] {
+                        assert_eq!(
+                            text.contains(gated),
+                            include_clinical,
+                            "Gating of {gated:?} failed in {language:?}"
+                        );
+                    }
                 }
             }
         }

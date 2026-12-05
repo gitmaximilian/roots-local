@@ -48,6 +48,10 @@ import {
   Term,
   isMedical,
   visibleConclusion,
+  technicalConclusion,
+  GeneTag,
+  ReadingGuide,
+  Recommendations,
   PlainWords,
 } from "./finding-ui";
 import { Atlas } from "./atlas";
@@ -244,7 +248,7 @@ function FindingDetail({
     <details className="finding" id={`finding-${finding.id}`}>
       <summary>
         <span>
-          {resultText(finding.title)}
+          {resultText(finding.title)} <GeneTag finding={finding} />
           {conclusion && <span className="answer">{conclusion}</span>}
           {hidden && (
             <span className="answer">
@@ -269,6 +273,12 @@ function FindingDetail({
           <p className="interpretation">{resultText(finding.message)}</p>
         )}
         <dl className="definition">
+          {technicalConclusion(finding, showMedical) && (
+            <>
+              <dt>{t("Fachlicher Befund")}</dt>
+              <dd>{technicalConclusion(finding, showMedical)}</dd>
+            </>
+          )}
           <dt>{t("Evidenz")}</dt>
           <dd>{resultText(finding.evidence)}</dd>
           <dt>{t("Studienpopulation")}</dt>
@@ -1621,6 +1631,13 @@ function App() {
                       </button>
                     </div>
                   )}
+                  {!area && (
+                    <Recommendations
+                      findings={results}
+                      showMedical={showMedical}
+                      onOpen={(finding) => setInspected(finding.id)}
+                    />
+                  )}
                   <div className="overview-hero">
                     <AskDna
                       findings={results}
@@ -1722,6 +1739,7 @@ function App() {
                     </div>
                     )}
                   </section>
+                  {!area && <ReadingGuide />}
                   {!area && (
                     <ScoreOverview
                       findings={results}

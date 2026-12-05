@@ -1,0 +1,602 @@
+{
+  "score-efo-0000195": {
+    "about": "Das metabolische Syndrom ist eine Kombination aus Bauchfett, hohem Blutdruck, hohen Blutfetten und erhöhtem Blutzucker. Zusammen erhöhen sie stark das Risiko für Diabetes und Herzinfarkt.",
+    "action": "Lass Blutdruck, Blutzucker und Blutfette beim Gesundheits-Check messen. Bewegung und weniger Bauchfett verbessern alle vier Werte gleichzeitig."
+  },
+  "score-efo-0000266": {
+    "about": "Bei der Aortenklappenstenose verengt sich die Klappe zwischen Herz und Hauptschlagader, meist durch Verkalkung im Alter. Das Herz muss dann stärker pumpen.",
+    "action": "Atemnot, Schwindel oder Brustdruck bei Belastung ärztlich abklären lassen. Ein Ultraschall des Herzens zeigt die Klappe genau."
+  },
+  "score-efo-0003913": {
+    "about": "Angina pectoris ist ein drückender Brustschmerz bei Belastung, weil der Herzmuskel zu wenig Blut bekommt. Ursache sind meist verengte Herzkranzgefäße.",
+    "action": "Brustschmerz bei Belastung immer ärztlich abklären lassen. Blutdruck, Cholesterin und Nichtrauchen schützen die Gefäße."
+  },
+  "score-efo-0004305": {
+    "about": "Die Zahl der roten Blutkörperchen, die Sauerstoff transportieren. Zu wenige bedeuten Blutarmut. Sie wird im kleinen Blutbild gemessen.",
+    "action": "Nichts zu tun. Bei Müdigkeit und Blässe zeigt ein Blutbild, ob du genug rote Blutkörperchen hast."
+  },
+  "score-efo-0004309": {
+    "about": "Thrombozyten (Blutplättchen) stoppen Blutungen, indem sie Wunden verschließen. Zu wenige führen zu blauen Flecken, zu viele zu Gerinnseln.",
+    "action": "Nichts zu tun. Der Wert steht im kleinen Blutbild."
+  },
+  "score-efo-0004312": {
+    "about": "Die Vitalkapazität ist die größte Luftmenge, die du nach tiefem Einatmen ausatmen kannst. Sie hängt stark von Körpergröße und Alter ab.",
+    "action": "Ausdauersport und Nichtrauchen halten die Lunge leistungsfähig."
+  },
+  "score-efo-0004314": {
+    "about": "Die Einsekundenkapazität (FEV1) ist die Luftmenge, die du in der ersten Sekunde kräftig ausatmen kannst. Sie wird beim Lungenfunktionstest gemessen.",
+    "action": "Nicht rauchen und Ausdauersport halten die Lunge leistungsfähig."
+  },
+  "score-efo-0004319": {
+    "about": "Ob es Rauchenden gelingt, mit dem Rauchen aufzuhören. Gene beeinflussen, wie stark Nikotin im Gehirn wirkt und wie schwer der Entzug fällt.",
+    "action": "Wenn du rauchst: Aufhören gelingt mit Hilfe wie Beratung, Nikotinersatz oder Medikamenten deutlich öfter. Jeder Versuch zählt."
+  },
+  "score-efo-0004338": {
+    "about": "Das Körpergewicht hängt von Größe, Muskeln, Fett und Knochen ab. Gene erklären einen Teil der Unterschiede, Essen, Bewegung und Schlaf einen großen Teil.",
+    "action": "Deine Waage sagt mehr als dieser Score. Wenn du abnehmen willst: Regelmäßige Mahlzeiten, viel Gemüse und tägliche Bewegung wirken unabhängig von den Genen."
+  },
+  "score-efo-0004340": {
+    "about": "Der Body-Mass-Index (BMI) setzt Gewicht und Größe ins Verhältnis: Gewicht in Kilogramm geteilt durch die Größe in Metern zum Quadrat. Er lässt sich mit Waage und Maßband selbst ausrechnen.",
+    "action": "Rechne deinen echten BMI aus; der sagt mehr als jeder Score. Gene machen es manchen leichter oder schwerer, aber Essen, Bewegung und Schlaf wirken bei allen."
+  },
+  "score-efo-0004343": {
+    "about": "Das Taillen-Hüft-Verhältnis teilt den Taillenumfang durch den Hüftumfang. Ein hoher Wert bedeutet mehr Bauchfett, und Bauchfett ist für Herz und Stoffwechsel ungünstiger als Fett an Hüften und Beinen.",
+    "action": "Miss Taille und Hüfte mit einem Maßband und teile die Werte. Bewegung baut Bauchfett besonders wirksam ab."
+  },
+  "score-efo-0004344": {
+    "about": "Das Geburtsgewicht hängt von den Genen des Kindes und der Mutter ab, vor allem aber von Schwangerschaftsdauer und Gesundheit der Mutter.",
+    "action": "Nichts zu tun. Frag deine Eltern nach deinem Geburtsgewicht und vergleich es mit dem Score."
+  },
+  "score-efo-0004348": {
+    "about": "Der Hämatokrit sagt, wie viel Prozent des Bluts aus roten Blutkörperchen bestehen. Er steigt bei Flüssigkeitsmangel und in der Höhe und sinkt bei Blutarmut.",
+    "action": "Nichts zu tun. Der Wert steht im kleinen Blutbild."
+  },
+  "score-efo-0004458": {
+    "about": "CRP ist ein Entzündungswert. Er steigt schnell bei Infekten und Verletzungen; leicht erhöhte Dauerwerte hängen mit Übergewicht und Rauchen zusammen. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Bewegung, Nichtrauchen und ein gesundes Gewicht senken dauerhaft erhöhtes CRP."
+  },
+  "score-efo-0004459": {
+    "about": "Ferritin ist der Eisenspeicher im Körper. Niedrige Werte zeigen Eisenmangel, sehr hohe können auf Entzündungen oder eine Eisenüberladung hinweisen. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Bei Müdigkeit oder Blässe lass Ferritin messen. Nimm Eisen nur nach einem Bluttest ein, nicht auf Verdacht."
+  },
+  "score-efo-0004468": {
+    "about": "Der Blutzucker im Blut. Nüchtern liegt er normal unter 100 mg/dl; höhere Werte können auf eine Vorstufe von Diabetes hinweisen. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Bewegung, Ballaststoffe und wenig Zuckergetränke halten den Blutzucker stabil."
+  },
+  "score-efo-0004509": {
+    "about": "Hämoglobin ist der rote Blutfarbstoff, der Sauerstoff transportiert. Zu wenig bedeutet Blutarmut, oft durch Eisenmangel.",
+    "action": "Bei Müdigkeit, Blässe oder Atemnot lass Hämoglobin messen. Fleisch, Hülsenfrüchte und Vitamin C zum Essen helfen bei der Eisenaufnahme."
+  },
+  "score-efo-0004527": {
+    "about": "Das MCH zeigt, wie viel roter Blutfarbstoff in einem einzelnen roten Blutkörperchen steckt. Ein niedriger Wert passt oft zu Eisenmangel.",
+    "action": "Nichts zu tun. Der Wert steht im kleinen Blutbild."
+  },
+  "score-efo-0004530": {
+    "about": "Triglyceride sind Fette im Blut, die vor allem nach Zucker, Weißmehl und Alkohol steigen. Hohe Werte erhöhen das Herzrisiko. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Weniger Zucker und Alkohol, mehr Bewegung und fetter Fisch senken die Triglyceride oft deutlich."
+  },
+  "score-efo-0004531": {
+    "about": "Harnsäure entsteht beim Abbau von Purinen aus Zellen und Nahrung. Zu viel davon kann Gicht und Nierensteine auslösen. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Viel Wasser, wenig Bier und süße Getränke und weniger Fleisch und Innereien senken die Harnsäure."
+  },
+  "score-efo-0004532": {
+    "about": "Gamma-GT ist ein Leberwert, der besonders empfindlich auf Alkohol und Gallenstau reagiert. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Wenig Alkohol schont die Leber und senkt Gamma-GT oft schon nach wenigen Wochen."
+  },
+  "score-efo-0004533": {
+    "about": "Die alkalische Phosphatase ist ein Enzym aus Leber, Gallenwegen und Knochen. Sie steigt bei Gallenstau und bei starkem Knochenumbau, etwa im Wachstum. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Der Wert gehört zu den üblichen Leberwerten."
+  },
+  "score-efo-0004534": {
+    "about": "Kreatinkinase (CK) ist ein Muskelenzym. Sie steigt nach Sport und bei Muskelschäden, etwa durch manche Medikamente wie Statine. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Wenn CK gemessen wird, erwähne, ob du kurz vorher Sport gemacht hast."
+  },
+  "score-efo-0004541": {
+    "about": "HbA1c ist der Langzeitzucker: Er zeigt, wie hoch der Blutzucker in den letzten 2 bis 3 Monaten im Mittel war. Ab 6,5 Prozent spricht man von Diabetes. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Lass den HbA1c beim Gesundheits-Check bestimmen. Bewegung nach dem Essen senkt den Blutzucker spürbar."
+  },
+  "score-efo-0004570": {
+    "about": "Bilirubin ist ein gelber Farbstoff aus dem Abbau roter Blutkörperchen. Leicht erhöhte Werte sind oft das harmlose Gilbert-Syndrom; schau dir dazu auch den Befund zu UGT1A1 an. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Erwähne bei leicht erhöhtem Bilirubin den UGT1A1-Befund."
+  },
+  "score-efo-0004574": {
+    "about": "Gesamtcholesterin ist die Summe aus 'gutem' HDL, 'schlechtem' LDL und weiteren Cholesterinteilchen im Blut. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Lass dein Cholesterin beim Gesundheits-Check messen. Weniger gesättigte Fette, mehr Ballaststoffe und Bewegung senken es."
+  },
+  "score-efo-0004587": {
+    "about": "Lymphozyten sind weiße Blutkörperchen, die gezielt Viren und Bakterien bekämpfen und Antikörper bilden. Sie werden im Differenzialblutbild gezählt.",
+    "action": "Nichts zu tun. Die Zahl steht im großen Blutbild."
+  },
+  "score-efo-0004611": {
+    "about": "LDL ist das 'schlechte' Cholesterin: Es lagert sich in der Gefäßwand ab und verengt über Jahre die Arterien. Es ist einer der wichtigsten Werte für das Herzrisiko. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Lass dein LDL beim Gesundheits-Check messen. Weniger gesättigte Fette aus Wurst, Butter und Käse, mehr Ballaststoffe und Bewegung senken es."
+  },
+  "score-efo-0004612": {
+    "about": "HDL ist das 'gute' Cholesterin: Es bringt überschüssiges Cholesterin aus den Gefäßen zurück zur Leber. Höhere Werte gelten als günstig. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Ausdauersport und Nichtrauchen heben das HDL."
+  },
+  "score-efo-0004614": {
+    "about": "Apolipoprotein A1 ist das Haupteiweiß im HDL, dem 'guten' Cholesterin, das Fett aus den Gefäßen zur Leber zurückbringt.",
+    "action": "Bewegung und Nichtrauchen heben HDL und Apolipoprotein A1. Der Wert wird selten gemessen; das übliche Cholesterinprofil reicht meist."
+  },
+  "score-efo-0004615": {
+    "about": "Apolipoprotein B sitzt auf jedem Teilchen, das Cholesterin in die Gefäßwand bringen kann, vor allem LDL. Es zählt diese Teilchen und sagt das Herzrisiko oft genauer voraus als LDL allein.",
+    "action": "Frag beim Cholesterin-Check, ob ApoB mitbestimmt werden kann. Weniger gesättigte Fette und Bewegung senken es."
+  },
+  "score-efo-0004617": {
+    "about": "Cystatin C ist ein kleines Eiweiß im Blut, das die Nieren ausfiltern. Je besser die Nieren arbeiten, desto niedriger ist der Wert. Anders als Kreatinin hängt er kaum von der Muskelmasse ab.",
+    "action": "Genug trinken, ein gut eingestellter Blutdruck und Blutzucker schützen die Nieren. Die Nierenwerte lassen sich bei jeder Blutabnahme mitbestimmen."
+  },
+  "score-efo-0004627": {
+    "about": "IGF-1 ist ein Wachstumsfaktor, den die Leber unter dem Einfluss von Wachstumshormon bildet. Er steuert Wachstum in der Kindheit und Zellerneuerung im Erwachsenenalter.",
+    "action": "Nichts zu tun. Der Wert wird nur bei bestimmten ärztlichen Fragen gemessen."
+  },
+  "score-efo-0004682": {
+    "about": "Die QT-Zeit ist ein Abschnitt im EKG. Sie zeigt, wie lange die Herzkammern brauchen, um sich nach jedem Schlag elektrisch zu erholen. Manche Medikamente verlängern sie.",
+    "action": "Nichts zu tun. Ein EKG beim Arzt misst die QT-Zeit direkt, falls das bei einer Behandlung wichtig wird."
+  },
+  "score-efo-0004695": {
+    "about": "Der Augeninnendruck ist der Druck der Flüssigkeit im Auge. Ein hoher Druck kann über Jahre den Sehnerv schädigen. Er wird beim Augenarzt schmerzlos gemessen.",
+    "action": "Lass den Augeninnendruck ab etwa 40 gelegentlich beim Augenarzt messen, besonders wenn Verwandte ein Glaukom haben."
+  },
+  "score-efo-0004696": {
+    "about": "SHBG ist ein Eiweiß im Blut, das Geschlechtshormone wie Testosteron und Östrogen bindet und transportiert. Es bestimmt mit, wie viel Hormon frei und wirksam ist.",
+    "action": "Nichts zu tun. Der Wert wird nur bei Fragen zum Hormonhaushalt gemessen."
+  },
+  "score-efo-0004703": {
+    "about": "Das Alter bei der ersten Monatsblutung, meist zwischen 11 und 14 Jahren. Neben den Genen spielen Ernährung und Körpergewicht in der Kindheit eine Rolle.",
+    "action": "Nichts zu tun. Vergleich den Score mit deinem eigenen Alter bei der ersten Periode."
+  },
+  "score-efo-0004704": {
+    "about": "Das Alter, in dem bei Frauen die Monatsblutung endgültig aufhört, im Schnitt um 51 Jahre. Es ist teilweise erblich; das Alter der Mutter ist ein guter Hinweis.",
+    "action": "Nichts zu tun. Wenn dich das Thema betrifft, frag deine Mutter nach ihrem Alter bei der Menopause."
+  },
+  "score-efo-0004713": {
+    "about": "Der Tiffeneau-Index teilt die Einsekundenkapazität durch die gesamte ausgeatmete Luft. Ein niedriger Wert zeigt verengte Atemwege, etwa bei Asthma oder COPD.",
+    "action": "Nicht rauchen schützt die Atemwege am stärksten. Bei Atemnot hilft ein Lungenfunktionstest."
+  },
+  "score-efo-0004736": {
+    "about": "AST (früher GOT) ist ein Enzym in Leber und Muskeln. Erhöhte Werte können auf eine Leberschädigung hinweisen, aber auch nach hartem Training auftreten. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Wenig Alkohol, ein gesundes Gewicht und Bewegung schonen die Leber."
+  },
+  "score-efo-0004833": {
+    "about": "Neutrophile sind die häufigsten weißen Blutkörperchen und die schnelle Eingreiftruppe gegen Bakterien. Manche Menschen haben von Natur aus weniger davon, ohne krank zu sein.",
+    "action": "Nichts zu tun. Vergleich bei Gelegenheit den Score mit deinem Blutbild; schau dir auch den Befund zur Duffy-Blutgruppe an."
+  },
+  "score-efo-0004838": {
+    "about": "Kalzium im Blut wird vom Körper sehr genau geregelt, unter anderem durch Nebenschilddrüsen und Vitamin D. Es ist wichtig für Knochen, Muskeln und Nerven. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Milchprodukte, grünes Gemüse und kalziumreiches Mineralwasser liefern genug Kalzium."
+  },
+  "score-efo-0004842": {
+    "about": "Eosinophile sind weiße Blutkörperchen, die bei Allergien und Parasiten aktiv werden. Sie werden im Differenzialblutbild gezählt.",
+    "action": "Nichts zu tun. Die Zahl steht in jedem großen Blutbild."
+  },
+  "score-efo-0004908": {
+    "about": "Testosteron ist das wichtigste männliche Geschlechtshormon, auch Frauen bilden kleine Mengen. Es beeinflusst Muskeln, Knochen, Stimmung und Lust. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Schlaf, Bewegung und ein gesundes Gewicht stützen den Hormonhaushalt."
+  },
+  "score-efo-0004980": {
+    "about": "Die Muskelmasse an Armen und Beinen wird mit Körperscans gemessen. Sie nimmt ab etwa 50 langsam ab; das kann im Alter die Selbstständigkeit gefährden.",
+    "action": "Krafttraining und genug Eiweiß erhalten die Muskeln, auch im hohen Alter."
+  },
+  "score-efo-0004995": {
+    "about": "Fettfreie Masse ist alles am Körper außer Fett: Muskeln, Knochen, Organe und Wasser. Sie lässt sich mit speziellen Waagen oder Körperscans messen.",
+    "action": "Krafttraining zwei- bis dreimal pro Woche baut Muskelmasse auf, in jedem Alter und bei jedem Score."
+  },
+  "score-efo-0005091": {
+    "about": "Monozyten sind große weiße Blutkörperchen, die Erreger und Zellreste fressen. Sie werden im Differenzialblutbild gezählt.",
+    "action": "Nichts zu tun. Die Zahl steht im großen Blutbild."
+  },
+  "score-efo-0005670": {
+    "about": "Ob Menschen jemals mit dem Rauchen begonnen haben. Gene für Neugier und Risikobereitschaft spielen mit, aber das Umfeld wiegt viel mehr.",
+    "action": "Wer nie anfängt, für den spielt dieser Score keine Rolle."
+  },
+  "score-efo-0005680": {
+    "about": "Omega-6-Fettsäuren stecken vor allem in Pflanzenölen. Ihr Spiegel im Blut hängt von Ernährung und von Genen wie FADS1 ab, die Fettsäuren umbauen.",
+    "action": "Nichts Besonderes zu tun. Eine abwechslungsreiche Ernährung mit Pflanzenölen, Nüssen und etwas Fisch ist ausgewogen."
+  },
+  "score-efo-0005689": {
+    "about": "Non-HDL-Cholesterin ist Gesamtcholesterin minus HDL, also alle Cholesterinteilchen, die die Gefäße belasten können.",
+    "action": "Lässt sich aus jedem normalen Cholesterinwert ausrechnen. Weniger gesättigte Fette und Bewegung senken es."
+  },
+  "score-efo-0005763": {
+    "about": "Der Pulsdruck ist der Abstand zwischen oberem und unterem Blutdruckwert. Er wird mit dem Alter größer, weil die Gefäße steifer werden.",
+    "action": "Miss deinen Blutdruck und zieh den unteren vom oberen Wert ab. Bewegung hält die Gefäße elastisch."
+  },
+  "score-efo-0006335": {
+    "about": "Der systolische Blutdruck ist der obere Wert, der Druck in den Gefäßen, wenn das Herz pumpt. Ideal ist unter 120 bis 130.",
+    "action": "Miss deinen Blutdruck selbst; das sagt viel mehr als dieser Score. Weniger Salz, Bewegung und wenig Alkohol senken ihn."
+  },
+  "score-efo-0006336": {
+    "about": "Der diastolische Blutdruck ist der untere Wert, der Druck in den Gefäßen, während sich das Herz entspannt. Ideal ist unter 80.",
+    "action": "Miss deinen Blutdruck selbst; das sagt viel mehr als dieser Score. Weniger Salz und mehr Bewegung senken ihn."
+  },
+  "score-efo-0006525": {
+    "about": "Wie viele Zigaretten Rauchende pro Tag rauchen. Gene für Nikotin-Rezeptoren im Gehirn spielen hier besonders stark mit.",
+    "action": "Wenn du rauchst, lohnt sich Aufhören immer. Wenn du nicht rauchst, ist nichts zu tun."
+  },
+  "score-efo-0006781": {
+    "about": "Wie viel Kaffee Menschen im Schnitt trinken. Gene für den Koffeinabbau spielen mit: Wer schneller abbaut, trinkt unbewusst etwas mehr.",
+    "action": "Nichts zu tun. Vergleich den Score mit deinem eigenen Kaffeekonsum."
+  },
+  "score-efo-0006807": {
+    "about": "Linolsäure ist die häufigste Omega-6-Fettsäure. Sie steckt in Pflanzenölen wie Sonnenblumenöl und in Nüssen. Gene bestimmen mit, wie viel davon im Blut bleibt und wie viel umgebaut wird.",
+    "action": "Nichts Besonderes zu tun. Pflanzenöle und Nüsse sind Teil einer gesunden Ernährung."
+  },
+  "score-efo-0006925": {
+    "about": "Lipoprotein(a) ist ein Blutfett, das fast nur von den Genen abhängt und das Herzrisiko erhöht. Ernährung und Sport ändern es kaum. Es reicht, es einmal im Leben zu messen.",
+    "action": "Lass Lp(a) einmal im Leben messen; der echte Wert sagt viel mehr als dieser Score. Schau dir auch den Befund zu LPA an."
+  },
+  "score-efo-0006941": {
+    "about": "Die Griffkraft wird mit einem Messgerät in der Hand gemessen. Sie ist ein einfaches Maß für die allgemeine Muskelkraft und hängt im Alter mit Gesundheit und Selbstständigkeit zusammen.",
+    "action": "Krafttraining stärkt die Griffkraft in jedem Alter. Tragen, Klettern oder Gartenarbeit zählen auch."
+  },
+  "score-efo-0007660": {
+    "about": "Neurotizismus ist ein Persönlichkeitsmerkmal: wie leicht jemand sich Sorgen macht, gestresst oder niedergeschlagen ist. Es wird mit Fragebögen gemessen und ist etwa zur Hälfte erblich.",
+    "action": "Nichts zu tun. Persönlichkeit ist keine Krankheit. Wenn Sorgen dich belasten, helfen Bewegung, Gespräche und bei Bedarf professionelle Unterstützung."
+  },
+  "score-efo-0007761": {
+    "about": "DHA ist eine lange Omega-3-Fettsäure, die vor allem in Gehirn und Augen vorkommt. Der Körper bekommt sie vor allem aus fettem Fisch oder Algenöl.",
+    "action": "Ein- bis zweimal pro Woche fetter Fisch wie Lachs oder Hering liefert genug DHA. Wer keinen Fisch isst, kann Algenöl nutzen."
+  },
+  "score-efo-0007788": {
+    "about": "Wie das Taillen-Hüft-Verhältnis, aber herausgerechnet, wie schwer jemand insgesamt ist. Es zeigt also, wo der Körper Fett bevorzugt speichert: eher am Bauch oder eher an Hüften und Beinen.",
+    "action": "Nichts Besonderes zu tun. Ein Maßband um die Taille zeigt dir dein Bauchfett direkt."
+  },
+  "score-efo-0007800": {
+    "about": "Der Körperfettanteil sagt, wie viel Prozent des Körpergewichts aus Fett bestehen. Er lässt sich mit Körperfettwaagen grob und mit Körperscans genau messen.",
+    "action": "Bewegung und Krafttraining senken den Körperfettanteil, auch wenn sich das Gewicht kaum ändert."
+  },
+  "score-efo-0007825": {
+    "about": "Erblicher Haarausfall bei Männern, der an den Schläfen und am Hinterkopf beginnt. Er wird durch die Wirkung männlicher Hormone auf empfindliche Haarwurzeln ausgelöst und ist stark erblich.",
+    "action": "Nichts zu tun. Wenn dich Haarausfall stört, gibt es wirksame Behandlungen; sie wirken am besten, wenn man früh beginnt. Eine Hautärztin oder ein Hautarzt berät dazu."
+  },
+  "score-efo-0007869": {
+    "about": "Wohlbefinden meint, wie oft jemand positive Gefühle wie Freude und Zufriedenheit erlebt. Es wurde in der Studie per Fragebogen erfasst.",
+    "action": "Bewegung, Schlaf, Zeit mit anderen Menschen und Zeit in der Natur heben das Wohlbefinden, bei jedem Score."
+  },
+  "score-efo-0008328": {
+    "about": "Der Chronotyp beschreibt, ob du eher Frühaufsteher (Lerche) oder Nachtmensch (Eule) bist. Er wird von der inneren Uhr gesteuert, die zum Teil erblich ist.",
+    "action": "Nichts zu tun. Wenn es geht, leg wichtige Aufgaben in deine wache Tageszeit. Morgenlicht verschiebt die innere Uhr nach vorne."
+  },
+  "score-efo-0008579": {
+    "about": "Risikobereitschaft beschreibt, wie gern jemand Neues ausprobiert und Risiken eingeht. Sie wurde in der Studie per Fragebogen erfasst.",
+    "action": "Nichts zu tun. Vergleich den Score mit deiner eigenen Einschätzung."
+  },
+  "score-efo-0009188": {
+    "about": "Die Erythrozytenverteilungsbreite (RDW) zeigt, wie unterschiedlich groß deine roten Blutkörperchen sind. Ein hoher Wert kann zum Beispiel auf Eisen- oder Vitaminmangel hinweisen.",
+    "action": "Nichts zu tun. Der Wert steht in den meisten Blutbildern."
+  },
+  "score-efo-0009260": {
+    "about": "Heller Hautkrebs umfasst Basalzell- und Plattenepithelkarzinome. Er ist sehr häufig, wächst meist langsam und entsteht durch jahrelange Sonnenbelastung.",
+    "action": "Sonnenschutz, Schatten und Kleidung schützen. Zeig neue, schuppige oder nicht heilende Hautstellen ärztlich."
+  },
+  "score-efo-0009270": {
+    "about": "Die Knochendichte an der Ferse wird mit Ultraschall gemessen. Sie ist ein einfacher Hinweis darauf, wie stabil die Knochen insgesamt sind.",
+    "action": "Krafttraining, Springen, genug Kalzium und Vitamin D stärken die Knochen."
+  },
+  "score-efo-0009885": {
+    "about": "Der Gebrechlichkeits-Index zählt im Alter Beschwerden und Einschränkungen zusammen. Er zeigt, wie widerstandsfähig jemand gegenüber Krankheiten und Belastungen ist.",
+    "action": "Krafttraining, Bewegung, gute Ernährung und soziale Kontakte halten im Alter fit, bei jedem Score."
+  },
+  "score-efo-0009959": {
+    "about": "Divertikel sind kleine Ausstülpungen der Darmwand, meist im Dickdarm. Sie sind im Alter häufig; entzünden sie sich, entstehen Schmerzen im linken Unterbauch.",
+    "action": "Ballaststoffe aus Vollkorn, Gemüse und Obst, genug Trinken und Bewegung halten den Darm gesund."
+  },
+  "score-efo-0010100": {
+    "about": "Chronische Schmerzen an mehreren Stellen bedeutet, dass über Monate an verschiedenen Körperstellen Schmerzen bestehen, etwa Rücken, Nacken und Gelenke.",
+    "action": "Bewegung, Schlaf und Stressabbau lindern chronische Schmerzen oft mehr als Tabletten. Eine Schmerztherapie kann helfen."
+  },
+  "score-efo-0010119": {
+    "about": "Omega-3-Fettsäuren sind gesunde Fette aus Fisch, Leinöl und Walnüssen. Ihr Spiegel im Blut hängt vor allem von der Ernährung ab, zum Teil auch von den Genen.",
+    "action": "Fetter Fisch ein- bis zweimal pro Woche, Leinöl oder Walnüsse heben den Omega-3-Spiegel."
+  },
+  "score-hp-0000023": {
+    "about": "Bei einem Leistenbruch drückt sich Gewebe durch eine Schwachstelle in der Bauchwand in der Leiste. Er tritt viel häufiger bei Männern auf.",
+    "action": "Eine Schwellung in der Leiste, die beim Husten oder Heben größer wird, ärztlich anschauen lassen."
+  },
+  "score-hp-0000360": {
+    "about": "Tinnitus ist ein Ohrgeräusch wie Pfeifen oder Rauschen, das nur du hörst. Er tritt oft nach Lärm oder mit Hörminderung auf.",
+    "action": "Gehörschutz bei Lärm ist der beste Schutz. Bei neuem, anhaltendem Tinnitus lass die Ohren beim HNO-Arzt untersuchen."
+  },
+  "score-hp-0000545": {
+    "about": "Bei Kurzsichtigkeit siehst du in der Nähe scharf, in der Ferne verschwommen, weil das Auge etwas zu lang gewachsen ist. Sie ist in den letzten Jahrzehnten weltweit viel häufiger geworden.",
+    "action": "Für Kinder gilt: Viel Zeit im Tageslicht draußen bremst die Entwicklung von Kurzsichtigkeit in Studien deutlich. Ein Sehtest zeigt, ob du eine Brille brauchst."
+  },
+  "score-hp-0000739": {
+    "about": "Ängstlichkeit meint, wie leicht sich jemand Sorgen macht. Sie wurde in der Studie per Fragebogen erfasst und ist ein Persönlichkeitszug, keine Krankheit.",
+    "action": "Nichts zu tun. Wenn Sorgen dich belasten, helfen Bewegung, Gespräche und bei Bedarf professionelle Unterstützung."
+  },
+  "score-mondo-0001187": {
+    "about": "Blasenkrebs entsteht in der Schleimhaut der Harnblase. Rauchen ist der wichtigste Risikofaktor; ein häufiges erstes Zeichen ist Blut im Urin.",
+    "action": "Nicht rauchen senkt das Risiko am stärksten. Blut im Urin immer ärztlich abklären lassen."
+  },
+  "score-mondo-0002009": {
+    "about": "Bei einer Depression halten Niedergeschlagenheit, Antriebslosigkeit und Freudlosigkeit über Wochen an. Sie ist sehr häufig und gut behandelbar.",
+    "action": "Bewegung, Tageslicht und Kontakt zu anderen Menschen schützen. Wenn du dich über Wochen niedergeschlagen fühlst, sprich deine Hausärztin oder deinen Hausarzt an."
+  },
+  "score-mondo-0004975": {
+    "about": "Alzheimer ist die häufigste Form der Demenz. Im Gehirn lagern sich Eiweiße ab, Nervenzellen gehen zugrunde, und Gedächtnis und Orientierung lassen nach.",
+    "action": "Bewegung, Blutdruck im Blick, gutes Hören, geistige und soziale Aktivität schützen das Gehirn. Den stärksten einzelnen Faktor zeigt der APOE-Befund."
+  },
+  "score-mondo-0004979": {
+    "about": "Bei Asthma sind die Atemwege dauerhaft empfindlich und verengen sich anfallsweise. Typisch sind Husten, pfeifender Atem und Atemnot.",
+    "action": "Rauchfreie Luft schützt die Atemwege. Bei pfeifendem Atem oder nächtlichem Husten klärt ein Lungenfunktionstest, ob Asthma vorliegt."
+  },
+  "score-mondo-0004980": {
+    "about": "Neurodermitis ist eine chronisch-entzündliche Hauterkrankung mit trockener, juckender Haut und Ekzemen, oft schon im Kindesalter.",
+    "action": "Regelmäßiges Eincremen stärkt die Hautbarriere. Bei starkem Juckreiz hilft die Hautärztin oder der Hautarzt."
+  },
+  "score-mondo-0004981": {
+    "about": "Bei Vorhofflimmern schlagen die Herzvorhöfe unregelmäßig und schnell. Es kann Blutgerinnsel im Herzen und damit Schlaganfälle begünstigen und tritt vor allem im Alter auf.",
+    "action": "Achte auf einen unregelmäßigen Puls und lass ihn ärztlich abklären. Blutdruck, Gewicht und wenig Alkohol senken das Risiko."
+  },
+  "score-mondo-0004985": {
+    "about": "Bei einer bipolaren Störung wechseln sich Phasen tiefer Niedergeschlagenheit und Phasen übersteigerter Hochstimmung ab. Sie ist stark erblich.",
+    "action": "Regelmäßiger Schlaf und Tagesrhythmus stabilisieren die Stimmung. Bei starken Stimmungsschwankungen hilft eine psychiatrische Abklärung; es gibt gute Behandlungen."
+  },
+  "score-mondo-0004989": {
+    "about": "Brustkrebs ist die häufigste Krebsart bei Frauen. Dieser Score fasst nur häufige Varianten zusammen; seltene, starke Varianten wie in BRCA1 und BRCA2 sind hier nicht enthalten.",
+    "action": "Nimm die Brustkrebs-Früherkennung wahr. Wenn in deiner Familie mehrere Frauen früh Brust- oder Eierstockkrebs hatten, frag nach einer genetischen Beratung; dieser Score ersetzt sie nicht."
+  },
+  "score-mondo-0005002": {
+    "about": "COPD ist eine dauerhafte Verengung der Atemwege, fast immer durch Rauchen. Sie verursacht Husten, Auswurf und Atemnot und schreitet langsam fort.",
+    "action": "Nicht rauchen ist der mit Abstand wichtigste Schutz. Bei anhaltendem Husten oder Atemnot zeigt ein Lungenfunktionstest, wie gut deine Lunge arbeitet."
+  },
+  "score-mondo-0005010": {
+    "about": "Bei der koronaren Herzkrankheit verengen Ablagerungen die Herzkranzgefäße. Sie ist die Grundlage für Angina pectoris und Herzinfarkt und eine der häufigsten Todesursachen.",
+    "action": "Für dein Herz zählen Blutdruck, Cholesterin, Rauchen, Bewegung, Gewicht und Blutzucker viel mehr als dieser Score. Lass diese Werte beim Gesundheits-Check messen."
+  },
+  "score-mondo-0005011": {
+    "about": "Morbus Crohn ist eine chronische Entzündung, die jeden Teil des Verdauungstrakts betreffen kann, am häufigsten das Ende des Dünndarms.",
+    "action": "Nicht rauchen senkt das Risiko. Bei anhaltendem Durchfall, Bauchschmerzen oder Gewichtsverlust ärztlich abklären lassen."
+  },
+  "score-mondo-0005012": {
+    "about": "Das Melanom ist der gefährlichste Hautkrebs. Er entsteht aus Pigmentzellen, oft aus einem Muttermal, und kann früh streuen.",
+    "action": "Vermeide Sonnenbrand, besonders bei Kindern. Achte auf Muttermale, die sich verändern, und lass ab 35 alle zwei Jahre die Haut untersuchen."
+  },
+  "score-mondo-0005041": {
+    "about": "Beim Glaukom (grüner Star) wird der Sehnerv langsam geschädigt, oft durch zu hohen Augeninnendruck. Es verläuft lange unbemerkt, weil das Gesichtsfeld vom Rand her schrumpft.",
+    "action": "Ab etwa 40 regelmäßig zum Augenarzt, besonders wenn Verwandte ein Glaukom haben. Früh erkannt, lässt es sich mit Augentropfen gut aufhalten."
+  },
+  "score-mondo-0005044": {
+    "about": "Bluthochdruck bedeutet dauerhaft Werte ab etwa 140 zu 90. Er tut nicht weh, schädigt aber über Jahre Herz, Gefäße, Nieren und Gehirn.",
+    "action": "Miss deinen Blutdruck, in der Apotheke oder mit einem eigenen Gerät. Weniger Salz, Bewegung und wenig Alkohol senken ihn."
+  },
+  "score-mondo-0005052": {
+    "about": "Beim Reizdarmsyndrom treten immer wieder Bauchschmerzen, Blähungen, Durchfall oder Verstopfung auf, ohne dass der Darm krankhaft verändert ist.",
+    "action": "Regelmäßige Mahlzeiten, Bewegung und Stressabbau helfen vielen. Eine Ernährungsberatung kann herausfinden, welche Lebensmittel dir nicht guttun."
+  },
+  "score-mondo-0005068": {
+    "about": "Beim Herzinfarkt verschließt sich ein Herzkranzgefäß, meist durch ein Blutgerinnsel auf einer Ablagerung. Ein Teil des Herzmuskels bekommt dann kein Blut mehr.",
+    "action": "Blutdruck, Cholesterin, Nichtrauchen, Bewegung und Blutzucker wiegen viel mehr als dieser Score. Lass diese Werte regelmäßig messen. Bei Brustschmerz sofort den Notruf wählen."
+  },
+  "score-mondo-0005083": {
+    "about": "Schuppenflechte (Psoriasis) ist eine Entzündung der Haut, bei der sich rote, schuppige Stellen bilden, oft an Ellenbogen, Knien und Kopfhaut. Sie kann auch Gelenke betreffen.",
+    "action": "Nicht rauchen und ein gesundes Gewicht senken das Risiko. Bei roten, schuppigen Stellen hilft die Hautärztin oder der Hautarzt; es gibt sehr wirksame Behandlungen."
+  },
+  "score-mondo-0005090": {
+    "about": "Schizophrenie ist eine psychische Erkrankung, bei der Wahrnehmung und Denken verändert sind, etwa durch Stimmenhören oder Wahnvorstellungen. Sie beginnt meist im jungen Erwachsenenalter.",
+    "action": "Cannabis, vor allem in jungen Jahren, erhöht das Risiko in Studien. Frühe Behandlung verbessert den Verlauf deutlich."
+  },
+  "score-mondo-0005101": {
+    "about": "Colitis ulcerosa ist eine chronische Entzündung der Dickdarmschleimhaut. Typisch sind blutiger Durchfall und Bauchkrämpfe in Schüben.",
+    "action": "Blut im Stuhl oder anhaltenden Durchfall immer ärztlich abklären lassen."
+  },
+  "score-mondo-0005129": {
+    "about": "Beim Katarakt (grauer Star) trübt sich die Linse im Auge, meist im Alter. Die Sicht wird verschwommen und blendempfindlich. Eine kurze Operation ersetzt die Linse und ist sehr erfolgreich.",
+    "action": "Sonnenbrillen mit UV-Schutz und Nichtrauchen schützen die Linse. Wenn die Sicht trüb wird, hilft der Augenarzt."
+  },
+  "score-mondo-0005133": {
+    "about": "Bei Endometriose wächst Gewebe ähnlich der Gebärmutterschleimhaut außerhalb der Gebärmutter. Typisch sind starke Regelschmerzen; bis zur Diagnose vergehen oft Jahre.",
+    "action": "Starke Regelschmerzen, die den Alltag einschränken, sind nicht normal. Sprich deine Frauenärztin oder deinen Frauenarzt gezielt auf Endometriose an."
+  },
+  "score-mondo-0005146": {
+    "about": "Eine posttraumatische Belastungsstörung kann nach sehr belastenden Erlebnissen entstehen. Typisch sind wiederkehrende Erinnerungen, Albträume und ständige Anspannung.",
+    "action": "Wenn dich ein Erlebnis nicht loslässt, hilft eine traumafokussierte Psychotherapie sehr wirksam."
+  },
+  "score-mondo-0005147": {
+    "about": "Bei Typ-1-Diabetes zerstört das Immunsystem die insulinbildenden Zellen der Bauchspeicheldrüse. Er beginnt meist in Kindheit oder Jugend und braucht lebenslang Insulin.",
+    "action": "Nichts vorbeugend zu tun. Großer Durst, viel Wasserlassen und Gewichtsverlust sind Warnzeichen, die rasch ärztlich abgeklärt werden sollten."
+  },
+  "score-mondo-0005148": {
+    "about": "Bei Typ-2-Diabetes bildet der Körper nicht mehr genug Insulin oder spricht schlecht darauf an; der Blutzucker steigt. Er ist der häufigste Diabetes und entsteht meist im Erwachsenenalter.",
+    "action": "Bewegung, ein gesundes Gewicht und wenig Zuckergetränke senken das Risiko stark. Der Langzeitzucker (HbA1c) beim Gesundheits-Check zeigt, wo du stehst."
+  },
+  "score-mondo-0005150": {
+    "about": "Bei der altersbedingten Makuladegeneration geht im Alter die Stelle der Netzhaut kaputt, mit der du scharf siehst und liest. Sie ist eine der häufigsten Ursachen für Sehverlust ab 60.",
+    "action": "Nicht rauchen und viel Gemüse schützen die Netzhaut. Ab etwa 50 sind regelmäßige Kontrollen beim Augenarzt sinnvoll."
+  },
+  "score-mondo-0005159": {
+    "about": "Prostatakrebs ist der häufigste Krebs bei Männern. Er wächst oft sehr langsam und muss nicht immer behandelt werden.",
+    "action": "Ab etwa 45 lohnt ein Gespräch mit der Urologin oder dem Urologen über Vor- und Nachteile der Früherkennung, besonders wenn Vater oder Brüder betroffen waren."
+  },
+  "score-mondo-0005178": {
+    "about": "Arthrose ist Gelenkverschleiß: Der Knorpel wird dünner, das Gelenk schmerzt und wird steif. Am häufigsten sind Knie, Hüfte und Finger betroffen.",
+    "action": "Bewegung schützt die Gelenke, weil sie den Knorpel ernährt. Ein gesundes Gewicht entlastet Knie und Hüften."
+  },
+  "score-mondo-0005180": {
+    "about": "Bei Parkinson gehen Nervenzellen zugrunde, die Dopamin bilden. Typisch sind Zittern in Ruhe, steife Muskeln und verlangsamte Bewegungen, meist ab 60.",
+    "action": "Regelmäßige Bewegung ist in Studien mit einem geringeren Risiko verbunden und hilft auch bei bestehender Erkrankung."
+  },
+  "score-mondo-0005252": {
+    "about": "Bei Herzinsuffizienz (Herzschwäche) pumpt das Herz nicht mehr genug Blut. Typisch sind Atemnot bei Belastung und geschwollene Beine.",
+    "action": "Ein gut eingestellter Blutdruck ist der beste Schutz. Atemnot und geschwollene Knöchel ärztlich abklären lassen."
+  },
+  "score-mondo-0005265": {
+    "about": "Chronisch-entzündliche Darmerkrankungen sind Morbus Crohn und Colitis ulcerosa. Dabei greift das Immunsystem dauerhaft die Darmwand an.",
+    "action": "Bei anhaltendem Durchfall, Blut im Stuhl oder Bauchschmerzen ärztlich abklären lassen. Nicht rauchen senkt das Risiko für Morbus Crohn."
+  },
+  "score-mondo-0005276": {
+    "about": "Karies ist Zahnfäule: Bakterien im Zahnbelag bilden aus Zucker Säure, die den Zahnschmelz auflöst. Gene beeinflussen Speichel und Zahnschmelz.",
+    "action": "Zweimal täglich mit Fluorid-Zahnpasta putzen, wenig Zucker zwischendurch und regelmäßig zum Zahnarzt schützen bei jedem Score."
+  },
+  "score-mondo-0005277": {
+    "about": "Migräne ist ein wiederkehrender, oft pochender Kopfschmerz, häufig mit Übelkeit und Licht- oder Lärmempfindlichkeit. Sie ist stark erblich und bei Frauen häufiger.",
+    "action": "Ein Kopfschmerz-Tagebuch hilft, Auslöser zu finden. Regelmäßiger Schlaf und Mahlzeiten beugen vor; es gibt wirksame Medikamente."
+  },
+  "score-mondo-0005298": {
+    "about": "Bei Osteoporose werden die Knochen porös und brechen leichter, oft an Hüfte, Handgelenk oder Wirbeln. Besonders betroffen sind Frauen nach den Wechseljahren.",
+    "action": "Bewegung, Kalzium, Vitamin D und Nichtrauchen schützen die Knochen. Ab etwa 50, vor allem bei Frauen oder nach einem Knochenbruch, kann eine Knochendichtemessung sinnvoll sein."
+  },
+  "score-mondo-0005301": {
+    "about": "Bei Multipler Sklerose greift das Immunsystem die Schutzhülle der Nerven in Gehirn und Rückenmark an. Sie beginnt meist zwischen 20 und 40 Jahren.",
+    "action": "Nicht rauchen und genug Vitamin D senken das Risiko in Studien. Neue Seh-, Gefühls- oder Gangstörungen ärztlich abklären lassen."
+  },
+  "score-mondo-0005338": {
+    "about": "Die häufigste Form des Glaukoms (grüner Star), bei der der Abfluss im Auge offen ist, aber zu wenig Flüssigkeit abfließt. Sie schädigt den Sehnerv langsam und schmerzlos.",
+    "action": "Ab etwa 40 regelmäßig zum Augenarzt, besonders wenn Verwandte betroffen sind."
+  },
+  "score-mondo-0005364": {
+    "about": "Bei Morbus Basedow regt das Immunsystem die Schilddrüse zu Überfunktion an. Typisch sind Herzrasen, Unruhe, Gewichtsverlust und manchmal hervortretende Augen.",
+    "action": "Bei Herzrasen, Zittern oder ungewolltem Gewichtsverlust zeigt ein TSH-Bluttest, ob die Schilddrüse dahintersteckt."
+  },
+  "score-mondo-0005365": {
+    "about": "Hörminderung im Erwachsenenalter entsteht meist durch Alter und Lärm. Gene bestimmen mit, wie empfindlich die Hörzellen im Innenohr sind.",
+    "action": "Schütze deine Ohren vor Lärm, etwa mit Gehörschutz bei Konzerten und lauter Arbeit. Ein Hörtest beim HNO-Arzt oder Akustiker zeigt, wie gut du hörst."
+  },
+  "score-mondo-0005391": {
+    "about": "Beim Restless-Legs-Syndrom kribbeln die Beine abends und nachts unangenehm, und es gibt einen starken Drang, sie zu bewegen. Das kann den Schlaf stören.",
+    "action": "Eisenmangel verschlimmert die Beschwerden; lass bei Symptomen Ferritin messen. Bewegung am Tag und wenig Alkohol am Abend helfen vielen."
+  },
+  "score-mondo-0005393": {
+    "about": "Gicht entsteht, wenn sich Harnsäure als Kristalle in Gelenken ablagert, oft zuerst im großen Zeh. Ein Anfall ist sehr schmerzhaft, das Gelenk wird rot und heiß.",
+    "action": "Viel Wasser, wenig Bier und süße Getränke und weniger Fleisch senken die Harnsäure. Lass sie beim Gesundheits-Check messen."
+  },
+  "score-mondo-0005399": {
+    "about": "Eine venöse Thromboembolie ist ein Blutgerinnsel in einer Vene, meist im Bein. Löst es sich, kann es in die Lunge wandern (Lungenembolie).",
+    "action": "Bewegung und Trinken auf langen Reisen helfen. Sag vor Operationen, bei der Pille oder in der Schwangerschaft, wenn es in deiner Familie Thrombosen gab."
+  },
+  "score-mondo-0005416": {
+    "about": "Bei der Kniearthrose nutzt sich der Knorpel im Kniegelenk ab. Übergewicht und frühere Knieverletzungen sind die größten Risikofaktoren.",
+    "action": "Jedes Kilo weniger entlastet das Knie beim Gehen um ein Vielfaches. Kräftige Oberschenkelmuskeln stabilisieren das Gelenk."
+  },
+  "score-mondo-0005420": {
+    "about": "Bei einer Schilddrüsenunterfunktion bildet die Schilddrüse zu wenig Hormon. Der Stoffwechsel wird langsamer: Müdigkeit, Frieren, Verstopfung und Gewichtszunahme.",
+    "action": "Bei solchen Beschwerden zeigt ein TSH-Bluttest, ob die Schilddrüse zu wenig arbeitet. Sie lässt sich gut mit Tabletten behandeln."
+  },
+  "score-mondo-0005575": {
+    "about": "Darmkrebs entsteht meist über Jahre aus gutartigen Polypen in der Darmschleimhaut. Werden sie früh entfernt, entsteht kein Krebs.",
+    "action": "Nimm die Darmkrebs-Vorsorge ab 45 bis 50 wahr: Stuhltest oder Darmspiegelung. Bewegung, Ballaststoffe und wenig rotes Fleisch senken das Risiko."
+  },
+  "score-mondo-0005618": {
+    "about": "Bei einer Angststörung treten Ängste so stark oder so oft auf, dass sie den Alltag einschränken. Sie gehört zu den häufigsten psychischen Erkrankungen.",
+    "action": "Angststörungen lassen sich gut behandeln, besonders mit Psychotherapie. Wenn Ängste dich einschränken, sprich deine Hausärztin oder deinen Hausarzt an."
+  },
+  "score-mondo-0006629": {
+    "about": "Bei der Hüftarthrose nutzt sich der Knorpel im Hüftgelenk ab. Typisch sind Leistenschmerzen beim Gehen und Steifheit am Morgen.",
+    "action": "Regelmäßige, gelenkschonende Bewegung wie Radfahren oder Schwimmen hält die Hüfte beweglich."
+  },
+  "score-mondo-0007699": {
+    "about": "Bei Hashimoto greift das Immunsystem die Schilddrüse an. Sie arbeitet mit der Zeit oft weniger; typisch sind Müdigkeit, Frieren und Gewichtszunahme.",
+    "action": "Bei Beschwerden zeigt ein Bluttest auf TSH und Schilddrüsen-Antikörper, ob die Schilddrüse betroffen ist."
+  },
+  "score-mondo-0007886": {
+    "about": "Myome sind gutartige Muskelknoten in der Gebärmutter. Viele Frauen haben sie, ohne es zu merken; manche verursachen starke Blutungen oder Druckgefühl.",
+    "action": "Bei sehr starken Blutungen hilft eine Ultraschalluntersuchung bei der Frauenärztin oder dem Frauenarzt."
+  },
+  "score-mondo-0007915": {
+    "about": "Lupus ist eine Autoimmunerkrankung, bei der das Immunsystem Haut, Gelenke, Nieren und andere Organe angreifen kann. Sie betrifft vor allem junge Frauen.",
+    "action": "Unerklärliche Gelenkschmerzen, Hautausschlag nach Sonne und Müdigkeit zusammen ärztlich abklären lassen. Sonnenschutz hilft bei Lupus."
+  },
+  "score-mondo-0008171": {
+    "about": "Nierensteine bilden sich aus Salzen im Urin, etwa aus Kalzium oder Harnsäure. Rutschen sie in den Harnleiter, verursachen sie heftige, kolikartige Schmerzen.",
+    "action": "Viel trinken ist der beste Schutz, etwa 2 bis 3 Liter am Tag. Weniger Salz und Fleisch helfen zusätzlich."
+  },
+  "score-mondo-0008383": {
+    "about": "Bei rheumatoider Arthritis greift das Immunsystem die Gelenkinnenhaut an. Typisch sind geschwollene, schmerzhafte Finger- und Handgelenke, die morgens steif sind.",
+    "action": "Nicht rauchen ist der stärkste beeinflussbare Schutz. Geschwollene Gelenke früh ärztlich abklären lassen; früh behandelt bleibt das Gelenk oft gesund."
+  },
+  "score-mondo-0008903": {
+    "about": "Lungenkrebs ist eine der häufigsten Krebstodesursachen. Rauchen verursacht die große Mehrheit der Fälle; die Gene spielen dagegen eine kleine Rolle.",
+    "action": "Nicht rauchen ist der mit Abstand wichtigste Schutz; Aufhören lohnt sich in jedem Alter."
+  },
+  "score-mondo-0011122": {
+    "about": "Adipositas bedeutet starkes Übergewicht, ab einem BMI von 30. Gene beeinflussen vor allem Appetit und Sättigung, also wie leicht es fällt, weniger zu essen.",
+    "action": "Wenn Abnehmen schwerfällt, liegt das nicht an mangelndem Willen. Ärztliche Hilfe, Ernährungsberatung und Bewegungsprogramme wirken; sprich deine Ärztin oder deinen Arzt an."
+  },
+  "score-mondo-0011438": {
+    "about": "Akne entsteht, wenn Talgdrüsen verstopfen und sich entzünden, vor allem in der Pubertät. Wie stark sie ausfällt, ist zu einem großen Teil erblich.",
+    "action": "Bei starker Akne helfen Behandlungen von der Hautärztin oder dem Hautarzt gut, und früh behandelt bleiben weniger Narben."
+  },
+  "score-mondo-0012672": {
+    "about": "Gallensteine entstehen in der Gallenblase aus Cholesterin oder Gallenfarbstoff. Viele bleiben unbemerkt; manche verursachen krampfartige Schmerzen im rechten Oberbauch.",
+    "action": "Ein gesundes Gewicht und kein Crash-Diäten senken das Risiko. Krampfartige Schmerzen nach fettem Essen ärztlich abklären lassen."
+  },
+  "score-mondo-0013209": {
+    "about": "Bei der Fettleber (MASLD) lagert die Leber zu viel Fett ein, ohne dass viel Alkohol im Spiel ist. Sie ist sehr häufig, macht lange keine Beschwerden und hängt eng mit Übergewicht zusammen.",
+    "action": "Weniger Zucker, weniger Alkohol und mehr Bewegung bilden eine Fettleber oft zurück. Ein Ultraschall und die Leberwerte zeigen, wie es deiner Leber geht."
+  },
+  "score-mondo-0013600": {
+    "about": "Schlaflosigkeit bedeutet, über längere Zeit schlecht ein- oder durchzuschlafen und sich tagsüber erschöpft zu fühlen. Stress, Gewohnheiten und Gene spielen zusammen.",
+    "action": "Feste Schlafzeiten, wenig Bildschirm am Abend und kein Koffein am Nachmittag helfen. Bei anhaltenden Schlafproblemen wirkt eine kurze Verhaltenstherapie besser als Schlafmittel."
+  },
+  "score-mondo-0020804": {
+    "about": "Das Basalzellkarzinom ist der häufigste Hautkrebs. Er wächst langsam, meist an sonnenbelasteten Stellen wie Gesicht und Nacken, und streut fast nie.",
+    "action": "Sonnenschutz ist der beste Schutz. Lass dir ab 35 alle zwei Jahre die Haut ansehen und zeig neue, nicht heilende Hautstellen ärztlich."
+  },
+  "score-oba-0003747": {
+    "about": "Die glomeruläre Filtrationsrate (eGFR) schätzt, wie viel Blut die Nieren pro Minute reinigen. Sie wird aus dem Kreatinin im Blut berechnet; höhere Werte sind besser.",
+    "action": "Blutdruck und Blutzucker im Blick behalten schützt die Nieren. Schmerzmittel wie Ibuprofen nicht dauerhaft ohne ärztlichen Rat nehmen."
+  },
+  "score-oba-0003784": {
+    "about": "Telomere sind Schutzkappen an den Enden der Chromosomen, wie die Plastikenden an Schnürsenkeln. Sie werden mit jeder Zellteilung kürzer.",
+    "action": "Nichts zu tun. Kommerzielle Telomer-Tests sagen über die eigene Gesundheit wenig aus."
+  },
+  "score-oba-1000032": {
+    "about": "Der Hüftumfang wird an der breitesten Stelle des Gesäßes gemessen. Er hängt von Knochenbau, Muskeln und Fettverteilung ab.",
+    "action": "Nichts zu tun. Miss nach, wenn es dich interessiert; ein Maßband reicht."
+  },
+  "score-oba-1000110": {
+    "about": "Die Knochendichte zeigt, wie viel Mineral in den Knochen steckt. Niedrige Werte bedeuten brüchigere Knochen. Sie wird mit einer Röntgen-Messung (DXA) bestimmt.",
+    "action": "Krafttraining, Springen, genug Kalzium und Vitamin D stärken die Knochen. Rauchen und viel Alkohol schwächen sie."
+  },
+  "score-oba-1000840": {
+    "about": "Wie viele alkoholische Getränke Menschen pro Woche trinken. Gene beeinflussen, wie Alkohol wirkt und abgebaut wird, und damit auch, wie viel jemand trinkt.",
+    "action": "Wie viel du trinkst, entscheidest du. Für die Gesundheit gilt: Weniger ist besser, und ein paar alkoholfreie Tage pro Woche helfen."
+  },
+  "score-oba-1000968": {
+    "about": "Der Vitamin-D-Spiegel im Blut. Vitamin D bildet die Haut mit Sonnenlicht; im Winter sinkt der Wert bei fast allen Menschen in Mitteleuropa. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Sonne im Sommer, fetter Fisch und Eier helfen. Ob du im Winter Vitamin D brauchst, klärt eine Messung besser als dieser Score."
+  },
+  "score-oba-1000983": {
+    "about": "TSH ist das Steuerhormon für die Schilddrüse. Ist TSH hoch, arbeitet die Schilddrüse eher zu wenig; ist es niedrig, eher zu viel. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Bei Müdigkeit, Frieren oder Herzrasen hilft ein TSH-Bluttest."
+  },
+  "score-oba-1001085": {
+    "about": "Der Taillenumfang wird in Höhe des Bauchnabels gemessen. Er ist ein einfaches Maß für Bauchfett und sagt über das Herz-Kreislauf-Risiko oft mehr als das Gewicht.",
+    "action": "Miss nach: Als Faustregel gelten mehr als 88 cm bei Frauen und mehr als 102 cm bei Männern als deutlich erhöht."
+  },
+  "score-oba-1001087": {
+    "about": "Der Ruhepuls ist die Zahl der Herzschläge pro Minute in Ruhe, meist 60 bis 80. Ausdauertraining senkt ihn. Du kannst ihn am Handgelenk selbst zählen.",
+    "action": "Zähl deinen Puls morgens in Ruhe eine Minute lang. Ausdauersport wie Laufen oder Radfahren senkt ihn."
+  },
+  "score-oba-2040171": {
+    "about": "Wie lange Menschen im Schnitt schlafen. Die meisten Erwachsenen brauchen 7 bis 9 Stunden; ein kleiner Teil des Bedarfs ist erblich.",
+    "action": "Wenn du tagsüber ausgeruht bist, schläfst du genug. Regelmäßige Schlafzeiten helfen mehr als jede genetische Einordnung."
+  },
+  "score-oba-2050062": {
+    "about": "ALT (früher GPT) ist ein Leberwert. Er steigt, wenn Leberzellen geschädigt werden, etwa durch Fettleber, Alkohol oder Medikamente. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Wenig Alkohol, ein gesundes Gewicht und Bewegung schonen die Leber."
+  },
+  "score-oba-2050068": {
+    "about": "Albumin ist das häufigste Eiweiß im Blut. Es hält Wasser in den Gefäßen und transportiert viele Stoffe. Niedrige Werte gibt es bei Leber- und Nierenkrankheiten. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Der Wert gehört zu vielen Routine-Blutuntersuchungen."
+  },
+  "score-oba-2050096": {
+    "about": "Kreatinin ist ein Abfallprodukt der Muskeln, das die Nieren ausscheiden. Steigt es, filtern die Nieren schlechter; muskulöse Menschen haben aber auch von Natur aus mehr. Der Wert lässt sich mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Score.",
+    "action": "Nichts zu tun. Der Wert gehört zu den üblichen Nierenwerten bei jeder Blutabnahme."
+  },
+  "score-oba-2050200": {
+    "about": "PSA ist ein Eiweiß aus der Prostata. Erhöhte Werte können auf Prostatakrebs hinweisen, aber auch auf eine gutartige Vergrößerung oder Entzündung. Er wird mit einer Blutabnahme gemessen.",
+    "action": "Ob ein PSA-Test für dich sinnvoll ist, besprichst du am besten mit der Urologin oder dem Urologen. Dieser Score sagt über deinen echten Wert wenig."
+  },
+  "score-oba-vt0000217": {
+    "about": "Die Zahl der weißen Blutkörperchen, der Abwehrzellen im Blut. Sie steigt bei Infekten und ist bei manchen Menschen von Natur aus niedriger oder höher.",
+    "action": "Nichts zu tun. Der Wert steht im kleinen Blutbild."
+  },
+  "score-oba-vt0001253": {
+    "about": "Körpergröße ist eines der am stärksten erblichen Merkmale, verteilt auf über 12.000 Stellen im Erbgut. Ernährung in der Kindheit spielt ebenfalls eine große Rolle; deshalb sind Menschen heute im Schnitt größer als vor 100 Jahren.",
+    "action": "Nichts zu tun. Vergleich den Score mit deiner echten Größe: Bei der Körpergröße liegt er öfter richtig als bei den meisten anderen Merkmalen."
+  }
+}

@@ -58,20 +58,72 @@
 } else if finding.status == "research" and ("method" not in finding or finding.method != "score") {
   tr("Hier gibt es nur einen Hinweis aus Studien, kein persönliches Ergebnis. Er sagt über dich allein wenig aus.", "There is only a hint from studies here, not a personal result. On its own it says little about you.")
 } else { none }
+#let field(f, name) = if name in f { f.at(name) } else { none }
+// The result in everyday words; the technical conclusion goes to the details.
+#let headline(f) = if field(f, "headline") != none { f.headline } else { f.conclusion }
+#let hidden-medical(f) = is-clinical(f) and not report.options.include_clinical
+// The gene as a small label, unless the title already names it.
+#let gene-tag(f) = {
+  let g = field(f, "gene")
+  if g != none and not g.split("/").any(part => f.title.contains(part)) {
+    box(inset: (x: 4pt, y: 1.5pt), radius: 3pt, stroke: 0.5pt + hairline, baseline: 15%,
+      text(size: 7.5pt, weight: "regular", style: "italic", fill: secondary, g))
+  }
+}
+// 1300 → "1.300" in German, "1,300" in English.
+#let thousands(n) = {
+  let digits = str(n)
+  let out = ""
+  for (i, c) in digits.clusters().enumerate() {
+    if i > 0 and calc.rem(digits.len() - i, 3) == 0 { out += tr(".", ",") }
+    out += c
+  }
+  out
+}
+#let share-text(share) = if share >= 0.995 {
+  tr("Fast alle Menschen europäischer Herkunft haben dasselbe Ergebnis wie du.", "Almost all people of European ancestry have the same result as you.")
+} else if share >= 0.01 {
+  let n = str(calc.round(share * 100))
+  tr("Etwa " + n + " von 100 Menschen europäischer Herkunft haben dasselbe Ergebnis wie du.", "About " + n + " in 100 people of European ancestry have the same result as you.")
+} else if share >= 0.0001 {
+  let m = 1 / share
+  let step = calc.pow(10, calc.max(0, calc.floor(calc.log(m, base: 10)) - 1))
+  let n = thousands(int(calc.round(m / step) * step))
+  tr("Etwa 1 von " + n + " Menschen europäischer Herkunft hat dasselbe Ergebnis wie du.", "About 1 in " + n + " people of European ancestry has the same result as you.")
+} else {
+  tr("Weniger als 1 von 10.000 Menschen europäischer Herkunft hat dasselbe Ergebnis wie du.", "Fewer than 1 in 10,000 people of European ancestry has the same result as you.")
+}
+#let percentile-text(score) = {
+  let n = str(calc.round(score.percentile))
+  let middle = score.z != none and calc.abs(score.z) < 0.5244
+  tr("Von 100 Menschen der Studie haben etwa " + n + " einen niedrigeren Score als du. ", "Of 100 people in the study, about " + n + " have a lower score than you. ") + if middle {
+    tr("Damit liegst du im Mittelfeld, wie die meisten Menschen.", "That puts you in the middle, like most people.")
+  } else {
+    tr("Das ist eine leichte Tendenz, keine Vorhersage: Die Gene erklären nur einen kleinen Teil der Unterschiede.", "This is a slight tendency, not a prediction: genes explain only a small part of the differences.")
+  }
+}
 #let plain-words(finding) = {
-  let plain = if "plain" in finding { finding.plain } else { none }
-  let m = meaning(finding)
+  let plain = field(finding, "plain")
+  let hidden = hidden-medical(finding)
+  let score = field(finding, "score")
+  let m = if score != none and score.percentile != none { percentile-text(score) } else { meaning(finding) }
+  let numbers = ()
+  if not hidden and finding.conclusion != none and field(finding, "share") != none { numbers.push(share-text(finding.share)) }
+  if not hidden and plain != none and field(plain, "numbers") != none { numbers.push(plain.numbers) }
   let rows = ()
   if plain != none { rows.push((tr("Worum es geht", "What this is about"), plain.about)) }
-  if m != none { rows.push((tr("Was dein Ergebnis bedeutet", "What your result means"), m)) }
-  if plain != none { rows.push((tr("Was du tun kannst", "What you can do"), plain.action)) }
+  if m != none { rows.push((tr("Was das für dich bedeutet", "What it means for you"), text(weight: "medium", m))) }
+  if numbers.len() > 0 { rows.push((tr("In Zahlen", "In numbers"), [#numbers.join(parbreak())#if not hidden and field(finding, "share") != none [ \ #text(size: 7.5pt, fill: secondary, tr("Häufigkeit aus gnomAD, Genome europäischer Herkunft.", "Frequency from gnomAD, genomes of European ancestry."))]])) }
+  if plain != none and field(plain, "background") != none { rows.push((tr("Gut zu wissen", "Good to know"), plain.background)) }
+  if plain != none {
+    let tip = if not hidden { field(finding, "tip") } else { none }
+    rows.push((tr("Was du tun kannst", "What you can do"), [#if tip != none [#text(weight: "semibold", tip) \ ]#plain.action]))
+  }
   if rows.len() > 0 {
-    block(breakable: false, width: 100%, fill: paper, radius: 6pt, inset: (x: 11pt, y: 10pt), above: 9pt, below: 9pt)[
-      #text(size: 8.5pt, weight: "semibold", fill: theme)[#tr("In einfachen Worten", "In plain words")]
-      #v(5pt, weak: true)
-      #grid(columns: (40mm, 1fr), column-gutter: 3mm, row-gutter: 7pt,
-        ..rows.map(r => (text(size: 9pt, weight: "medium", fill: secondary, r.at(0)), text(size: 9.5pt, r.at(1)))).flatten())
-    ]
+    set par(spacing: 0.6em)
+    block(breakable: true, width: 100%, fill: paper, radius: 6pt, inset: (x: 11pt, y: 10pt), above: 9pt, below: 9pt,
+      grid(columns: (30mm, 1fr), column-gutter: 4mm, row-gutter: 8pt,
+        ..rows.map(r => (text(size: 8.5pt, weight: "semibold", fill: theme, r.at(0)), text(size: 9.5pt, r.at(1)))).flatten()))
   }
 }
 #let details(..pairs) = grid(columns: (29mm, 1fr), column-gutter: 4mm, row-gutter: 5pt,
@@ -82,10 +134,10 @@
     #pill(finding.status)
     #if finding.confidence != none [ #h(4pt) #caption(confidence(finding.confidence)) ]
     #v(6pt, weak: true)
-    #text(size: 12.5pt, weight: "semibold")[#finding.title]
+    #text(size: 12.5pt, weight: "semibold")[#finding.title #gene-tag(finding)]
     #if finding.conclusion != none [
       #v(4pt, weak: true)
-      #text(size: 11pt, weight: "medium", fill: color.darken(15%))[#finding.conclusion]
+      #text(size: 11.5pt, weight: "semibold", fill: color.darken(15%))[#headline(finding)]
     ]
     #plain-words(finding)
     #if "score" in finding and finding.score.percentile != none [
@@ -107,11 +159,17 @@
     ]
     #text(size: 9pt, fill: secondary)[#finding.summary #finding.message]
     #v(7pt, weak: true)
-    #let rows = (
-      (tr("Evidenz", "Evidence"), finding.evidence),
-      (tr("Studienpopulation", "Study population"), finding.population),
-      (tr("Grenzen", "Limits"), finding.limits),
-    )
+    #let rows = ()
+    #if finding.conclusion != none and field(finding, "headline") != none {
+      rows.push((tr("Fachlicher Befund", "Technical finding"), finding.conclusion))
+    }
+    #{
+      rows += (
+        (tr("Evidenz", "Evidence"), finding.evidence),
+        (tr("Studienpopulation", "Study population"), finding.population),
+        (tr("Grenzen", "Limits"), finding.limits),
+      )
+    }
     #if "score" in finding and finding.score.percentile != none {
       rows.push((tr("Abdeckung", "Coverage"), [#finding.score.matched / #finding.score.total #tr("Genorte des Scores in der Datei", "of the score's loci in the file"), GWAS Catalog #finding.score.release]))
     }
@@ -187,6 +245,67 @@
   Roots Local #report.version, #tr("Referenzkatalog", "reference catalog") #report.catalog_version. #tr("Erstellt auf deinem Gerät, ohne Upload.", "Made on your device, without upload.")])
 #pagebreak()
 
+#heading(level: 1, [#tr("Deine Empfehlungen", "Your recommendations")])
+#let areas = (
+  ("medicines", tr("Medikamente", "Medicines")),
+  ("prevention", tr("Vorsorge", "Prevention")),
+  ("nutrition", tr("Ernährung", "Nutrition")),
+  ("everyday", tr("Alltag und Sport", "Everyday life and sport")),
+)
+#let advised = report.findings.filter(f => f.conclusion != none and field(f, "tip") != none and field(f, "area") != none)
+#if advised.len() == 0 [
+  #if report.options.include_clinical [
+    #tr("Aus deinen Ergebnissen folgt nichts, was du anders machen solltest. Die Erklärungen zu jedem Befund stehen in den Kapiteln.", "Nothing in your results calls for you to do anything differently. Each finding is explained in its chapter.")
+  ] else [
+    #tr("Aus deinen Ergebnissen ohne medizinische Befunde folgt nichts, was du anders machen solltest. Die Erklärungen zu jedem Befund stehen in den Kapiteln.", "Nothing in your results without medical findings calls for you to do anything differently. Each finding is explained in its chapter.")
+  ]
+] else [
+  #text(fill: secondary)[#tr("Was du aus deinen Ergebnissen machen kannst. Jede Empfehlung gilt für dein Ergebnis, nicht für alle Menschen.", "What you can do with your results. Each recommendation applies to your result, not to everyone.")]
+  #for (key, area-name) in areas {
+    let items = advised.filter(f => f.area == key)
+    if items.len() > 0 {
+      heading(level: 2, area-name)
+      for f in items {
+        block(breakable: false, width: 100%, inset: (left: 10pt, y: 3pt), stroke: (left: 2pt + theme), below: 4mm)[
+          #text(size: 8.5pt, weight: "semibold", fill: secondary)[#link(label("finding-" + f.id), text(fill: secondary, f.title)) · #headline(f)]
+          #v(3pt, weak: true)
+          #text(size: 10pt, f.tip)
+        ]
+      }
+    }
+  }
+]
+#if not report.options.include_clinical [
+  #v(2mm)
+  #caption(tr("Empfehlungen zu medizinischen Befunden sind ausgeblendet. Sie lassen sich beim Export einschließen.", "Recommendations for medical findings are hidden. You can include them when exporting."))
+]
+#v(4mm)
+#caption(tr("Roots Local ersetzt keine ärztliche Beratung. Medizinische Ergebnisse aus Verbraucherdaten müssen im Labor bestätigt werden. Ändere oder setze Medikamente nie selbst ab.", "Roots Local does not replace medical advice. Medical results from consumer data must be confirmed in a lab. Never change or stop a medicine on your own."))
+// A short recommendation page shares its page with the reading guide.
+#if advised.len() > 4 { pagebreak(weak: true) } else { v(12mm) }
+
+#heading(level: 1, [#tr("So liest du deine Ergebnisse", "How to read your results")])
+#tr("Jeder Befund beginnt mit deinem Ergebnis in einem Satz. Darunter steht, worum es geht, was es für dich bedeutet, wie häufig es ist, was gut zu wissen ist und was du tun kannst. Fachbegriffe, Marker und Quellen stehen darunter in den Details.", "Every finding starts with your result in one sentence. Below it you find what it is about, what it means for you, how common it is, what is good to know and what you can do. Technical terms, markers and sources follow in the details.")
+#v(4mm)
+#grid(columns: (34mm, 1fr), column-gutter: 5mm, row-gutter: 9pt,
+  ..(
+    (tr("Gen", "Gene"), tr("Ein Abschnitt der DNA mit der Bauanleitung für ein Eiweiß, etwa ein Enzym. Jeder Mensch hat rund 20.000 Gene.", "A stretch of DNA with the instructions for a protein, such as an enzyme. Every person has about 20,000 genes.")),
+    (tr("Variante", "Variant"), tr("Eine Stelle, an der sich Menschen in ihrer DNA unterscheiden. Die meisten Varianten sind häufig und harmlos.", "A place where people's DNA differs. Most variants are common and harmless.")),
+    (tr("Zwei Kopien", "Two copies"), tr("Du hast jedes Gen zweimal, eine Kopie von der Mutter und eine vom Vater. Deshalb kannst du eine Variante null-, ein- oder zweimal haben.", "You have every gene twice, one copy from your mother and one from your father. That is why you can carry a variant zero, one or two times.")),
+    (tr("Genotyp", "Genotype"), tr("Die zwei Buchstaben an einer Stelle deiner DNA, je einer von jedem Elternteil, zum Beispiel AG.", "The two letters at one place in your DNA, one from each parent, for example AG.")),
+    (tr("Score", "Score"), tr("Ein Score zählt viele kleine Erbanlagen zusammen. Jede einzelne wirkt winzig, zusammen zeigen sie eine grobe Tendenz.", "A score adds up many small inherited factors. Each one has a tiny effect; together they show a rough tendency.")),
+    (tr("Perzentil", "Percentile"), tr("Ein Perzentil von 80 heißt: Von 100 Menschen der Studie haben etwa 80 einen niedrigeren Score als du. 50 ist genau die Mitte.", "A percentile of 80 means: of 100 people in the study, about 80 have a lower score than you. 50 is exactly the middle.")),
+    (tr("Relatives Risiko", "Relative risk"), tr("Um wie viel ein Risiko steigt, verglichen mit Menschen ohne die Variante. 2-fach heißt doppelt so häufig, sagt aber nicht, wie häufig.", "How much a risk rises compared with people without the variant. Twofold means twice as common, but not how common.")),
+    (tr("Absolutes Risiko", "Absolute risk"), tr("Wie viele von 100 Menschen es tatsächlich trifft. Erst diese Zahl zeigt, ob ein Risiko groß oder klein ist.", "How many in 100 people are actually affected. Only this number shows whether a risk is large or small.")),
+    (tr("Sicherheit", "Confidence"), tr("Wie gut die Regel hinter einem Befund belegt ist, nicht wie wahrscheinlich etwas bei dir eintritt.", "How well the rule behind a finding is supported, not how likely something is to happen to you.")),
+  ).map(r => (text(weight: "semibold", r.at(0)), r.at(1))).flatten()
+)
+#v(5mm)
+#block(fill: paper, radius: 6pt, inset: 11pt, width: 100%)[
+  #tr("Gene sind selten das Schicksal. Bei den meisten Merkmalen zählen Lebensstil, Umwelt und Zufall mehr als einzelne Varianten. Ein Beispiel: Erhöht eine Variante ein Risiko von 2 auf 4 von 100 Menschen, ist das relativ eine Verdoppelung, absolut aber nur 2 von 100 mehr.", "Genes are rarely destiny. For most traits, lifestyle, environment and chance matter more than single variants. An example: if a variant raises a risk from 2 to 4 in 100 people, that doubles it in relative terms, but in absolute terms it is only 2 more in 100.")
+]
+#pagebreak(weak: true)
+
 #heading(level: 1, [#tr("Auf einen Blick", "At a glance")])
 #let concluded = report.findings.filter(f => f.conclusion != none)
 #if concluded.len() == 0 [
@@ -199,7 +318,7 @@
     caption(tr("Was es für dich bedeutet", "What it means for you")),
     ..concluded.map(f => (
       [#dot(status-color.at(f.status)) #h(4pt) #link(label("finding-" + f.id), text(fill: ink, weight: "medium", f.title))],
-      [#f.conclusion#if "meaning" in f and f.meaning != none [ \ #text(size: 8.5pt, fill: secondary, f.meaning)]#if f.confidence != none [ \ #text(size: 8pt, fill: secondary, confidence(f.confidence))]],
+      [#text(weight: "medium", headline(f))#if "meaning" in f and f.meaning != none [ \ #text(size: 8.5pt, fill: secondary, f.meaning)]#if f.confidence != none [ \ #text(size: 8pt, fill: secondary, confidence(f.confidence))]],
     )).flatten())
   #if not report.options.include_clinical [
     #v(2mm)

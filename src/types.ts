@@ -23,7 +23,15 @@ export type Finding = {
   message: string;
   conclusion: string | null;
   meaning?: string | null;
-  plain?: { about: string; action: string };
+  /** The result as a short everyday sentence. */
+  headline?: string | null;
+  /** Share of people of European ancestry with the same result, 0 to 1. */
+  share?: number | null;
+  /** A recommendation for this result, when it calls for action. */
+  tip?: string | null;
+  area?: "medicines" | "prevention" | "nutrition" | "everyday";
+  gene?: string;
+  plain?: { about: string; action: string; background?: string; numbers?: string };
   confidence: Confidence | null;
   dosage: number | null;
   effect?: { marker: string; allele: string; clinical: boolean };

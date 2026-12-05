@@ -79,12 +79,32 @@ pub struct Trait {
     /// The topic and what a person can do, in everyday words.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub plain: Option<Plain>,
+    /// The gene name shown as a small label next to the plain title.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gene: Option<String>,
+    /// Where the rule's recommendations belong in the overview.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub area: Option<Area>,
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Area {
+    Medicines,
+    Prevention,
+    Nutrition,
+    Everyday,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Plain {
     pub about: String,
     pub action: String,
+    /// Background worth knowing, such as history or how the gene works.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub background: Option<String>,
+    /// Absolute or relative numbers from the cited sources.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub numbers: Option<String>,
 }
 impl Trait {
     pub fn is_clinical(&self) -> bool {
@@ -108,6 +128,15 @@ pub struct Outcome {
     /// What this outcome means, in everyday words.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub plain: Option<String>,
+    /// The result as a short everyday sentence.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub headline: Option<String>,
+    /// Share of people of European ancestry with this outcome, from 0 to 1.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub share: Option<f64>,
+    /// A recommendation for this outcome, when it calls for action.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tip: Option<String>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -123,6 +152,15 @@ pub struct EffectAllele {
     /// Everyday meaning for zero, one, and two copies.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub plain: Option<[String; 3]>,
+    /// Everyday headline for zero, one, and two copies.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub headlines: Option<[String; 3]>,
+    /// Share of people of European ancestry with zero, one, and two copies.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shares: Option<[f64; 3]>,
+    /// Recommendations for zero, one, and two copies, where action helps.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tips: Option<[Option<String>; 3]>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -193,6 +231,10 @@ fn valid_text(value: &str, limit: usize) -> bool {
     !value.trim().is_empty()
         && value.chars().count() <= limit
         && !value.chars().any(char::is_control)
+}
+
+fn valid_share(value: f64) -> bool {
+    value.is_finite() && (0.0..=1.0).contains(&value)
 }
 
 /// A validated catalog, indexed by marker ID and by coordinate on both builds.
@@ -285,6 +327,9 @@ impl Catalog {
                     && valid_text(&outcome.conclusion, 160)
                     && valid_text(&outcome.message, 600)
                     && outcome.plain.as_ref().is_none_or(|p| valid_text(p, 400))
+                    && outcome.headline.as_ref().is_none_or(|h| valid_text(h, 160))
+                    && outcome.share.is_none_or(valid_share)
+                    && outcome.tip.as_ref().is_none_or(|t| valid_text(t, 400))
                     && outcome.calls.iter().all(|key| {
                         let parts: Vec<_> = key.split('/').collect();
                         parts.len() == item.markers.len()
@@ -306,11 +351,27 @@ impl Catalog {
                         .plain
                         .as_ref()
                         .is_none_or(|p| p.iter().all(|c| valid_text(c, 400)))
+                    && effect
+                        .headlines
+                        .as_ref()
+                        .is_none_or(|h| h.iter().all(|c| valid_text(c, 160)))
+                    && effect
+                        .shares
+                        .is_none_or(|s| s.iter().all(|&v| valid_share(v)))
+                    && effect.tips.as_ref().is_none_or(|t| {
+                        t.iter().flatten().all(|tip| valid_text(tip, 400))
+                    })
             });
             let plain_ok = item
                 .plain
                 .as_ref()
-                .is_none_or(|p| valid_text(&p.about, 400) && valid_text(&p.action, 600));
+                .is_none_or(|p| {
+                    valid_text(&p.about, 400)
+                        && valid_text(&p.action, 600)
+                        && p.background.as_ref().is_none_or(|b| valid_text(b, 600))
+                        && p.numbers.as_ref().is_none_or(|n| valid_text(n, 600))
+                })
+                && item.gene.as_ref().is_none_or(|g| valid_text(g, 60));
             let questions_ok =
                 item.questions.len() <= 8 && item.questions.iter().all(|q| valid_text(q, 160));
             let signature_ok = questions_ok

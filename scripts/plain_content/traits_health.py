@@ -1,0 +1,966 @@
+"""Plain-language texts for the health and medicine catalog rules.
+
+Same layout as traits_everyday.py. The two-marker pharmacogenes (CYP2C9,
+CYP2C19, TPMT) get their per-outcome texts from build_plain_language.py.
+"""
+
+MED_DE = "Ändere oder setze Medikamente nie selbst ab."
+MED_EN = "Never change or stop a medicine on your own."
+
+TRAITS = {
+    "alcohol": dict(
+        title=("Rotes Gesicht nach Alkohol", "Flushing after alcohol"),
+        gene="ALDH2",
+        about=(
+            "Aus Alkohol entsteht im Körper zuerst Acetaldehyd, ein giftiger Stoff. Das Enzym ALDH2 baut ihn schnell weiter ab. Die Variante ALDH2*2 legt dieses Enzym fast lahm, dann staut sich Acetaldehyd an.",
+            "In the body, alcohol first turns into acetaldehyde, a toxic substance. The enzyme ALDH2 breaks it down quickly. The variant ALDH2*2 almost disables this enzyme, so acetaldehyde builds up.",
+        ),
+        background=(
+            "Die Variante ist in Ostasien häufig: Etwa jeder Dritte in Japan, China und Korea trägt sie. Das rote Gesicht nach einem Glas heißt deshalb auch 'Asian Flush'. In Europa kommt sie fast nie vor.",
+            "The variant is common in East Asia: about one in three people in Japan, China and Korea carry it. That is why the red face after one drink is also called 'Asian flush'. In Europe it is almost never found.",
+        ),
+        numbers=(
+            "Wer eine Kopie trägt und regelmäßig trinkt, hat in Studien ein mehrfach höheres Risiko für Speiseröhrenkrebs als Menschen ohne die Variante.",
+            "In studies, people who carry one copy and drink regularly have a several-fold higher risk of oesophageal cancer than people without the variant.",
+        ),
+        action=(
+            "Wenn du nach Alkohol rot wirst, nimm das als Warnzeichen: Bei Menschen mit dieser Variante schadet Alkohol Speiseröhre und Magen besonders. Wenig oder gar kein Alkohol ist dann die beste Wahl.",
+            "If you flush after alcohol, take it as a warning sign: in people with this variant, alcohol is especially harmful to the oesophagus and stomach. Little or no alcohol is then the best choice.",
+        ),
+        sources=[("Brooks et al. · PLoS Medicine (2009)", "https://pubmed.ncbi.nlm.nih.gov/19320537/")],
+        results=[
+            ("Kein Hinweis auf rotes Gesicht nach Alkohol", "No sign of flushing after alcohol",
+             "Du hast die Variante nicht. Dein Körper baut Acetaldehyd normal schnell ab, wie bei fast allen Menschen in Europa.",
+             "You do not carry the variant. Your body breaks down acetaldehyde at normal speed, like almost everyone in Europe."),
+            ("Du wirst nach Alkohol wahrscheinlich rot", "You probably flush after alcohol",
+             "Du hast eine Kopie. Nach Alkohol staut sich Acetaldehyd an: Gesicht und Hals werden rot, das Herz klopft schneller. Das ist ein Warnsignal deines Körpers.",
+             "You carry one copy. After alcohol, acetaldehyde builds up: face and neck turn red and the heart beats faster. This is your body's warning signal."),
+            ("Du verträgst Alkohol wahrscheinlich sehr schlecht", "You probably tolerate alcohol very poorly",
+             "Du hast zwei Kopien. Dein Körper kann Acetaldehyd kaum abbauen. Schon kleine Mengen Alkohol führen meist zu starker Rötung, Übelkeit und Herzrasen.",
+             "You carry two copies. Your body can hardly break down acetaldehyde. Even small amounts of alcohol usually cause strong flushing, nausea and a racing heart."),
+        ],
+    ),
+    "diabetes": dict(
+        title=("Erbanlage für Typ-2-Diabetes: TCF7L2", "Type 2 diabetes factor: TCF7L2"),
+        gene="TCF7L2",
+        about=(
+            "TCF7L2 steuert in der Bauchspeicheldrüse mit, wie viel Insulin nach dem Essen ausgeschüttet wird. Eine häufige Variante dämpft das etwas. Sie ist die stärkste bekannte häufige Erbanlage für Typ-2-Diabetes.",
+            "TCF7L2 helps control how much insulin the pancreas releases after a meal. A common variant dampens this a little. It is the strongest known common inherited factor for type 2 diabetes.",
+        ),
+        background=(
+            "Typ-2-Diabetes entsteht, wenn der Körper nicht mehr genug Insulin bildet oder schlecht darauf anspricht. Übergewicht und Bewegungsmangel sind die größten Treiber. In einer großen Studie senkte ein gesünderer Lebensstil das Risiko bei Menschen mit der Variante genauso stark wie bei allen anderen.",
+            "Type 2 diabetes develops when the body no longer makes enough insulin or responds poorly to it. Excess weight and lack of exercise are the biggest drivers. In a large study, a healthier lifestyle lowered the risk in people with the variant just as much as in everyone else.",
+        ),
+        numbers=(
+            "In Studien ist das Risiko mit einer Kopie etwa 1,4-mal und mit zwei Kopien etwa 2,4-mal so hoch wie ohne die Variante. Starkes Übergewicht erhöht es deutlich mehr.",
+            "In studies the risk is about 1.4 times as high with one copy and about 2.4 times as high with two copies as without the variant. Severe obesity raises it much more.",
+        ),
+        action=(
+            "Unabhängig vom Ergebnis senken Bewegung, ein gesundes Gewicht und ausgewogenes Essen das Risiko am stärksten. Beim Hausarzt kann der Langzeitzucker (HbA1c) gemessen werden; das sagt viel mehr als dieser Test.",
+            "Whatever the result, exercise, a healthy weight and balanced food lower the risk the most. Your GP can measure your long-term blood sugar (HbA1c); that tells far more than this test.",
+        ),
+        results=[
+            ("Kein erhöhtes Risiko durch diese Variante", "No added risk from this variant",
+             "Du hast die Risikovariante nicht. Dein Diabetesrisiko hängt trotzdem vor allem von Gewicht, Bewegung, Alter und Familie ab.",
+             "You do not carry the risk variant. Your diabetes risk still depends mainly on weight, exercise, age and family."),
+            ("Leicht erhöhtes Diabetesrisiko", "Slightly raised diabetes risk",
+             "Du hast eine Kopie. Das erhöht das Risiko etwas; die meisten Menschen mit diesem Typ bekommen keinen Diabetes.",
+             "You carry one copy. This raises the risk a little; most people with this type never get diabetes."),
+            ("Erhöhtes Diabetesrisiko", "Raised diabetes risk",
+             "Du hast zwei Kopien. Das Risiko ist im Mittel deutlich höher als ohne die Variante. Bewegung und ein gesundes Gewicht senken es wirksam.",
+             "You carry two copies. On average the risk is clearly higher than without the variant. Exercise and a healthy weight lower it effectively."),
+        ],
+    ),
+    "iron": dict(
+        title=("Eisenspeicherkrankheit: HFE", "Iron overload: HFE"),
+        gene="HFE",
+        about=(
+            "HFE hilft dem Körper zu erkennen, wie viel Eisen er schon hat. Fällt das Gen aus, nimmt der Darm immer weiter Eisen auf. Über Jahre kann sich zu viel Eisen in Leber, Herz und Gelenken ablagern; das heißt Hämochromatose.",
+            "HFE helps the body sense how much iron it already has. If the gene fails, the gut keeps absorbing iron. Over the years, too much iron can build up in the liver, heart and joints; this is called haemochromatosis.",
+        ),
+        background=(
+            "Hämochromatose ist eine der häufigsten Erbkrankheiten in Nordeuropa. Die Behandlung ist erstaunlich einfach: regelmäßiges Blutabnehmen, ähnlich wie beim Blutspenden. Früh erkannt, haben Betroffene eine normale Lebenserwartung.",
+            "Haemochromatosis is one of the most common inherited diseases in Northern Europe. Treatment is surprisingly simple: regular blood removal, much like donating blood. Caught early, people with it have a normal life expectancy.",
+        ),
+        numbers=(
+            "Von Menschen mit zwei Kopien entwickelten in einer großen Studie etwa 28 von 100 Männern, aber nur etwa 1 von 100 Frauen eine eisenbedingte Erkrankung. Frauen verlieren durch die Periode regelmäßig Eisen.",
+            "Among people with two copies, a large study found that about 28 in 100 men but only about 1 in 100 women developed an iron-related disease. Women regularly lose iron through their periods.",
+        ),
+        action=(
+            "Bei zwei Kopien: Lass beim Hausarzt deine Eisenwerte (Ferritin und Transferrinsättigung) messen. Zu viel Eisen lässt sich gut behandeln. Bei einer Kopie ist meist nichts zu tun. Nimm Eisenpräparate nur nach ärztlichem Rat.",
+            "With two copies, ask your GP to measure your iron levels (ferritin and transferrin saturation). Too much iron is easy to treat. With one copy there is usually nothing to do. Only take iron supplements on medical advice.",
+        ),
+        sources=[("Allen et al. · New England Journal of Medicine (2008)", "https://pubmed.ncbi.nlm.nih.gov/18199861/")],
+        results=[
+            ("Kein Hinweis auf erbliche Eisenüberladung", "No sign of inherited iron overload",
+             "Du hast die häufigste Hämochromatose-Variante nicht. Seltenere Ursachen wurden hier nicht geprüft.",
+             "You do not carry the most common haemochromatosis variant. Rarer causes were not checked here."),
+            ("Trägerin oder Träger, meist ohne Folgen", "Carrier, usually without consequences",
+             "Du hast eine Kopie. Allein führt sie fast nie zu Eisenüberladung. Du kannst sie aber an Kinder weitergeben.",
+             "You carry one copy. On its own it almost never causes iron overload. You can pass it on to children, though."),
+            ("Erbliche Anlage für Eisenüberladung", "Inherited tendency to iron overload",
+             "Du hast zwei Kopien, die häufigste erbliche Ursache für Hämochromatose. Viele Menschen mit diesem Typ bleiben gesund, aber ein einfacher Bluttest zeigt, ob sich Eisen anstaut.",
+             "You carry two copies, the most common inherited cause of haemochromatosis. Many people with this type stay healthy, but a simple blood test shows whether iron is building up."),
+        ],
+    ),
+    "slco": dict(
+        title=("Muskelbeschwerden durch Statine: SLCO1B1", "Muscle problems from statins: SLCO1B1"),
+        gene="SLCO1B1",
+        about=(
+            "Statine senken Cholesterin. Damit sie in der Leber wirken, schleust sie der Transporter SLCO1B1 hinein. Arbeitet er schlechter, bleibt mehr Statin im Blut und gelangt in die Muskeln.",
+            "Statins lower cholesterol. To work in the liver, they are carried in by the transporter SLCO1B1. If it works less well, more statin stays in the blood and reaches the muscles.",
+        ),
+        background=(
+            "Muskelschmerzen sind die häufigste Nebenwirkung von Statinen. Bei Simvastatin ist der Einfluss dieser Variante am stärksten, bei Rosuvastatin und Pravastatin deutlich schwächer. Die CPIC-Leitlinie empfiehlt je nach Typ eine andere Dosis oder ein anderes Statin.",
+            "Muscle pain is the most common side effect of statins. The influence of this variant is strongest with simvastatin and much weaker with rosuvastatin and pravastatin. The CPIC guideline recommends a different dose or a different statin depending on the type.",
+        ),
+        numbers=(
+            "In einer großen Studie mit 80 mg Simvastatin war das Risiko für Muskelschäden pro Kopie etwa 4,5-mal so hoch, bei zwei Kopien etwa 17-mal.",
+            "In a large study with 80 mg simvastatin, the risk of muscle damage was about 4.5 times as high per copy and about 17 times as high with two copies.",
+        ),
+        action=(
+            "Wichtig nur, wenn du ein Statin nimmst oder bekommen sollst. Zeig das Ergebnis dann deiner Ärztin, deinem Arzt oder in der Apotheke; ein Labortest kann es bestätigen. Sprich Muskelschmerzen unter Statinen immer an. " + MED_DE,
+            "This matters only if you take or are about to take a statin. Then show the result to your doctor or pharmacist; a lab test can confirm it. Always mention muscle pain while on statins. " + MED_EN,
+        ),
+        sources=[("SEARCH Collaborative Group · New England Journal of Medicine (2008)", "https://pubmed.ncbi.nlm.nih.gov/18650507/")],
+        results=[
+            ("Statine werden normal aufgenommen", "Statins are taken up normally",
+             "Du hast die Variante nicht. Der Transporter arbeitet wahrscheinlich normal; Statine werden wie üblich dosiert.",
+             "You do not carry the variant. The transporter probably works normally; statins are dosed as usual."),
+            ("Etwas höheres Risiko für Muskelbeschwerden unter Statinen", "Somewhat higher risk of muscle problems on statins",
+             "Du hast eine Kopie. Bei Simvastatin ist das Risiko für Muskelbeschwerden höher; oft passt eine niedrigere Dosis oder ein anderes Statin.",
+             "You carry one copy. With simvastatin the risk of muscle problems is higher; a lower dose or another statin often suits better."),
+            ("Deutlich höheres Risiko für Muskelbeschwerden unter Statinen", "Clearly higher risk of muscle problems on statins",
+             "Du hast zwei Kopien. Bei Simvastatin ist das Risiko für Muskelschäden deutlich erhöht. Ärzte wählen dann meist ein anderes Statin oder eine niedrigere Dosis.",
+             "You carry two copies. With simvastatin the risk of muscle damage is clearly raised. Doctors then usually choose another statin or a lower dose."),
+        ],
+    ),
+    "clotting-study": dict(
+        title=("Thromboseneigung: Faktor-V-Leiden", "Clotting tendency: factor V Leiden"),
+        gene="F5",
+        about=(
+            "Faktor V ist ein Gerinnungseiweiß. Normalerweise schaltet der Körper ihn nach getaner Arbeit wieder ab. Die Leiden-Variante lässt sich schlechter abschalten, deshalb gerinnt das Blut etwas leichter.",
+            "Factor V is a clotting protein. Normally the body switches it off again once its job is done. The Leiden variant is harder to switch off, so the blood clots a little more easily.",
+        ),
+        background=(
+            "Benannt ist die Variante nach der Stadt Leiden in den Niederlanden, wo sie 1994 entdeckt wurde. Sie ist die häufigste erbliche Ursache für Thrombosen in Europa. Gefährlich wird sie vor allem zusammen mit anderen Auslösern: Operationen, langes Sitzen, Pille, Schwangerschaft oder Rauchen.",
+            "The variant is named after the city of Leiden in the Netherlands, where it was discovered in 1994. It is the most common inherited cause of thrombosis in Europe. It becomes dangerous mainly together with other triggers: surgery, long periods of sitting, the pill, pregnancy or smoking.",
+        ),
+        numbers=(
+            "Ohne die Variante bekommt etwa 1 von 1.000 Erwachsenen pro Jahr eine Thrombose. Mit einer Kopie ist das Risiko etwa 3- bis 8-mal so hoch, mit zwei Kopien deutlich höher. Die meisten Trägerinnen und Träger bekommen nie eine Thrombose.",
+            "Without the variant, about 1 in 1,000 adults gets a thrombosis each year. With one copy the risk is about 3 to 8 times as high, with two copies much higher. Most carriers never get a thrombosis.",
+        ),
+        action=(
+            "Wenn du Trägerin oder Träger bist: Sag es vor Operationen, bei der Pille, bei einer Hormontherapie oder in der Schwangerschaft deiner Ärztin oder deinem Arzt. Bewegung und viel Trinken auf langen Flügen helfen. Ein Labortest kann das Ergebnis bestätigen.",
+            "If you are a carrier, tell your doctor before surgery, when taking the pill or hormone therapy, or during pregnancy. Moving about and drinking plenty on long flights help. A lab test can confirm the result.",
+        ),
+        sources=[("GeneReviews: Factor V Leiden Thrombophilia", "https://www.ncbi.nlm.nih.gov/books/NBK1368/")],
+        results=[
+            ("Kein Faktor-V-Leiden", "No factor V Leiden",
+             "Du hast die Variante nicht. Dein Thromboserisiko ist von dieser Stelle aus nicht erhöht.",
+             "You do not carry the variant. From this position, your thrombosis risk is not raised."),
+            ("Faktor-V-Leiden: eine Kopie", "Factor V Leiden: one copy",
+             "Du hast eine Kopie. Dein Blut gerinnt etwas leichter, das Thromboserisiko ist erhöht. Die meisten Menschen mit diesem Typ bekommen trotzdem nie eine Thrombose.",
+             "You carry one copy. Your blood clots a little more easily and the thrombosis risk is raised. Most people with this type still never get a thrombosis."),
+            ("Faktor-V-Leiden: zwei Kopien", "Factor V Leiden: two copies",
+             "Du hast zwei Kopien. Das Thromboserisiko ist deutlich erhöht. Besprich das mit deiner Ärztin oder deinem Arzt, besonders vor Operationen oder bei Hormonen.",
+             "You carry two copies. The thrombosis risk is clearly raised. Discuss it with your doctor, especially before surgery or when taking hormones."),
+        ],
+    ),
+    "cyp2c19-clopidogrel": dict(
+        title=("Blutverdünner Clopidogrel: CYP2C19*2", "The blood thinner clopidogrel: CYP2C19*2"),
+        gene="CYP2C19",
+        about=(
+            "Clopidogrel ist ein Blutverdünner, zum Beispiel nach einem Herzinfarkt oder einem Stent. Es wirkt erst, wenn das Leberenzym CYP2C19 es aktiviert. Die häufige Variante *2 legt dieses Enzym lahm.",
+            "Clopidogrel is a blood thinner, used for example after a heart attack or a stent. It only works once the liver enzyme CYP2C19 has activated it. The common variant *2 disables this enzyme.",
+        ),
+        background=(
+            "Seit 2010 warnt die US-Arzneimittelbehörde FDA in der Packungsbeilage, dass Clopidogrel bei Menschen mit zwei nicht funktionierenden CYP2C19-Kopien schlechter wirkt. Für sie gibt es andere Blutverdünner, die ohne CYP2C19 auskommen.",
+            "Since 2010, the US Food and Drug Administration has warned on the label that clopidogrel works less well in people with two non-working CYP2C19 copies. Other blood thinners that do not need CYP2C19 are available for them.",
+        ),
+        action=(
+            "Wichtig nur, wenn du Clopidogrel bekommst oder bekommen sollst, etwa nach einem Stent. Zeig das Ergebnis dann deiner Ärztin oder deinem Arzt; ein Labortest kann es bestätigen. Setze Clopidogrel nie selbst ab.",
+            "This matters only if you take or are about to take clopidogrel, for example after a stent. Then show the result to your doctor; a lab test can confirm it. Never stop clopidogrel on your own.",
+        ),
+        conclusions=(
+            ("Keine Kopie von CYP2C19*2 (rs4244285). An diesem Marker gibt es keinen Hinweis auf eine verminderte Aktivierung von Clopidogrel.",
+             "No copy of CYP2C19*2 (rs4244285). This marker shows no sign of reduced activation of clopidogrel."),
+            ("Eine Kopie von CYP2C19*2. Die CPIC-Leitlinie beschreibt damit eine verminderte Aktivierung von Clopidogrel.",
+             "One copy of CYP2C19*2. The CPIC guideline describes reduced activation of clopidogrel with it."),
+            ("Zwei Kopien von CYP2C19*2. Die CPIC-Leitlinie beschreibt damit eine stark verminderte Aktivierung von Clopidogrel.",
+             "Two copies of CYP2C19*2. The CPIC guideline describes strongly reduced activation of clopidogrel with it."),
+        ),
+        effect=dict(allele="A", confidence="moderate", clinical=True),
+        results=[
+            ("Kein Hinweis auf schwächere Wirkung von Clopidogrel", "No sign of weaker clopidogrel effect",
+             "Du hast die häufigste lahmlegende Variante nicht. Seltenere Varianten wurden hier nicht geprüft.",
+             "You do not carry the most common disabling variant. Rarer variants were not checked here."),
+            ("Clopidogrel könnte schwächer wirken", "Clopidogrel may work less well",
+             "Du hast eine Kopie von *2. Dein Körper aktiviert Clopidogrel wahrscheinlich schlechter. Nach Herzeingriffen empfehlen Leitlinien dann oft einen anderen Blutverdünner.",
+             "You carry one copy of *2. Your body probably activates clopidogrel less well. After heart procedures, guidelines then often recommend another blood thinner."),
+            ("Clopidogrel wirkt wahrscheinlich deutlich schwächer", "Clopidogrel probably works much less well",
+             "Du hast zwei Kopien von *2. Dein Körper kann Clopidogrel kaum aktivieren. Leitlinien empfehlen dann einen anderen Blutverdünner.",
+             "You carry two copies of *2. Your body can hardly activate clopidogrel. Guidelines then recommend another blood thinner."),
+        ],
+    ),
+    "dpyd-splice-fluoropyrimidines": dict(
+        title=("Chemotherapie mit 5-FU: DPYD*2A", "Chemotherapy with 5-FU: DPYD*2A"),
+        gene="DPYD",
+        about=(
+            "Das Enzym DPD baut bestimmte Krebsmedikamente ab, die Fluoropyrimidine wie 5-FU oder Capecitabin. Die Variante DPYD*2A schaltet eine Genkopie für dieses Enzym aus.",
+            "The enzyme DPD breaks down certain cancer medicines, the fluoropyrimidines such as 5-FU or capecitabine. The variant DPYD*2A switches off one gene copy for this enzyme.",
+        ),
+        background=(
+            "Ohne funktionierendes DPD bleibt das Medikament viel zu lange im Körper und kann lebensgefährliche Nebenwirkungen auslösen. Deshalb empfehlen europäische Behörden seit 2020, vor einer Behandlung mit 5-FU oder Capecitabin auf DPD-Mangel zu testen.",
+            "Without working DPD, the medicine stays in the body far too long and can cause life-threatening side effects. That is why European regulators have recommended testing for DPD deficiency before treatment with 5-FU or capecitabine since 2020.",
+        ),
+        action=(
+            "Nur wichtig, wenn eine Chemotherapie mit 5-FU, Capecitabin oder Tegafur geplant ist. Dann vor Beginn unbedingt dem Behandlungsteam zeigen; in vielen Ländern wird ohnehin vorher getestet.",
+            "This matters only if chemotherapy with 5-FU, capecitabine or tegafur is planned. Then be sure to show it to the care team before it starts; in many countries testing is done beforehand anyway.",
+        ),
+        results=[
+            ("Kein DPYD*2A", "No DPYD*2A",
+             "Du hast diese Variante nicht. Es gibt weitere DPYD-Varianten; vor einer Chemotherapie wird trotzdem eigens getestet.",
+             "You do not carry this variant. There are other DPYD variants; testing is still done separately before chemotherapy."),
+            ("DPYD*2A: eine Kopie", "DPYD*2A: one copy",
+             "Du hast eine Kopie. Dein Körper baut diese Krebsmedikamente nur etwa halb so schnell ab. Leitlinien empfehlen dann, mit der halben Dosis zu beginnen.",
+             "You carry one copy. Your body breaks down these cancer medicines only about half as fast. Guidelines then recommend starting at half the dose."),
+            ("DPYD*2A: zwei Kopien", "DPYD*2A: two copies",
+             "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie sollten dann in der Regel nicht gegeben werden.",
+             "You carry two copies. Your body can hardly break down these cancer medicines. As a rule they should then not be given."),
+        ],
+    ),
+    "dpyd-ile560ser-fluoropyrimidines": dict(
+        title=("Chemotherapie mit 5-FU: DPYD*13", "Chemotherapy with 5-FU: DPYD*13"),
+        gene="DPYD",
+        about=(
+            "Eine weitere, seltene Variante im Enzym DPD, das Krebsmedikamente wie 5-FU und Capecitabin abbaut. Sie heißt auch DPYD*13 oder Ile560Ser.",
+            "Another rare variant in the enzyme DPD, which breaks down cancer medicines such as 5-FU and capecitabine. It is also called DPYD*13 or Ile560Ser.",
+        ),
+        background=(
+            "DPD baut über 80 Prozent des verabreichten 5-FU ab. Die Variante *13 schwächt das Enzym ähnlich stark wie *2A. Beide gehören zu den vier Varianten, auf die europäische Labore vor einer Behandlung standardmäßig testen.",
+            "DPD breaks down more than 80 percent of the 5-FU given. The variant *13 weakens the enzyme about as much as *2A. Both are among the four variants that European labs test for by default before treatment.",
+        ),
+        action=(
+            "Nur wichtig, wenn eine Chemotherapie mit 5-FU, Capecitabin oder Tegafur geplant ist. Dann vor Beginn unbedingt dem Behandlungsteam zeigen.",
+            "This matters only if chemotherapy with 5-FU, capecitabine or tegafur is planned. Then be sure to show it to the care team before it starts.",
+        ),
+        results=[
+            ("Kein DPYD*13", "No DPYD*13",
+             "Du hast diese Variante nicht. Vor einer Chemotherapie wird trotzdem eigens getestet.",
+             "You do not carry this variant. Testing is still done separately before chemotherapy."),
+            ("DPYD*13: eine Kopie", "DPYD*13: one copy",
+             "Du hast eine Kopie. Dein Körper baut diese Krebsmedikamente langsamer ab. Leitlinien empfehlen dann, mit einer niedrigeren Dosis zu beginnen.",
+             "You carry one copy. Your body breaks down these cancer medicines more slowly. Guidelines then recommend starting at a lower dose."),
+            ("DPYD*13: zwei Kopien", "DPYD*13: two copies",
+             "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie sollten dann in der Regel nicht gegeben werden.",
+             "You carry two copies. Your body can hardly break down these cancer medicines. As a rule they should then not be given."),
+        ],
+    ),
+    "cyp3a5-tacrolimus": dict(
+        title=("Tacrolimus nach Transplantationen: CYP3A5", "Tacrolimus after transplants: CYP3A5"),
+        gene="CYP3A5",
+        about=(
+            "Tacrolimus bremst nach einer Organtransplantation das Immunsystem, damit es das neue Organ nicht abstößt. Das Enzym CYP3A5 baut das Medikament ab, aber nur bei Menschen, die es überhaupt bilden.",
+            "After an organ transplant, tacrolimus slows down the immune system so it does not reject the new organ. The enzyme CYP3A5 breaks down the medicine, but only in people who make it at all.",
+        ),
+        background=(
+            "Ungewöhnlich ist hier, dass der 'kaputte' Typ in Europa der Normalfall ist: Die meisten Europäer bilden kein CYP3A5, die meisten Menschen in Afrika schon. Wer es bildet, baut Tacrolimus schneller ab und braucht mehr davon.",
+            "What is unusual here is that the 'broken' type is the norm in Europe: most Europeans make no CYP3A5, while most people in Africa do. Those who make it break down tacrolimus faster and need more of it.",
+        ),
+        action=(
+            "Nur wichtig, wenn du Tacrolimus bekommst. Dann dem Transplantationsteam zeigen; die Dosis wird dort ohnehin über den Blutspiegel eingestellt.",
+            "This matters only if you take tacrolimus. Then show it to the transplant team; they adjust the dose by blood levels anyway.",
+        ),
+        results=[
+            ("Du bildest CYP3A5", "You make CYP3A5",
+             "Du hast zwei funktionierende Kopien. Tacrolimus wird schneller abgebaut; Leitlinien empfehlen eine höhere Anfangsdosis, die dann über den Blutspiegel angepasst wird.",
+             "You carry two working copies. Tacrolimus is broken down faster; guidelines recommend a higher starting dose, which is then adjusted by blood levels."),
+            ("Du bildest CYP3A5 teilweise", "You make some CYP3A5",
+             "Du hast eine funktionierende Kopie. Auch das reicht, um Tacrolimus schneller abzubauen; Leitlinien empfehlen dann ebenfalls eine höhere Anfangsdosis.",
+             "You carry one working copy. That is enough to break down tacrolimus faster; guidelines then also recommend a higher starting dose."),
+            ("Du bildest kein CYP3A5", "You make no CYP3A5",
+             "Du hast zwei Kopien von *3, der in Europa häufigste Typ. Tacrolimus wird in der üblichen Dosis begonnen.",
+             "You carry two copies of *3, the most common type in Europe. Tacrolimus is started at the usual dose."),
+        ],
+    ),
+    "apoe": dict(
+        title=("APOE und Alzheimer-Risiko", "APOE and Alzheimer's risk"),
+        gene="APOE",
+        about=(
+            "APOE ist ein Transporteiweiß für Fette und Cholesterin, auch im Gehirn. Es gibt drei häufige Formen: ε2, ε3 und ε4. Jeder Mensch hat zwei davon, eine von jedem Elternteil.",
+            "APOE is a transport protein for fats and cholesterol, including in the brain. There are three common forms: ε2, ε3 and ε4. Everyone has two of them, one from each parent.",
+        ),
+        background=(
+            "ε4 ist die älteste Form, die schon unsere frühen Vorfahren hatten; ε3 ist heute die häufigste. ε4 erschwert es dem Gehirn, schädliche Eiweißablagerungen wegzuräumen. Trotzdem werden viele Menschen mit ε4 sehr alt, ohne an Alzheimer zu erkranken.",
+            "ε4 is the oldest form, which our early ancestors already had; ε3 is the most common today. ε4 makes it harder for the brain to clear away harmful protein deposits. Even so, many people with ε4 live to a great age without getting Alzheimer's.",
+        ),
+        numbers=(
+            "Bis zum Alter von 85 Jahren erkrankten in einer großen Studie insgesamt etwa 11 bis 14 von 100 Menschen an Alzheimer. Mit einer ε4-Kopie waren es etwa 23 bis 30 von 100, mit zwei ε4-Kopien etwa 51 bis 60 von 100.",
+            "By the age of 85, a large study found that about 11 to 14 in 100 people overall developed Alzheimer's. With one ε4 copy it was about 23 to 30 in 100, with two ε4 copies about 51 to 60 in 100.",
+        ),
+        action=(
+            "Überleg dir gut, ob du dieses Ergebnis wissen möchtest. Bewegung, Blutdruck im Blick behalten, guter Schlaf, gutes Hören und geistige wie soziale Aktivität schützen das Gehirn für alle. Bei Sorgen hilft eine genetische Beratung; ein Labortest kann das Ergebnis bestätigen.",
+            "Think carefully about whether you want to know this result. Exercise, keeping an eye on blood pressure, good sleep, good hearing, and mental and social activity protect the brain for everyone. If you are worried, genetic counselling helps; a lab test can confirm the result.",
+        ),
+        sources=[("Genin et al. · Molecular Psychiatry (2011)", "https://pubmed.ncbi.nlm.nih.gov/21556001/")],
+        results=[
+            ("Häufigster Typ: ε3/ε3", "Most common type: ε3/ε3",
+             "Du hast zwei Kopien von ε3. Dieser Typ gilt als Vergleichsmaßstab: Dein Alzheimer-Risiko ist von dieser Stelle aus durchschnittlich.",
+             "You carry two copies of ε3. This type is the reference: from this position, your Alzheimer's risk is average."),
+            ("ε2/ε3: eher niedrigeres Risiko", "ε2/ε3: rather lower risk",
+             "Du hast eine Kopie von ε2. Sie ist im Mittel mit einem etwas niedrigeren Alzheimer-Risiko verbunden als der häufigste Typ.",
+             "You carry one copy of ε2. On average it is linked to a slightly lower Alzheimer's risk than the most common type."),
+            ("ε2/ε2: seltener Typ", "ε2/ε2: rare type",
+             "Du hast zwei Kopien von ε2. Das Alzheimer-Risiko ist eher niedriger. Selten kann dieser Typ zu stark erhöhten Blutfetten führen; das zeigt ein einfacher Bluttest.",
+             "You carry two copies of ε2. The Alzheimer's risk tends to be lower. Rarely, this type can lead to very high blood fats; a simple blood test shows this."),
+            ("ε3/ε4: erhöhtes Alzheimer-Risiko", "ε3/ε4: raised Alzheimer's risk",
+             "Du hast eine Kopie von ε4. Das erhöht das Risiko für Alzheimer im Alter etwa auf das Doppelte. Die meisten Menschen mit diesem Typ erkranken trotzdem nicht.",
+             "You carry one copy of ε4. This roughly doubles the risk of Alzheimer's in old age. Most people with this type still do not get it."),
+            ("ε4/ε4: deutlich erhöhtes Alzheimer-Risiko", "ε4/ε4: clearly raised Alzheimer's risk",
+             "Du hast zwei Kopien von ε4. Das Risiko für Alzheimer im Alter ist deutlich erhöht, eine Erkrankung ist aber nicht sicher. Eine genetische Beratung hilft, das einzuordnen.",
+             "You carry two copies of ε4. The risk of Alzheimer's in old age is clearly raised, but getting it is not certain. Genetic counselling helps to put this in context."),
+        ],
+    ),
+    "cyp2c9": dict(
+        title=("Medikamentenabbau: CYP2C9", "Drug breakdown: CYP2C9"),
+        gene="CYP2C9",
+        about=(
+            "CYP2C9 ist ein Leberenzym, das viele Medikamente abbaut, etwa den Blutverdünner Warfarin, das Epilepsiemittel Phenytoin und Schmerzmittel wie Ibuprofen oder Celecoxib. Die Varianten *2 und *3 machen es langsamer.",
+            "CYP2C9 is a liver enzyme that breaks down many medicines, such as the blood thinner warfarin, the epilepsy drug phenytoin and painkillers such as ibuprofen or celecoxib. The variants *2 and *3 slow it down.",
+        ),
+        background=(
+            "Arbeitet ein Abbau-Enzym langsamer, bleibt ein Medikament länger und in höherer Menge im Blut. Es wirkt dann stärker, aber auch Nebenwirkungen werden wahrscheinlicher. Die CPIC-Leitlinien geben für viele dieser Medikamente genaue Dosis-Empfehlungen je nach Typ.",
+            "If a breakdown enzyme works more slowly, a medicine stays in the blood longer and at a higher level. It then works more strongly, but side effects also become more likely. The CPIC guidelines give exact dose recommendations by type for many of these medicines.",
+        ),
+        action=(
+            "Zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke, wenn du Warfarin, Phenytoin oder dauerhaft Schmerzmittel wie Ibuprofen oder Celecoxib bekommst. Ein Labortest kann es bestätigen. " + MED_DE,
+            "Show the result to your doctor or pharmacist if you take warfarin, phenytoin or long-term painkillers such as ibuprofen or celecoxib. A lab test can confirm it. " + MED_EN,
+        ),
+    ),
+    "cyp2c19": dict(
+        title=("Medikamentenabbau: CYP2C19", "Drug breakdown: CYP2C19"),
+        gene="CYP2C19",
+        about=(
+            "CYP2C19 ist ein Leberenzym. Es aktiviert den Blutverdünner Clopidogrel und baut Magenschutz-Mittel wie Omeprazol und Pantoprazol sowie viele Antidepressiva ab. *2 legt es lahm, *17 macht es schneller.",
+            "CYP2C19 is a liver enzyme. It activates the blood thinner clopidogrel and breaks down stomach-acid medicines such as omeprazole and pantoprazole as well as many antidepressants. *2 disables it, *17 makes it faster.",
+        ),
+        background=(
+            "Bei diesem Enzym haben viele Menschen nicht den Standardtyp. Das kann je nach Medikament ein Vor- oder Nachteil sein: Schnelle Abbauer brauchen bei Magenschutz-Mitteln manchmal mehr, langsame vertragen manche Antidepressiva schlechter.",
+            "With this enzyme, many people do not have the standard type. Depending on the medicine, that can be an advantage or a disadvantage: fast metabolisers sometimes need more of a stomach-acid medicine, slow ones tolerate some antidepressants less well.",
+        ),
+        action=(
+            "Zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke, wenn du Clopidogrel, Magenschutz-Mittel oder Antidepressiva bekommst. Ein Labortest kann es bestätigen. " + MED_DE,
+            "Show the result to your doctor or pharmacist if you take clopidogrel, stomach-acid medicines or antidepressants. A lab test can confirm it. " + MED_EN,
+        ),
+    ),
+    "tpmt": dict(
+        title=("Thiopurine: TPMT", "Thiopurines: TPMT"),
+        gene="TPMT",
+        about=(
+            "Das Enzym TPMT baut Thiopurine ab. Das sind Medikamente gegen Leukämie und chronische Entzündungen, zum Beispiel Azathioprin oder Mercaptopurin.",
+            "The enzyme TPMT breaks down thiopurines. These are medicines for leukaemia and chronic inflammation, such as azathioprine or mercaptopurine.",
+        ),
+        background=(
+            "Thiopurine werden bei Leukämie, Morbus Crohn oder nach Transplantationen eingesetzt. Fehlt TPMT, sammeln sich giftige Abbauprodukte an und können das Knochenmark schädigen. Deshalb wird vor Behandlungsbeginn meist getestet.",
+            "Thiopurines are used for leukaemia, Crohn's disease or after transplants. Without TPMT, toxic breakdown products build up and can damage the bone marrow. That is why testing is usually done before treatment starts.",
+        ),
+        numbers=(
+            "Etwa 1 von 10 Menschen europäischer Herkunft hat eine Kopie mit verminderter TPMT-Aktivität, etwa 1 von 300 hat zwei.",
+            "About 1 in 10 people of European ancestry have one copy with reduced TPMT activity, and about 1 in 300 have two.",
+        ),
+        action=(
+            "Wichtig nur, wenn du Azathioprin, Mercaptopurin oder Thioguanin bekommst oder bekommen sollst. Zeig das Ergebnis dann dem Behandlungsteam; vor Beginn wird meist ohnehin im Labor getestet. " + MED_DE,
+            "This matters only if you take or are about to take azathioprine, mercaptopurine or thioguanine. Then show the result to the care team; a lab test is usually done before starting anyway. " + MED_EN,
+        ),
+    ),
+    "nudt15": dict(
+        title=("Thiopurine: NUDT15", "Thiopurines: NUDT15"),
+        gene="NUDT15",
+        about=(
+            "NUDT15 entschärft giftige Zwischenprodukte von Thiopurinen wie Azathioprin. Fehlt es, vertragen Menschen schon übliche Dosen schlecht.",
+            "NUDT15 neutralises toxic intermediates of thiopurines such as azathioprine. Without it, people tolerate even usual doses poorly.",
+        ),
+        background=(
+            "Die Variante wurde 2014 in Korea entdeckt: Ärzte rätselten, warum so viele ihrer Patienten Thiopurine schlecht vertrugen, obwohl ihr TPMT normal war. In Ostasien ist die Variante häufig, in Europa sehr selten.",
+            "The variant was discovered in Korea in 2014: doctors wondered why so many of their patients tolerated thiopurines poorly although their TPMT was normal. The variant is common in East Asia and very rare in Europe.",
+        ),
+        action=(
+            "Wichtig nur, wenn du Azathioprin, Mercaptopurin oder Thioguanin bekommst oder bekommen sollst. Zeig das Ergebnis dann dem Behandlungsteam; ein Labortest kann es bestätigen. " + MED_DE,
+            "This matters only if you take or are about to take azathioprine, mercaptopurine or thioguanine. Then show the result to the care team; a lab test can confirm it. " + MED_EN,
+        ),
+        results=[
+            ("Kein Hinweis auf schlechte Verträglichkeit von Thiopurinen", "No sign of poor thiopurine tolerance",
+             "Du hast die Variante nicht, wie fast alle Menschen in Europa.",
+             "You do not carry the variant, like almost everyone in Europe."),
+            ("Thiopurine werden schlechter vertragen", "Thiopurines are tolerated less well",
+             "Du hast eine Kopie. Thiopurine werden schlechter vertragen; meist wird mit einer niedrigeren Dosis begonnen.",
+             "You carry one copy. Thiopurines are tolerated less well; treatment usually starts at a lower dose."),
+            ("Thiopurine werden sehr schlecht vertragen", "Thiopurines are tolerated very poorly",
+             "Du hast zwei Kopien. Thiopurine werden sehr schlecht vertragen. Das muss vor einer Behandlung im Labor bestätigt werden.",
+             "You carry two copies. Thiopurines are tolerated very poorly. This must be confirmed in a lab before any treatment."),
+        ],
+    ),
+    "vkorc1": dict(
+        title=("Empfindlichkeit für Blutverdünner: VKORC1", "Sensitivity to blood thinners: VKORC1"),
+        gene="VKORC1",
+        about=(
+            "VKORC1 ist das Enzym, das Vitamin K für die Blutgerinnung wieder auflädt. Genau dieses Enzym blockieren Blutverdünner wie Warfarin und Phenprocoumon. Diese Variante bestimmt mit, wie viel davon jemand braucht.",
+            "VKORC1 is the enzyme that recharges vitamin K for blood clotting. Blood thinners such as warfarin and phenprocoumon block exactly this enzyme. This variant helps decide how much of them someone needs.",
+        ),
+        background=(
+            "Wer von VKORC1 weniger bildet, braucht weniger Blutverdünner, um dieselbe Wirkung zu erreichen. In Ostasien ist dieser Typ der häufigste; deshalb sind dort niedrigere Warfarin-Dosen üblich.",
+            "People who make less VKORC1 need less blood thinner for the same effect. In East Asia this type is the most common, which is why lower warfarin doses are usual there.",
+        ),
+        action=(
+            "Wichtig nur, wenn du Warfarin oder Phenprocoumon (zum Beispiel Marcoumar) bekommst oder bekommen sollst. Zeig das Ergebnis dann deiner Ärztin oder deinem Arzt. Die Dosis wird ohnehin über den INR-Wert im Blut eingestellt. " + MED_DE,
+            "This matters only if you take or are about to take warfarin or phenprocoumon (for example Marcoumar). Then show the result to your doctor. The dose is adjusted by the INR blood value anyway. " + MED_EN,
+        ),
+        results=[
+            ("Übliche Empfindlichkeit für Blutverdünner an dieser Stelle", "Usual sensitivity to blood thinners at this position",
+             "Du hast die Variante nicht. Daraus allein lässt sich deine Warfarin-Dosis nicht ableiten.",
+             "You do not carry the variant. Your warfarin dose cannot be derived from this alone."),
+            ("Erhöhte Empfindlichkeit für Blutverdünner", "Raised sensitivity to blood thinners",
+             "Du hast eine Kopie. Warfarin wirkt bei dir meist schon in niedrigerer Dosis.",
+             "You carry one copy. Warfarin usually works for you at a lower dose."),
+            ("Stark erhöhte Empfindlichkeit für Blutverdünner", "Strongly raised sensitivity to blood thinners",
+             "Du hast zwei Kopien. Du reagierst deutlich empfindlicher auf Warfarin und brauchst meist eine viel niedrigere Dosis.",
+             "You carry two copies. You react much more sensitively to warfarin and usually need a much lower dose."),
+        ],
+    ),
+    "prothrombin": dict(
+        title=("Thromboseneigung: Prothrombin-Mutation", "Clotting tendency: prothrombin mutation"),
+        gene="F2",
+        about=(
+            "Prothrombin ist der Vorläufer von Thrombin, dem zentralen Gerinnungsstoff. Die Variante G20210A sorgt dafür, dass etwas mehr Prothrombin gebildet wird. Das Blut gerinnt dadurch etwas leichter.",
+            "Prothrombin is the precursor of thrombin, the central clotting substance. The variant G20210A causes a little more prothrombin to be made. The blood therefore clots a little more easily.",
+        ),
+        background=(
+            "Nach Faktor-V-Leiden ist sie die zweithäufigste erbliche Ursache für Thrombosen. Sie kommt fast nur bei Menschen europäischer Herkunft vor, in Südeuropa häufiger als im Norden.",
+            "After factor V Leiden, it is the second most common inherited cause of thrombosis. It is found almost only in people of European ancestry, more often in Southern than in Northern Europe.",
+        ),
+        numbers=(
+            "Mit einer Kopie ist das Thromboserisiko etwa 2- bis 4-mal so hoch wie ohne. Weil Thrombosen insgesamt selten sind, bekommen die meisten Trägerinnen und Träger nie eine.",
+            "With one copy, the thrombosis risk is about 2 to 4 times as high as without. Because thromboses are rare overall, most carriers never get one.",
+        ),
+        action=(
+            "Wenn du Trägerin oder Träger bist: Sag es vor Operationen, bei der Pille, bei einer Hormontherapie oder in der Schwangerschaft deiner Ärztin oder deinem Arzt. Ein Labortest kann das Ergebnis bestätigen.",
+            "If you are a carrier, tell your doctor before surgery, when taking the pill or hormone therapy, or during pregnancy. A lab test can confirm the result.",
+        ),
+        sources=[("GeneReviews: Prothrombin Thrombophilia", "https://www.ncbi.nlm.nih.gov/books/NBK1148/")],
+        results=[
+            ("Keine Prothrombin-Mutation", "No prothrombin mutation",
+             "Du hast die Variante nicht. Dein Thromboserisiko ist von dieser Stelle aus nicht erhöht.",
+             "You do not carry the variant. From this position, your thrombosis risk is not raised."),
+            ("Prothrombin-Mutation: eine Kopie", "Prothrombin mutation: one copy",
+             "Du hast eine Kopie. Dein Thromboserisiko ist erhöht; die meisten Menschen mit diesem Typ bekommen trotzdem nie eine Thrombose.",
+             "You carry one copy. Your thrombosis risk is raised; most people with this type still never get a thrombosis."),
+            ("Prothrombin-Mutation: zwei Kopien", "Prothrombin mutation: two copies",
+             "Du hast zwei Kopien. Das ist sehr selten und mit deutlich erhöhtem Thromboserisiko verbunden. Besprich das mit deiner Ärztin oder deinem Arzt.",
+             "You carry two copies. This is very rare and linked to a clearly raised thrombosis risk. Discuss it with your doctor."),
+        ],
+    ),
+    "mthfr-c677t": dict(
+        title=("Folsäure-Stoffwechsel: MTHFR", "Folate metabolism: MTHFR"),
+        gene="MTHFR",
+        about=(
+            "MTHFR wandelt Folsäure in ihre aktive Form um. Diese wird gebraucht, um den Stoff Homocystein abzubauen. Die Variante C677T macht das Enzym etwas langsamer.",
+            "MTHFR turns folate into its active form, which is needed to break down the substance homocysteine. The variant C677T makes the enzyme a little slower.",
+        ),
+        background=(
+            "Im Internet wird die Variante oft für viele Beschwerden verantwortlich gemacht und mit teuren Spezialpräparaten 'behandelt'. Dafür gibt es keine Belege. Die Variante ist sehr häufig, und Menschen mit zwei Kopien sind deshalb nicht krank. Fachgesellschaften raten von solchen Tests ab.",
+            "Online, the variant is often blamed for many complaints and 'treated' with expensive special supplements. There is no evidence for this. The variant is very common, and people with two copies are not ill because of it. Professional societies advise against such tests.",
+        ),
+        action=(
+            "Keine Behandlung und keine speziellen Nahrungsergänzungen nötig. Folsäure aus Gemüse und, bei Kinderwunsch, die übliche Folsäure-Empfehlung genügen, auch mit zwei Kopien.",
+            "No treatment and no special supplements needed. Folate from vegetables and, if you plan a pregnancy, the usual folic acid recommendation are enough, even with two copies.",
+        ),
+        results=[
+            ("Häufigster Typ", "Most common type",
+             "Du hast die Variante nicht. Dein Enzym arbeitet normal.",
+             "You do not carry the variant. Your enzyme works normally."),
+            ("Eine Kopie, ohne Bedeutung für die Gesundheit", "One copy, with no health significance",
+             "Du hast eine Kopie. Das ist sehr häufig und für die Gesundheit ohne bekannte Bedeutung.",
+             "You carry one copy. This is very common and has no known health significance."),
+            ("Zwei Kopien, kein Grund zur Sorge", "Two copies, no reason to worry",
+             "Du hast zwei Kopien. Das Enzym arbeitet etwas langsamer, und der Homocysteinwert kann bei wenig Folsäure etwas höher sein. Das ist keine Krankheit und kein Grund für eine Behandlung.",
+             "You carry two copies. The enzyme works a little more slowly, and homocysteine can be slightly higher when folate intake is low. This is not a disease and no reason for treatment."),
+        ],
+    ),
+    "chrna5-nicotine": dict(
+        title=("Nikotinabhängigkeit: CHRNA5", "Nicotine dependence: CHRNA5"),
+        gene="CHRNA5",
+        about=(
+            "CHRNA5 ist Teil eines Nikotin-Rezeptors im Gehirn. Bei Rauchenden hängt die Variante D398N damit zusammen, wie stark sie abhängig werden und wie viel sie rauchen.",
+            "CHRNA5 is part of a nicotine receptor in the brain. In smokers, the variant D398N is linked to how dependent they become and how much they smoke.",
+        ),
+        background=(
+            "Der Rezeptor sitzt in einer Hirnregion, die bei zu viel Nikotin ein unangenehmes Bremssignal sendet. Wer die Variante trägt, spürt diese Bremse schwächer und raucht im Schnitt mehr. In einer Studie halfen Medikamente zum Aufhören Menschen mit dieser Variante sogar besonders gut.",
+            "The receptor sits in a brain region that sends an unpleasant braking signal when there is too much nicotine. Carriers of the variant feel this brake less and smoke more on average. In one study, quit-smoking medicines even helped people with this variant particularly well.",
+        ),
+        action=(
+            "Wenn du rauchst: Aufhören lohnt sich immer, unabhängig vom Ergebnis. Hilfe beim Aufhören, etwa Beratung und Nikotinersatz, verdoppelt die Chancen. Wenn du nicht rauchst, ist nichts zu tun.",
+            "If you smoke, quitting always pays off, whatever the result. Help with quitting, such as counselling and nicotine replacement, doubles the chances. If you do not smoke, there is nothing to do.",
+        ),
+        results=[
+            ("Ohne die Abhängigkeits-Variante", "Without the dependence variant",
+             "Du hast die Variante nicht.",
+             "You do not carry the variant."),
+            ("Eine Kopie: bei Rauchenden etwas mehr Zigaretten", "One copy: slightly more cigarettes in smokers",
+             "Du hast eine Kopie. Rauchende mit diesem Typ rauchen im Schnitt etwas mehr.",
+             "You carry one copy. Smokers with this type smoke slightly more on average."),
+            ("Zwei Kopien: bei Rauchenden stärkere Abhängigkeit", "Two copies: stronger dependence in smokers",
+             "Du hast zwei Kopien. Rauchende mit diesem Typ werden im Schnitt stärker abhängig. Wer nie anfängt, für den spielt das keine Rolle.",
+             "You carry two copies. Smokers with this type become more dependent on average. For people who never start, it makes no difference."),
+        ],
+    ),
+    "cad-9p21": dict(
+        title=("Herzinfarkt-Erbanlage: 9p21", "Heart attack factor: 9p21"),
+        gene="CDKN2B-AS1",
+        about=(
+            "Die bekannteste häufige Erbanlage für Herzinfarkt und verengte Herzkranzgefäße (koronare Herzkrankheit). Sie ist sehr häufig und hat einen kleinen Effekt.",
+            "The best-known common inherited factor for heart attacks and narrowed coronary arteries (coronary heart disease). It is very common and has a small effect.",
+        ),
+        background=(
+            "Die Region 9p21 war 2007 einer der ersten Treffer der modernen Genforschung. Erstaunlich: Sie liegt nicht in einem Gen, sondern in einem Abschnitt, der die Teilung von Zellen in der Gefäßwand steuert.",
+            "The 9p21 region was one of the first hits of modern genome research, in 2007. Surprisingly, it lies not in a gene but in a stretch that controls the division of cells in the vessel wall.",
+        ),
+        numbers=(
+            "Jede Kopie erhöht das Risiko für koronare Herzkrankheit im Mittel um etwa ein Viertel. Rauchen verdoppelt es ungefähr.",
+            "Each copy raises the risk of coronary heart disease by about a quarter on average. Smoking roughly doubles it.",
+        ),
+        action=(
+            "Für dein Herz zählen Blutdruck, Cholesterin, Rauchen, Bewegung, Gewicht und Blutzucker viel mehr. Lass diese Werte regelmäßig beim Gesundheits-Check messen.",
+            "For your heart, blood pressure, cholesterol, smoking, exercise, weight and blood sugar count far more. Have these measured regularly at a health check-up.",
+        ),
+        results=[
+            ("Ohne die 9p21-Risikovariante", "Without the 9p21 risk variant",
+             "Du hast die Risikovariante nicht. Dein Herzrisiko hängt trotzdem vor allem vom Lebensstil ab.",
+             "You do not carry the risk variant. Your heart risk still depends mainly on lifestyle."),
+            ("Eine Kopie: leicht erhöhtes Herzrisiko", "One copy: slightly raised heart risk",
+             "Du hast eine Kopie. Das ist sehr häufig und erhöht das Risiko im Mittel leicht.",
+             "You carry one copy. This is very common and raises the risk slightly on average."),
+            ("Zwei Kopien: moderat erhöhtes Herzrisiko", "Two copies: moderately raised heart risk",
+             "Du hast zwei Kopien. Das Risiko für Herzkrankheiten ist im Mittel moderat erhöht. Umso mehr lohnt es sich, auf Blutdruck und Cholesterin zu achten.",
+             "You carry two copies. The risk of heart disease is moderately raised on average. All the more reason to watch blood pressure and cholesterol."),
+        ],
+    ),
+    "pitx2-atrial-fibrillation": dict(
+        title=("Vorhofflimmern: 4q25", "Atrial fibrillation: 4q25"),
+        gene="PITX2",
+        about=(
+            "Die stärkste häufige Erbanlage für Vorhofflimmern, eine Herzrhythmusstörung. Sie liegt nahe dem Gen PITX2, das die Entwicklung des linken Herzvorhofs steuert.",
+            "The strongest common inherited factor for atrial fibrillation, a heart rhythm disorder. It lies near the gene PITX2, which controls the development of the left atrium.",
+        ),
+        background=(
+            "Bei Vorhofflimmern schlagen die Herzvorhöfe unregelmäßig und schnell. Das ist selten direkt gefährlich, kann aber Blutgerinnsel im Herzen und damit Schlaganfälle begünstigen. Etwa jeder vierte Erwachsene über 40 bekommt im Lauf des Lebens Vorhofflimmern.",
+            "In atrial fibrillation, the upper chambers of the heart beat irregularly and fast. It is rarely dangerous in itself but can favour blood clots in the heart and so strokes. About one in four adults over 40 develop atrial fibrillation during their life.",
+        ),
+        numbers=(
+            "Jede Kopie erhöht das Risiko für Vorhofflimmern in Studien etwa auf das 1,7-Fache.",
+            "In studies, each copy raises the risk of atrial fibrillation about 1.7-fold.",
+        ),
+        action=(
+            "Achte auf Herzstolpern, Herzrasen oder einen unregelmäßigen Puls und lass das ärztlich abklären. Eine Smartwatch mit EKG-Funktion kann Hinweise geben, ersetzt aber keine Untersuchung. Blutdruck, Gewicht und wenig Alkohol senken das Risiko für alle.",
+            "Watch for skipped beats, a racing heart or an irregular pulse and have it checked by a doctor. A smartwatch with an ECG function can give hints but does not replace an examination. Blood pressure, weight and little alcohol lower the risk for everyone.",
+        ),
+        results=[
+            ("Ohne die 4q25-Risikovariante", "Without the 4q25 risk variant",
+             "Du hast die Risikovariante nicht.",
+             "You do not carry the risk variant."),
+            ("Eine Kopie: höheres Risiko für Vorhofflimmern", "One copy: higher risk of atrial fibrillation",
+             "Du hast eine Kopie. Das Risiko für Vorhofflimmern ist im Mittel höher, die meisten Menschen mit diesem Typ bekommen es trotzdem nicht.",
+             "You carry one copy. The risk of atrial fibrillation is higher on average, but most people with this type still do not get it."),
+            ("Zwei Kopien: deutlich höheres Risiko für Vorhofflimmern", "Two copies: clearly higher risk of atrial fibrillation",
+             "Du hast zwei Kopien. Das Risiko für Vorhofflimmern ist im Mittel deutlich höher. Achte besonders auf einen unregelmäßigen Puls.",
+             "You carry two copies. The risk of atrial fibrillation is clearly higher on average. Pay particular attention to an irregular pulse."),
+        ],
+    ),
+    "lpa-lipoprotein-a": dict(
+        title=("Lipoprotein(a): LPA", "Lipoprotein(a): LPA"),
+        gene="LPA",
+        about=(
+            "Lipoprotein(a), kurz Lp(a), ist ein Blutfett, das fast nur von den Genen abhängt. Hohe Werte erhöhen das Risiko für Herzinfarkt und verengte Herzklappen.",
+            "Lipoprotein(a), Lp(a) for short, is a blood fat that depends almost entirely on genes. High levels raise the risk of heart attack and narrowed heart valves.",
+        ),
+        background=(
+            "Anders als LDL-Cholesterin lässt sich Lp(a) durch Ernährung und Sport kaum beeinflussen. Etwa jeder fünfte Mensch hat einen erhöhten Wert, ohne es zu wissen. Europäische Leitlinien empfehlen, Lp(a) mindestens einmal im Leben zu messen.",
+            "Unlike LDL cholesterol, Lp(a) is barely affected by diet and exercise. About one in five people have a raised level without knowing it. European guidelines recommend measuring Lp(a) at least once in a lifetime.",
+        ),
+        numbers=(
+            "In einer großen Studie war das Risiko für koronare Herzkrankheit mit dieser Variante etwa 1,7-mal so hoch.",
+            "In a large study, the risk of coronary heart disease was about 1.7 times as high with this variant.",
+        ),
+        action=(
+            "Lp(a) lässt sich einmal im Leben mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Test. Frag beim nächsten Gesundheits-Check danach, besonders wenn es in deiner Familie früh Herzinfarkte gab.",
+            "Lp(a) can be measured once in a lifetime with a simple blood test; that tells far more than this test. Ask about it at your next health check-up, especially if your family has had early heart attacks.",
+        ),
+        results=[
+            ("Kein Hinweis auf erhöhtes Lp(a) an dieser Stelle", "No sign of raised Lp(a) at this position",
+             "Du hast die Variante nicht. Dein Lp(a) kann trotzdem aus anderen Gründen hoch sein; nur eine Messung zeigt das.",
+             "You do not carry the variant. Your Lp(a) can still be high for other reasons; only a measurement shows this."),
+            ("Lp(a) wahrscheinlich erhöht", "Lp(a) probably raised",
+             "Du hast eine Kopie. Dein Lp(a)-Wert ist damit wahrscheinlich höher. Eine einmalige Messung lohnt sich.",
+             "You carry one copy. Your Lp(a) level is probably higher. A one-off measurement is worthwhile."),
+            ("Lp(a) wahrscheinlich deutlich erhöht", "Lp(a) probably clearly raised",
+             "Du hast zwei Kopien. Dein Lp(a)-Wert ist damit wahrscheinlich deutlich höher. Eine Messung lohnt sich.",
+             "You carry two copies. Your Lp(a) level is probably clearly higher. A measurement is worthwhile."),
+        ],
+    ),
+    "pcsk9-r46l": dict(
+        title=("Niedriges LDL: PCSK9 R46L", "Low LDL: PCSK9 R46L"),
+        gene="PCSK9",
+        about=(
+            "PCSK9 baut in der Leber die Rezeptoren ab, die LDL-Cholesterin aus dem Blut holen. Die seltene Variante R46L schwächt PCSK9; dadurch bleibt mehr LDL-Abholung erhalten und das LDL sinkt.",
+            "In the liver, PCSK9 breaks down the receptors that remove LDL cholesterol from the blood. The rare variant R46L weakens PCSK9, so more LDL removal is preserved and LDL falls.",
+        ),
+        background=(
+            "Menschen mit seltenen, ganz ausgeschalteten PCSK9-Varianten haben sehr niedriges LDL und kaum Herzinfarkte. Diese Entdeckung führte direkt zu neuen Medikamenten, den PCSK9-Hemmern. Ein Beispiel dafür, wie Genetik Medizin macht.",
+            "People with rare, fully switched-off PCSK9 variants have very low LDL and hardly any heart attacks. This discovery led directly to new medicines, the PCSK9 inhibitors. An example of genetics making medicine.",
+        ),
+        numbers=(
+            "In einer großen Studie hatten Menschen mit dieser Variante etwa 15 Prozent weniger LDL-Cholesterin und knapp halb so oft eine koronare Herzkrankheit.",
+            "In a large study, people with this variant had about 15 percent less LDL cholesterol and coronary heart disease about half as often.",
+        ),
+        action=(
+            "Nichts Besonderes zu tun. Dein Cholesterin lässt sich beim Gesundheits-Check messen.",
+            "Nothing special to do. Your cholesterol can be measured at a health check-up.",
+        ),
+        results=[
+            ("Häufiger Typ", "Common type",
+             "Du hast die Variante nicht. Das ist der häufige Typ.",
+             "You do not carry the variant. This is the common type."),
+            ("Schützende Variante: eine Kopie", "Protective variant: one copy",
+             "Du hast eine Kopie. Sie senkt im Mittel das LDL-Cholesterin und das Herzrisiko etwas.",
+             "You carry one copy. On average it lowers LDL cholesterol and heart risk somewhat."),
+            ("Schützende Variante: zwei Kopien", "Protective variant: two copies",
+             "Du hast zwei Kopien. Das ist sehr selten und geht mit niedrigem LDL-Cholesterin einher.",
+             "You carry two copies. This is very rare and goes with low LDL cholesterol."),
+        ],
+    ),
+    "ackr1-duffy-null": dict(
+        title=("Duffy-Blutgruppe", "Duffy blood group"),
+        gene="ACKR1",
+        about=(
+            "Duffy ist eine Blutgruppe auf den roten Blutkörperchen. Fehlt sie (Duffy-null), sind im Blutbild oft weniger weiße Blutkörperchen der Sorte Neutrophile zu sehen, ganz ohne Krankheit.",
+            "Duffy is a blood group on red blood cells. When it is missing (Duffy-null), blood tests often show fewer white blood cells of the neutrophil type, without any disease.",
+        ),
+        background=(
+            "Ein Malaria-Erreger, Plasmodium vivax, braucht das Duffy-Eiweiß, um in rote Blutkörperchen einzudringen. Deshalb hat sich Duffy-null in West- und Zentralafrika fast überall durchgesetzt. Die niedrigeren Neutrophilen-Werte wurden früher oft fälschlich als Krankheit gedeutet.",
+            "One malaria parasite, Plasmodium vivax, needs the Duffy protein to enter red blood cells. That is why Duffy-null has become almost universal in West and Central Africa. The lower neutrophil counts were often wrongly taken for a disease in the past.",
+        ),
+        action=(
+            "Bei zwei Kopien: Wenn dein Blutbild einmal niedrige Neutrophile zeigt, erwähne diesen harmlosen Typ. Er kann unnötige Abklärungen ersparen. Sonst ist nichts zu tun.",
+            "With two copies, if a blood test ever shows low neutrophils, mention this harmless type. It can spare you unnecessary tests. Otherwise there is nothing to do.",
+        ),
+        results=[
+            ("Du bildest die Duffy-Blutgruppe", "You make the Duffy blood group",
+             "Du hast die Duffy-null-Variante nicht. Deine roten Blutkörperchen tragen das Duffy-Eiweiß, wie in Europa üblich.",
+             "You do not carry the Duffy-null variant. Your red blood cells carry the Duffy protein, as is usual in Europe."),
+            ("Du bildest die Duffy-Blutgruppe", "You make the Duffy blood group",
+             "Du hast eine Kopie der Duffy-null-Variante. Eine funktionierende Kopie reicht; dein Blutbild ist davon nicht betroffen.",
+             "You carry one copy of the Duffy-null variant. One working copy is enough; your blood count is not affected."),
+            ("Duffy-null: harmlos weniger Neutrophile", "Duffy-null: harmlessly fewer neutrophils",
+             "Du bildest die Duffy-Blutgruppe nicht. Dein Blutbild zeigt deshalb wahrscheinlich natürlich weniger Neutrophile; das ist harmlos.",
+             "You do not make the Duffy blood group. Your blood count therefore probably shows naturally fewer neutrophils; this is harmless."),
+        ],
+    ),
+    "serpina1-pi-z": dict(
+        title=("Alpha-1-Antitrypsin-Mangel (PiZ)", "Alpha-1 antitrypsin deficiency (PiZ)"),
+        gene="SERPINA1",
+        about=(
+            "Alpha-1-Antitrypsin wird in der Leber gebildet und schützt das Lungengewebe vor körpereigenen Enzymen, die bei Entzündungen frei werden. Die Z-Variante führt zu einem Mangel, der Lunge und Leber schaden kann.",
+            "Alpha-1 antitrypsin is made in the liver and protects lung tissue from the body's own enzymes released during inflammation. The Z variant causes a deficiency that can harm the lungs and liver.",
+        ),
+        background=(
+            "Die Z-Form verklumpt in der Leber und gelangt kaum ins Blut. Rauch verstärkt den Schaden enorm: Rauchende mit zwei Kopien bekommen oft schon mit 30 bis 40 Jahren ein Lungenemphysem. Nichtrauchende mit zwei Kopien bleiben oft lange gesund.",
+            "The Z form clumps in the liver and barely reaches the blood. Smoke makes the damage far worse: smokers with two copies often develop emphysema by 30 to 40. Non-smokers with two copies often stay healthy for a long time.",
+        ),
+        action=(
+            "Nicht rauchen ist für Trägerinnen und Träger das Wichtigste. Bei zwei Kopien: Lass den Alpha-1-Antitrypsin-Wert im Blut messen und sprich mit deiner Ärztin oder deinem Arzt.",
+            "Not smoking matters most for carriers. With two copies, have your alpha-1 antitrypsin level measured and talk to your doctor.",
+        ),
+        results=[
+            ("Keine Z-Variante", "No Z variant",
+             "Du hast die Z-Variante nicht.",
+             "You do not carry the Z variant."),
+            ("Trägerin oder Träger der Z-Variante", "Carrier of the Z variant",
+             "Du hast eine Kopie. Du hast etwas weniger Schutz für die Lunge. Rauchen schadet dir besonders.",
+             "You carry one copy. Your lungs have somewhat less protection. Smoking harms you particularly."),
+            ("Zwei Kopien: wahrscheinlich schwerer Mangel", "Two copies: probably severe deficiency",
+             "Du hast zwei Kopien. Das passt zu einem schweren Mangel. Das sollte im Labor bestätigt und ärztlich besprochen werden.",
+             "You carry two copies. This fits a severe deficiency. It should be confirmed in a lab and discussed with a doctor."),
+        ],
+    ),
+    "cfh-y402h": dict(
+        title=("Makuladegeneration: CFH", "Macular degeneration: CFH"),
+        gene="CFH",
+        about=(
+            "Eine der zwei stärksten Erbanlagen für die altersbedingte Makuladegeneration, eine Augenkrankheit, die im Alter das scharfe Sehen schwächt.",
+            "One of the two strongest inherited factors for age-related macular degeneration, an eye disease that weakens sharp vision in old age.",
+        ),
+        background=(
+            "Die Makula ist die Stelle der Netzhaut, mit der du scharf siehst, liest und Gesichter erkennst. CFH ist ein Bremser des Immunsystems. Die Risikovariante bremst schwächer, sodass es in der Netzhaut leichter zu Entzündungen kommt.",
+            "The macula is the part of the retina you use to see sharply, read and recognise faces. CFH is a brake on the immune system. The risk variant brakes less, so inflammation occurs more easily in the retina.",
+        ),
+        numbers=(
+            "Mit einer Kopie ist das Risiko in Studien etwa 2- bis 4-mal so hoch, mit zwei Kopien etwa 5- bis 7-mal. Rauchen erhöht es zusätzlich.",
+            "In studies, the risk is about 2 to 4 times as high with one copy and about 5 to 7 times as high with two copies. Smoking raises it further.",
+        ),
+        action=(
+            "Nicht rauchen, Gemüse und Obst schützen die Augen. Ab etwa 50 sind regelmäßige Kontrollen beim Augenarzt sinnvoll, besonders wenn Verwandte betroffen sind.",
+            "Not smoking and eating vegetables and fruit protect the eyes. From about 50, regular check-ups with an eye doctor make sense, especially if relatives are affected.",
+        ),
+        results=[
+            ("Ohne die CFH-Risikovariante", "Without the CFH risk variant",
+             "Du hast die Risikovariante nicht.",
+             "You do not carry the risk variant."),
+            ("Eine Kopie: höheres Risiko für Makuladegeneration", "One copy: higher risk of macular degeneration",
+             "Du hast eine Kopie. Das Risiko für die Augenkrankheit im Alter ist im Mittel höher.",
+             "You carry one copy. The risk of the eye disease in old age is higher on average."),
+            ("Zwei Kopien: deutlich höheres Risiko für Makuladegeneration", "Two copies: clearly higher risk of macular degeneration",
+             "Du hast zwei Kopien. Das Risiko für die Augenkrankheit im Alter ist im Mittel deutlich höher.",
+             "You carry two copies. The risk of the eye disease in old age is clearly higher on average."),
+        ],
+    ),
+    "arms2-a69s": dict(
+        title=("Makuladegeneration: ARMS2", "Macular degeneration: ARMS2"),
+        gene="ARMS2",
+        about=(
+            "Die zweite starke Erbanlage für die altersbedingte Makuladegeneration, eine Augenkrankheit, die im Alter das scharfe Sehen schwächt.",
+            "The second strong inherited factor for age-related macular degeneration, an eye disease that weakens sharp vision in old age.",
+        ),
+        background=(
+            "Zusammen erklären CFH und ARMS2 einen großen Teil des erblichen Risikos. Erstaunlich ist, wie stark der Lebensstil mitspielt: Rauchende mit Risikovarianten haben in Studien ein vielfach höheres Risiko als Nichtrauchende mit denselben Varianten.",
+            "Together, CFH and ARMS2 explain a large part of the inherited risk. It is striking how much lifestyle matters: in studies, smokers with risk variants have a many times higher risk than non-smokers with the same variants.",
+        ),
+        numbers=(
+            "Mit einer Kopie ist das Risiko in Studien etwa 2- bis 3-mal so hoch, mit zwei Kopien etwa 7- bis 8-mal.",
+            "In studies, the risk is about 2 to 3 times as high with one copy and about 7 to 8 times as high with two copies.",
+        ),
+        action=(
+            "Nicht rauchen, Gemüse und Obst schützen die Augen. Ab etwa 50 sind regelmäßige Kontrollen beim Augenarzt sinnvoll.",
+            "Not smoking and eating vegetables and fruit protect the eyes. From about 50, regular check-ups with an eye doctor make sense.",
+        ),
+        results=[
+            ("Ohne die ARMS2-Risikovariante", "Without the ARMS2 risk variant",
+             "Du hast die Risikovariante nicht.",
+             "You do not carry the risk variant."),
+            ("Eine Kopie: höheres Risiko für Makuladegeneration", "One copy: higher risk of macular degeneration",
+             "Du hast eine Kopie. Das Risiko für die Augenkrankheit im Alter ist im Mittel höher.",
+             "You carry one copy. The risk of the eye disease in old age is higher on average."),
+            ("Zwei Kopien: deutlich höheres Risiko für Makuladegeneration", "Two copies: clearly higher risk of macular degeneration",
+             "Du hast zwei Kopien. Das Risiko für die Augenkrankheit im Alter ist im Mittel deutlich höher.",
+             "You carry two copies. The risk of the eye disease in old age is clearly higher on average."),
+        ],
+    ),
+    "hla-dq2-celiac": dict(
+        title=("Zöliakie-Erbanlage HLA-DQ2.5", "Coeliac factor HLA-DQ2.5"),
+        gene="HLA-DQA1",
+        about=(
+            "Zöliakie ist eine Unverträglichkeit von Gluten, dem Klebereiweiß in Weizen, Roggen und Gerste. Fast alle Betroffenen tragen HLA-DQ2 oder HLA-DQ8; diese Stelle markiert HLA-DQ2.5.",
+            "Coeliac disease is an intolerance to gluten, the protein in wheat, rye and barley. Almost everyone with it carries HLA-DQ2 or HLA-DQ8; this position marks HLA-DQ2.5.",
+        ),
+        background=(
+            "HLA-Eiweiße zeigen dem Immunsystem Bruchstücke von allem, was im Körper ist. HLA-DQ2.5 präsentiert Gluten-Bruchstücke besonders gut. Bei wenigen Menschen hält das Immunsystem sie dann für einen Feind und greift den Dünndarm an.",
+            "HLA proteins show the immune system fragments of everything in the body. HLA-DQ2.5 presents gluten fragments particularly well. In a few people, the immune system then mistakes them for an enemy and attacks the small intestine.",
+        ),
+        numbers=(
+            "Etwa 30 bis 40 von 100 Menschen in Europa tragen HLA-DQ2 oder DQ8. Zöliakie bekommt aber nur etwa 1 von 100 Menschen.",
+            "About 30 to 40 in 100 people in Europe carry HLA-DQ2 or DQ8. But only about 1 in 100 people get coeliac disease.",
+        ),
+        action=(
+            "Iss nicht auf Verdacht glutenfrei. Wenn du Bauchbeschwerden, Durchfall oder Eisenmangel hast, lass einen Bluttest auf Zöliakie machen, solange du noch Gluten isst. Ohne passende Erbanlage ist Zöliakie sehr unwahrscheinlich.",
+            "Do not go gluten-free on suspicion. If you have stomach trouble, diarrhoea or iron deficiency, get a blood test for coeliac disease while you are still eating gluten. Without a matching inherited factor, coeliac disease is very unlikely.",
+        ),
+        results=[
+            ("Kein HLA-DQ2.5 an dieser Stelle", "No HLA-DQ2.5 at this position",
+             "An dieser Stelle zeigt sich kein HLA-DQ2.5. Die zweite Form, HLA-DQ8, wird eigens geprüft.",
+             "No HLA-DQ2.5 shows at this position. The second form, HLA-DQ8, is checked separately."),
+            ("Wahrscheinlich eine Kopie HLA-DQ2.5", "Probably one copy of HLA-DQ2.5",
+             "Du trägst wahrscheinlich eine Kopie von HLA-DQ2.5. Das haben viele Menschen; die meisten bekommen nie Zöliakie.",
+             "You probably carry one copy of HLA-DQ2.5. Many people have this; most never get coeliac disease."),
+            ("Wahrscheinlich zwei Kopien HLA-DQ2.5", "Probably two copies of HLA-DQ2.5",
+             "Du trägst wahrscheinlich zwei Kopien von HLA-DQ2.5. Das genetische Risiko ist damit am höchsten, die meisten Menschen mit diesem Typ bekommen trotzdem nie Zöliakie.",
+             "You probably carry two copies of HLA-DQ2.5. This is the highest genetic risk, but most people with this type still never get coeliac disease."),
+        ],
+    ),
+    "hla-dq8-celiac": dict(
+        title=("Zöliakie-Erbanlage HLA-DQ8", "Coeliac factor HLA-DQ8"),
+        gene="HLA-DQB1",
+        about=(
+            "HLA-DQ8 ist die zweite Erbanlage, die Zöliakie möglich macht, eine Unverträglichkeit von Gluten in Weizen, Roggen und Gerste.",
+            "HLA-DQ8 is the second inherited factor that makes coeliac disease possible, an intolerance to gluten in wheat, rye and barley.",
+        ),
+        background=(
+            "HLA-DQ8 ist die seltenere der beiden Zöliakie-Formen. Sie spielt auch bei Typ-1-Diabetes eine Rolle. Wie bei DQ2 gilt: Die Anlage ist häufig, die Krankheit selten.",
+            "HLA-DQ8 is the rarer of the two coeliac forms. It also plays a role in type 1 diabetes. As with DQ2: the factor is common, the disease is rare.",
+        ),
+        numbers=(
+            "Etwa 30 bis 40 von 100 Menschen in Europa tragen HLA-DQ2 oder DQ8. Zöliakie bekommt aber nur etwa 1 von 100 Menschen.",
+            "About 30 to 40 in 100 people in Europe carry HLA-DQ2 or DQ8. But only about 1 in 100 people get coeliac disease.",
+        ),
+        action=(
+            "Iss nicht auf Verdacht glutenfrei. Bei Beschwerden lass einen Bluttest auf Zöliakie machen, solange du noch Gluten isst.",
+            "Do not go gluten-free on suspicion. If you have symptoms, get a blood test for coeliac disease while you are still eating gluten.",
+        ),
+        results=[
+            ("Kein HLA-DQ8 an dieser Stelle", "No HLA-DQ8 at this position",
+             "An dieser Stelle zeigt sich kein HLA-DQ8.",
+             "No HLA-DQ8 shows at this position."),
+            ("Wahrscheinlich eine Kopie HLA-DQ8", "Probably one copy of HLA-DQ8",
+             "Du trägst wahrscheinlich eine Kopie von HLA-DQ8. Die meisten Menschen mit diesem Typ bekommen nie Zöliakie.",
+             "You probably carry one copy of HLA-DQ8. Most people with this type never get coeliac disease."),
+            ("Wahrscheinlich zwei Kopien HLA-DQ8", "Probably two copies of HLA-DQ8",
+             "Du trägst wahrscheinlich zwei Kopien von HLA-DQ8. Die meisten Menschen mit diesem Typ bekommen trotzdem nie Zöliakie.",
+             "You probably carry two copies of HLA-DQ8. Most people with this type still never get coeliac disease."),
+        ],
+    ),
+    "hla-b27": dict(
+        title=("HLA-B27 und Morbus Bechterew", "HLA-B27 and ankylosing spondylitis"),
+        gene="HLA-B",
+        about=(
+            "HLA-B27 ist die stärkste Erbanlage für Morbus Bechterew, eine entzündliche Erkrankung der Wirbelsäule, und für eine Form der Regenbogenhautentzündung im Auge.",
+            "HLA-B27 is the strongest inherited factor for ankylosing spondylitis, an inflammatory disease of the spine, and for one form of inflammation of the iris.",
+        ),
+        background=(
+            "Morbus Bechterew beginnt meist zwischen 20 und 40 Jahren mit tiefem Rückenschmerz, der nachts und morgens schlimmer ist und bei Bewegung besser wird. Bis zur Diagnose vergehen oft viele Jahre, weil er mit gewöhnlichen Rückenschmerzen verwechselt wird.",
+            "Ankylosing spondylitis usually starts between 20 and 40 with deep back pain that is worse at night and in the morning and gets better with movement. It often takes many years to be diagnosed, because it is mistaken for ordinary back pain.",
+        ),
+        numbers=(
+            "Etwa 8 von 100 Menschen in Europa tragen HLA-B27. Von ihnen bekommen nur etwa 1 bis 6 von 100 einen Morbus Bechterew.",
+            "About 8 in 100 people in Europe carry HLA-B27. Of them, only about 1 to 6 in 100 develop ankylosing spondylitis.",
+        ),
+        action=(
+            "Bei Rückenschmerzen, die nachts oder morgens schlimmer sind und bei Bewegung besser werden, oder bei einem roten, schmerzenden Auge: ärztlich abklären lassen und das Ergebnis erwähnen. Sonst ist nichts zu tun.",
+            "If you have back pain that is worse at night or in the morning and gets better with movement, or a red, painful eye: get it checked and mention this result. Otherwise there is nothing to do.",
+        ),
+        results=[
+            ("Kein HLA-B27 an dieser Stelle", "No HLA-B27 at this position",
+             "An dieser Stelle zeigt sich kein HLA-B27.",
+             "No HLA-B27 shows at this position."),
+            ("Wahrscheinlich HLA-B27", "Probably HLA-B27",
+             "Du trägst wahrscheinlich HLA-B27. Die meisten Menschen mit diesem Typ bleiben gesund, Morbus Bechterew ist bei ihnen aber häufiger.",
+             "You probably carry HLA-B27. Most people with this type stay healthy, but ankylosing spondylitis is more common among them."),
+            ("Wahrscheinlich zwei Kopien HLA-B27", "Probably two copies of HLA-B27",
+             "Du trägst wahrscheinlich zwei Kopien von HLA-B27. Das ist selten; die meisten Menschen mit diesem Typ bleiben gesund.",
+             "You probably carry two copies of HLA-B27. This is rare; most people with this type stay healthy."),
+        ],
+    ),
+    "nod2-r702w": dict(
+        title=("Morbus Crohn: NOD2", "Crohn's disease: NOD2"),
+        gene="NOD2",
+        about=(
+            "NOD2 erkennt Bestandteile von Bakterien im Darm und schlägt Alarm. Die Variante R702W ist eine von drei bekannten NOD2-Varianten, die das Risiko für Morbus Crohn erhöhen, eine chronische Darmentzündung.",
+            "NOD2 detects parts of bacteria in the gut and raises the alarm. The variant R702W is one of three known NOD2 variants that raise the risk of Crohn's disease, a chronic bowel inflammation.",
+        ),
+        background=(
+            "NOD2 war 2001 das erste Gen, das mit Morbus Crohn in Verbindung gebracht wurde. Bei der Variante funktioniert das Alarmsystem schlechter, und das Gleichgewicht zwischen Darmbakterien und Abwehr gerät leichter durcheinander.",
+            "In 2001, NOD2 was the first gene linked to Crohn's disease. With the variant, the alarm system works less well, and the balance between gut bacteria and defences is more easily upset.",
+        ),
+        numbers=(
+            "Mit einer Kopie ist das Risiko in Studien etwa 2- bis 3-mal so hoch, mit zwei Kopien um ein Vielfaches. Morbus Crohn bleibt aber selten: Er betrifft etwa 3 von 1.000 Menschen in Europa.",
+            "In studies, the risk is about 2 to 3 times as high with one copy and many times higher with two. But Crohn's disease remains rare: it affects about 3 in 1,000 people in Europe.",
+        ),
+        action=(
+            "Nicht rauchen senkt das Risiko für Morbus Crohn. Bei länger anhaltendem Durchfall, Bauchschmerzen oder Gewichtsverlust ärztlich abklären lassen.",
+            "Not smoking lowers the risk of Crohn's disease. If you have lasting diarrhoea, stomach pain or weight loss, get it checked by a doctor.",
+        ),
+        results=[
+            ("Ohne die NOD2-Variante R702W", "Without the NOD2 variant R702W",
+             "Du hast die Variante nicht.",
+             "You do not carry the variant."),
+            ("Eine Kopie: leicht erhöhtes Crohn-Risiko", "One copy: slightly raised Crohn's risk",
+             "Du hast eine Kopie. Das Risiko ist leicht erhöht, die meisten Menschen mit diesem Typ bekommen nie Morbus Crohn.",
+             "You carry one copy. The risk is slightly raised; most people with this type never get Crohn's disease."),
+            ("Zwei Kopien: deutlich erhöhtes Crohn-Risiko", "Two copies: clearly raised Crohn's risk",
+             "Du hast zwei Kopien. Das Risiko für Morbus Crohn ist deutlich erhöht.",
+             "You carry two copies. The risk of Crohn's disease is clearly raised."),
+        ],
+    ),
+    "ugt1a1-gilbert": dict(
+        title=("Gilbert-Syndrom: UGT1A1", "Gilbert syndrome: UGT1A1"),
+        gene="UGT1A1",
+        about=(
+            "UGT1A1 baut Bilirubin ab, den gelben Farbstoff, der beim Abbau roter Blutkörperchen entsteht. Arbeitet es langsamer, entsteht das harmlose Gilbert-Syndrom.",
+            "UGT1A1 breaks down bilirubin, the yellow pigment produced when red blood cells are broken down. When it works more slowly, the harmless Gilbert syndrome results.",
+        ),
+        background=(
+            "Etwa 5 bis 10 von 100 Menschen haben ein Gilbert-Syndrom, die meisten ohne es zu wissen. Es ist harmlos; manche Studien deuten sogar an, dass etwas mehr Bilirubin als Schutzstoff Herz und Gefäße schonen könnte.",
+            "About 5 to 10 in 100 people have Gilbert syndrome, most without knowing it. It is harmless; some studies even suggest that slightly more bilirubin could protect the heart and vessels as an antioxidant.",
+        ),
+        action=(
+            "Meist nichts zu tun. Wenn bei Blutwerten einmal leicht erhöhtes Bilirubin auffällt oder du beim Fasten leicht gelbe Augen bekommst, erwähne das Ergebnis. Vor einer Chemotherapie mit Irinotecan sollte es das Behandlungsteam wissen.",
+            "Usually nothing to do. If a blood test ever shows slightly raised bilirubin, or your eyes turn a little yellow when fasting, mention this result. Before chemotherapy with irinotecan, the care team should know.",
+        ),
+        results=[
+            ("Kein Gilbert-Typ an dieser Stelle", "No Gilbert type at this position",
+             "Du hast die Variante nicht.",
+             "You do not carry the variant."),
+            ("Eine Kopie: Bilirubin vielleicht etwas höher", "One copy: bilirubin perhaps slightly higher",
+             "Du hast eine Kopie. Dein Bilirubin ist vielleicht etwas höher; das ist harmlos.",
+             "You carry one copy. Your bilirubin may be a little higher; this is harmless."),
+            ("Passt zum harmlosen Gilbert-Syndrom", "Fits the harmless Gilbert syndrome",
+             "Du hast zwei Kopien. Das passt zum Gilbert-Syndrom: Bilirubin kann zeitweise steigen, etwa beim Fasten. Einige Medikamente werden langsamer abgebaut.",
+             "You carry two copies. This fits Gilbert syndrome: bilirubin can rise at times, for example when fasting. Some medicines are broken down more slowly."),
+        ],
+    ),
+    "abcg2-urate": dict(
+        title=("Harnsäure und Gicht: ABCG2", "Uric acid and gout: ABCG2"),
+        gene="ABCG2",
+        about=(
+            "ABCG2 ist ein Transporter, der Harnsäure über Darm und Niere aus dem Körper schafft. Arbeitet er schlechter, steigt die Harnsäure und damit das Risiko für Gicht.",
+            "ABCG2 is a transporter that removes uric acid from the body via the gut and kidneys. If it works less well, uric acid rises and with it the risk of gout.",
+        ),
+        background=(
+            "Gicht entsteht, wenn sich Harnsäure als Kristalle in Gelenken ablagert, oft zuerst im großen Zeh. Die Variante Q141K halbiert etwa die Leistung des Transporters und ist eine der stärksten bekannten Erbanlagen für Gicht. Sie beeinflusst auch den Spiegel des Cholesterinsenkers Rosuvastatin.",
+            "Gout develops when uric acid settles as crystals in joints, often first in the big toe. The variant Q141K roughly halves the transporter's capacity and is one of the strongest known inherited factors for gout. It also affects levels of the cholesterol drug rosuvastatin.",
+        ),
+        numbers=(
+            "Jede Kopie erhöht das Gichtrisiko in Studien etwa auf das 1,7-Fache.",
+            "In studies, each copy raises the risk of gout about 1.7-fold.",
+        ),
+        action=(
+            "Viel Wasser, wenig Alkohol (vor allem Bier), wenig süße Getränke und weniger Fleisch senken die Harnsäure. Lass sie bei einem Gesundheits-Check messen. Wenn du Rosuvastatin bekommst, zeig das Ergebnis deiner Ärztin oder deinem Arzt.",
+            "Plenty of water, little alcohol (especially beer), few sugary drinks and less meat lower uric acid. Have it measured at a health check-up. If you take rosuvastatin, show the result to your doctor.",
+        ),
+        results=[
+            ("Ohne die Gicht-Variante", "Without the gout variant",
+             "Du hast die Variante nicht.",
+             "You do not carry the variant."),
+            ("Eine Kopie: Harnsäure etwas höher", "One copy: uric acid somewhat higher",
+             "Du hast eine Kopie. Deine Harnsäure ist im Mittel etwas höher und das Gichtrisiko leicht erhöht.",
+             "You carry one copy. On average your uric acid is somewhat higher and the gout risk slightly raised."),
+            ("Zwei Kopien: Harnsäure deutlich höher", "Two copies: uric acid clearly higher",
+             "Du hast zwei Kopien. Deine Harnsäure ist im Mittel deutlich höher und das Gichtrisiko erhöht.",
+             "You carry two copies. On average your uric acid is clearly higher and the gout risk raised."),
+        ],
+    ),
+    "cyp4f2-warfarin": dict(
+        title=("Warfarin-Bedarf: CYP4F2", "Warfarin need: CYP4F2"),
+        gene="CYP4F2",
+        about=(
+            "CYP4F2 baut Vitamin K ab. Es beeinflusst, wie viel vom Blutverdünner Warfarin jemand braucht.",
+            "CYP4F2 breaks down vitamin K. It affects how much of the blood thinner warfarin someone needs.",
+        ),
+        background=(
+            "Paradox, aber logisch: Mit dieser Variante bleibt mehr Vitamin K im Körper. Weil Warfarin gegen Vitamin K arbeitet, braucht man dann etwas mehr davon. Der Effekt ist klein, etwa 5 bis 10 Prozent mehr Dosis pro Kopie.",
+            "Paradoxical but logical: with this variant, more vitamin K stays in the body. Because warfarin works against vitamin K, you then need a little more of it. The effect is small, about 5 to 10 percent more dose per copy.",
+        ),
+        action=(
+            "Wichtig nur, wenn du Warfarin bekommst oder bekommen sollst. Zeig das Ergebnis dann deiner Ärztin oder deinem Arzt. Die Dosis wird ohnehin über den INR-Wert im Blut eingestellt. " + MED_DE,
+            "This matters only if you take or are about to take warfarin. Then show the result to your doctor. The dose is adjusted by the INR blood value anyway. " + MED_EN,
+        ),
+        results=[
+            ("Üblicher Warfarin-Bedarf an dieser Stelle", "Usual warfarin need at this position",
+             "Du hast die Variante nicht.",
+             "You do not carry the variant."),
+            ("Eine Kopie: vielleicht etwas mehr Warfarin", "One copy: perhaps a little more warfarin",
+             "Du hast eine Kopie. Du brauchst von Warfarin vielleicht etwas mehr.",
+             "You carry one copy. You may need a little more warfarin."),
+            ("Zwei Kopien: wahrscheinlich etwas mehr Warfarin", "Two copies: probably a little more warfarin",
+             "Du hast zwei Kopien. Du brauchst von Warfarin wahrscheinlich etwas mehr.",
+             "You carry two copies. You probably need a little more warfarin."),
+        ],
+    ),
+}
