@@ -113,7 +113,6 @@
   "gemeinsam ausgewertete Positionen ·": "positions compared ·",
   "ohne gemeinsames Allel": "with no shared allele",
   "Sequenzierdaten": "Sequencing data",
-  "CRAM und passende lokale FASTA mit Index. Die App ermittelt die Abdeckung der Katalogmarker.": "Open a CRAM and its matching indexed FASTA to measure coverage at catalog markers.",
   "CRAM-Abdeckung berechnen": "Measuring CRAM coverage",
   "CRAM öffnen": "Open CRAM",
   "Positionen ·": "positions ·",
@@ -250,7 +249,6 @@
   "Zum Beispiel: Vertrage ich Milch?": "For example: Can I drink milk?",
   "gesperrt": "locked",
   "Schlussfolgerung": "Conclusion",
-  "Bitte eine CSV-, TSV-, TXT- oder ZIP-Datei verwenden.": "Please use a CSV, TSV, TXT, or ZIP file.",
   "Bitte genau zwei Elterndateien auswählen.": "Please select exactly two parent files.",
   "Bitte CRAM, FASTA und den .fai-Index gemeinsam auswählen.": "Please select the CRAM, the FASTA, and its .fai index together.",
   "Impressum & Datenschutz": "Legal notice & privacy",
@@ -372,5 +370,16 @@
   "Öffnet die Quelle in einem neuen Tab. Die Website sieht, welche Quelle du aufrufst.": "Opens the source in a new tab. The website sees which source you open.",
   "übersprungen.": "skipped.",
   "Marker": "markers",
-  "In den Kapiteln ansehen": "View in the chapters"
+  "In den Kapiteln ansehen": "View in the chapters",
+  "Bitte nur eine eigene Rohdatendatei auswählen. Dateien von Verwandten öffnest du unter Datenquellen.": "Please select only one raw data file of your own. Open files from relatives under Data sources.",
+  "Diese Dateien kann Roots Local nicht öffnen:": "Roots Local cannot open these files:",
+  "Möglich sind Rohdaten (CSV, TSV, TXT, ZIP) und CRAM mit FASTA, .fai und optional .crai.": "You can open raw data (CSV, TSV, TXT, ZIP) and a CRAM with its FASTA, .fai, and optionally .crai.",
+  "Für CRAM fehlt noch:": "The CRAM still needs:",
+  "Wähle CRAM, die passende FASTA und ihren .fai-Index zusammen aus.": "Select the CRAM, its matching FASTA, and the .fai index together.",
+  "Bitte nur einen CRAM-Satz auf einmal auswählen:": "Please select one CRAM set at a time:",
+  "Die FASTA muss entpackt sein (.fa, .fasta oder .fna):": "The FASTA must be uncompressed (.fa, .fasta, or .fna):",
+  "CRAM ergänzt deine Rohdaten. Wähle die CRAM-Dateien zusammen mit deiner Rohdatendatei (CSV, TSV, TXT oder ZIP) aus oder öffne zuerst die Rohdaten.": "A CRAM adds to your raw data. Select the CRAM files together with your raw data file (CSV, TSV, TXT, or ZIP), or open the raw data first.",
+  "CRAM-Abdeckung übernommen.": "CRAM coverage added.",
+  "Mehrere Dateien auf einmal möglich: Rohdaten zusammen mit CRAM, FASTA, .fai und optional .crai.": "You can select several files at once: raw data together with a CRAM, its FASTA, .fai, and optionally .crai.",
+  "CRAM und passende lokale FASTA mit .fai-Index, optional mit .crai-Index für schnelles Lesen. Die App ermittelt die Abdeckung der Katalogmarker.": "Open a CRAM with its matching FASTA and .fai index, and optionally its .crai index for fast reading, to measure coverage at catalog markers."
 }

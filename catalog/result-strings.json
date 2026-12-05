@@ -880,5 +880,6 @@
   "Dein Score ist niedriger als bei den meisten Menschen in der Studie. Über dein persönliches Risiko sagt das wenig.": "Your score is lower than for most people in the study. It says little about your personal risk.",
   "Dein Score liegt etwas unter der Mitte der Studienpopulation. Über dein persönliches Risiko sagt das wenig.": "Your score is somewhat below the middle of the study population. It says little about your personal risk.",
   "Dein Score liegt etwas über der Mitte der Studienpopulation. Über dein persönliches Risiko sagt das wenig.": "Your score is somewhat above the middle of the study population. It says little about your personal risk.",
-  "Dein Score ist höher als bei den meisten Menschen in der Studie. Das ist keine Diagnose und sagt wenig über dein persönliches Risiko.": "Your score is higher than for most people in the study. This is not a diagnosis and says little about your personal risk."
+  "Dein Score ist höher als bei den meisten Menschen in der Studie. Das ist keine Diagnose und sagt wenig über dein persönliches Risiko.": "Your score is higher than for most people in the study. This is not a diagnosis and says little about your personal risk.",
+  "Der .crai-Index konnte nicht gelesen werden.": "The .crai index could not be read."
 }
