@@ -12,6 +12,8 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 const DATA: &str = include_str!("../../../catalog/gwas-scores.json");
+/// What each score measures and what a person can do, in everyday words.
+const PLAIN: &str = include_str!("../../../catalog/score-plain.json");
 /// Minimum number of genotyped loci, and minimum share of the score's loci.
 const MIN_MATCHED: usize = 8;
 const MIN_SHARE: f64 = 0.10;
@@ -57,6 +59,18 @@ pub struct ScoreDetail {
     pub release: String,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ScorePlain {
+    about: String,
+    action: String,
+}
+
+fn plain() -> &'static HashMap<String, ScorePlain> {
+    static PLAIN_SET: OnceLock<HashMap<String, ScorePlain>> = OnceLock::new();
+    PLAIN_SET.get_or_init(|| serde_json::from_str(PLAIN).expect("valid built-in score texts"))
+}
+
 fn data() -> &'static Data {
     static DATA_SET: OnceLock<Data> = OnceLock::new();
     DATA_SET.get_or_init(|| serde_json::from_str(DATA).expect("valid built-in GWAS scores"))
@@ -86,9 +100,23 @@ const DISEASE: [&str; 5] = [
 ];
 pub const SUMMARY: &str = "Der Score fasst unabhängige Varianten aus der größten Studie zu diesem Merkmal im GWAS-Katalog zusammen. Jede Variante zählt mit ihrem Effekt aus der Studie.";
 pub const LIMITS: &str = "Ein genetischer Score erklärt meist nur einen kleinen Teil der Unterschiede zwischen Menschen. Lebensstil, Umwelt und seltene Varianten fehlen. Der Vergleich gilt für die Studienpopulation, meist europäischer Abstammung, und ist keine Diagnose.";
-pub const PLAIN_ABOUT: &str = "Ein Score zählt viele kleine Erbanlagen für dieses Merkmal zusammen und vergleicht dich mit den Menschen einer großen Studie. Jede einzelne Anlage wirkt nur winzig.";
-const PLAIN_MEASURE: &str = "Nichts zu tun. Der Score zeigt nur eine grobe Tendenz. Wenn dich der Wert interessiert, sagt eine echte Messung viel mehr.";
-const PLAIN_DISEASE: &str = "Nichts zu tun wegen dieses Scores. Für dein persönliches Risiko zählen Lebensstil, Familiengeschichte und ärztliche Untersuchungen viel mehr. Bei Sorgen sprich mit deiner Ärztin oder deinem Arzt.";
+/// Everyday headline per score range, for measurements and for diseases.
+const MEASURE_HEADLINE: [&str; 5] = [
+    "Genetisch eher niedrigere Werte",
+    "Genetisch leicht unter dem Durchschnitt",
+    "Genetisch im Durchschnitt",
+    "Genetisch leicht über dem Durchschnitt",
+    "Genetisch eher höhere Werte",
+];
+const DISEASE_HEADLINE: [&str; 5] = [
+    "Genetische Veranlagung eher niedriger",
+    "Genetische Veranlagung leicht unter dem Durchschnitt",
+    "Genetische Veranlagung im Durchschnitt",
+    "Genetische Veranlagung leicht über dem Durchschnitt",
+    "Genetische Veranlagung eher höher",
+];
+/// What every score can and cannot say.
+pub const PLAIN_BACKGROUND: &str = "Ein Score zählt viele kleine Erbanlagen zusammen, die in einer großen Studie mit dem Merkmal zusammenhingen. Er erklärt meist nur einen kleinen Teil der Unterschiede zwischen Menschen; Lebensstil, Umwelt und seltene Varianten fehlen. Deshalb liegen viele Menschen mit hohem Score im Alltag im Durchschnitt und umgekehrt.";
 pub const EVIDENCE: &str = "Genetischer Score aus einer genomweiten Assoziationsstudie";
 const MESSAGE: &str = "Die Kopien der Effektallele wurden aus der Rohdatei gezählt, mit den Effekten der Studie gewichtet und mit dem Durchschnitt verglichen, der aus den Allelfrequenzen zu erwarten ist.";
 const TOO_FEW: &str = "Zu wenige Varianten dieses Scores sind in der Rohdatei enthalten, um ihn auszuwerten.";
@@ -214,6 +242,8 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
             contributions.sort_by(|a, b| b.0.total_cmp(&a.0));
             let checks = contributions.into_iter().take(SHOWN).map(|(_, c)| c).collect();
             let texts = if score.disease { &DISEASE } else { &MEASURE };
+            let headlines = if score.disease { &DISEASE_HEADLINE } else { &MEASURE_HEADLINE };
+            let words = plain().get(&score.id)?;
             Some(Finding {
                 item: Trait {
                     id: score.id.clone(),
@@ -240,15 +270,22 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
                     clinical: score.clinical,
                     questions: Vec::new(),
                     plain: Some(crate::catalog::Plain {
-                        about: PLAIN_ABOUT.into(),
-                        action: if score.disease { PLAIN_DISEASE } else { PLAIN_MEASURE }.into(),
+                        about: words.about.clone(),
+                        action: words.action.clone(),
+                        background: Some(PLAIN_BACKGROUND.into()),
+                        numbers: None,
                     }),
+                    gene: None,
+                    area: None,
                 },
                 status: if enough { Status::Personal } else { Status::Missing },
                 message: if enough { MESSAGE } else { TOO_FEW }.into(),
                 checks,
                 conclusion: z.map(|z| texts[category(z)].to_owned()),
                 meaning: None,
+                headline: z.map(|z| headlines[category(z)].to_owned()),
+                share: None,
+                tip: None,
                 confidence: enough.then_some(Confidence::Low),
                 dosage: None,
                 score: Some(ScoreDetail {
@@ -275,6 +312,16 @@ mod tests {
         assert!((phi(0.0) - 0.5).abs() < 1e-7);
         assert!((phi(1.96) - 0.975).abs() < 1e-4);
         assert!((phi(-1.2816) - 0.1).abs() < 1e-3);
+    }
+
+    #[test]
+    fn every_score_has_plain_texts() {
+        let texts = plain();
+        assert_eq!(texts.len(), data().traits.len());
+        for score in &data().traits {
+            let words = texts.get(&score.id).unwrap_or_else(|| panic!("{}", score.id));
+            assert!(words.about.chars().count() <= 400 && words.action.chars().count() <= 600, "{}", score.id);
+        }
     }
 
     #[test]

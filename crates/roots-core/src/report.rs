@@ -129,9 +129,21 @@ fn document(model: &Model, mut options: Options) -> Document {
             if let Some(meaning) = &mut finding.meaning {
                 locale::translate(meaning);
             }
+            if let Some(headline) = &mut finding.headline {
+                locale::translate(headline);
+            }
+            if let Some(tip) = &mut finding.tip {
+                locale::translate(tip);
+            }
             if let Some(plain) = &mut finding.item.plain {
                 locale::translate(&mut plain.about);
                 locale::translate(&mut plain.action);
+                if let Some(background) = &mut plain.background {
+                    locale::translate(background);
+                }
+                if let Some(numbers) = &mut plain.numbers {
+                    locale::translate(numbers);
+                }
             }
             for (label, _) in &mut finding.item.sources {
                 locale::translate(label);
@@ -153,6 +165,9 @@ fn document(model: &Model, mut options: Options) -> Document {
                 for check in &mut finding.checks {
                     check.call = None;
                 }
+                finding.headline = None;
+                finding.share = None;
+                finding.tip = None;
                 if finding.conclusion.is_none() {
                     continue;
                 }

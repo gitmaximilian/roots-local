@@ -32,6 +32,12 @@ pub struct Finding {
     pub conclusion: Option<String>,
     /// What the result means, in everyday words.
     pub meaning: Option<String>,
+    /// The result as a short everyday sentence.
+    pub headline: Option<String>,
+    /// Share of people of European ancestry with the same result, from 0 to 1.
+    pub share: Option<f64>,
+    /// A recommendation for this result, when it calls for action.
+    pub tip: Option<String>,
     pub confidence: Option<Confidence>,
     /// Copies of the verified effect allele, when the rule defines one.
     pub dosage: Option<u8>,
@@ -309,7 +315,10 @@ pub fn resolve_bitter_phase(findings: &mut [Finding], trio: &crate::external::Tr
         finding.status = Status::Personal;
         finding.message = "Die Elterndateien ordnen die drei Marker als AVI/PAV zu. Studien verbinden diese Kombination mit mittlerer PTC-Empfindlichkeit.".into();
         finding.conclusion = Some("Wahrscheinlich mittlere Bitter-Wahrnehmung (AVI/PAV)".into());
-        finding.meaning = Some("Du schmeckst diesen Bitterstoff wahrscheinlich mittelstark.".into());
+        finding.headline = Some("Du schmeckst Bitteres wahrscheinlich mittelstark".into());
+        finding.meaning = Some("Du hast je eine Kopie der empfindlichen Form PAV und der unempfindlichen Form AVI. Kohlgemüse schmeckt dir wahrscheinlich etwas bitter, aber nicht so stark wie Menschen mit zwei PAV-Kopien.".into());
+        finding.share = None;
+        finding.tip = None;
         finding.confidence = Some(Confidence::Moderate);
     }
 }
@@ -363,6 +372,9 @@ pub fn evaluate_with_coverage(
         }
         let mut conclusion = None;
         let mut meaning = None;
+        let mut headline = None;
+        let mut share = None;
+        let mut tip = None;
         let mut confidence = None;
         let copies = dosage(&item, &checks);
         let (status, message) = if item.method == Method::Gwas {
@@ -375,6 +387,9 @@ pub fn evaluate_with_coverage(
         } else if let (Some(effect), Some(n)) = (&item.effect, copies) {
             conclusion = Some(effect.conclusions[n as usize].clone());
             meaning = effect.plain.as_ref().map(|p| p[n as usize].clone());
+            headline = effect.headlines.as_ref().map(|h| h[n as usize].clone());
+            share = effect.shares.map(|s| s[n as usize]);
+            tip = effect.tips.as_ref().and_then(|t| t[n as usize].clone());
             confidence = Some(effect.confidence);
             (
                 Status::Personal,
@@ -386,6 +401,9 @@ pub fn evaluate_with_coverage(
         } else if let Some(result) = outcome(&item, &checks) {
             conclusion = Some(result.conclusion.clone());
             meaning = result.plain.clone();
+            headline = result.headline.clone();
+            share = result.share;
+            tip = result.tip.clone();
             confidence = Some(result.confidence);
             (Status::Personal, result.message.clone())
         } else {
@@ -398,6 +416,9 @@ pub fn evaluate_with_coverage(
             checks,
             conclusion,
             meaning,
+            headline,
+            share,
+            tip,
             confidence,
             dosage: copies,
             score: None,

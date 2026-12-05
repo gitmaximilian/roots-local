@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, ExternalLink, X } from "lucide-react";
-import { resultText, t } from "./locale";
+import { formatNumber, resultText, t } from "./locale";
 import type { Confidence, Finding, MarkerCheck, Status } from "./types";
 import { usePanelFocus } from "./panel-focus";
 
@@ -12,9 +12,15 @@ export const statusLabels = () => ({
 
 /** Short explanations for terms people meet for the first time. */
 const terms = () => ({
+  gene: t("Ein Abschnitt der DNA mit der Bauanleitung für ein Eiweiß, etwa ein Enzym. Jeder Mensch hat rund 20.000 Gene."),
+  variant: t("Eine Stelle, an der sich Menschen in ihrer DNA unterscheiden. Die meisten Varianten sind häufig und harmlos."),
+  copies: t("Du hast jedes Gen zweimal, eine Kopie von der Mutter und eine vom Vater. Deshalb kannst du eine Variante null-, ein- oder zweimal haben."),
   genotype: t("Die zwei Buchstaben an einer Stelle deiner DNA, je einer von jedem Elternteil."),
   locus: t("Eine Stelle im Genom, die in einer Studie mit dem Merkmal zusammenhing."),
+  score: t("Ein Score zählt viele kleine Erbanlagen zusammen. Jede einzelne wirkt winzig, zusammen zeigen sie eine grobe Tendenz."),
   percentile: t("Wie viel Prozent der Studienpopulation einen niedrigeren Score haben."),
+  relative: t("Um wie viel ein Risiko steigt, verglichen mit Menschen ohne die Variante. 2-fach heißt doppelt so häufig, sagt aber nicht, wie häufig."),
+  absolute: t("Wie viele von 100 Menschen es tatsächlich trifft. Erst diese Zahl zeigt, ob ein Risiko groß oder klein ist."),
 });
 
 /** A term with a short explanation that opens on click or tap. */
@@ -193,11 +199,45 @@ export function ScoreOverview({
 export const isMedical = (finding: Finding) =>
   Boolean(finding.clinical || finding.effect?.clinical);
 
-/** The conclusion the user may see, respecting the medical opt-in. */
+/** The result the user may see in everyday words, respecting the medical opt-in. */
 export function visibleConclusion(finding: Finding, showMedical: boolean) {
   if (!finding.conclusion) return null;
   if (isMedical(finding) && !showMedical) return null;
+  return resultText(finding.headline ?? finding.conclusion);
+}
+
+/** The technical wording of the result, shown with the details when it differs. */
+export function technicalConclusion(finding: Finding, showMedical: boolean) {
+  if (!finding.conclusion || !finding.headline) return null;
+  if (isMedical(finding) && !showMedical) return null;
   return resultText(finding.conclusion);
+}
+
+/** "About 13 in 100 people of European ancestry …" for a share from 0 to 1. */
+export function shareText(share: number) {
+  if (share >= 0.995) return t("Fast alle Menschen europäischer Herkunft haben dasselbe Ergebnis wie du.");
+  if (share >= 0.01)
+    return t("Etwa {n} von 100 Menschen europäischer Herkunft haben dasselbe Ergebnis wie du.")
+      .replace("{n}", formatNumber(Math.round(share * 100)));
+  if (share >= 0.0001) {
+    const m = 1 / share;
+    const step = 10 ** Math.max(0, Math.floor(Math.log10(m)) - 1);
+    return t("Etwa 1 von {m} Menschen europäischer Herkunft hat dasselbe Ergebnis wie du.")
+      .replace("{m}", formatNumber(Math.round(m / step) * step));
+  }
+  return t("Weniger als 1 von 10.000 Menschen europäischer Herkunft hat dasselbe Ergebnis wie du.");
+}
+
+/** The percentile as a count out of 100 people. */
+export function percentileText(percentile: number) {
+  return t("Von 100 Menschen der Studie haben etwa {n} einen niedrigeren Score als du.")
+    .replace("{n}", formatNumber(Math.round(percentile)));
+}
+
+/** The gene name as a small label beside the title. */
+export function GeneTag({ finding }: { finding: Finding }) {
+  if (!finding.gene || finding.gene.split("/").some((g) => finding.title.includes(g))) return null;
+  return <span className="gene-tag" title={t("Gen")}>{finding.gene}</span>;
 }
 
 /** What a result means in everyday words, when there is no rule text for it. */
@@ -212,35 +252,156 @@ function fallbackMeaning(finding: Finding, hidden: boolean): string | null {
   return null;
 }
 
-/** The finding explained in everyday words: the topic, the result, what to do. */
+/** The finding explained in everyday words: the topic, the result, numbers, background, what to do. */
 export function PlainWords({ finding, showMedical }: { finding: Finding; showMedical: boolean }) {
   const hidden = isMedical(finding) && !showMedical;
-  const meaning = fallbackMeaning(finding, hidden);
+  const percentile = !hidden && finding.score?.percentile != null ? finding.score.percentile : null;
+  const meaning = percentile != null
+    ? `${percentileText(percentile)} ${scoreDirectionSentence(finding.score!)}`
+    : fallbackMeaning(finding, hidden);
+  const share = !hidden && finding.conclusion && finding.share != null ? shareText(finding.share) : null;
+  const numbers = !hidden && finding.plain?.numbers ? resultText(finding.plain.numbers) : null;
   if (!finding.plain && !meaning) return null;
   return (
     <section className="plain-words" aria-label={t("In einfachen Worten")}>
-      <h3>{t("In einfachen Worten")}</h3>
       <dl>
         {finding.plain && (
-          <>
+          <div>
             <dt>{t("Worum es geht")}</dt>
             <dd>{resultText(finding.plain.about)}</dd>
-          </>
+          </div>
         )}
         {meaning && (
-          <>
-            <dt>{t("Was dein Ergebnis bedeutet")}</dt>
+          <div className="meaning">
+            <dt>{t("Was das für dich bedeutet")}</dt>
             <dd>{meaning}</dd>
-          </>
+          </div>
+        )}
+        {(share || numbers) && (
+          <div>
+            <dt>{t("In Zahlen")}</dt>
+            <dd>
+              {share && <p>{share}</p>}
+              {numbers && <p>{numbers}</p>}
+              {share && <small className="muted">{t("Häufigkeit aus gnomAD, Genome europäischer Herkunft.")}</small>}
+            </dd>
+          </div>
+        )}
+        {finding.plain?.background && (
+          <div>
+            <dt>{t("Gut zu wissen")}</dt>
+            <dd>{resultText(finding.plain.background)}</dd>
+          </div>
         )}
         {finding.plain && (
-          <>
+          <div>
             <dt>{t("Was du tun kannst")}</dt>
-            <dd>{resultText(finding.plain.action)}</dd>
-          </>
+            <dd>
+              {!hidden && finding.tip && <p className="tip">{resultText(finding.tip)}</p>}
+              {resultText(finding.plain.action)}
+            </dd>
+          </div>
         )}
       </dl>
     </section>
+  );
+}
+
+/** One sentence on what the score range means. */
+function scoreDirectionSentence(score: NonNullable<Finding["score"]>) {
+  if (score.z == null) return "";
+  const band = scoreBand(score.z);
+  if (band === 2) return t("Damit liegst du im Mittelfeld, wie die meisten Menschen.");
+  return t("Das ist eine leichte Tendenz, keine Vorhersage: Die Gene erklären nur einen kleinen Teil der Unterschiede.");
+}
+
+const AREAS = ["medicines", "prevention", "nutrition", "everyday"] as const;
+const areaLabels = () => ({
+  medicines: t("Medikamente"),
+  prevention: t("Vorsorge"),
+  nutrition: t("Ernährung"),
+  everyday: t("Alltag und Sport"),
+});
+
+/** Recommendations that follow from the personal results, grouped by area. */
+export function Recommendations({
+  findings,
+  showMedical,
+  onOpen,
+}: {
+  findings: Finding[];
+  showMedical: boolean;
+  onOpen: (finding: Finding) => void;
+}) {
+  const withTip = findings.filter((f) => f.tip && f.conclusion && f.area);
+  const visible = withTip.filter((f) => showMedical || !isMedical(f));
+  const hidden = withTip.length - visible.length;
+  return (
+    <section className="recommendations" aria-labelledby="recommendations-heading">
+      <header className="section-heading">
+        <h2 id="recommendations-heading">{t("Deine Empfehlungen")}</h2>
+      </header>
+      <p className="muted">
+        {visible.length
+          ? t("Was du aus deinen Ergebnissen machen kannst. Jede Empfehlung gilt für dein Ergebnis, nicht für alle Menschen.")
+          : t("Aus deinen sichtbaren Ergebnissen folgt nichts, was du anders machen solltest.")}
+        {hidden > 0 && ` ${hidden} ${t("weitere Empfehlungen gehören zu ausgeblendeten medizinischen Befunden.")}`}
+      </p>
+      {AREAS.map((area) => {
+        const items = visible.filter((f) => f.area === area);
+        if (!items.length) return null;
+        return (
+          <div key={area} className="recommendation-group">
+            <h3>{areaLabels()[area]}</h3>
+            <ul>
+              {items.map((f) => (
+                <li key={f.id}>
+                  <button type="button" data-finding={f.id} onClick={() => onOpen(f)}>
+                    <span className="recommendation-topic">{resultText(f.title)}</span>
+                    <span>{resultText(f.tip!)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+      <p className="muted small">
+        {t("Roots Local ersetzt keine ärztliche Beratung. Medizinische Ergebnisse aus Verbraucherdaten müssen im Labor bestätigt werden.")}
+      </p>
+    </section>
+  );
+}
+
+/** A short guide to the words used in the results. */
+export function ReadingGuide() {
+  const rows: [string, string][] = [
+    [t("Gen"), terms().gene],
+    [t("Variante"), terms().variant],
+    [t("Zwei Kopien"), terms().copies],
+    [t("Score"), terms().score],
+    [t("Perzentil"), t("Ein Perzentil von 80 heißt: Von 100 Menschen der Studie haben etwa 80 einen niedrigeren Score als du. 50 ist genau die Mitte.")],
+    [t("Relatives Risiko"), terms().relative],
+    [t("Absolutes Risiko"), terms().absolute],
+  ];
+  return (
+    <details className="reading-guide">
+      <summary>{t("So liest du deine Ergebnisse")}</summary>
+      <p>
+        {t("Jeder Befund beginnt mit deinem Ergebnis in einem Satz. Darunter steht, worum es geht, was es für dich bedeutet, wie häufig es ist und was du tun kannst. Fachbegriffe und Messwerte stehen in den Details.")}
+      </p>
+      <dl>
+        {rows.map(([term, text]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="muted">
+        {t("Gene sind selten das Schicksal. Bei den meisten Merkmalen zählen Lebensstil, Umwelt und Zufall mehr als einzelne Varianten.")}
+      </p>
+    </details>
   );
 }
 
@@ -281,7 +442,7 @@ export function Inspector({
             <span className="medical">{t("Medizinisch")}</span>
           )}
         </div>
-        <h2>{resultText(finding.title)}</h2>
+        <h2>{resultText(finding.title)} <GeneTag finding={finding} /></h2>
         {conclusion && <p className="answer">{conclusion}</p>}
         {hidden && (
           <div className="answer medical-hidden">
@@ -305,6 +466,12 @@ export function Inspector({
           <p className="interpretation">{resultText(finding.message)}</p>
         )}
         <dl className="definition">
+          {technicalConclusion(finding, showMedical) && (
+            <>
+              <dt>{t("Fachlicher Befund")}</dt>
+              <dd>{technicalConclusion(finding, showMedical)}</dd>
+            </>
+          )}
           <dt>{t("Evidenz")}</dt>
           <dd>{resultText(finding.evidence)}</dd>
           <dt>{t("Studienpopulation")}</dt>

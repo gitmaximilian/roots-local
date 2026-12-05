@@ -24,6 +24,39 @@ Left out on purpose: strand-symmetric A/T and C/G markers such as FTO rs9939609,
 
 Catalog 1.6.0 adds effect-allele rules for SLC24A5 rs1426654 (skin pigmentation), FUT2 rs601338 (secretor status), GC rs2282679 (vitamin D level, low confidence), EDAR rs3827760 (hair thickness), MTHFR rs1801133 (folate metabolism, medical flag, with the ACMG guideline against routine testing), and MC1R rs1805008 (red hair). Coordinates and plus-strand alleles were checked against the NCBI Variation API and the sources against PubMed on 2026-11-20. The strand-symmetric SLC45A2 rs16891982 (C/G) was left out because providers can report it on different strands. Earlier releases use effect alleles for rs671, rs1229984, rs7903146, rs1800562, rs6025, rs1799963, rs4149056, rs3918290, rs55886062, rs116855232, rs9923231, rs776746, rs1805007, and rs4988235. Two-marker outcomes define APOE, CYP2C9, CYP2C19, and TPMT types. Phase is assumed where both markers are heterozygous, and the rule says so.
 
+## Plain-language texts and recommendations
+
+Catalog 1.8.0 explains every finding in everyday words. `scripts/plain_language.py` writes the texts from `scripts/plain_content/` into the catalog. German goes into `catalog/starter.json` and `catalog/score-plain.json`, and English goes into `catalog/result-strings.json`. Run it from the repository root after editing a text:
+
+```sh
+python3 scripts/plain_language.py
+```
+
+- **Title and gene.** `title` is an everyday title. `gene` is a short label, shown next to the title unless the title already names the gene.
+- **`plain`:**
+  - `about` explains what the topic is about.
+  - `background` gives the background worth knowing.
+  - `numbers` gives absolute or relative figures; every figure has its source in `sources`.
+  - `action` says what anyone can do.
+- **Per result:**
+  - `headline` states the result in one sentence, and `plain` says what it means for the person. The technical `conclusion` stays in the details.
+  - `share` gives the share of people of European ancestry with the same result. It is computed from gnomAD genome allele frequencies for non-Finnish Europeans (`scripts/plain_content/allele_frequencies.json`, via the Ensembl REST API), assuming Hardy–Weinberg equilibrium and independent markers.
+  - TPMT and the bitter-taste haplotype have no share, because their markers are inherited together.
+- **Effect rules** carry the same per-result fields as arrays for zero, one, and two copies: `headlines`, `plain`, `shares`, and `tips`.
+- **Recommendations.** `tip` (or `tips` on effect rules) holds a concrete recommendation for results that call for action, and `area` sorts it into medicines, prevention, nutrition, or everyday life. The app and the PDF collect them under *Your recommendations*.
+  - Medical tips follow the medical opt-in.
+  - Tips about medicines always end with "never change or stop a medicine on your own".
+- **Scores.** Every built-in score has its own `about` and `action` text in `catalog/score-plain.json`. The headline names the range. The percentile is shown as a count: "of 100 people in the study, about N have a lower score than you".
+- **Length limits.** The catalog loader enforces these limits:
+
+  | Field | Limit (characters) |
+  | --- | --- |
+  | Headline | 160 |
+  | `about`, per-result meaning, tip | 400 |
+  | `background`, `numbers`, `action` | 600 |
+  | `gene` | 60 |
+  | Share | between 0 and 1 |
+
 ## Built-in genetic scores
 
 The app includes genetic scores for the traits in [gwas_score_topics.json](../catalog/gwas_score_topics.json), built by [scripts/gwas_scores.py](../scripts/gwas_scores.py) from the NHGRI-EBI GWAS Catalog association export into [gwas-scores.json](../catalog/gwas-scores.json). They load with the app and run on the device like every other rule.

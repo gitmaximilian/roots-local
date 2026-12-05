@@ -12,7 +12,7 @@
 #let first-sentence(text) = text.split(". ").at(0).trim(".") + "."
 #let medicines = report.findings.filter(f => f.section.starts-with("15.") and f.conclusion != none)
 #let dense = medicines.len() > 6
-#let gene(f) = f.checks.at(0).gene
+#let gene(f) = if f.at("gene", default: none) != none { f.gene } else { f.checks.at(0).gene }
 
 #text(size: 10pt, weight: "semibold")[Roots Local]
 #v(2mm)
@@ -33,12 +33,12 @@
   #table(columns: (22%, 1fr, 13%), stroke: (x, y) => if y > 0 { (top: 0.5pt + rgb("#e1e5eb")) }, inset: (x: 0pt, y: if dense { 3pt } else { 5pt }), column-gutter: 4mm,
     table.header(
       text(size: 8.5pt, fill: secondary)[#tr("Gen", "Gene")],
-      text(size: 8.5pt, fill: secondary)[#tr("Ergebnis und Bedeutung", "Result and meaning")],
+      text(size: 8.5pt, fill: secondary)[#tr("Ergebnis und Fachbefund", "Result and technical finding")],
       text(size: 8.5pt, fill: secondary)[#tr("Sicherheit", "Confidence")],
     ),
     ..medicines.map(f => (
       [#text(weight: "semibold", gene(f)) \ #text(size: 8pt, fill: secondary, f.checks.map(c => c.id).join(", "))],
-      [#text(weight: "medium", f.conclusion) \ #text(size: 8.5pt, fill: secondary, if "meaning" in f and f.meaning != none { f.meaning } else { f.summary })],
+      [#text(weight: "medium", if f.at("headline", default: none) != none { f.headline } else { f.conclusion }) \ #text(size: 8.5pt, fill: secondary, f.conclusion)],
       text(size: 9pt, confidence(f.confidence)),
     )).flatten())
 ]

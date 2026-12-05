@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { count, getLanguage, resultText, t } from "./locale";
 import { clearWinner, prepare, search } from "./search";
-import { ConfidenceMeter, isMedical, visibleConclusion } from "./finding-ui";
+import { ConfidenceMeter, GeneTag, isMedical, visibleConclusion } from "./finding-ui";
 import type { Confidence, Finding } from "./types";
 
 export type AreaId =
@@ -188,7 +188,7 @@ export function ResultList({
                   onClick={() => onOpen(finding)}
                 >
                   <span className="result-title">
-                    {resultText(finding.title)}
+                    {resultText(finding.title)} <GeneTag finding={finding} />
                     {isMedical(finding) && <span className="medical">{t("Medizinisch")}</span>}
                   </span>
                   <span className="result-answer">{visibleConclusion(finding, showMedical)}</span>

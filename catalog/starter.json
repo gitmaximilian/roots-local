@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "markers": [
     [
       "rs4988235",
@@ -558,7 +558,7 @@
     {
       "id": "lactase",
       "section": "07.1",
-      "title": "Laktaseaktivität im Erwachsenenalter",
+      "title": "Milch vertragen als Erwachsener",
       "markers": [
         "rs4988235"
       ],
@@ -586,7 +586,9 @@
           "conclusion": "Der Marker spricht für Laktasepersistenz im Erwachsenenalter",
           "message": "Der Genotyp enthält die hier untersuchte Variante, die mit erhaltener Laktaseaktivität im Erwachsenenalter verbunden ist.",
           "confidence": "moderate",
-          "plain": "Du hast die Variante, mit der die meisten Europäer Milch auch als Erwachsene gut vertragen."
+          "plain": "Du hast mindestens eine Kopie der Variante, die die Laktase eingeschaltet lässt. Eine Kopie reicht, damit dein Körper auch als Erwachsener Milchzucker verdauen kann.",
+          "headline": "Du verträgst Milch wahrscheinlich gut",
+          "share": 0.867
         },
         {
           "calls": [
@@ -595,7 +597,10 @@
           "conclusion": "Geprüfte Laktasepersistenz-Variante nicht beobachtet",
           "message": "Die hier untersuchte Variante für erhaltene Laktaseaktivität liegt an dieser Position nicht vor. Andere Varianten können ebenfalls eine Rolle spielen.",
           "confidence": "moderate",
-          "plain": "Die Variante, mit der Erwachsene Milch gut vertragen, fehlt bei dir. Viele Menschen ohne sie bekommen von viel Milch Bauchbeschwerden, aber nicht alle."
+          "plain": "Dir fehlt die europäische Variante, die die Laktase eingeschaltet lässt. Wahrscheinlich bildet dein Darm mit den Jahren weniger Laktase. Viele Menschen vertragen trotzdem kleine Mengen, etwa ein Glas Milch am Tag.",
+          "headline": "Du verträgst Milch als Erwachsener wahrscheinlich schlechter",
+          "tip": "Achte darauf, wie dein Bauch auf Milch reagiert. Bei Blähungen helfen laktosefreie Milch, Joghurt und Hartkäse. Für Kalzium eignen sich auch grünes Gemüse, Mineralwasser mit viel Kalzium und angereicherte Pflanzendrinks.",
+          "share": 0.133
         }
       ],
       "questions": [
@@ -603,14 +608,17 @@
         "Bin ich laktoseintolerant?"
       ],
       "plain": {
-        "about": "Ob dein Körper als Erwachsener Milchzucker (Laktose) gut verdauen kann.",
-        "action": "Richte dich nach deinem Bauch, nicht nach dem Test: Wenn du nach Milch Blähungen oder Durchfall bekommst, probier laktosefreie Produkte. Bei anhaltenden Beschwerden kann ein Atemtest in der Arztpraxis klären, ob eine Laktoseintoleranz vorliegt."
-      }
+        "about": "Ob dein Darm als Erwachsener noch genug Laktase bildet. Laktase ist das Enzym, das Milchzucker (Laktose) spaltet. Fehlt es, gelangt der Milchzucker in den Dickdarm, wo Bakterien ihn vergären.",
+        "action": "Richte dich nach deinem Bauch, nicht nach dem Test: Wenn du nach Milch Blähungen oder Durchfall bekommst, probier laktosefreie Produkte. Joghurt und Hartkäse enthalten von Natur aus wenig Laktose. Bei anhaltenden Beschwerden klärt ein Atemtest in der Arztpraxis, ob eine Laktoseintoleranz vorliegt.",
+        "background": "Eigentlich hören alle Säugetiere nach dem Abstillen auf, Laktase zu bilden. Erst als Menschen begannen, Milchvieh zu halten, breitete sich in Europa eine Variante aus, die das Laktasegen eingeschaltet lässt. Weltweit vertragen nur etwa ein Drittel der Erwachsenen Milch gut."
+      },
+      "gene": "LCT/MCM6",
+      "area": "nutrition"
     },
     {
       "id": "earwax",
       "section": "04.3",
-      "title": "Ohrenschmalztyp",
+      "title": "Ohrenschmalz und Körpergeruch",
       "markers": [
         "rs17822931"
       ],
@@ -633,7 +641,9 @@
           "conclusion": "Trockenes Ohrenschmalz",
           "message": "Dieser Genotyp ist mit trockenem Ohrenschmalz verbunden.",
           "confidence": "high",
-          "plain": "Dein Ohrenschmalz ist wahrscheinlich trocken und krümelig. Das ist in Ostasien häufig."
+          "plain": "Du hast zwei Kopien der trockenen Variante. Dein Ohrenschmalz ist wahrscheinlich grau und krümelig, und dein Schweiß riecht wahrscheinlich weniger als bei den meisten Europäern.",
+          "headline": "Wahrscheinlich trockenes Ohrenschmalz",
+          "share": 0.0164
         },
         {
           "calls": [
@@ -643,21 +653,25 @@
           "conclusion": "Feuchtes Ohrenschmalz",
           "message": "Dieser Genotyp ist mit überwiegend feuchtem Ohrenschmalz verbunden.",
           "confidence": "high",
-          "plain": "Dein Ohrenschmalz ist wahrscheinlich feucht und klebrig, wie bei den meisten Europäern."
+          "plain": "Du hast mindestens eine Kopie der feuchten Variante. Dein Ohrenschmalz ist wahrscheinlich gelb-braun und klebrig, wie bei den meisten Menschen in Europa und Afrika.",
+          "headline": "Wahrscheinlich feuchtes Ohrenschmalz",
+          "share": 0.9836
         }
       ],
       "questions": [
         "Habe ich trockenes oder feuchtes Ohrenschmalz?"
       ],
       "plain": {
-        "about": "Ob dein Ohrenschmalz eher trocken und krümelig oder eher feucht und klebrig ist. Dasselbe Gen beeinflusst auch, wie stark die Achseln riechen.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "Das Gen ABCC11 bestimmt, ob dein Ohrenschmalz trocken oder feucht ist. Es steuert auch die Duftdrüsen in den Achseln und damit, wie stark Schweiß riecht.",
+        "action": "Probier es aus: Schau, ob dein Ohrenschmalz eher grau und krümelig oder gelb-braun und klebrig ist. Zum Reinigen reichen Wasser und ein Tuch; Wattestäbchen schieben Ohrenschmalz eher tiefer hinein.",
+        "background": "Die trockene Form ist in Ostasien sehr häufig, in Korea haben sie fast alle Menschen. In Europa und Afrika ist sie selten. Menschen mit trockenem Ohrenschmalz haben meist kaum Achselgeruch, viele brauchen kein Deo."
+      },
+      "gene": "ABCC11"
     },
     {
       "id": "actn3",
       "section": "06.1",
-      "title": "Alpha-Actinin-3 in der Muskulatur",
+      "title": "Sprint-Eiweiß in den Muskeln",
       "markers": [
         "rs1815739"
       ],
@@ -684,7 +698,10 @@
           "conclusion": "Kein Alpha-Actinin-3 in schnellen Muskelfasern",
           "message": "Der vorliegende Genotyp entspricht zwei Stoppvarianten am untersuchten Marker. Das ist mit fehlendem Alpha-Actinin-3 verbunden.",
           "confidence": "high",
-          "plain": "Deine schnellen Muskelfasern bilden dieses Eiweiß nicht. Das betrifft etwa jeden fünften Europäer und macht im Alltag keinen Unterschied."
+          "plain": "Du hast zwei Kopien der Variante, die das Eiweiß abschaltet. Das ist harmlos, andere Eiweiße übernehmen die Aufgabe. Unter Spitzensprintern ist dieser Typ selten, unter Ausdauersportlern etwas häufiger.",
+          "headline": "Deine schnellen Muskelfasern bilden kein Alpha-Actinin-3",
+          "tip": "Ausdauersport passt gut zu deinen Muskeln. Wenn du Kraft und Schnelligkeit aufbauen willst, geht das trotzdem mit Training, nur der Weg ist etwas länger.",
+          "share": 0.1955
         },
         {
           "calls": [
@@ -694,7 +711,9 @@
           "conclusion": "Alpha-Actinin-3 wird gebildet",
           "message": "Am untersuchten Marker ist mindestens eine Kopie ohne diese Stoppvariante vorhanden.",
           "confidence": "high",
-          "plain": "Deine schnellen Muskelfasern bilden dieses Eiweiß, wie bei den meisten Menschen."
+          "plain": "Du hast mindestens eine funktionierende Kopie. Deine schnellen Muskelfasern bilden das Eiweiß, wie bei den meisten Menschen. Fast alle Spitzensprinter haben diesen Typ, allein macht er aber niemanden schnell.",
+          "headline": "Deine schnellen Muskelfasern bilden Alpha-Actinin-3",
+          "share": 0.8045
         }
       ],
       "questions": [
@@ -702,14 +721,17 @@
         "Wie sind meine Muskelfasern?"
       ],
       "plain": {
-        "about": "Ein Eiweiß in den schnellen Muskelfasern, die bei Sprints und Kraft gebraucht werden. Viele Menschen bilden es nicht, ohne dass das im Alltag auffällt.",
-        "action": "Nichts zu tun. Training, Übung und Freude am Sport wiegen viel mehr als diese eine Variante. Sie sagt nicht voraus, welche Sportart zu dir passt."
-      }
+        "about": "ACTN3 bildet Alpha-Actinin-3, ein Eiweiß in den schnellen Muskelfasern. Diese Fasern brauchst du für Sprints, Sprünge und kurze, kräftige Bewegungen.",
+        "action": "Mach den Sport, der dir Spaß macht. Training verbessert jede Muskelfaser, egal welchen Typ du hast. Für Leistung zählen Training, Technik und Ausdauer viel mehr als diese Variante.",
+        "background": "Unter Spitzensprintern fehlt der Typ ohne Alpha-Actinin-3 fast völlig. Trotzdem ist er häufig: Etwa jeder fünfte Europäer bildet das Eiweiß nicht. Forschende vermuten, dass dieser Typ bei Ausdauer und Kälte Vorteile hatte."
+      },
+      "gene": "ACTN3",
+      "area": "everyday"
     },
     {
       "id": "bitter",
       "section": "05.1",
-      "title": "Bitterwahrnehmung von PTC",
+      "title": "Bitter schmecken",
       "markers": [
         "rs713598",
         "rs1726866",
@@ -734,7 +756,8 @@
           "conclusion": "Wahrscheinlich ausgeprägte Bitter-Wahrnehmung (PAV/PAV)",
           "message": "Die drei Positionen sind mit zwei PAV-Kopien vereinbar. PAV ist in Studien mit stärkerer Wahrnehmung von PTC verbunden.",
           "confidence": "moderate",
-          "plain": "Du schmeckst bestimmte Bitterstoffe wahrscheinlich stark. Rosenkohl oder Brokkoli können dir bitterer vorkommen als anderen."
+          "plain": "Du hast zwei Kopien der empfindlichen Form PAV. Bitterstoffe in Kohlgemüse oder Grapefruit kommen dir wahrscheinlich deutlich bitterer vor als anderen.",
+          "headline": "Du schmeckst Bitteres wahrscheinlich stark"
         },
         {
           "calls": [
@@ -743,7 +766,8 @@
           "conclusion": "Wahrscheinlich kaum Bitter-Wahrnehmung für PTC (AVI/AVI)",
           "message": "Die drei Positionen sind mit zwei AVI-Kopien vereinbar. AVI ist in Studien mit schwächerer Wahrnehmung von PTC verbunden.",
           "confidence": "moderate",
-          "plain": "Du schmeckst diesen Bitterstoff wahrscheinlich kaum."
+          "plain": "Du hast zwei Kopien der unempfindlichen Form AVI. Den Bitterstoff, den dieser Rezeptor erkennt, nimmst du wahrscheinlich kaum wahr. Andere Bitterstoffe, etwa in Kaffee, schmeckst du trotzdem, dafür gibt es weitere Rezeptoren.",
+          "headline": "Du schmeckst diesen Bitterstoff wahrscheinlich kaum"
         }
       ],
       "questions": [
@@ -751,14 +775,17 @@
         "Mag ich Brokkoli nicht wegen meiner Gene?"
       ],
       "plain": {
-        "about": "Wie bitter dir bestimmte Stoffe schmecken, zum Beispiel in Rosenkohl, Brokkoli oder Grapefruit.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "TAS2R38 ist ein Geschmacksrezeptor auf der Zunge. Er erkennt bestimmte Bitterstoffe, wie sie in Rosenkohl, Brokkoli, Grünkohl und Grapefruit vorkommen.",
+        "action": "Probier es aus: Wenn dir Rosenkohl oder Grünkohl sehr bitter vorkommt, röste ihn im Ofen oder gib etwas Fett und Säure dazu, zum Beispiel Olivenöl und Zitrone. Das mildert die Bitterkeit.",
+        "background": "1931 verschüttete der Chemiker Arthur Fox das Pulver PTC. Sein Kollege beklagte sich über den bitteren Staub, Fox selbst schmeckte nichts. So wurde entdeckt, dass Menschen Bitteres verschieden wahrnehmen. Die Rezeptorform PAV erkennt den Stoff gut, die Form AVI kaum.",
+        "numbers": "Bei Menschen europäischer Herkunft haben etwa 1 von 4 zwei PAV-Kopien, etwa 1 von 2 je eine PAV- und eine AVI-Kopie und etwa 1 von 4 zwei AVI-Kopien."
+      },
+      "gene": "TAS2R38"
     },
     {
       "id": "cilantro",
       "section": "05.1",
-      "title": "Seifiger Koriandergeschmack",
+      "title": "Koriander, der nach Seife schmeckt",
       "markers": [
         "rs72921001"
       ],
@@ -771,20 +798,53 @@
         [
           "Eriksson et al. · Flavour (2012)",
           "https://doi.org/10.1186/2044-7248-1-22"
+        ],
+        [
+          "Mauer & El-Sohemy · Flavour (2012)",
+          "https://doi.org/10.1186/2044-7248-1-8"
         ]
       ],
       "questions": [
         "Schmeckt Koriander für mich nach Seife?"
       ],
       "plain": {
-        "about": "Warum Koriander für manche Menschen nach Seife schmeckt. Ein Teil davon ist erblich, das meiste nicht.",
-        "action": "Nichts zu tun. Ob du Koriander magst, weißt du am besten selbst."
+        "about": "Manche Menschen finden, dass frischer Koriander nach Seife schmeckt. Das liegt am Geruch: Bestimmte Duftstoffe im Kraut, sogenannte Aldehyde, kommen auch in Seife vor. In der Nähe dieser Stelle liegt OR6A2, ein Riechrezeptor, der solche Stoffe erkennt.",
+        "action": "Probier es aus: Zerdrück die Blätter oder mix sie in ein Pesto. Dabei werden die seifig riechenden Stoffe teilweise abgebaut, und viele finden Koriander dann milder. Koriandersamen schmecken ganz anders als die Blätter.",
+        "background": "In einer Befragung von über 25.000 Menschen fand sich nur eine deutliche Stelle im Erbgut, und ihr Effekt ist klein. Ob du Koriander magst, hängt viel mehr von Gewohnheit und Küche ab: In Regionen, wo viel Koriander gegessen wird, finden ihn weniger Menschen seifig.",
+        "numbers": "In Studien findet etwa jeder sechste bis siebte Mensch europäischer Herkunft Koriander seifig."
+      },
+      "gene": "OR6A2",
+      "effect": {
+        "marker": "rs72921001",
+        "allele": "C",
+        "conclusions": [
+          "Keine Kopie des C-Allels von rs72921001. In der Studie war dieser Typ seltener mit seifigem Koriandergeschmack verbunden.",
+          "Eine Kopie des C-Allels von rs72921001. Das C-Allel war in der Studie etwas häufiger bei Menschen, die Koriander seifig finden.",
+          "Zwei Kopien des C-Allels von rs72921001. Das C-Allel war in der Studie etwas häufiger bei Menschen, die Koriander seifig finden."
+        ],
+        "confidence": "low",
+        "clinical": false,
+        "headlines": [
+          "Koriander schmeckt dir eher nicht nach Seife",
+          "Leichte Tendenz zu seifigem Koriandergeschmack",
+          "Etwas höhere Chance auf seifigen Koriandergeschmack"
+        ],
+        "plain": [
+          "Du hast keine Kopie der Variante, die bei Koriander-Skeptikern etwas häufiger vorkommt. Der Effekt ist klein, dein Geschmack kann trotzdem anders sein.",
+          "Du hast eine Kopie der Variante, die bei Menschen mit Seifengeschmack etwas häufiger ist. Die meisten Menschen mit diesem Typ mögen Koriander trotzdem.",
+          "Du hast zwei Kopien der Variante. Das erhöht die Chance auf Seifengeschmack ein wenig, mehr nicht. Die meisten Menschen mit diesem Typ mögen Koriander trotzdem."
+        ],
+        "shares": [
+          0.1446,
+          0.4713,
+          0.384
+        ]
       }
     },
     {
       "id": "alcohol",
       "section": "07.2",
-      "title": "ALDH2 und Alkoholstoffwechsel",
+      "title": "Rotes Gesicht nach Alkohol",
       "markers": [
         "rs671"
       ],
@@ -797,6 +857,10 @@
         [
           "Rwere et al. (2024)",
           "https://pubmed.ncbi.nlm.nih.gov/39075523/"
+        ],
+        [
+          "Brooks et al. · PLoS Medicine (2009)",
+          "https://pubmed.ncbi.nlm.nih.gov/19320537/"
         ]
       ],
       "effect": {
@@ -810,9 +874,24 @@
         "confidence": "high",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht. Ein rotes Gesicht nach Alkohol ist von hier aus nicht zu erwarten.",
-          "Du hast eine Kopie. Dein Körper baut das Abbauprodukt von Alkohol langsamer ab, oft wird das Gesicht nach Alkohol rot.",
-          "Du hast zwei Kopien. Dein Körper kann das Abbauprodukt von Alkohol kaum abbauen. Schon wenig Alkohol führt meist zu starker Rötung und Unwohlsein."
+          "Du hast die Variante nicht. Dein Körper baut Acetaldehyd normal schnell ab, wie bei fast allen Menschen in Europa.",
+          "Du hast eine Kopie. Nach Alkohol staut sich Acetaldehyd an: Gesicht und Hals werden rot, das Herz klopft schneller. Das ist ein Warnsignal deines Körpers.",
+          "Du hast zwei Kopien. Dein Körper kann Acetaldehyd kaum abbauen. Schon kleine Mengen Alkohol führen meist zu starker Rötung, Übelkeit und Herzrasen."
+        ],
+        "headlines": [
+          "Kein Hinweis auf rotes Gesicht nach Alkohol",
+          "Du wirst nach Alkohol wahrscheinlich rot",
+          "Du verträgst Alkohol wahrscheinlich sehr schlecht"
+        ],
+        "tips": [
+          null,
+          "Trink wenig Alkohol oder keinen. Bei dir staut sich das giftige Acetaldehyd; wer trotzdem regelmäßig trinkt, hat ein deutlich höheres Risiko für Speiseröhrenkrebs. Die Rötung ist ein Warnsignal, kein harmloser Schönheitsfehler.",
+          "Verzichte am besten ganz auf Alkohol. Schon kleine Mengen führen bei dir zu starker Rötung, Herzrasen und Übelkeit, weil dein Körper Acetaldehyd kaum abbauen kann."
+        ],
+        "shares": [
+          1.0,
+          0.0,
+          0.0
         ]
       },
       "questions": [
@@ -820,14 +899,18 @@
         "Wie vertrage ich Alkohol?"
       ],
       "plain": {
-        "about": "Wie gut dein Körper ein giftiges Abbauprodukt von Alkohol (Acetaldehyd) beseitigt. Wenn das langsam geht, wird das Gesicht nach Alkohol rot.",
-        "action": "Wenn du nach Alkohol rot wirst, nimm das als Warnzeichen: Bei Menschen mit dieser Variante ist Alkohol für Speiseröhre und Magen besonders schädlich. Wenig oder gar kein Alkohol ist dann die beste Wahl."
-      }
+        "about": "Aus Alkohol entsteht im Körper zuerst Acetaldehyd, ein giftiger Stoff. Das Enzym ALDH2 baut ihn schnell weiter ab. Die Variante ALDH2*2 legt dieses Enzym fast lahm, dann staut sich Acetaldehyd an.",
+        "action": "Wenn du nach Alkohol rot wirst, nimm das als Warnzeichen: Bei Menschen mit dieser Variante schadet Alkohol Speiseröhre und Magen besonders. Wenig oder gar kein Alkohol ist dann die beste Wahl.",
+        "background": "Die Variante ist in Ostasien häufig: Etwa jeder Dritte in Japan, China und Korea trägt sie. Das rote Gesicht nach einem Glas heißt deshalb auch 'Asian Flush'. In Europa kommt sie fast nie vor.",
+        "numbers": "Wer eine Kopie trägt und regelmäßig trinkt, hat in Studien ein mehrfach höheres Risiko für Speiseröhrenkrebs als Menschen ohne die Variante."
+      },
+      "gene": "ALDH2",
+      "area": "nutrition"
     },
     {
       "id": "caffeine",
       "section": "07.2",
-      "title": "CYP1A2 und Koffein",
+      "title": "Wie schnell du Koffein abbaust",
       "markers": [
         "rs762551"
       ],
@@ -846,14 +929,48 @@
         "Wie vertrage ich Kaffee?"
       ],
       "plain": {
-        "about": "Wie schnell deine Leber Koffein abbaut. Bei schnellem Abbau wirkt Kaffee kürzer.",
-        "action": "Achte darauf, wie Kaffee bei dir wirkt: Wenn du schlecht schläfst, trink ihn früher am Tag oder weniger. Diese eine Variante sagt das nicht zuverlässig voraus."
-      }
+        "about": "Fast das ganze Koffein aus Kaffee, Tee und Energydrinks baut das Leberenzym CYP1A2 ab. Je schneller das geht, desto kürzer wirkt eine Tasse Kaffee.",
+        "action": "Wenn du abends schlecht einschläfst, trink deinen letzten Kaffee am frühen Nachmittag. Achte darauf, wie Koffein bei dir wirkt; das sagt mehr als dieser eine Marker.",
+        "background": "Nach 3 bis 6 Stunden ist meist noch die Hälfte des Koffeins im Blut. Rauchen beschleunigt CYP1A2 stark, die Pille und eine Schwangerschaft bremsen es. Der Unterschied zwischen den Typen dieser Variante zeigte sich in Studien vor allem bei Rauchenden und bei viel Kaffee."
+      },
+      "gene": "CYP1A2",
+      "effect": {
+        "marker": "rs762551",
+        "allele": "C",
+        "conclusions": [
+          "Keine Kopie des C-Allels von rs762551 (CYP1A2*1F, AA). Dieser Typ ist mit stark steigerbarer CYP1A2-Aktivität verbunden, vor allem bei Rauchenden.",
+          "Eine Kopie des C-Allels von rs762551. Die Steigerbarkeit von CYP1A2 ist in Studien mittel.",
+          "Zwei Kopien des C-Allels von rs762551. Dieser Typ ist mit geringerer Steigerbarkeit von CYP1A2 verbunden."
+        ],
+        "confidence": "low",
+        "clinical": false,
+        "headlines": [
+          "Eher schneller Koffein-Abbau",
+          "Mittlerer Koffein-Abbau",
+          "Eher langsamer Koffein-Abbau"
+        ],
+        "plain": [
+          "Du hast den Typ, bei dem sich das Enzym besonders stark hochfahren lässt, etwa bei viel Kaffee oder beim Rauchen. Koffein wirkt bei dir dann eher kürzer.",
+          "Du hast je eine Kopie beider Formen. Dein Körper baut Koffein wahrscheinlich in mittlerem Tempo ab.",
+          "Du hast zwei Kopien der Form, bei der sich das Enzym weniger hochfahren lässt. Koffein bleibt bei dir wahrscheinlich etwas länger im Blut, ein später Kaffee kann den Schlaf eher stören."
+        ],
+        "tips": [
+          null,
+          null,
+          "Trink Kaffee lieber am Vormittag und höchstens zwei bis drei Tassen am Tag. Bei langsamem Abbau wirkt Koffein länger und kann den Schlaf stören."
+        ],
+        "shares": [
+          0.5065,
+          0.4104,
+          0.0831
+        ]
+      },
+      "area": "nutrition"
     },
     {
       "id": "eye",
       "section": "04.1",
-      "title": "HERC2 und Augenpigmentierung",
+      "title": "Blaue oder braune Augen",
       "markers": [
         "rs12913832"
       ],
@@ -872,14 +989,42 @@
         "Welche Augenfarbe verraten meine Gene?"
       ],
       "plain": {
-        "about": "Eine Stelle, die stark mitbestimmt, ob Augen blau oder braun werden.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
+        "about": "Diese Stelle im Gen HERC2 ist ein Schalter für das Nachbargen OCA2. OCA2 sorgt dafür, dass die Regenbogenhaut braunes Pigment (Melanin) bildet. Ist der Schalter gedimmt, bleibt die Iris hell und wirkt blau.",
+        "action": "Schau in den Spiegel und vergleiche: Diese eine Stelle sagt Blau gegen Braun recht gut voraus. Grün und Haselnuss hängen von weiteren Genen ab, etwa OCA2 R419Q.",
+        "background": "Blaue Augen haben gar kein blaues Pigment. Sie wirken blau, weil Licht in der pigmentarmen Iris gestreut wird, wie beim blauen Himmel. Forschende vermuten, dass alle blauäugigen Menschen diese Variante von einem gemeinsamen Vorfahren geerbt haben, der vor etwa 6.000 bis 10.000 Jahren lebte."
+      },
+      "gene": "HERC2/OCA2",
+      "effect": {
+        "marker": "rs12913832",
+        "allele": "G",
+        "conclusions": [
+          "Keine Kopie des G-Allels von rs12913832 (AA). Das ist stark mit braunen Augen verbunden.",
+          "Eine Kopie des G-Allels von rs12913832 (AG). Das ist meist mit braunen oder gemischten Augenfarben verbunden.",
+          "Zwei Kopien des G-Allels von rs12913832 (GG). Das ist stark mit blauen oder anderen hellen Augen verbunden."
+        ],
+        "confidence": "moderate",
+        "clinical": false,
+        "headlines": [
+          "Wahrscheinlich braune Augen",
+          "Wahrscheinlich braune oder gemischte Augen",
+          "Wahrscheinlich blaue oder helle Augen"
+        ],
+        "plain": [
+          "Du hast zwei Kopien der Form, die viel Pigment in der Iris zulässt. Menschen mit diesem Typ haben fast immer braune Augen.",
+          "Du hast je eine Kopie beider Formen. Die meisten Menschen mit diesem Typ haben braune Augen, manche grüne oder haselnussbraune.",
+          "Du hast zwei Kopien der Form, die das Pigment in der Iris dämpft. Die meisten Menschen mit diesem Typ haben blaue, graue oder andere helle Augen."
+        ],
+        "shares": [
+          0.0559,
+          0.361,
+          0.5831
+        ]
       }
     },
     {
       "id": "diabetes",
       "section": "07.4",
-      "title": "TCF7L2 und Typ-2-Diabetes",
+      "title": "Erbanlage für Typ-2-Diabetes: TCF7L2",
       "markers": [
         "rs7903146"
       ],
@@ -905,23 +1050,42 @@
         "confidence": "moderate",
         "clinical": true,
         "plain": [
-          "Du hast die Risikovariante nicht. Dein Diabetes-Risiko hängt trotzdem vor allem von Lebensstil und anderen Genen ab.",
-          "Du hast eine Kopie der Risikovariante. Das erhöht das Risiko etwas, die meisten Träger bekommen trotzdem keinen Diabetes.",
-          "Du hast zwei Kopien der Risikovariante. Das Risiko ist im Mittel moderat erhöht. Lebensstil wiegt aber stärker als diese Variante."
+          "Du hast die Risikovariante nicht. Dein Diabetesrisiko hängt trotzdem vor allem von Gewicht, Bewegung, Alter und Familie ab.",
+          "Du hast eine Kopie. Das erhöht das Risiko etwas; die meisten Menschen mit diesem Typ bekommen keinen Diabetes.",
+          "Du hast zwei Kopien. Das Risiko ist im Mittel deutlich höher als ohne die Variante. Bewegung und ein gesundes Gewicht senken es wirksam."
+        ],
+        "headlines": [
+          "Kein erhöhtes Risiko durch diese Variante",
+          "Leicht erhöhtes Diabetesrisiko",
+          "Erhöhtes Diabetesrisiko"
+        ],
+        "tips": [
+          null,
+          "Bewegung, ein gesundes Gewicht und wenig Zucker senken dein Risiko deutlich stärker, als die Variante es erhöht. Lass deinen Blutzucker bei der Vorsorgeuntersuchung regelmäßig messen.",
+          "Bewegung, ein gesundes Gewicht und wenig Zucker senken dein Risiko deutlich. Lass deinen Blutzucker (HbA1c) bei jeder Vorsorgeuntersuchung messen."
+        ],
+        "shares": [
+          0.5014,
+          0.4134,
+          0.0852
         ]
       },
       "questions": [
         "Habe ich ein erhöhtes Diabetesrisiko?"
       ],
       "plain": {
-        "about": "Eine häufige Erbanlage, die das Risiko für Typ-2-Diabetes (Zuckerkrankheit im Erwachsenenalter) etwas erhöhen kann.",
-        "action": "Unabhängig vom Ergebnis senken Bewegung, ein gesundes Gewicht und ausgewogenes Essen das Risiko am stärksten. Beim Hausarzt kann der Blutzucker (HbA1c) gemessen werden, das sagt viel mehr als dieser Test."
-      }
+        "about": "TCF7L2 steuert in der Bauchspeicheldrüse mit, wie viel Insulin nach dem Essen ausgeschüttet wird. Eine häufige Variante dämpft das etwas. Sie ist die stärkste bekannte häufige Erbanlage für Typ-2-Diabetes.",
+        "action": "Unabhängig vom Ergebnis senken Bewegung, ein gesundes Gewicht und ausgewogenes Essen das Risiko am stärksten. Beim Hausarzt kann der Langzeitzucker (HbA1c) gemessen werden; das sagt viel mehr als dieser Test.",
+        "background": "Typ-2-Diabetes entsteht, wenn der Körper nicht mehr genug Insulin bildet oder schlecht darauf anspricht. Übergewicht und Bewegungsmangel sind die größten Treiber. In einer großen Studie senkte ein gesünderer Lebensstil das Risiko bei Menschen mit der Variante genauso stark wie bei allen anderen.",
+        "numbers": "In Studien ist das Risiko mit einer Kopie etwa 1,4-mal und mit zwei Kopien etwa 2,4-mal so hoch wie ohne die Variante. Starkes Übergewicht erhöht es deutlich mehr."
+      },
+      "gene": "TCF7L2",
+      "area": "prevention"
     },
     {
       "id": "iron",
       "section": "14.1",
-      "title": "HFE p.Cys282Tyr und Eisenstoffwechsel",
+      "title": "Eisenspeicherkrankheit: HFE",
       "markers": [
         "rs1800562"
       ],
@@ -934,6 +1098,10 @@
         [
           "Tiroler Kohortenstudie (2024)",
           "https://pubmed.ncbi.nlm.nih.gov/38263707/"
+        ],
+        [
+          "Allen et al. · New England Journal of Medicine (2008)",
+          "https://pubmed.ncbi.nlm.nih.gov/18199861/"
         ]
       ],
       "cross": [
@@ -952,9 +1120,24 @@
         "confidence": "high",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Du bist Trägerin oder Träger, das allein führt fast nie zu Eisenüberladung.",
-          "Du hast zwei Kopien. Das ist die häufigste erbliche Ursache für Eisenüberladung, auch wenn viele Betroffene keine Beschwerden bekommen."
+          "Du hast die häufigste Hämochromatose-Variante nicht. Seltenere Ursachen wurden hier nicht geprüft.",
+          "Du hast eine Kopie. Allein führt sie fast nie zu Eisenüberladung. Du kannst sie aber an Kinder weitergeben.",
+          "Du hast zwei Kopien, die häufigste erbliche Ursache für Hämochromatose. Viele Menschen mit diesem Typ bleiben gesund, aber ein einfacher Bluttest zeigt, ob sich Eisen anstaut."
+        ],
+        "headlines": [
+          "Kein Hinweis auf erbliche Eisenüberladung",
+          "Trägerin oder Träger, meist ohne Folgen",
+          "Erbliche Anlage für Eisenüberladung"
+        ],
+        "tips": [
+          null,
+          null,
+          "Lass Ferritin und Transferrinsättigung im Blut messen, auch ohne Beschwerden. Zu viel Eisen lässt sich mit Blutspenden oder Aderlass gut behandeln. Nimm keine Eisenpräparate ohne ärztlichen Rat."
+        ],
+        "shares": [
+          0.8748,
+          0.121,
+          0.0042
         ]
       },
       "questions": [
@@ -962,14 +1145,18 @@
         "Habe ich ein Risiko für Hämochromatose?"
       ],
       "plain": {
-        "about": "Eine Erbanlage, die dazu führen kann, dass der Körper zu viel Eisen aufnimmt und speichert (Hämochromatose).",
-        "action": "Bei zwei Kopien: Lass beim Hausarzt deine Eisenwerte (Ferritin und Transferrinsättigung) messen. Zu viel Eisen lässt sich gut behandeln. Bei einer Kopie ist meist nichts zu tun. Nimm Eisenpräparate nur nach ärztlichem Rat."
-      }
+        "about": "HFE hilft dem Körper zu erkennen, wie viel Eisen er schon hat. Fällt das Gen aus, nimmt der Darm immer weiter Eisen auf. Über Jahre kann sich zu viel Eisen in Leber, Herz und Gelenken ablagern; das heißt Hämochromatose.",
+        "action": "Bei zwei Kopien: Lass beim Hausarzt deine Eisenwerte (Ferritin und Transferrinsättigung) messen. Zu viel Eisen lässt sich gut behandeln. Bei einer Kopie ist meist nichts zu tun. Nimm Eisenpräparate nur nach ärztlichem Rat.",
+        "background": "Hämochromatose ist eine der häufigsten Erbkrankheiten in Nordeuropa. Die Behandlung ist erstaunlich einfach: regelmäßiges Blutabnehmen, ähnlich wie beim Blutspenden. Früh erkannt, haben Betroffene eine normale Lebenserwartung.",
+        "numbers": "Von Menschen mit zwei Kopien entwickelten in einer großen Studie etwa 28 von 100 Männern, aber nur etwa 1 von 100 Frauen eine eisenbedingte Erkrankung. Frauen verlieren durch die Periode regelmäßig Eisen."
+      },
+      "gene": "HFE",
+      "area": "prevention"
     },
     {
       "id": "slco",
       "section": "15.2",
-      "title": "SLCO1B1 und Statine",
+      "title": "Muskelbeschwerden durch Statine: SLCO1B1",
       "markers": [
         "rs4149056"
       ],
@@ -982,6 +1169,10 @@
         [
           "CPIC-Leitlinie zu Statinen (2022)",
           "https://pubmed.ncbi.nlm.nih.gov/35152405/"
+        ],
+        [
+          "SEARCH Collaborative Group · New England Journal of Medicine (2008)",
+          "https://pubmed.ncbi.nlm.nih.gov/18650507/"
         ]
       ],
       "effect": {
@@ -995,23 +1186,42 @@
         "confidence": "moderate",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht. Statine werden wie üblich aufgenommen.",
-          "Du hast eine Kopie. Bei Simvastatin ist das Risiko für Muskelbeschwerden etwas höher; oft passt eine andere Dosis oder ein anderes Statin.",
-          "Du hast zwei Kopien. Bei Simvastatin ist das Risiko für Muskelbeschwerden deutlich höher; Ärzte wählen dann meist ein anderes Statin."
+          "Du hast die Variante nicht. Der Transporter arbeitet wahrscheinlich normal; Statine werden wie üblich dosiert.",
+          "Du hast eine Kopie. Bei Simvastatin ist das Risiko für Muskelbeschwerden höher; oft passt eine niedrigere Dosis oder ein anderes Statin.",
+          "Du hast zwei Kopien. Bei Simvastatin ist das Risiko für Muskelschäden deutlich erhöht. Ärzte wählen dann meist ein anderes Statin oder eine niedrigere Dosis."
+        ],
+        "headlines": [
+          "Statine werden normal aufgenommen",
+          "Etwas höheres Risiko für Muskelbeschwerden unter Statinen",
+          "Deutlich höheres Risiko für Muskelbeschwerden unter Statinen"
+        ],
+        "tips": [
+          null,
+          "Wenn du ein Statin bekommst und Muskelschmerzen hast, erwähne das Ergebnis. Oft hilft ein anderes Statin oder eine niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab.",
+          "Zeig das Ergebnis, bevor du ein Statin bekommst. Leitlinien empfehlen bei diesem Typ eine niedrigere Dosis Simvastatin oder ein anderes Statin. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.7078,
+          0.267,
+          0.0252
         ]
       },
       "questions": [
         "Bekomme ich Muskelschmerzen von Statinen?"
       ],
       "plain": {
-        "about": "Wie gut die Leber bestimmte Cholesterinsenker (Statine, vor allem Simvastatin) aufnimmt. Wenn das schlecht geht, steigt das Risiko für Muskelschmerzen.",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "Statine senken Cholesterin. Damit sie in der Leber wirken, schleust sie der Transporter SLCO1B1 hinein. Arbeitet er schlechter, bleibt mehr Statin im Blut und gelangt in die Muskeln.",
+        "action": "Wichtig nur, wenn du ein Statin nimmst oder bekommen sollst. Zeig das Ergebnis dann deiner Ärztin, deinem Arzt oder in der Apotheke; ein Labortest kann es bestätigen. Sprich Muskelschmerzen unter Statinen immer an. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Muskelschmerzen sind die häufigste Nebenwirkung von Statinen. Bei Simvastatin ist der Einfluss dieser Variante am stärksten, bei Rosuvastatin und Pravastatin deutlich schwächer. Die CPIC-Leitlinie empfiehlt je nach Typ eine andere Dosis oder ein anderes Statin.",
+        "numbers": "In einer großen Studie mit 80 mg Simvastatin war das Risiko für Muskelschäden pro Kopie etwa 4,5-mal so hoch, bei zwei Kopien etwa 17-mal."
+      },
+      "gene": "SLCO1B1",
+      "area": "medicines"
     },
     {
       "id": "clotting-study",
       "section": "09.3",
-      "title": "Faktor V Leiden in der Gerinnungsforschung",
+      "title": "Thromboseneigung: Faktor-V-Leiden",
       "markers": [
         "rs6025"
       ],
@@ -1024,6 +1234,10 @@
         [
           "Klarin et al. (2019)",
           "https://pubmed.ncbi.nlm.nih.gov/31676865/"
+        ],
+        [
+          "GeneReviews: Factor V Leiden Thrombophilia",
+          "https://www.ncbi.nlm.nih.gov/books/NBK1368/"
         ]
       ],
       "effect": {
@@ -1037,9 +1251,24 @@
         "confidence": "high",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Dein Thromboserisiko ist erhöht, die meisten Träger bekommen trotzdem nie eine Thrombose.",
-          "Du hast zwei Kopien. Dein Thromboserisiko ist deutlich erhöht. Das solltest du ärztlich besprechen."
+          "Du hast die Variante nicht. Dein Thromboserisiko ist von dieser Stelle aus nicht erhöht.",
+          "Du hast eine Kopie. Dein Blut gerinnt etwas leichter, das Thromboserisiko ist erhöht. Die meisten Menschen mit diesem Typ bekommen trotzdem nie eine Thrombose.",
+          "Du hast zwei Kopien. Das Thromboserisiko ist deutlich erhöht. Besprich das mit deiner Ärztin oder deinem Arzt, besonders vor Operationen oder bei Hormonen."
+        ],
+        "headlines": [
+          "Kein Faktor-V-Leiden",
+          "Faktor-V-Leiden: eine Kopie",
+          "Faktor-V-Leiden: zwei Kopien"
+        ],
+        "tips": [
+          null,
+          "Erwähne das Ergebnis vor Operationen, langen Flügen, bei der Pille und in der Schwangerschaft. Bewegung, viel trinken und Kompressionsstrümpfe auf Langstreckenflügen beugen Thrombosen vor.",
+          "Lass das Ergebnis im Labor bestätigen und besprich es mit deiner Ärztin oder deinem Arzt, vor allem vor Operationen, bei der Pille und in der Schwangerschaft."
+        ],
+        "shares": [
+          0.9481,
+          0.0512,
+          0.0007
         ]
       },
       "questions": [
@@ -1047,14 +1276,18 @@
         "Trage ich Faktor-V-Leiden?"
       ],
       "plain": {
-        "about": "Faktor-V-Leiden ist die häufigste erbliche Neigung zu Blutgerinnseln (Thrombosen), etwa in den Beinvenen.",
-        "action": "Wenn du Träger bist: Sag es vor Operationen, bei der Pille, bei Hormontherapie oder in der Schwangerschaft deiner Ärztin oder deinem Arzt. Viel Bewegung und Trinken auf langen Flügen helfen. Ein Labortest kann das Ergebnis bestätigen."
-      }
+        "about": "Faktor V ist ein Gerinnungseiweiß. Normalerweise schaltet der Körper ihn nach getaner Arbeit wieder ab. Die Leiden-Variante lässt sich schlechter abschalten, deshalb gerinnt das Blut etwas leichter.",
+        "action": "Wenn du Trägerin oder Träger bist: Sag es vor Operationen, bei der Pille, bei einer Hormontherapie oder in der Schwangerschaft deiner Ärztin oder deinem Arzt. Bewegung und viel Trinken auf langen Flügen helfen. Ein Labortest kann das Ergebnis bestätigen.",
+        "background": "Benannt ist die Variante nach der Stadt Leiden in den Niederlanden, wo sie 1994 entdeckt wurde. Sie ist die häufigste erbliche Ursache für Thrombosen in Europa. Gefährlich wird sie vor allem zusammen mit anderen Auslösern: Operationen, langes Sitzen, Pille, Schwangerschaft oder Rauchen.",
+        "numbers": "Ohne die Variante bekommt etwa 1 von 1.000 Erwachsenen pro Jahr eine Thrombose. Mit einer Kopie ist das Risiko etwa 3- bis 8-mal so hoch, mit zwei Kopien deutlich höher. Die meisten Trägerinnen und Träger bekommen nie eine Thrombose."
+      },
+      "gene": "F5",
+      "area": "prevention"
     },
     {
       "id": "lactase-evolution",
       "section": "01.5",
-      "title": "Laktase und die Geschichte der Milchwirtschaft",
+      "title": "Milch und die Geschichte deiner Vorfahren",
       "markers": [
         "rs4988235"
       ],
@@ -1080,23 +1313,35 @@
         "confidence": "high",
         "clinical": false,
         "plain": [
-          "Du hast die europäische Milch-Variante nicht. Das ist weltweit der häufigste Fall.",
-          "Du hast eine Kopie der Variante, die sich mit der Milchwirtschaft in Europa ausbreitete.",
-          "Du hast zwei Kopien der Variante, die sich mit der Milchwirtschaft in Europa ausbreitete."
+          "Du hast die europäische Milch-Variante nicht. So ging es fast allen Menschen vor der Milchwirtschaft, und so ist es weltweit noch heute bei den meisten Erwachsenen.",
+          "Du hast eine Kopie der Variante, die sich mit der Milchwirtschaft in Europa ausbreitete. Eine Kopie reicht schon, damit die Laktase eingeschaltet bleibt.",
+          "Du hast zwei Kopien, von jedem Elternteil eine. Das ist in Nordeuropa der häufigste Typ."
+        ],
+        "headlines": [
+          "Ohne die europäische Milch-Variante",
+          "Eine Kopie der europäischen Milch-Variante",
+          "Zwei Kopien der europäischen Milch-Variante"
+        ],
+        "shares": [
+          0.133,
+          0.4634,
+          0.4036
         ]
       },
       "questions": [
         "Woher kommt meine Laktosetoleranz?"
       ],
       "plain": {
-        "about": "Eine Spurensuche in die Vergangenheit: Diese Variante breitete sich aus, als Menschen in Europa begannen, Milch zu trinken.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "Dieselbe Stelle wie beim Milchvertragen, diesmal als Spur der Geschichte: Die Variante zeigt, wie sich Menschen genetisch an die Milchwirtschaft angepasst haben.",
+        "action": "Nichts zu tun. Wenn dich das interessiert: In Nordeuropa tragen die meisten Menschen die Variante, in Südeuropa deutlich weniger und in Ostasien fast niemand.",
+        "background": "Die Variante ist eines der stärksten Beispiele für natürliche Auslese beim Menschen. Erbgut aus alten Knochen zeigt: Vor 5.000 Jahren war sie in Europa noch selten, heute tragen sie die meisten Nordeuropäer. In Ostafrika und Arabien entstanden unabhängig davon andere Varianten mit derselben Wirkung."
+      },
+      "gene": "LCT/MCM6"
     },
     {
       "id": "cyp2c19-clopidogrel",
       "section": "15.2",
-      "title": "CYP2C19 und Clopidogrel",
+      "title": "Blutverdünner Clopidogrel: CYP2C19*2",
       "markers": [
         "rs4244285"
       ],
@@ -1115,14 +1360,48 @@
         "15.1"
       ],
       "plain": {
-        "about": "Clopidogrel ist ein Blutverdünner, der erst in der Leber aktiviert werden muss. Ob das gut klappt, hängt vom Gen CYP2C19 ab.",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "Clopidogrel ist ein Blutverdünner, zum Beispiel nach einem Herzinfarkt oder einem Stent. Es wirkt erst, wenn das Leberenzym CYP2C19 es aktiviert. Die häufige Variante *2 legt dieses Enzym lahm.",
+        "action": "Wichtig nur, wenn du Clopidogrel bekommst oder bekommen sollst, etwa nach einem Stent. Zeig das Ergebnis dann deiner Ärztin oder deinem Arzt; ein Labortest kann es bestätigen. Setze Clopidogrel nie selbst ab.",
+        "background": "Seit 2010 warnt die US-Arzneimittelbehörde FDA in der Packungsbeilage, dass Clopidogrel bei Menschen mit zwei nicht funktionierenden CYP2C19-Kopien schlechter wirkt. Für sie gibt es andere Blutverdünner, die ohne CYP2C19 auskommen."
+      },
+      "gene": "CYP2C19",
+      "effect": {
+        "marker": "rs4244285",
+        "allele": "A",
+        "conclusions": [
+          "Keine Kopie von CYP2C19*2 (rs4244285). An diesem Marker gibt es keinen Hinweis auf eine verminderte Aktivierung von Clopidogrel.",
+          "Eine Kopie von CYP2C19*2. Die CPIC-Leitlinie beschreibt damit eine verminderte Aktivierung von Clopidogrel.",
+          "Zwei Kopien von CYP2C19*2. Die CPIC-Leitlinie beschreibt damit eine stark verminderte Aktivierung von Clopidogrel."
+        ],
+        "confidence": "moderate",
+        "clinical": true,
+        "headlines": [
+          "Kein Hinweis auf schwächere Wirkung von Clopidogrel",
+          "Clopidogrel könnte schwächer wirken",
+          "Clopidogrel wirkt wahrscheinlich deutlich schwächer"
+        ],
+        "plain": [
+          "Du hast die häufigste lahmlegende Variante nicht. Seltenere Varianten wurden hier nicht geprüft.",
+          "Du hast eine Kopie von *2. Dein Körper aktiviert Clopidogrel wahrscheinlich schlechter. Nach Herzeingriffen empfehlen Leitlinien dann oft einen anderen Blutverdünner.",
+          "Du hast zwei Kopien von *2. Dein Körper kann Clopidogrel kaum aktivieren. Leitlinien empfehlen dann einen anderen Blutverdünner."
+        ],
+        "tips": [
+          null,
+          "Wenn du nach einem Stent oder Herzinfarkt Clopidogrel bekommen sollst, zeig das Ergebnis. Es gibt Alternativen. Ändere oder setze Medikamente nie selbst ab.",
+          "Zeig das Ergebnis, bevor du Clopidogrel bekommst. Leitlinien empfehlen bei diesem Typ meist ein anderes Mittel. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.7259,
+          0.2522,
+          0.0219
+        ]
+      },
+      "area": "medicines"
     },
     {
       "id": "dpyd-splice-fluoropyrimidines",
       "section": "15.2",
-      "title": "DPYD-Spleißvariante und Fluoropyrimidine",
+      "title": "Chemotherapie mit 5-FU: DPYD*2A",
       "markers": [
         "rs3918290"
       ],
@@ -1148,23 +1427,41 @@
         "confidence": "high",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Dein Körper baut diese Krebsmedikamente langsamer ab; meist wird eine niedrigere Dosis gewählt.",
-          "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie dürfen dann meist nicht gegeben werden."
+          "Du hast diese Variante nicht. Es gibt weitere DPYD-Varianten; vor einer Chemotherapie wird trotzdem eigens getestet.",
+          "Du hast eine Kopie. Dein Körper baut diese Krebsmedikamente nur etwa halb so schnell ab. Leitlinien empfehlen dann, mit der halben Dosis zu beginnen.",
+          "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie sollten dann in der Regel nicht gegeben werden."
+        ],
+        "headlines": [
+          "Kein DPYD*2A",
+          "DPYD*2A: eine Kopie",
+          "DPYD*2A: zwei Kopien"
+        ],
+        "tips": [
+          null,
+          "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Die Startdosis wird dann meist halbiert. Ändere oder setze Medikamente nie selbst ab.",
+          "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Diese Mittel sind dann meist nicht geeignet. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.99,
+          0.01,
+          0.0
         ]
       },
       "questions": [
         "Vertrage ich Fluorouracil?"
       ],
       "plain": {
-        "about": "Das Enzym DPD baut bestimmte Krebsmedikamente ab (Fluoropyrimidine wie 5-FU oder Capecitabin). Fehlt es, können diese Medikamente gefährlich stark wirken.",
-        "action": "Nur wichtig, wenn eine Chemotherapie mit 5-FU, Capecitabin oder Tegafur geplant ist. Dann vor Beginn unbedingt dem Behandlungsteam zeigen; in vielen Ländern wird ohnehin vorher getestet."
-      }
+        "about": "Das Enzym DPD baut bestimmte Krebsmedikamente ab, die Fluoropyrimidine wie 5-FU oder Capecitabin. Die Variante DPYD*2A schaltet eine Genkopie für dieses Enzym aus.",
+        "action": "Nur wichtig, wenn eine Chemotherapie mit 5-FU, Capecitabin oder Tegafur geplant ist. Dann vor Beginn unbedingt dem Behandlungsteam zeigen; in vielen Ländern wird ohnehin vorher getestet.",
+        "background": "Ohne funktionierendes DPD bleibt das Medikament viel zu lange im Körper und kann lebensgefährliche Nebenwirkungen auslösen. Deshalb empfehlen europäische Behörden seit 2020, vor einer Behandlung mit 5-FU oder Capecitabin auf DPD-Mangel zu testen."
+      },
+      "gene": "DPYD",
+      "area": "medicines"
     },
     {
       "id": "dpyd-ile560ser-fluoropyrimidines",
       "section": "15.2",
-      "title": "DPYD-Ile560Ser und Fluoropyrimidine",
+      "title": "Chemotherapie mit 5-FU: DPYD*13",
       "markers": [
         "rs55886062"
       ],
@@ -1190,20 +1487,38 @@
         "confidence": "high",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Dein Körper baut diese Krebsmedikamente langsamer ab; meist wird eine niedrigere Dosis gewählt.",
-          "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie dürfen dann meist nicht gegeben werden."
+          "Du hast diese Variante nicht. Vor einer Chemotherapie wird trotzdem eigens getestet.",
+          "Du hast eine Kopie. Dein Körper baut diese Krebsmedikamente langsamer ab. Leitlinien empfehlen dann, mit einer niedrigeren Dosis zu beginnen.",
+          "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie sollten dann in der Regel nicht gegeben werden."
+        ],
+        "headlines": [
+          "Kein DPYD*13",
+          "DPYD*13: eine Kopie",
+          "DPYD*13: zwei Kopien"
+        ],
+        "tips": [
+          null,
+          "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Die Startdosis wird dann meist halbiert. Ändere oder setze Medikamente nie selbst ab.",
+          "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Diese Mittel sind dann meist nicht geeignet. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.9986,
+          0.0014,
+          0.0
         ]
       },
       "plain": {
-        "about": "Eine weitere Variante im Enzym DPD, das bestimmte Krebsmedikamente (Fluoropyrimidine) abbaut.",
-        "action": "Nur wichtig, wenn eine Chemotherapie mit 5-FU, Capecitabin oder Tegafur geplant ist. Dann vor Beginn unbedingt dem Behandlungsteam zeigen."
-      }
+        "about": "Eine weitere, seltene Variante im Enzym DPD, das Krebsmedikamente wie 5-FU und Capecitabin abbaut. Sie heißt auch DPYD*13 oder Ile560Ser.",
+        "action": "Nur wichtig, wenn eine Chemotherapie mit 5-FU, Capecitabin oder Tegafur geplant ist. Dann vor Beginn unbedingt dem Behandlungsteam zeigen.",
+        "background": "DPD baut über 80 Prozent des verabreichten 5-FU ab. Die Variante *13 schwächt das Enzym ähnlich stark wie *2A. Beide gehören zu den vier Varianten, auf die europäische Labore vor einer Behandlung standardmäßig testen."
+      },
+      "gene": "DPYD",
+      "area": "medicines"
     },
     {
       "id": "cyp3a5-tacrolimus",
       "section": "15.2",
-      "title": "CYP3A5 und Tacrolimus",
+      "title": "Tacrolimus nach Transplantationen: CYP3A5",
       "markers": [
         "rs776746"
       ],
@@ -1229,23 +1544,41 @@
         "confidence": "moderate",
         "clinical": true,
         "plain": [
-          "Du bildest das Enzym CYP3A5. Tacrolimus wird schneller abgebaut; oft ist eine höhere Anfangsdosis nötig.",
-          "Du bildest das Enzym CYP3A5 teilweise. Tacrolimus wird schneller abgebaut als bei den meisten Europäern.",
-          "Du bildest kein CYP3A5. Das ist in Europa der häufigste Fall; Tacrolimus wird in der üblichen Dosis gegeben."
+          "Du hast zwei funktionierende Kopien. Tacrolimus wird schneller abgebaut; Leitlinien empfehlen eine höhere Anfangsdosis, die dann über den Blutspiegel angepasst wird.",
+          "Du hast eine funktionierende Kopie. Auch das reicht, um Tacrolimus schneller abzubauen; Leitlinien empfehlen dann ebenfalls eine höhere Anfangsdosis.",
+          "Du hast zwei Kopien von *3, der in Europa häufigste Typ. Tacrolimus wird in der üblichen Dosis begonnen."
+        ],
+        "headlines": [
+          "Du bildest CYP3A5",
+          "Du bildest CYP3A5 teilweise",
+          "Du bildest kein CYP3A5"
+        ],
+        "tips": [
+          "Nur wichtig nach einer Organtransplantation: Zeig das Ergebnis, wenn du Tacrolimus bekommst. Oft ist eine höhere Startdosis nötig. Ändere oder setze Medikamente nie selbst ab.",
+          "Nur wichtig nach einer Organtransplantation: Zeig das Ergebnis, wenn du Tacrolimus bekommst. Oft ist eine höhere Startdosis nötig. Ändere oder setze Medikamente nie selbst ab.",
+          null
+        ],
+        "shares": [
+          0.0047,
+          0.1283,
+          0.8669
         ]
       },
       "questions": [
         "Wie baue ich Tacrolimus ab?"
       ],
       "plain": {
-        "about": "Wie schnell der Körper Tacrolimus abbaut, ein Medikament, das nach Organtransplantationen das Immunsystem bremst.",
-        "action": "Nur wichtig, wenn du Tacrolimus bekommst. Dann dem Transplantationsteam zeigen; die Dosis wird dort ohnehin über Blutspiegel eingestellt."
-      }
+        "about": "Tacrolimus bremst nach einer Organtransplantation das Immunsystem, damit es das neue Organ nicht abstößt. Das Enzym CYP3A5 baut das Medikament ab, aber nur bei Menschen, die es überhaupt bilden.",
+        "action": "Nur wichtig, wenn du Tacrolimus bekommst. Dann dem Transplantationsteam zeigen; die Dosis wird dort ohnehin über den Blutspiegel eingestellt.",
+        "background": "Ungewöhnlich ist hier, dass der 'kaputte' Typ in Europa der Normalfall ist: Die meisten Europäer bilden kein CYP3A5, die meisten Menschen in Afrika schon. Wer es bildet, baut Tacrolimus schneller ab und braucht mehr davon."
+      },
+      "gene": "CYP3A5",
+      "area": "medicines"
     },
     {
       "id": "mc1r-red-hair",
       "section": "04.1",
-      "title": "MC1R und rote Haarfarbe",
+      "title": "Rote Haare: MC1R R151C",
       "markers": [
         "rs1805007"
       ],
@@ -1276,9 +1609,24 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast diese Rothaar-Variante nicht.",
-          "Du hast eine Kopie. Das spricht eher für helle Haut und Sommersprossen, rote Haare sind mit einer Kopie selten.",
-          "Du hast zwei Kopien. Das passt stark zu roten Haaren und sehr heller Haut."
+          "Du hast die Variante R151C nicht. Andere MC1R-Varianten, etwa R160W, werden eigens geprüft.",
+          "Du hast eine Kopie. Allein macht sie selten rote Haare, aber oft hellere Haut, Sommersprossen oder einen rötlichen Schimmer im Bart.",
+          "Du hast zwei Kopien. Das passt stark zu roten Haaren und sehr heller, sonnenempfindlicher Haut."
+        ],
+        "headlines": [
+          "Diese Rothaar-Variante fehlt",
+          "Eine Kopie einer Rothaar-Variante",
+          "Zwei Kopien einer Rothaar-Variante"
+        ],
+        "tips": [
+          null,
+          "Deine Haut ist wahrscheinlich sonnenempfindlicher. Nutze Sonnencreme mit hohem Schutzfaktor und lass Muttermale regelmäßig ansehen.",
+          "Deine Haut bräunt kaum und verbrennt schnell. Sonnencreme mit Faktor 50, Kleidung und Schatten sind für dich besonders wichtig; lass deine Haut regelmäßig ärztlich ansehen."
+        ],
+        "shares": [
+          0.8573,
+          0.1372,
+          0.0055
         ]
       },
       "questions": [
@@ -1286,14 +1634,17 @@
         "Bekomme ich leicht Sommersprossen?"
       ],
       "plain": {
-        "about": "Das Gen MC1R entscheidet mit, ob Haare rot werden und wie hell und sonnenempfindlich die Haut ist.",
-        "action": "Wenn deine Haut schnell rot wird: Sonnenschutz, Schatten und Kleidung sind für dich besonders wichtig. Lass auffällige Muttermale ärztlich anschauen."
-      }
+        "about": "MC1R ist der Schalter, der in Pigmentzellen zwischen dunklem Pigment (Eumelanin) und rötlichem Pigment (Phäomelanin) umschaltet. Arbeitet er schwach, bilden die Zellen mehr rotes Pigment: rote Haare, helle Haut, Sommersprossen.",
+        "action": "Wenn deine Haut schnell rot wird, ist Sonnenschutz für dich besonders wichtig: Schatten, Kleidung, Sonnencreme. MC1R-Varianten erhöhen das Hautkrebsrisiko auch ohne rote Haare. Lass auffällige Muttermale ärztlich anschauen.",
+        "background": "Rote Haare entstehen meist erst, wenn beide MC1R-Kopien geschwächt sind, je eine von Mutter und Vater. Deshalb können zwei nicht rothaarige Eltern ein rothaariges Kind bekommen. Am häufigsten sind rote Haare in Schottland und Irland."
+      },
+      "gene": "MC1R",
+      "area": "everyday"
     },
     {
       "id": "tchh-hair-shape",
       "section": "04.2",
-      "title": "TCHH und Haarform",
+      "title": "Glattes oder lockiges Haar",
       "markers": [
         "rs11803731"
       ],
@@ -1317,14 +1668,42 @@
         "Habe ich glatte oder lockige Haare von meinen Genen?"
       ],
       "plain": {
-        "about": "Ob Kopfhaar eher glatt oder lockig ist. Ein Gen spielt mit, viele andere auch.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
+        "about": "TCHH bildet Trichohyalin, ein Eiweiß, das die Haarwurzel innen stabil hält und mitbestimmt, welche Form das Haar beim Wachsen bekommt.",
+        "action": "Nichts zu tun. Viele weitere Gene und auch Hormone verändern die Haarform im Lauf des Lebens, zum Beispiel in der Pubertät oder in der Schwangerschaft.",
+        "background": "Ob Haare glatt oder lockig wachsen, hängt vor allem von der Form der Haarwurzel ab: Runde Wurzeln machen glattes Haar, ovale und gebogene machen Locken. Bei Menschen europäischer Herkunft erklärt diese eine Variante etwa 6 Prozent der Unterschiede in der Haarform."
+      },
+      "gene": "TCHH",
+      "effect": {
+        "marker": "rs11803731",
+        "allele": "T",
+        "conclusions": [
+          "Keine Kopie des T-Allels von rs11803731 (TCHH).",
+          "Eine Kopie des T-Allels von rs11803731. Es ist bei Menschen europäischer Herkunft mit glatterem Haar verbunden.",
+          "Zwei Kopien des T-Allels von rs11803731. Sie sind bei Menschen europäischer Herkunft mit glatterem Haar verbunden."
+        ],
+        "confidence": "low",
+        "clinical": false,
+        "headlines": [
+          "Kein Hinweis auf glatteres Haar an dieser Stelle",
+          "Leichte Tendenz zu glatterem Haar",
+          "Tendenz zu glatterem Haar"
+        ],
+        "plain": [
+          "Du hast die Variante für glatteres Haar nicht. Das ist der häufigste Typ; ob dein Haar glatt oder lockig ist, entscheiden dann andere Gene.",
+          "Du hast eine Kopie der Variante, die mit glatterem Haar zusammenhängt. Sie verschiebt die Haarform nur ein wenig.",
+          "Du hast zwei Kopien der Variante, die mit glatterem Haar zusammenhängt. Menschen mit diesem Typ haben im Mittel glatteres Haar, viele aber trotzdem Wellen."
+        ],
+        "shares": [
+          0.6304,
+          0.3271,
+          0.0424
+        ]
       }
     },
     {
       "id": "apoe",
       "section": "12.1",
-      "title": "APOE-Typ",
+      "title": "APOE und Alzheimer-Risiko",
       "markers": [
         "rs429358",
         "rs7412"
@@ -1347,6 +1726,10 @@
         [
           "APOE resequencing and genotyping",
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC7984319/"
+        ],
+        [
+          "Genin et al. · Molecular Psychiatry (2011)",
+          "https://pubmed.ncbi.nlm.nih.gov/21556001/"
         ]
       ],
       "cross": [
@@ -1360,7 +1743,9 @@
           "conclusion": "APOE ε3/ε3, der häufigste Typ",
           "message": "Beide Kopien entsprechen ε3. Das ist der Vergleichstyp in den meisten Studien.",
           "confidence": "high",
-          "plain": "Du hast den häufigsten Typ (ε3/ε3). Er gilt als Vergleichsmaßstab, dein Alzheimer-Risiko ist von hier aus durchschnittlich."
+          "plain": "Du hast zwei Kopien von ε3. Dieser Typ gilt als Vergleichsmaßstab: Dein Alzheimer-Risiko ist von dieser Stelle aus durchschnittlich.",
+          "headline": "Häufigster Typ: ε3/ε3",
+          "share": 0.6299
         },
         {
           "calls": [
@@ -1369,7 +1754,9 @@
           "conclusion": "APOE ε2/ε3",
           "message": "Eine Kopie ε2. ε2 ist im Mittel mit einem niedrigeren Alzheimer-Risiko verbunden.",
           "confidence": "high",
-          "plain": "Du hast eine Kopie von ε2. Sie ist im Mittel mit einem etwas niedrigeren Alzheimer-Risiko verbunden."
+          "plain": "Du hast eine Kopie von ε2. Sie ist im Mittel mit einem etwas niedrigeren Alzheimer-Risiko verbunden als der häufigste Typ.",
+          "headline": "ε2/ε3: eher niedrigeres Risiko",
+          "share": 0.1087
         },
         {
           "calls": [
@@ -1378,7 +1765,9 @@
           "conclusion": "APOE ε2/ε2",
           "message": "Zwei Kopien ε2. Bei einem kleinen Teil der Träger tritt eine Fettstoffwechselstörung (Typ-III-Hyperlipoproteinämie) auf.",
           "confidence": "high",
-          "plain": "Du hast zwei Kopien von ε2. Das Alzheimer-Risiko ist eher niedriger; selten kommt eine Störung der Blutfette dazu, die sich messen lässt."
+          "plain": "Du hast zwei Kopien von ε2. Das Alzheimer-Risiko ist eher niedriger. Selten kann dieser Typ zu stark erhöhten Blutfetten führen; das zeigt ein einfacher Bluttest.",
+          "headline": "ε2/ε2: seltener Typ",
+          "share": 0.0047
         },
         {
           "calls": [
@@ -1387,7 +1776,10 @@
           "conclusion": "APOE ε3/ε4: eine ε4-Kopie",
           "message": "Die Marker passen zu einer ε4-Kopie. Der Zusammenhang mit Alzheimer wurde in Populationen beobachtet und ergibt keine persönliche Risikozahl.",
           "confidence": "high",
-          "plain": "Du hast eine Kopie von ε4. Das erhöht das Alzheimer-Risiko im Alter, aber viele Träger erkranken nie."
+          "plain": "Du hast eine Kopie von ε4. Das erhöht das Risiko für Alzheimer im Alter etwa auf das Doppelte. Die meisten Menschen mit diesem Typ erkranken trotzdem nicht.",
+          "headline": "ε3/ε4: erhöhtes Alzheimer-Risiko",
+          "tip": "Was dem Herz guttut, schützt auch das Gehirn: Bewegung, Blutdruck und Cholesterin im Griff, nicht rauchen, gutes Hören und soziale Kontakte. Wenn dich das Ergebnis belastet, hilft eine genetische Beratung.",
+          "share": 0.2015
         },
         {
           "calls": [
@@ -1396,7 +1788,10 @@
           "conclusion": "APOE ε4/ε4: zwei ε4-Kopien",
           "message": "Zwei ε4-Kopien sind mit einem deutlich erhöhten Alzheimer-Risiko verbunden. Eine genetische Beratung ist sinnvoll.",
           "confidence": "high",
-          "plain": "Du hast zwei Kopien von ε4. Das Alzheimer-Risiko im Alter ist deutlich erhöht, aber nicht sicher. Eine genetische Beratung hilft, das einzuordnen."
+          "plain": "Du hast zwei Kopien von ε4. Das Risiko für Alzheimer im Alter ist deutlich erhöht, eine Erkrankung ist aber nicht sicher. Eine genetische Beratung hilft, das einzuordnen.",
+          "headline": "ε4/ε4: deutlich erhöhtes Alzheimer-Risiko",
+          "tip": "Sprich mit einer genetischen Beratungsstelle, bevor du weitere Schlüsse ziehst. Bewegung, Blutdruck, nicht rauchen, gutes Hören und soziale Kontakte senken das Risiko auch bei diesem Typ.",
+          "share": 0.0161
         }
       ],
       "questions": [
@@ -1404,14 +1799,18 @@
         "Habe ich ein erhöhtes Alzheimer-Risiko?"
       ],
       "plain": {
-        "about": "APOE ist ein Fett-Transporteiweiß. Seine Typen ε2, ε3 und ε4 hängen mit dem Risiko für Alzheimer im Alter und mit Blutfetten zusammen.",
-        "action": "Überleg dir gut, ob du dieses Ergebnis wissen möchtest. Gesund essen, Bewegung, guter Schlaf, Blutdruck im Blick behalten und geistig aktiv bleiben schützen das Gehirn für alle. Bei Sorgen hilft eine genetische Beratung; ein Labortest kann das Ergebnis bestätigen."
-      }
+        "about": "APOE ist ein Transporteiweiß für Fette und Cholesterin, auch im Gehirn. Es gibt drei häufige Formen: ε2, ε3 und ε4. Jeder Mensch hat zwei davon, eine von jedem Elternteil.",
+        "action": "Überleg dir gut, ob du dieses Ergebnis wissen möchtest. Bewegung, Blutdruck im Blick behalten, guter Schlaf, gutes Hören und geistige wie soziale Aktivität schützen das Gehirn für alle. Bei Sorgen hilft eine genetische Beratung; ein Labortest kann das Ergebnis bestätigen.",
+        "background": "ε4 ist die älteste Form, die schon unsere frühen Vorfahren hatten; ε3 ist heute die häufigste. ε4 erschwert es dem Gehirn, schädliche Eiweißablagerungen wegzuräumen. Trotzdem werden viele Menschen mit ε4 sehr alt, ohne an Alzheimer zu erkranken.",
+        "numbers": "Bis zum Alter von 85 Jahren erkrankten in einer großen Studie insgesamt etwa 11 bis 14 von 100 Menschen an Alzheimer. Mit einer ε4-Kopie waren es etwa 23 bis 30 von 100, mit zwei ε4-Kopien etwa 51 bis 60 von 100."
+      },
+      "gene": "APOE",
+      "area": "prevention"
     },
     {
       "id": "cyp2c9",
       "section": "15.1",
-      "title": "CYP2C9: zwei geprüfte Marker",
+      "title": "Medikamentenabbau: CYP2C9",
       "markers": [
         "rs1799853",
         "rs1057910"
@@ -1444,7 +1843,9 @@
           "conclusion": "CYP2C9: *2-Marker ×0, *3-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich normal schnell."
+          "plain": "Du hast keine der beiden geprüften Varianten. Dein Enzym arbeitet wahrscheinlich normal schnell, und Medikamente werden in der üblichen Dosis gegeben.",
+          "headline": "Normaler Abbau über CYP2C9",
+          "share": 0.6652
         },
         {
           "calls": [
@@ -1453,7 +1854,10 @@
           "conclusion": "CYP2C9: *2-Marker ×0, *3-Marker ×1",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich langsamer. Manche Medikamente wirken dann stärker; oft passt eine niedrigere Dosis."
+          "plain": "Du hast eine Kopie von *3. Dein Enzym arbeitet wahrscheinlich langsamer. Manche Medikamente wie Warfarin oder Phenytoin wirken dann stärker; oft passt eine niedrigere Dosis.",
+          "headline": "Langsamerer Abbau über CYP2C9",
+          "tip": "Zeig das Ergebnis bei Blutverdünnern wie Warfarin, bei Phenytoin und bei Dauereinnahme von Schmerzmitteln wie Ibuprofen. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0943
         },
         {
           "calls": [
@@ -1462,7 +1866,10 @@
           "conclusion": "CYP2C9: *2-Marker ×0, *3-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich deutlich langsamer. Manche Medikamente wirken dann viel stärker; die Dosis muss oft deutlich niedriger sein."
+          "plain": "Du hast zwei Kopien von *3. Dein Enzym arbeitet wahrscheinlich deutlich langsamer. Manche Medikamente wirken dann viel stärker; die Dosis muss oft deutlich niedriger sein, oder ein anderes Mittel passt besser.",
+          "headline": "Deutlich langsamerer Abbau über CYP2C9",
+          "tip": "Zeig das Ergebnis bei jeder neuen Verschreibung, besonders bei Warfarin, Phenytoin und Schmerzmitteln wie Ibuprofen; oft ist eine deutlich niedrigere Dosis nötig. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0033
         },
         {
           "calls": [
@@ -1471,7 +1878,10 @@
           "conclusion": "CYP2C9: *2-Marker ×1, *3-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich langsamer. Manche Medikamente wirken dann stärker; oft passt eine niedrigere Dosis."
+          "plain": "Du hast eine Kopie von *2. Dein Enzym arbeitet wahrscheinlich langsamer. Manche Medikamente wie Warfarin oder Phenytoin wirken dann stärker; oft passt eine niedrigere Dosis.",
+          "headline": "Langsamerer Abbau über CYP2C9",
+          "tip": "Zeig das Ergebnis bei Blutverdünnern wie Warfarin, bei Phenytoin und bei Dauereinnahme von Schmerzmitteln wie Ibuprofen. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.1928
         },
         {
           "calls": [
@@ -1480,7 +1890,10 @@
           "conclusion": "CYP2C9: *2-Marker ×1, *3-Marker ×1",
           "message": "Beide Marker sind gemischterbig. Die Rohdaten zeigen nicht, ob die Varianten auf derselben Genkopie liegen.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich deutlich langsamer. Manche Medikamente wirken dann viel stärker; die Dosis muss oft deutlich niedriger sein."
+          "plain": "Du hast je eine Kopie von *2 und *3. Dein Enzym arbeitet wahrscheinlich deutlich langsamer. Manche Medikamente wirken dann viel stärker; die Dosis muss oft deutlich niedriger sein, oder ein anderes Mittel passt besser.",
+          "headline": "Deutlich langsamerer Abbau über CYP2C9",
+          "tip": "Zeig das Ergebnis bei jeder neuen Verschreibung, besonders bei Warfarin, Phenytoin und Schmerzmitteln wie Ibuprofen; oft ist eine deutlich niedrigere Dosis nötig. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0273
         },
         {
           "calls": [
@@ -1489,7 +1902,8 @@
           "conclusion": "CYP2C9: *2-Marker ×1, *3-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         },
         {
           "calls": [
@@ -1498,7 +1912,10 @@
           "conclusion": "CYP2C9: *2-Marker ×2, *3-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich langsamer. Manche Medikamente wirken dann stärker; oft passt eine niedrigere Dosis."
+          "plain": "Du hast zwei Kopien von *2. Dein Enzym arbeitet wahrscheinlich langsamer. Manche Medikamente wie Warfarin oder Phenytoin wirken dann stärker; oft passt eine niedrigere Dosis.",
+          "headline": "Langsamerer Abbau über CYP2C9",
+          "tip": "Zeig das Ergebnis bei Blutverdünnern wie Warfarin, bei Phenytoin und bei Dauereinnahme von Schmerzmitteln wie Ibuprofen. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.014
         },
         {
           "calls": [
@@ -1507,7 +1924,8 @@
           "conclusion": "CYP2C9: *2-Marker ×2, *3-Marker ×1",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         },
         {
           "calls": [
@@ -1516,21 +1934,25 @@
           "conclusion": "CYP2C9: *2-Marker ×2, *3-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         }
       ],
       "questions": [
         "Wie baue ich Warfarin oder Ibuprofen ab?"
       ],
       "plain": {
-        "about": "Das Enzym CYP2C9 baut unter anderem den Blutverdünner Warfarin, das Epilepsiemittel Phenytoin und einige Schmerzmittel ab.",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "CYP2C9 ist ein Leberenzym, das viele Medikamente abbaut, etwa den Blutverdünner Warfarin, das Epilepsiemittel Phenytoin und Schmerzmittel wie Ibuprofen oder Celecoxib. Die Varianten *2 und *3 machen es langsamer.",
+        "action": "Zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke, wenn du Warfarin, Phenytoin oder dauerhaft Schmerzmittel wie Ibuprofen oder Celecoxib bekommst. Ein Labortest kann es bestätigen. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Arbeitet ein Abbau-Enzym langsamer, bleibt ein Medikament länger und in höherer Menge im Blut. Es wirkt dann stärker, aber auch Nebenwirkungen werden wahrscheinlicher. Die CPIC-Leitlinien geben für viele dieser Medikamente genaue Dosis-Empfehlungen je nach Typ."
+      },
+      "gene": "CYP2C9",
+      "area": "medicines"
     },
     {
       "id": "cyp2c19",
       "section": "15.1",
-      "title": "CYP2C19: zwei geprüfte Marker",
+      "title": "Medikamentenabbau: CYP2C19",
       "markers": [
         "rs4244285",
         "rs12248560"
@@ -1563,7 +1985,9 @@
           "conclusion": "CYP2C19: *2-Marker ×0, *17-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich normal schnell."
+          "plain": "Du hast keine der beiden geprüften Varianten. Dein Enzym arbeitet wahrscheinlich normal schnell.",
+          "headline": "Normaler Abbau über CYP2C19",
+          "share": 0.4416
         },
         {
           "calls": [
@@ -1572,7 +1996,9 @@
           "conclusion": "CYP2C19: *2-Marker ×0, *17-Marker ×1",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich etwas schneller. Magenschutz-Mittel wirken dann manchmal schwächer."
+          "plain": "Du hast eine Kopie von *17. Dein Enzym arbeitet wahrscheinlich etwas schneller. Magenschutz-Mittel wie Omeprazol wirken dann manchmal schwächer.",
+          "headline": "Etwas schnellerer Abbau über CYP2C19",
+          "share": 0.2491
         },
         {
           "calls": [
@@ -1581,7 +2007,10 @@
           "conclusion": "CYP2C19: *2-Marker ×0, *17-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich sehr schnell. Manche Medikamente werden zu schnell abgebaut und wirken schwächer."
+          "plain": "Du hast zwei Kopien von *17. Dein Enzym arbeitet wahrscheinlich sehr schnell. Manche Medikamente werden zu schnell abgebaut und wirken schwächer; oft passt eine höhere Dosis oder ein anderes Mittel.",
+          "headline": "Sehr schneller Abbau über CYP2C19",
+          "tip": "Zeig das Ergebnis, wenn du Antidepressiva oder Magenschutz-Mittel bekommst; manche wirken bei dir schwächer. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0351
         },
         {
           "calls": [
@@ -1590,7 +2019,10 @@
           "conclusion": "CYP2C19: *2-Marker ×1, *17-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich langsamer. Clopidogrel wirkt dann oft schwächer."
+          "plain": "Du hast eine Kopie von *2. Dein Enzym arbeitet wahrscheinlich langsamer. Clopidogrel wirkt dann oft schwächer.",
+          "headline": "Langsamerer Abbau über CYP2C19",
+          "tip": "Zeig das Ergebnis, wenn du Clopidogrel oder bestimmte Antidepressiva bekommen sollst. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.1534
         },
         {
           "calls": [
@@ -1599,7 +2031,10 @@
           "conclusion": "CYP2C19: *2-Marker ×1, *17-Marker ×1",
           "message": "Beide Marker sind gemischterbig. Die Rohdaten zeigen nicht, ob die Varianten auf derselben Genkopie liegen.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich langsamer. Clopidogrel wirkt dann oft schwächer."
+          "plain": "Du hast eine Kopie von *2. Dein Enzym arbeitet wahrscheinlich langsamer. Clopidogrel wirkt dann oft schwächer.",
+          "headline": "Langsamerer Abbau über CYP2C19",
+          "tip": "Zeig das Ergebnis, wenn du Clopidogrel oder bestimmte Antidepressiva bekommen sollst. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0866
         },
         {
           "calls": [
@@ -1608,7 +2043,8 @@
           "conclusion": "CYP2C19: *2-Marker ×1, *17-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         },
         {
           "calls": [
@@ -1617,7 +2053,10 @@
           "conclusion": "CYP2C19: *2-Marker ×2, *17-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich kaum. Clopidogrel wirkt dann oft nicht ausreichend; Ärzte wählen meist ein anderes Mittel."
+          "plain": "Du hast zwei Kopien von *2. Dein Enzym arbeitet wahrscheinlich kaum. Clopidogrel wirkt dann oft nicht ausreichend, und manche Antidepressiva bleiben zu lange im Blut. Ärzte wählen dann meist ein anderes Mittel oder eine andere Dosis.",
+          "headline": "Kaum Abbau über CYP2C19",
+          "tip": "Zeig das Ergebnis bei jeder neuen Verschreibung, besonders bei Clopidogrel, Antidepressiva und Magenschutz. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0133
         },
         {
           "calls": [
@@ -1626,7 +2065,8 @@
           "conclusion": "CYP2C19: *2-Marker ×2, *17-Marker ×1",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         },
         {
           "calls": [
@@ -1635,7 +2075,8 @@
           "conclusion": "CYP2C19: *2-Marker ×2, *17-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         }
       ],
       "questions": [
@@ -1643,14 +2084,17 @@
         "Wie baue ich Omeprazol ab?"
       ],
       "plain": {
-        "about": "Das Enzym CYP2C19 aktiviert den Blutverdünner Clopidogrel und baut Magenschutz-Mittel (Protonenpumpenhemmer) und einige Antidepressiva ab.",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "CYP2C19 ist ein Leberenzym. Es aktiviert den Blutverdünner Clopidogrel und baut Magenschutz-Mittel wie Omeprazol und Pantoprazol sowie viele Antidepressiva ab. *2 legt es lahm, *17 macht es schneller.",
+        "action": "Zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke, wenn du Clopidogrel, Magenschutz-Mittel oder Antidepressiva bekommst. Ein Labortest kann es bestätigen. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Bei diesem Enzym haben viele Menschen nicht den Standardtyp. Das kann je nach Medikament ein Vor- oder Nachteil sein: Schnelle Abbauer brauchen bei Magenschutz-Mitteln manchmal mehr, langsame vertragen manche Antidepressiva schlechter."
+      },
+      "gene": "CYP2C19",
+      "area": "medicines"
     },
     {
       "id": "tpmt",
       "section": "15.1",
-      "title": "TPMT: zwei geprüfte Marker",
+      "title": "Thiopurine: TPMT",
       "markers": [
         "rs1800460",
         "rs1142345"
@@ -1683,7 +2127,8 @@
           "conclusion": "TPMT: *3B-Marker ×0, *3C-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich normal."
+          "plain": "Du hast keine der beiden geprüften Varianten. Dein Enzym arbeitet wahrscheinlich normal; Thiopurine werden in der üblichen Dosis begonnen.",
+          "headline": "Normale TPMT-Aktivität"
         },
         {
           "calls": [
@@ -1692,7 +2137,9 @@
           "conclusion": "TPMT: *3B-Marker ×0, *3C-Marker ×1",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich langsamer. Thiopurine werden meist niedriger dosiert."
+          "plain": "Du hast eine Kopie einer Variante. Dein Enzym arbeitet wahrscheinlich langsamer; Thiopurine werden meist niedriger dosiert.",
+          "headline": "Verminderte TPMT-Aktivität",
+          "tip": "Wenn du Azathioprin oder Mercaptopurin bekommen sollst, zeig das Ergebnis vorher. Die Dosis wird dann meist reduziert. Ändere oder setze Medikamente nie selbst ab."
         },
         {
           "calls": [
@@ -1701,7 +2148,9 @@
           "conclusion": "TPMT: *3B-Marker ×0, *3C-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich kaum. Thiopurine müssen dann stark reduziert oder ersetzt werden. Das muss im Labor bestätigt werden."
+          "plain": "Dein Enzym arbeitet wahrscheinlich kaum. Thiopurine müssen dann stark reduziert oder ersetzt werden. Das muss vor einer Behandlung im Labor bestätigt werden.",
+          "headline": "Kaum TPMT-Aktivität",
+          "tip": "Zeig das Ergebnis unbedingt vor einer Behandlung mit Azathioprin oder Mercaptopurin. Ein Labortest muss es bestätigen. Ändere oder setze Medikamente nie selbst ab."
         },
         {
           "calls": [
@@ -1710,7 +2159,9 @@
           "conclusion": "TPMT: *3B-Marker ×1, *3C-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich langsamer. Thiopurine werden meist niedriger dosiert."
+          "plain": "Du hast eine Kopie einer Variante. Dein Enzym arbeitet wahrscheinlich langsamer; Thiopurine werden meist niedriger dosiert.",
+          "headline": "Verminderte TPMT-Aktivität",
+          "tip": "Wenn du Azathioprin oder Mercaptopurin bekommen sollst, zeig das Ergebnis vorher. Die Dosis wird dann meist reduziert. Ändere oder setze Medikamente nie selbst ab."
         },
         {
           "calls": [
@@ -1719,7 +2170,9 @@
           "conclusion": "TPMT: *3B-Marker ×1, *3C-Marker ×1",
           "message": "Beide Marker sind gemischterbig. Die Rohdaten zeigen nicht, ob die Varianten auf derselben Genkopie liegen.",
           "confidence": "moderate",
-          "plain": "Du trägst wahrscheinlich eine Kopie der häufigsten Variante (*3A), dein Enzym arbeitet dann langsamer. Thiopurine werden meist niedriger dosiert."
+          "plain": "Du trägst wahrscheinlich eine Kopie der häufigsten Variante *3A. Dein Enzym arbeitet dann langsamer; Thiopurine werden meist niedriger dosiert.",
+          "headline": "Verminderte TPMT-Aktivität (wahrscheinlich *3A)",
+          "tip": "Wenn du Azathioprin oder Mercaptopurin bekommen sollst, zeig das Ergebnis vorher. Die Dosis wird dann meist reduziert. Ändere oder setze Medikamente nie selbst ab."
         },
         {
           "calls": [
@@ -1728,7 +2181,8 @@
           "conclusion": "TPMT: *3B-Marker ×1, *3C-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         },
         {
           "calls": [
@@ -1737,7 +2191,9 @@
           "conclusion": "TPMT: *3B-Marker ×2, *3C-Marker ×0",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Dein Enzym arbeitet wahrscheinlich kaum. Thiopurine müssen dann stark reduziert oder ersetzt werden. Das muss im Labor bestätigt werden."
+          "plain": "Dein Enzym arbeitet wahrscheinlich kaum. Thiopurine müssen dann stark reduziert oder ersetzt werden. Das muss vor einer Behandlung im Labor bestätigt werden.",
+          "headline": "Kaum TPMT-Aktivität",
+          "tip": "Zeig das Ergebnis unbedingt vor einer Behandlung mit Azathioprin oder Mercaptopurin. Ein Labortest muss es bestätigen. Ändere oder setze Medikamente nie selbst ab."
         },
         {
           "calls": [
@@ -1746,7 +2202,8 @@
           "conclusion": "TPMT: *3B-Marker ×2, *3C-Marker ×1",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         },
         {
           "calls": [
@@ -1755,21 +2212,26 @@
           "conclusion": "TPMT: *3B-Marker ×2, *3C-Marker ×2",
           "message": "Die Kopienzahlen gelten für die zwei geprüften Marker in dieser Rohdatei.",
           "confidence": "moderate",
-          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das Ergebnis sollte im Labor überprüft werden."
+          "plain": "Die Kopienzahlen passen nicht zu zwei Genkopien. Das kann an einem Lesefehler oder einer seltenen Kombination liegen. Das Ergebnis sollte im Labor überprüft werden.",
+          "headline": "Ergebnis nicht eindeutig"
         }
       ],
       "questions": [
         "Vertrage ich Azathioprin?"
       ],
       "plain": {
-        "about": "Das Enzym TPMT baut Thiopurine ab, Medikamente gegen Leukämie und chronische Entzündungen (zum Beispiel Azathioprin).",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "Das Enzym TPMT baut Thiopurine ab. Das sind Medikamente gegen Leukämie und chronische Entzündungen, zum Beispiel Azathioprin oder Mercaptopurin.",
+        "action": "Wichtig nur, wenn du Azathioprin, Mercaptopurin oder Thioguanin bekommst oder bekommen sollst. Zeig das Ergebnis dann dem Behandlungsteam; vor Beginn wird meist ohnehin im Labor getestet. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Thiopurine werden bei Leukämie, Morbus Crohn oder nach Transplantationen eingesetzt. Fehlt TPMT, sammeln sich giftige Abbauprodukte an und können das Knochenmark schädigen. Deshalb wird vor Behandlungsbeginn meist getestet.",
+        "numbers": "Etwa 1 von 10 Menschen europäischer Herkunft hat eine Kopie mit verminderter TPMT-Aktivität, etwa 1 von 300 hat zwei."
+      },
+      "gene": "TPMT",
+      "area": "medicines"
     },
     {
       "id": "nudt15",
       "section": "15.1",
-      "title": "NUDT15 und Thiopurine",
+      "title": "Thiopurine: NUDT15",
       "markers": [
         "rs116855232"
       ],
@@ -1799,23 +2261,41 @@
         "confidence": "high",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht.",
+          "Du hast die Variante nicht, wie fast alle Menschen in Europa.",
           "Du hast eine Kopie. Thiopurine werden schlechter vertragen; meist wird mit einer niedrigeren Dosis begonnen.",
           "Du hast zwei Kopien. Thiopurine werden sehr schlecht vertragen. Das muss vor einer Behandlung im Labor bestätigt werden."
+        ],
+        "headlines": [
+          "Kein Hinweis auf schlechte Verträglichkeit von Thiopurinen",
+          "Thiopurine werden schlechter vertragen",
+          "Thiopurine werden sehr schlecht vertragen"
+        ],
+        "tips": [
+          null,
+          "Wenn du Azathioprin oder Mercaptopurin bekommen sollst, zeig das Ergebnis vorher. Die Dosis wird dann meist reduziert. Ändere oder setze Medikamente nie selbst ab.",
+          "Zeig das Ergebnis unbedingt vor einer Behandlung mit Azathioprin oder Mercaptopurin. Ein Labortest muss es bestätigen. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.9942,
+          0.0058,
+          0.0
         ]
       },
       "questions": [
         "Vertrage ich Thiopurine?"
       ],
       "plain": {
-        "about": "Das Enzym NUDT15 entscheidet mit, wie gut Thiopurine (zum Beispiel Azathioprin) vertragen werden.",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "NUDT15 entschärft giftige Zwischenprodukte von Thiopurinen wie Azathioprin. Fehlt es, vertragen Menschen schon übliche Dosen schlecht.",
+        "action": "Wichtig nur, wenn du Azathioprin, Mercaptopurin oder Thioguanin bekommst oder bekommen sollst. Zeig das Ergebnis dann dem Behandlungsteam; ein Labortest kann es bestätigen. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Die Variante wurde 2014 in Korea entdeckt: Ärzte rätselten, warum so viele ihrer Patienten Thiopurine schlecht vertrugen, obwohl ihr TPMT normal war. In Ostasien ist die Variante häufig, in Europa sehr selten."
+      },
+      "gene": "NUDT15",
+      "area": "medicines"
     },
     {
       "id": "vkorc1",
       "section": "15.2",
-      "title": "VKORC1 und Warfarin",
+      "title": "Empfindlichkeit für Blutverdünner: VKORC1",
       "markers": [
         "rs9923231"
       ],
@@ -1848,20 +2328,38 @@
           "Du hast die Variante nicht. Daraus allein lässt sich deine Warfarin-Dosis nicht ableiten.",
           "Du hast eine Kopie. Warfarin wirkt bei dir meist schon in niedrigerer Dosis.",
           "Du hast zwei Kopien. Du reagierst deutlich empfindlicher auf Warfarin und brauchst meist eine viel niedrigere Dosis."
+        ],
+        "headlines": [
+          "Übliche Empfindlichkeit für Blutverdünner an dieser Stelle",
+          "Erhöhte Empfindlichkeit für Blutverdünner",
+          "Stark erhöhte Empfindlichkeit für Blutverdünner"
+        ],
+        "tips": [
+          null,
+          "Wenn du Warfarin oder Phenprocoumon (Marcumar) bekommst, zeig das Ergebnis. Du brauchst wahrscheinlich eine niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab.",
+          "Zeig das Ergebnis, bevor du Warfarin oder Phenprocoumon (Marcumar) bekommst. Du brauchst wahrscheinlich eine deutlich niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.387,
+          0.4702,
+          0.1428
         ]
       },
       "questions": [
         "Brauche ich weniger Warfarin?"
       ],
       "plain": {
-        "about": "VKORC1 ist der Angriffspunkt des Blutverdünners Warfarin. Diese Variante bestimmt mit, wie viel Warfarin jemand braucht.",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "VKORC1 ist das Enzym, das Vitamin K für die Blutgerinnung wieder auflädt. Genau dieses Enzym blockieren Blutverdünner wie Warfarin und Phenprocoumon. Diese Variante bestimmt mit, wie viel davon jemand braucht.",
+        "action": "Wichtig nur, wenn du Warfarin oder Phenprocoumon (zum Beispiel Marcoumar) bekommst oder bekommen sollst. Zeig das Ergebnis dann deiner Ärztin oder deinem Arzt. Die Dosis wird ohnehin über den INR-Wert im Blut eingestellt. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Wer von VKORC1 weniger bildet, braucht weniger Blutverdünner, um dieselbe Wirkung zu erreichen. In Ostasien ist dieser Typ der häufigste; deshalb sind dort niedrigere Warfarin-Dosen üblich."
+      },
+      "gene": "VKORC1",
+      "area": "medicines"
     },
     {
       "id": "prothrombin",
       "section": "09.3",
-      "title": "Prothrombin G20210A",
+      "title": "Thromboseneigung: Prothrombin-Mutation",
       "markers": [
         "rs1799963"
       ],
@@ -1874,6 +2372,10 @@
         [
           "dbSNP rs1799963",
           "https://www.ncbi.nlm.nih.gov/snp/rs1799963"
+        ],
+        [
+          "GeneReviews: Prothrombin Thrombophilia",
+          "https://www.ncbi.nlm.nih.gov/books/NBK1148/"
         ]
       ],
       "effect": {
@@ -1887,23 +2389,42 @@
         "confidence": "high",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Dein Thromboserisiko ist erhöht, die meisten Träger bekommen trotzdem nie eine Thrombose.",
-          "Du hast zwei Kopien. Das ist sehr selten und mit deutlich erhöhtem Thromboserisiko verbunden. Das solltest du ärztlich besprechen."
+          "Du hast die Variante nicht. Dein Thromboserisiko ist von dieser Stelle aus nicht erhöht.",
+          "Du hast eine Kopie. Dein Thromboserisiko ist erhöht; die meisten Menschen mit diesem Typ bekommen trotzdem nie eine Thrombose.",
+          "Du hast zwei Kopien. Das ist sehr selten und mit deutlich erhöhtem Thromboserisiko verbunden. Besprich das mit deiner Ärztin oder deinem Arzt."
+        ],
+        "headlines": [
+          "Keine Prothrombin-Mutation",
+          "Prothrombin-Mutation: eine Kopie",
+          "Prothrombin-Mutation: zwei Kopien"
+        ],
+        "tips": [
+          null,
+          "Erwähne das Ergebnis vor Operationen, langen Flügen, bei der Pille und in der Schwangerschaft. Bewegung und ausreichend Trinken beugen Thrombosen vor.",
+          "Lass das Ergebnis im Labor bestätigen und besprich es mit deiner Ärztin oder deinem Arzt, vor allem vor Operationen, bei der Pille und in der Schwangerschaft."
+        ],
+        "shares": [
+          0.973,
+          0.0268,
+          0.0002
         ]
       },
       "questions": [
         "Trage ich die Prothrombin-Mutation?"
       ],
       "plain": {
-        "about": "Eine erbliche Variante im Gerinnungsfaktor Prothrombin, die die Neigung zu Blutgerinnseln (Thrombosen) erhöht.",
-        "action": "Wenn du Träger bist: Sag es vor Operationen, bei der Pille, bei Hormontherapie oder in der Schwangerschaft deiner Ärztin oder deinem Arzt. Ein Labortest kann das Ergebnis bestätigen."
-      }
+        "about": "Prothrombin ist der Vorläufer von Thrombin, dem zentralen Gerinnungsstoff. Die Variante G20210A sorgt dafür, dass etwas mehr Prothrombin gebildet wird. Das Blut gerinnt dadurch etwas leichter.",
+        "action": "Wenn du Trägerin oder Träger bist: Sag es vor Operationen, bei der Pille, bei einer Hormontherapie oder in der Schwangerschaft deiner Ärztin oder deinem Arzt. Ein Labortest kann das Ergebnis bestätigen.",
+        "background": "Nach Faktor-V-Leiden ist sie die zweithäufigste erbliche Ursache für Thrombosen. Sie kommt fast nur bei Menschen europäischer Herkunft vor, in Südeuropa häufiger als im Norden.",
+        "numbers": "Mit einer Kopie ist das Thromboserisiko etwa 2- bis 4-mal so hoch wie ohne. Weil Thrombosen insgesamt selten sind, bekommen die meisten Trägerinnen und Träger nie eine."
+      },
+      "gene": "F2",
+      "area": "prevention"
     },
     {
       "id": "adh1b",
       "section": "07.2",
-      "title": "ADH1B und Alkoholabbau",
+      "title": "Schneller Alkoholabbau: ADH1B",
       "markers": [
         "rs1229984"
       ],
@@ -1929,23 +2450,35 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht. Dein Alkoholabbau läuft über diesen Weg wie bei den meisten Europäern.",
-          "Du hast eine Kopie. Alkohol wird schneller umgewandelt; viele Träger trinken deshalb weniger.",
-          "Du hast zwei Kopien. Alkohol wird deutlich schneller umgewandelt und fühlt sich oft unangenehm an."
+          "Du hast die Variante nicht. Dein Körper wandelt Alkohol in üblichem Tempo um, wie bei den meisten Europäern.",
+          "Du hast eine Kopie. Alkohol wird schneller umgewandelt und kann sich rasch unangenehm anfühlen. Viele Menschen mit diesem Typ trinken deshalb weniger.",
+          "Du hast zwei Kopien. Alkohol wird sehr schnell umgewandelt und fühlt sich oft schon in kleinen Mengen unangenehm an."
+        ],
+        "headlines": [
+          "Üblicher Alkoholabbau über ADH1B",
+          "Schnellerer Alkoholabbau",
+          "Deutlich schnellerer Alkoholabbau"
+        ],
+        "shares": [
+          0.9299,
+          0.0689,
+          0.0013
         ]
       },
       "questions": [
         "Wie schnell baue ich Alkohol ab?"
       ],
       "plain": {
-        "about": "Wie schnell dein Körper Alkohol in sein giftiges Abbauprodukt umwandelt. Bei schneller Umwandlung fühlt sich Alkohol oft unangenehm an.",
-        "action": "Hör auf deinen Körper: Wenn Alkohol dir schnell Unwohlsein bereitet, trink wenig oder gar nicht."
-      }
+        "about": "ADH1B wandelt Alkohol in Acetaldehyd um, ein giftiges Zwischenprodukt. Die Variante ADH1B*2 arbeitet viel schneller. Dann staut sich kurzzeitig Acetaldehyd an, und Alkohol fühlt sich schnell unangenehm an.",
+        "action": "Hör auf deinen Körper: Wenn Alkohol dir schnell Unwohlsein, Herzklopfen oder ein rotes Gesicht bereitet, trink wenig oder gar nicht.",
+        "background": "Die Variante ist eine der am besten belegten Schutz-Anlagen gegen Alkoholabhängigkeit: Weil Alkohol bei Trägern schnell unangenehm wird, trinken sie im Schnitt weniger. In Ostasien tragen sie die meisten Menschen, in Europa nur wenige."
+      },
+      "gene": "ADH1B"
     },
     {
       "id": "slc24a5-skin",
       "section": "04.1",
-      "title": "SLC24A5 und Hautpigmentierung",
+      "title": "Hautfarbe: SLC24A5",
       "markers": [
         "rs1426654"
       ],
@@ -1976,23 +2509,35 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast die Variante für hellere Haut nicht.",
-          "Du hast eine Kopie der Variante für hellere Haut.",
-          "Du hast zwei Kopien der Variante für hellere Haut, wie die meisten Menschen in Europa."
+          "Du hast die Variante nicht. Das ist in Afrika und Ostasien der häufigste Typ. Deine Hautfarbe bestimmen dann vor allem andere Gene.",
+          "Du hast eine Kopie. Sie macht die Haut im Mittel etwas heller.",
+          "Du hast zwei Kopien, wie fast alle Menschen in Europa. Sie machen die Haut im Mittel heller."
+        ],
+        "headlines": [
+          "Ohne die Variante für hellere Haut",
+          "Eine Kopie der Variante für hellere Haut",
+          "Zwei Kopien der Variante für hellere Haut"
+        ],
+        "shares": [
+          0.0,
+          0.0076,
+          0.9924
         ]
       },
       "questions": [
         "Welche Gene beeinflussen meine Hautfarbe?"
       ],
       "plain": {
-        "about": "Eine Variante, die einen großen Teil der Unterschiede in der Hautfarbe zwischen Weltregionen erklärt.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "SLC24A5 hilft den Pigmentzellen der Haut, Melanin zu bilden. Die Variante A111T dämpft das und macht die Haut heller.",
+        "action": "Nichts zu tun. Unabhängig von den Genen gilt: Helle Haut braucht mehr Sonnenschutz, dunkle Haut bildet bei wenig Sonne weniger Vitamin D.",
+        "background": "Diese eine Variante erklärt einen großen Teil des Hautfarb-Unterschieds zwischen Europa und Westafrika. Erbgut aus alten Knochen zeigt: Die Jäger und Sammler im Europa vor 10.000 Jahren hatten sie meist noch nicht und eine dunklere Haut. Sie kam mit Bauern aus Anatolien."
+      },
+      "gene": "SLC24A5"
     },
     {
       "id": "fut2-secretor",
       "section": "11.4",
-      "title": "FUT2 und Sekretorstatus",
+      "title": "Sekretor-Status und Noroviren",
       "markers": [
         "rs601338"
       ],
@@ -2027,9 +2572,19 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du bist wahrscheinlich Sekretor, wie die meisten Menschen.",
-          "Du bist wahrscheinlich Sekretor. Eine funktionierende Kopie reicht dafür.",
-          "Du bist wahrscheinlich Nicht-Sekretor. In Studien stecken sich solche Menschen seltener mit häufigen Noroviren an und haben etwas höheres Vitamin B12."
+          "Du hast die Stoppvariante nicht. Wie bei den meisten Menschen bildet dein Darm die Zuckerstrukturen, an die viele Noroviren andocken.",
+          "Du hast eine Kopie der Stoppvariante. Eine funktionierende Kopie reicht, damit bist du Sekretor wie die meisten Menschen.",
+          "Du hast zwei Kopien. Dein Darm bildet bestimmte Zuckerstrukturen nicht. Gegen häufige Norovirus-Stämme bist du dadurch oft besser geschützt, und dein Vitamin B12 ist im Mittel etwas höher."
+        ],
+        "headlines": [
+          "Du bist wahrscheinlich Sekretor",
+          "Du bist wahrscheinlich Sekretor",
+          "Du bist wahrscheinlich Nicht-Sekretor"
+        ],
+        "shares": [
+          0.2729,
+          0.499,
+          0.2281
         ]
       },
       "questions": [
@@ -2037,14 +2592,16 @@
         "Bin ich anfällig für Norovirus?"
       ],
       "plain": {
-        "about": "Ob du Blutgruppen-Stoffe in Speichel und Darm abgibst (Sekretor). Das beeinflusst zum Beispiel, wie leicht dich bestimmte Magen-Darm-Viren (Noroviren) anstecken.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "FUT2 entscheidet, ob du Blutgruppen-Zucker in Speichel und Darmschleim abgibst. Wer das tut, heißt Sekretor. Diese Zuckerstrukturen beeinflussen, welche Bakterien und Viren im Darm andocken können.",
+        "action": "Nichts zu tun. Gegen Noroviren hilft für alle gründliches Händewaschen mit Seife; viele Desinfektionsmittel wirken gegen sie schlecht.",
+        "background": "Noroviren, die häufigsten Erreger von Brechdurchfall, docken an Zuckerstrukturen an, die nur Sekretoren bilden. In einem Versuch mit Freiwilligen steckte sich kein Nicht-Sekretor mit einem häufigen Norovirus-Stamm an. Gegen andere Stämme schützt das allerdings nicht."
+      },
+      "gene": "FUT2"
     },
     {
       "id": "gc-vitamin-d",
       "section": "07.3",
-      "title": "GC und Vitamin-D-Spiegel",
+      "title": "Vitamin-D-Spiegel: GC",
       "markers": [
         "rs2282679"
       ],
@@ -2076,22 +2633,40 @@
         "clinical": false,
         "plain": [
           "Du hast die Variante nicht, die mit etwas niedrigerem Vitamin D verbunden ist.",
-          "Du hast eine Kopie. Im Mittel ist der Vitamin-D-Wert damit ein wenig niedriger.",
-          "Du hast zwei Kopien. Im Mittel ist der Vitamin-D-Wert damit etwas niedriger."
+          "Du hast eine Kopie. Im Mittel ist der Vitamin-D-Wert damit ein wenig niedriger, viel weniger als zwischen Sommer und Winter.",
+          "Du hast zwei Kopien. Im Mittel ist der Vitamin-D-Wert damit etwas niedriger. Ob dein Wert passt, zeigt nur eine Messung."
+        ],
+        "headlines": [
+          "Kein Hinweis auf niedrigeres Vitamin D",
+          "Vitamin D im Mittel minimal niedriger",
+          "Vitamin D im Mittel etwas niedriger"
+        ],
+        "tips": [
+          null,
+          null,
+          "Geh im Sommer regelmäßig ins Tageslicht und iss zweimal pro Woche fetten Fisch. Ob dir Vitamin D fehlt, zeigt nur ein Bluttest; ein Präparat nimm nach Rücksprache mit deiner Ärztin oder deinem Arzt."
+        ],
+        "shares": [
+          0.5087,
+          0.4091,
+          0.0823
         ]
       },
       "questions": [
         "Habe ich eher wenig Vitamin D?"
       ],
       "plain": {
-        "about": "Das Eiweiß, das Vitamin D im Blut transportiert. Diese Variante beeinflusst, wie hoch der gemessene Vitamin-D-Wert ist.",
-        "action": "Sonne, Ernährung und Jahreszeit wiegen viel mehr als diese Variante. Wenn du wissen willst, wie dein Vitamin-D-Spiegel ist, lass ihn messen, statt nach dem Test zu dosieren."
-      }
+        "about": "GC bildet das Eiweiß, das Vitamin D im Blut transportiert. Diese Variante beeinflusst, wie hoch der gemessene Vitamin-D-Wert ausfällt.",
+        "action": "Sonne, Ernährung und Jahreszeit wiegen viel mehr als diese Variante. Wenn du wissen willst, wie dein Vitamin-D-Spiegel ist, lass ihn messen, statt nach dem Test zu dosieren.",
+        "background": "Vitamin D bildet die Haut selbst, wenn Sonne darauf scheint. Im Winter reicht die Sonne nördlich der Alpen dafür kaum aus. Deshalb schwankt der Vitamin-D-Spiegel übers Jahr viel stärker, als es diese Variante je könnte."
+      },
+      "gene": "GC",
+      "area": "nutrition"
     },
     {
       "id": "edar-hair",
       "section": "04.2",
-      "title": "EDAR V370A und Haardicke",
+      "title": "Dicke Haare: EDAR",
       "markers": [
         "rs3827760"
       ],
@@ -2122,23 +2697,35 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
+          "Du hast die Variante nicht, wie fast alle Menschen in Europa und Afrika.",
           "Du hast eine Kopie. Sie hängt mit etwas dickeren Haaren zusammen.",
-          "Du hast zwei Kopien. Sie hängen mit dickeren, glatteren Haaren zusammen."
+          "Du hast zwei Kopien. Sie hängen mit dickeren, glatteren Haaren zusammen, wie sie in Ostasien häufig sind."
+        ],
+        "headlines": [
+          "Ohne die asiatische Haar-Variante",
+          "Eine Kopie der Variante für dickere Haare",
+          "Zwei Kopien der Variante für dickere Haare"
+        ],
+        "shares": [
+          0.9862,
+          0.0137,
+          0.0
         ]
       },
       "questions": [
         "Habe ich dicke Haare von meinen Genen?"
       ],
       "plain": {
-        "about": "Eine Variante, die in Ostasien häufig ist und mit dickeren Kopfhaaren zusammenhängt.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "EDAR ist ein Signalgeber bei der Entwicklung von Haut, Haaren, Zähnen und Schweißdrüsen im Mutterleib. Die Variante 370A verstärkt dieses Signal.",
+        "action": "Nichts zu tun. Wenn du die Variante hast, schau mal, ob deine oberen Schneidezähne auf der Rückseite leicht schaufelförmig gewölbt sind.",
+        "background": "Die Variante entstand vor etwa 30.000 Jahren in Asien. Menschen mit ihr haben dickere, glattere Haare, mehr Schweißdrüsen und oft schaufelförmige Schneidezähne. Mäuse mit derselben Variante zeigen ganz ähnliche Merkmale."
+      },
+      "gene": "EDAR"
     },
     {
       "id": "mthfr-c677t",
       "section": "07.3",
-      "title": "MTHFR C677T und Folatstoffwechsel",
+      "title": "Folsäure-Stoffwechsel: MTHFR",
       "markers": [
         "rs1801133"
       ],
@@ -2173,9 +2760,19 @@
         "confidence": "moderate",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht.",
+          "Du hast die Variante nicht. Dein Enzym arbeitet normal.",
           "Du hast eine Kopie. Das ist sehr häufig und für die Gesundheit ohne bekannte Bedeutung.",
-          "Du hast zwei Kopien. Das Enzym arbeitet etwas langsamer. Für sich allein ist das keine Krankheit und kein Grund für eine Behandlung."
+          "Du hast zwei Kopien. Das Enzym arbeitet etwas langsamer, und der Homocysteinwert kann bei wenig Folsäure etwas höher sein. Das ist keine Krankheit und kein Grund für eine Behandlung."
+        ],
+        "headlines": [
+          "Häufigster Typ",
+          "Eine Kopie, ohne Bedeutung für die Gesundheit",
+          "Zwei Kopien, kein Grund zur Sorge"
+        ],
+        "shares": [
+          0.4392,
+          0.4471,
+          0.1138
         ]
       },
       "questions": [
@@ -2184,14 +2781,16 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Ein Enzym im Folsäure-Stoffwechsel. Diese Variante ist sehr häufig und wird im Internet oft überschätzt.",
-        "action": "Keine Behandlung und keine speziellen Nahrungsergänzungen nötig. Fachgesellschaften raten von Tests und Therapien allein wegen dieser Variante ab. Folsäure aus Gemüse und, bei Kinderwunsch, die übliche Folsäure-Empfehlung genügen."
-      }
+        "about": "MTHFR wandelt Folsäure in ihre aktive Form um. Diese wird gebraucht, um den Stoff Homocystein abzubauen. Die Variante C677T macht das Enzym etwas langsamer.",
+        "action": "Keine Behandlung und keine speziellen Nahrungsergänzungen nötig. Folsäure aus Gemüse und, bei Kinderwunsch, die übliche Folsäure-Empfehlung genügen, auch mit zwei Kopien.",
+        "background": "Im Internet wird die Variante oft für viele Beschwerden verantwortlich gemacht und mit teuren Spezialpräparaten 'behandelt'. Dafür gibt es keine Belege. Die Variante ist sehr häufig, und Menschen mit zwei Kopien sind deshalb nicht krank. Fachgesellschaften raten von solchen Tests ab."
+      },
+      "gene": "MTHFR"
     },
     {
       "id": "mc1r-r160w",
       "section": "04.1",
-      "title": "MC1R R160W und rote Haarfarbe",
+      "title": "Rote Haare: MC1R R160W",
       "markers": [
         "rs1805008"
       ],
@@ -2226,23 +2825,41 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast diese Variante nicht.",
-          "Du hast eine Kopie. Das spricht eher für helle Haut und Sommersprossen.",
+          "Du hast die Variante R160W nicht.",
+          "Du hast eine Kopie. Das spricht eher für helle Haut und Sommersprossen; rote Haare entstehen meist erst mit einer zweiten Rothaar-Variante.",
           "Du hast zwei Kopien. Das passt stark zu roten Haaren und sehr heller Haut."
+        ],
+        "headlines": [
+          "Diese Rothaar-Variante fehlt",
+          "Eine Kopie einer Rothaar-Variante",
+          "Zwei Kopien einer Rothaar-Variante"
+        ],
+        "tips": [
+          null,
+          "Deine Haut ist wahrscheinlich sonnenempfindlicher. Nutze Sonnencreme mit hohem Schutzfaktor und lass Muttermale regelmäßig ansehen.",
+          "Deine Haut bräunt kaum und verbrennt schnell. Sonnencreme mit Faktor 50, Kleidung und Schatten sind für dich besonders wichtig; lass deine Haut regelmäßig ärztlich ansehen."
+        ],
+        "shares": [
+          0.8516,
+          0.1425,
+          0.006
         ]
       },
       "questions": [
         "Trage ich weitere Varianten für rote Haare?"
       ],
       "plain": {
-        "about": "Eine weitere Variante in MC1R, dem Gen für rote Haare, helle Haut und Sommersprossen.",
-        "action": "Wenn deine Haut schnell rot wird: Sonnenschutz, Schatten und Kleidung sind für dich besonders wichtig."
-      }
+        "about": "Eine weitere häufige Variante im Rothaar-Gen MC1R. Sie schwächt den Pigment-Schalter etwas weniger stark als R151C.",
+        "action": "Wenn deine Haut schnell rot wird, ist Sonnenschutz für dich besonders wichtig: Schatten, Kleidung, Sonnencreme. Lass auffällige Muttermale ärztlich anschauen.",
+        "background": "Es gibt mehrere Rothaar-Varianten in MC1R. Wer zwei davon hat, egal welche, hat oft rote Haare. Diese Auswertung prüft R151C und R160W jeweils einzeln und erkennt eine Kombination aus beiden nicht als solche."
+      },
+      "gene": "MC1R",
+      "area": "everyday"
     },
     {
       "id": "oca2-r419q",
       "section": "04.1",
-      "title": "OCA2 R419Q und grüne oder haselnussbraune Augen",
+      "title": "Grüne oder haselnussbraune Augen: OCA2",
       "markers": [
         "rs1800407"
       ],
@@ -2273,23 +2890,35 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Sie spricht eher für grüne oder haselnussbraune als für braune Augen.",
+          "Du hast die Variante nicht. Das ist der häufigste Typ.",
+          "Du hast eine Kopie. Sie spricht eher für grüne oder haselnussbraune als für dunkelbraune Augen.",
           "Du hast zwei Kopien. Sie passen zu grünen oder haselnussbraunen Augen."
+        ],
+        "headlines": [
+          "Ohne die Variante für grüne Augen",
+          "Tendenz zu grünen oder haselnussbraunen Augen",
+          "Starke Tendenz zu grünen oder haselnussbraunen Augen"
+        ],
+        "shares": [
+          0.863,
+          0.1319,
+          0.005
         ]
       },
       "questions": [
         "Habe ich Gene für grüne Augen?"
       ],
       "plain": {
-        "about": "Eine Variante im Gen OCA2, die mit grünen oder haselnussbraunen Augen zusammenhängt.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "OCA2 bildet ein Eiweiß, das Pigmentzellen in der Iris beim Bilden von Melanin hilft. Die Variante R419Q schwächt es leicht und verschiebt die Augenfarbe Richtung Grün oder Haselnuss.",
+        "action": "Nichts zu tun. Vergleiche das Ergebnis mit dem Befund zu blauen oder braunen Augen und mit deinem Spiegelbild.",
+        "background": "Die Augenfarbe hängt nicht an einem einzigen Gen. Die Stelle in HERC2 entscheidet grob zwischen Blau und Braun, Varianten wie R419Q verschieben die Farbe dann zu Grün oder Haselnuss. Grün ist weltweit die seltenste der häufigen Augenfarben."
+      },
+      "gene": "OCA2"
     },
     {
       "id": "irf4-freckles",
       "section": "04.1",
-      "title": "IRF4 und Sommersprossen",
+      "title": "Sommersprossen: IRF4",
       "markers": [
         "rs12203592"
       ],
@@ -2324,23 +2953,41 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
+          "Du hast die Variante nicht. Das ist der häufigste Typ.",
           "Du hast eine Kopie. Sie hängt mit Sommersprossen und sonnenempfindlicherer Haut zusammen.",
           "Du hast zwei Kopien. Sie hängen deutlich mit Sommersprossen und sonnenempfindlicher Haut zusammen."
+        ],
+        "headlines": [
+          "Ohne die Sommersprossen-Variante",
+          "Tendenz zu Sommersprossen",
+          "Starke Tendenz zu Sommersprossen"
+        ],
+        "tips": [
+          null,
+          null,
+          "Sommersprossen sind ein Zeichen für sonnenempfindliche Haut. Schütz dich im Sommer gut und lass auffällige Muttermale ansehen."
+        ],
+        "shares": [
+          0.6917,
+          0.28,
+          0.0283
         ]
       },
       "questions": [
         "Bekomme ich leicht Sommersprossen?"
       ],
       "plain": {
-        "about": "Ob jemand leicht Sommersprossen bekommt und wie sonnenempfindlich die Haut ist.",
-        "action": "Wenn deine Haut schnell rot wird: Sonnenschutz und Schatten sind für dich besonders wichtig."
-      }
+        "about": "Diese Variante liegt in einem Steuerelement des Gens IRF4, das in Pigmentzellen die Melaninbildung mitsteuert. Sie hängt damit zusammen, ob du leicht Sommersprossen bekommst und wie sonnenempfindlich deine Haut ist.",
+        "action": "Wenn deine Haut schnell rot wird: Sonnenschutz und Schatten sind für dich besonders wichtig. Neue Sommersprossen im Sommer zeigen, dass deine Haut viel Sonne abbekommt.",
+        "background": "Die Variante verändert nicht das Eiweiß selbst, sondern wie stark das Gen in Pigmentzellen eingeschaltet wird. Sie hängt auch mit hellerem Haar und frühem Ergrauen zusammen."
+      },
+      "gene": "IRF4",
+      "area": "everyday"
     },
     {
       "id": "tyr-light-eyes",
       "section": "04.1",
-      "title": "TYR und helle Augen",
+      "title": "Helle Augen: TYR",
       "markers": [
         "rs1393350"
       ],
@@ -2374,20 +3021,32 @@
           "Du hast die Variante nicht.",
           "Du hast eine Kopie. Sie hängt mit helleren Augen und sonnenempfindlicherer Haut zusammen.",
           "Du hast zwei Kopien. Sie hängen mit blauen Augen und sonnenempfindlicher Haut zusammen."
+        ],
+        "headlines": [
+          "Ohne die Variante für hellere Augen",
+          "Tendenz zu helleren Augen",
+          "Starke Tendenz zu helleren Augen"
+        ],
+        "shares": [
+          0.539,
+          0.3903,
+          0.0706
         ]
       },
       "questions": [
         "Warum habe ich helle Augen?"
       ],
       "plain": {
-        "about": "Eine Variante im wichtigsten Enzym für die Pigmentbildung. Sie hängt mit helleren Augen und empfindlicherer Haut zusammen.",
-        "action": "Wenn deine Haut schnell rot wird: Sonnenschutz und Schatten sind für dich besonders wichtig."
-      }
+        "about": "Tyrosinase (TYR) ist das wichtigste Enzym für Melanin, den Farbstoff in Haut, Haaren und Augen. Die hier markierte Form R402Q arbeitet bei Körpertemperatur schwächer.",
+        "action": "Wenn deine Haut schnell rot wird: Sonnenschutz und Schatten sind für dich besonders wichtig. Eine Sonnenbrille schützt auch helle Augen.",
+        "background": "Fällt Tyrosinase ganz aus, entsteht Albinismus. Die häufige Form R402Q schwächt das Enzym nur leicht, gerade genug, um Augen und Haut etwas heller zu machen. Sie hängt in Studien auch mit einem etwas höheren Hautkrebsrisiko zusammen."
+      },
+      "gene": "TYR"
     },
     {
       "id": "tyr-s192y",
       "section": "04.1",
-      "title": "TYR S192Y und Hautpigmentierung",
+      "title": "Hautfarbe: TYR S192Y",
       "markers": [
         "rs1042602"
       ],
@@ -2421,20 +3080,32 @@
           "Du hast die Variante nicht.",
           "Du hast eine Kopie. Sie hängt mit etwas hellerer Haut zusammen.",
           "Du hast zwei Kopien. Sie hängen mit hellerer Haut zusammen."
+        ],
+        "headlines": [
+          "Ohne diese Pigment-Variante",
+          "Leichte Tendenz zu hellerer Haut",
+          "Tendenz zu hellerer Haut"
+        ],
+        "shares": [
+          0.4031,
+          0.4636,
+          0.1333
         ]
       },
       "questions": [
         "Welche Gene bestimmen meine Hautfarbe?"
       ],
       "plain": {
-        "about": "Eine Variante im wichtigsten Enzym für die Pigmentbildung, die mit hellerer Haut zusammenhängt.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "Eine weitere Variante in Tyrosinase, dem wichtigsten Enzym für die Pigmentbildung. Sie hängt mit hellerer Haut zusammen.",
+        "action": "Nichts zu tun. Wie hell deine Haut ist, siehst du selbst besser als jeder Test; diese Variante erklärt nur einen kleinen Teil davon.",
+        "background": "Die Variante ist in Europa und Südasien häufig, in Afrika und Ostasien selten. Sie zeigt, dass hellere Haut in Europa und Südasien zum Teil auf dieselben Varianten zurückgeht."
+      },
+      "gene": "TYR"
     },
     {
       "id": "kitlg-blond",
       "section": "04.1",
-      "title": "KITLG und blondes Haar",
+      "title": "Blonde Haare: KITLG",
       "markers": [
         "rs12821256"
       ],
@@ -2472,20 +3143,32 @@
           "Du hast die Blond-Variante nicht.",
           "Du hast eine Kopie. Sie hängt mit hellerem Haar zusammen.",
           "Du hast zwei Kopien. Sie hängen deutlich mit blondem Haar zusammen."
+        ],
+        "headlines": [
+          "Ohne die Blond-Variante",
+          "Tendenz zu hellerem Haar",
+          "Starke Tendenz zu blondem Haar"
+        ],
+        "shares": [
+          0.7941,
+          0.1941,
+          0.0119
         ]
       },
       "questions": [
         "Habe ich Gene für blondes Haar?"
       ],
       "plain": {
-        "about": "Eine Variante, die bei Menschen aus Nordeuropa mit blondem Haar zusammenhängt.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "Die Variante liegt in einem Steuerelement des Gens KITLG und senkt dessen Aktivität in den Haarwurzeln um etwa ein Fünftel. Bei Menschen aus Nordeuropa hängt sie mit blondem Haar zusammen.",
+        "action": "Nichts zu tun. Viele blonde Kinder dunkeln später nach; das liegt an weiteren Genen und Hormonen.",
+        "background": "Mit dieser Variante machten Forschende das Fell von Mäusen heller. Sie dämpft das Gen nur in den Haarwurzeln, nicht im übrigen Körper. Blonde Haare entstanden auch unabhängig davon: Auf den Salomonen im Pazifik haben viele Menschen blonde Haare durch eine ganz andere Variante."
+      },
+      "gene": "KITLG"
     },
     {
       "id": "hmga2-height",
       "section": "04.4",
-      "title": "HMGA2 und Körpergröße",
+      "title": "Körpergröße: HMGA2",
       "markers": [
         "rs1042725"
       ],
@@ -2516,23 +3199,35 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
+          "Du hast die Variante nicht. Das macht im Mittel nur etwa einen Zentimeter Unterschied zu Menschen mit zwei Kopien.",
           "Du hast eine Kopie. Das macht im Mittel etwa einen halben Zentimeter aus, kaum mehr als eine Schuhsohle.",
           "Du hast zwei Kopien. Das macht im Mittel knapp einen Zentimeter aus."
+        ],
+        "headlines": [
+          "Ohne diese Größen-Variante",
+          "Eine Kopie: etwa ein halber Zentimeter",
+          "Zwei Kopien: knapp ein Zentimeter"
+        ],
+        "shares": [
+          0.2413,
+          0.4998,
+          0.2589
         ]
       },
       "questions": [
         "Haben meine Gene Einfluss auf meine Größe?"
       ],
       "plain": {
-        "about": "Eine von Tausenden Erbanlagen für die Körpergröße. Jede einzelne macht nur einen winzigen Unterschied.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "HMGA2 beeinflusst das Wachstum von Knochen und Knorpel. Diese Variante ist eine von Tausenden Erbanlagen für die Körpergröße, jede macht nur einen winzigen Unterschied.",
+        "action": "Nichts zu tun. Schau dir den Score zur Körpergröße bei den genetischen Scores an: Er zählt viele tausend solcher Stellen zusammen.",
+        "background": "Körpergröße ist zu etwa 80 Prozent erblich, verteilt auf über 12.000 Stellen im Erbgut. HMGA2 war 2007 eine der ersten gefundenen. Jede einzelne Stelle macht nur Millimeter aus, erst zusammen ergeben sie Zentimeter."
+      },
+      "gene": "HMGA2"
     },
     {
       "id": "or7d4-androstenone",
       "section": "05.1",
-      "title": "OR7D4 und der Geruch von Androstenon",
+      "title": "Wie du Schweißgeruch riechst: OR7D4",
       "markers": [
         "rs61729907"
       ],
@@ -2565,7 +3260,17 @@
         "plain": [
           "Du hast die Variante nicht. Menschen mit diesem Typ finden den Duft oft stark und unangenehm.",
           "Du hast eine Kopie. Der Duft wirkt wahrscheinlich schwächer und weniger unangenehm.",
-          "Du hast zwei Kopien. Du riechst den Duft wahrscheinlich nur schwach."
+          "Du hast zwei Kopien. Du nimmst den Duft wahrscheinlich nur schwach wahr."
+        ],
+        "headlines": [
+          "Du riechst den Duft wahrscheinlich stark",
+          "Du riechst den Duft wahrscheinlich schwächer",
+          "Du riechst den Duft wahrscheinlich kaum"
+        ],
+        "shares": [
+          0.6795,
+          0.2897,
+          0.0309
         ]
       },
       "questions": [
@@ -2573,9 +3278,11 @@
         "Warum riecht Eberfleisch für mich komisch?"
       ],
       "plain": {
-        "about": "Wie du einen Duftstoff aus Schweiß und Eberfleisch wahrnimmst: als unangenehm, als süßlich oder fast gar nicht.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "OR7D4 ist ein Riechrezeptor für Androstenon, einen Duftstoff in Schweiß und im Fleisch von Ebern. Die Variante R88W schwächt den Rezeptor deutlich.",
+        "action": "Probier es aus: Beim Braten von Fleisch unkastrierter Eber riechen manche Menschen einen unangenehmen Geruch, andere nicht. Dein Ergebnis kann erklären, zu welcher Gruppe du gehörst.",
+        "background": "Androstenon riecht für manche Menschen nach Urin und Schweiß, für andere nach Vanille oder Sandelholz, und manche riechen es gar nicht. Es ist einer der klarsten Fälle, in denen ein einzelner Riechrezeptor erklärt, warum Menschen denselben Duft verschieden wahrnehmen."
+      },
+      "gene": "OR7D4"
     },
     {
       "id": "asparagus-smell",
@@ -2598,6 +3305,10 @@
         [
           "dbSNP",
           "https://www.ncbi.nlm.nih.gov/snp/rs4481887"
+        ],
+        [
+          "Markt et al. · BMJ (2016)",
+          "https://pubmed.ncbi.nlm.nih.gov/27965198/"
         ]
       ],
       "effect": {
@@ -2611,23 +3322,35 @@
         "confidence": "low",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht. Du riechst den Spargelgeruch wahrscheinlich eher.",
+          "Du hast die Variante nicht. Damit ist die Chance höher, dass du den Geruch bemerkst.",
           "Du hast eine Kopie. Deine Chance, den Geruch zu riechen, liegt im Durchschnitt.",
-          "Du hast zwei Kopien. Du riechst den Spargelgeruch etwas seltener."
+          "Du hast zwei Kopien. Damit ist die Chance etwas geringer, dass du den Geruch bemerkst."
+        ],
+        "headlines": [
+          "Du riechst den Spargelgeruch wahrscheinlich eher",
+          "Durchschnittliche Chance, den Geruch zu riechen",
+          "Du riechst den Spargelgeruch etwas seltener"
+        ],
+        "shares": [
+          0.0654,
+          0.3806,
+          0.554
         ]
       },
       "questions": [
         "Rieche ich Spargel im Urin?"
       ],
       "plain": {
-        "about": "Ob du den typischen Geruch im Urin nach dem Spargelessen riechst. Nicht alle Menschen können das.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "Ob du den typischen Geruch im Urin nach dem Spargelessen riechst. Die Stelle liegt in einer Gruppe von Riechrezeptor-Genen.",
+        "action": "Probier es aus: Achte bei der nächsten Spargelmahlzeit eine halbe Stunde später auf den Geruch.",
+        "background": "Der Körper macht aus der Asparagussäure im Spargel schwefelhaltige Stoffe, die schon bald nach dem Essen im Urin riechen. Fast alle Menschen bilden diese Stoffe, aber nicht alle können sie riechen. In einer großen Studie bemerkten etwa 6 von 10 Teilnehmenden den Geruch nicht."
+      },
+      "gene": "OR2M7"
     },
     {
       "id": "adora2a-caffeine-anxiety",
       "section": "07.2",
-      "title": "ADORA2A und Unruhe durch Koffein",
+      "title": "Unruhe durch Kaffee: ADORA2A",
       "markers": [
         "rs5751876"
       ],
@@ -2662,23 +3385,41 @@
         "confidence": "low",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. In Studien macht Kaffee Menschen mit diesem Typ nicht deutlich unruhiger.",
-          "Du hast zwei Kopien. In Studien macht Kaffee Menschen mit diesem Typ eher ängstlich oder unruhig."
+          "Du hast die Variante nicht. In Studien reagierten Menschen mit diesem Typ eher gelassen auf Koffein.",
+          "Du hast eine Kopie. In Studien machte Kaffee Menschen mit diesem Typ nicht deutlich unruhiger.",
+          "Du hast zwei Kopien. In Studien machte Kaffee Menschen mit diesem Typ eher ängstlich oder unruhig."
+        ],
+        "headlines": [
+          "Kein Hinweis auf Kaffee-Unruhe an dieser Stelle",
+          "Kaum erhöhte Kaffee-Unruhe",
+          "Kaffee macht dich eher unruhig"
+        ],
+        "tips": [
+          null,
+          null,
+          "Wenn dich Kaffee nervös macht, probier kleinere Tassen, Tee oder entkoffeinierten Kaffee. Vor Prüfungen oder Gesprächen lieber weniger Koffein."
+        ],
+        "shares": [
+          0.3684,
+          0.4771,
+          0.1544
         ]
       },
       "questions": [
         "Macht mich Kaffee nervös?"
       ],
       "plain": {
-        "about": "Ob Kaffee bei dir eher Nervosität und Unruhe auslöst.",
-        "action": "Achte darauf, wie Kaffee bei dir wirkt. Wenn er dich unruhig macht, probier weniger oder entkoffeinierten Kaffee."
-      }
+        "about": "Koffein wirkt, indem es im Gehirn den Adenosin-Rezeptor A2A blockiert. Adenosin sammelt sich im Lauf des Tages an und macht müde; Koffein besetzt seinen Platz und hält dich wach.",
+        "action": "Achte darauf, wie Kaffee bei dir wirkt. Wenn er dich unruhig macht, probier weniger, Tee oder entkoffeinierten Kaffee.",
+        "background": "Wie stark Kaffee nervös macht, hängt auch an diesem Rezeptor. In Versuchen bekamen Menschen mit zwei T-Kopien nach Koffein häufiger Herzklopfen und Angstgefühle, besonders wenn sie sonst wenig Kaffee trinken."
+      },
+      "gene": "ADORA2A",
+      "area": "nutrition"
     },
     {
       "id": "ahr-coffee-intake",
       "section": "07.2",
-      "title": "AHR und Kaffeekonsum",
+      "title": "Wie viel Kaffee du trinkst: AHR",
       "markers": [
         "rs4410790"
       ],
@@ -2711,21 +3452,33 @@
         "plain": [
           "Du hast die Variante nicht.",
           "Du hast eine Kopie. Menschen mit diesem Typ trinken im Schnitt etwas mehr Kaffee.",
-          "Du hast zwei Kopien. Menschen mit diesem Typ trinken im Schnitt mehr Kaffee."
+          "Du hast zwei Kopien. Menschen mit diesem Typ trinken im Schnitt mehr Kaffee, wahrscheinlich weil sie Koffein schneller abbauen."
+        ],
+        "headlines": [
+          "Ohne die Variante für mehr Kaffee",
+          "Etwas mehr Kaffee im Schnitt",
+          "Mehr Kaffee im Schnitt"
+        ],
+        "shares": [
+          0.1398,
+          0.4682,
+          0.392
         ]
       },
       "questions": [
         "Trinke ich wegen meiner Gene mehr Kaffee?"
       ],
       "plain": {
-        "about": "Eine Variante, die beeinflusst, wie viel Kaffee Menschen im Schnitt trinken, vermutlich weil sie Koffein schneller abbauen.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "AHR steuert unter anderem CYP1A2, das Enzym für den Koffeinabbau. Die Variante hängt damit zusammen, wie viel Kaffee Menschen im Schnitt trinken.",
+        "action": "Nichts zu tun. Wenn du merkst, dass du immer mehr Kaffee brauchst, mach ein paar Tage Pause: Danach wirkt er wieder stärker.",
+        "background": "Menschen trinken meist so viel Kaffee, bis sie die gewünschte Wirkung spüren. Wer Koffein schneller abbaut, trinkt deshalb unbewusst etwas mehr. So hängen Gene für den Abbau mit der Menge zusammen, ohne dass jemand bewusst entscheidet."
+      },
+      "gene": "AHR"
     },
     {
       "id": "bco1-beta-carotene",
       "section": "07.3",
-      "title": "BCO1 und Vitamin A aus Beta-Carotin",
+      "title": "Vitamin A aus Karotten: BCO1",
       "markers": [
         "rs7501331"
       ],
@@ -2756,23 +3509,41 @@
         "confidence": "low",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
+          "Du hast die Variante nicht. Dein Körper wandelt Beta-Carotin wahrscheinlich gut um.",
           "Du hast eine Kopie. Die Umwandlung in Vitamin A ist etwas geringer.",
-          "Du hast zwei Kopien. Die Umwandlung in Vitamin A ist geringer."
+          "Du hast zwei Kopien. Die Umwandlung in Vitamin A ist geringer. Tierische Lebensmittel wie Eier und Milchprodukte liefern Vitamin A direkt."
+        ],
+        "headlines": [
+          "Übliche Umwandlung in Vitamin A",
+          "Etwas geringere Umwandlung in Vitamin A",
+          "Geringere Umwandlung in Vitamin A"
+        ],
+        "tips": [
+          null,
+          "Iss neben Karotten und Spinat auch fertiges Vitamin A aus Eiern, Milchprodukten oder gelegentlich Leber, besonders wenn du vegetarisch lebst.",
+          "Verlass dich nicht nur auf Beta-Carotin aus Gemüse. Eier, Milchprodukte und gelegentlich Leber liefern fertiges Vitamin A. Bei veganer Ernährung lohnt ein Gespräch über die Versorgung."
+        ],
+        "shares": [
+          0.5813,
+          0.3623,
+          0.0565
         ]
       },
       "questions": [
         "Bekomme ich genug Vitamin A aus Karotten?"
       ],
       "plain": {
-        "about": "Wie gut dein Körper Beta-Carotin aus Karotten und anderem Gemüse in Vitamin A umwandelt.",
-        "action": "Bei abwechslungsreicher Ernährung ist nichts zu tun. Wer sich vegan ernährt, kann zusätzlich auf Vitamin-A-reiche Lebensmittel achten. Nimm hoch dosiertes Vitamin A nicht ohne ärztlichen Rat."
-      }
+        "about": "BCO1 wandelt Beta-Carotin aus Karotten und anderem Gemüse in Vitamin A um. Die Variante A379V senkt diese Umwandlung messbar.",
+        "action": "Bei abwechslungsreicher Ernährung ist nichts zu tun. Wer sich vegan ernährt, kann zusätzlich auf Vitamin-A-reiche Lebensmittel achten. Nimm hoch dosiertes Vitamin A nicht ohne ärztlichen Rat.",
+        "background": "Der Körper wandelt nur so viel Beta-Carotin um, wie er braucht. Deshalb kann man sich mit Karotten nicht mit Vitamin A vergiften. Bei sehr viel Karottensaft färbt sich höchstens die Haut leicht orange, was harmlos ist."
+      },
+      "gene": "BCO1",
+      "area": "nutrition"
     },
     {
       "id": "fads1-omega",
       "section": "07.4",
-      "title": "FADS1 und Omega-Fettsäuren",
+      "title": "Omega-3 aus Pflanzen: FADS1",
       "markers": [
         "rs174537"
       ],
@@ -2804,22 +3575,40 @@
         "clinical": false,
         "plain": [
           "Du hast die Variante nicht. Dein Körper baut pflanzliche Fettsäuren eher gut um.",
-          "Du hast eine Kopie. Der Umbau pflanzlicher Fettsäuren ist etwas geringer.",
-          "Du hast zwei Kopien. Der Umbau pflanzlicher Fettsäuren ist geringer."
+          "Du hast eine Kopie. Der Umbau pflanzlicher Fettsäuren in die langen Formen ist etwas geringer.",
+          "Du hast zwei Kopien. Der Umbau pflanzlicher Fettsäuren ist geringer. Fisch oder Algenöl liefern die langen Formen direkt."
+        ],
+        "headlines": [
+          "Guter Umbau pflanzlicher Fettsäuren",
+          "Etwas geringerer Umbau pflanzlicher Fettsäuren",
+          "Geringerer Umbau pflanzlicher Fettsäuren"
+        ],
+        "tips": [
+          null,
+          null,
+          "Leinöl und Walnüsse allein reichen dir vielleicht nicht. Iss ein- bis zweimal pro Woche fetten Fisch wie Lachs, Hering oder Makrele; bei veganer Ernährung gibt es Algenöl."
+        ],
+        "shares": [
+          0.442,
+          0.4457,
+          0.1124
         ]
       },
       "questions": [
         "Brauche ich Omega-3 aus Fisch?"
       ],
       "plain": {
-        "about": "Wie gut dein Körper pflanzliche Omega-Fettsäuren (etwa aus Leinöl) in die langen Formen umbaut, die sonst vor allem in Fisch stecken.",
-        "action": "Nichts Besonderes zu tun. Wer keinen Fisch isst, kann auf Algenöl oder andere direkte Quellen langkettiger Omega-3-Fettsäuren achten."
-      }
+        "about": "FADS1 baut kurze Omega-3- und Omega-6-Fettsäuren aus Pflanzen, etwa aus Leinöl, in die langen Formen um, die sonst vor allem in Fisch stecken.",
+        "action": "Nichts Besonderes zu tun. Wer keinen Fisch isst, kann auf Algenöl achten, eine direkte Quelle langer Omega-3-Fettsäuren.",
+        "background": "Varianten in FADS1 gehören zu den stärksten genetischen Einflüssen auf Blutfette. Bei den Inuit in Grönland, die seit Jahrtausenden viel Fisch essen, sind Varianten häufig, die diesen Umbau herunterfahren, denn Fisch liefert die langen Fettsäuren schon fertig."
+      },
+      "gene": "FADS1",
+      "area": "nutrition"
     },
     {
       "id": "fto-weight",
       "section": "07.4",
-      "title": "FTO und Körpergewicht",
+      "title": "Körpergewicht: FTO",
       "markers": [
         "rs1421085"
       ],
@@ -2837,6 +3626,14 @@
         [
           "dbSNP",
           "https://www.ncbi.nlm.nih.gov/snp/rs1421085"
+        ],
+        [
+          "Frayling et al. · Science (2007)",
+          "https://pubmed.ncbi.nlm.nih.gov/17434869/"
+        ],
+        [
+          "Kilpeläinen et al. · PLoS Medicine (2011)",
+          "https://pubmed.ncbi.nlm.nih.gov/22069379/"
         ]
       ],
       "effect": {
@@ -2850,23 +3647,42 @@
         "confidence": "moderate",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Im Mittel bedeutet das etwas mehr Körpergewicht, etwa ein Kilogramm.",
-          "Du hast zwei Kopien. Im Mittel bedeutet das einige Kilogramm mehr. Viele Träger haben trotzdem ein normales Gewicht."
+          "Du hast die Variante nicht. Dein Gewicht hängt trotzdem vor allem von Lebensstil und vielen anderen Genen ab.",
+          "Du hast eine Kopie. Im Mittel bedeutet das etwas mehr Körpergewicht, etwa anderthalb Kilogramm.",
+          "Du hast zwei Kopien. Im Mittel bedeutet das etwa drei Kilogramm mehr. Viele Menschen mit diesem Typ haben trotzdem ein normales Gewicht."
+        ],
+        "headlines": [
+          "Ohne die FTO-Variante",
+          "Eine Kopie: im Mittel etwa 1,5 kg mehr",
+          "Zwei Kopien: im Mittel etwa 3 kg mehr"
+        ],
+        "tips": [
+          null,
+          null,
+          "Die Variante wirkt vor allem über mehr Hunger. Bewegung schwächt ihren Effekt in Studien um gut ein Viertel ab: Plane täglich Bewegung ein und iss eiweiß- und ballaststoffreich, das sättigt länger."
+        ],
+        "shares": [
+          0.3401,
+          0.4862,
+          0.1737
         ]
       },
       "questions": [
         "Nehme ich wegen meiner Gene leichter zu?"
       ],
       "plain": {
-        "about": "Die bekannteste Erbanlage für das Körpergewicht. Ihr Effekt ist im Mittel klein.",
-        "action": "Bewegung schwächt den Effekt dieser Variante in Studien deutlich ab. Für dein Gewicht zählen Essen, Bewegung und Schlaf viel mehr als dieses Ergebnis."
-      }
+        "about": "Die bekannteste häufige Erbanlage für das Körpergewicht. Sie verändert, ob Fettzellen Energie als Wärme verbrennen oder als Fett speichern.",
+        "action": "Bewegung schwächt den Effekt dieser Variante ab. Für dein Gewicht zählen Essen, Bewegung und Schlaf viel mehr als dieses Ergebnis.",
+        "background": "2015 zeigten Forschende, wie die Variante wirkt: Sie schaltet in Fettzellen zwei Nachbargene um, sodass die Zellen weniger Energie verbrennen und mehr speichern. Regelmäßige Bewegung schwächt diesen Effekt in Studien um etwa ein Viertel ab.",
+        "numbers": "Menschen mit zwei Kopien wiegen im Mittel etwa 3 kg mehr als Menschen ohne die Variante."
+      },
+      "gene": "FTO",
+      "area": "nutrition"
     },
     {
       "id": "mc4r-weight",
       "section": "07.4",
-      "title": "MC4R und Appetit",
+      "title": "Sattwerden: MC4R",
       "markers": [
         "rs17782313"
       ],
@@ -2900,20 +3716,32 @@
           "Du hast die Variante nicht.",
           "Du hast eine Kopie. Im Mittel ist der BMI damit ein wenig höher.",
           "Du hast zwei Kopien. Im Mittel sind BMI und Fettmasse damit etwas höher."
+        ],
+        "headlines": [
+          "Ohne die MC4R-Variante",
+          "Eine Kopie: kleiner Effekt aufs Gewicht",
+          "Zwei Kopien: kleiner Effekt aufs Gewicht"
+        ],
+        "shares": [
+          0.5855,
+          0.3593,
+          0.0551
         ]
       },
       "questions": [
         "Habe ich mehr Appetit wegen meiner Gene?"
       ],
       "plain": {
-        "about": "Ein Rezeptor im Gehirn, der meldet, wann du satt bist. Diese häufige Variante hat einen kleinen Effekt auf den Appetit.",
-        "action": "Nichts Besonderes zu tun. Regelmäßige Mahlzeiten mit Gemüse, Eiweiß und Ballaststoffen helfen, satt zu werden."
-      }
+        "about": "MC4R ist ein Rezeptor im Gehirn, der meldet, wann du satt bist. Diese häufige Variante nahe dem Gen hat einen kleinen Effekt auf Appetit und Gewicht.",
+        "action": "Nichts Besonderes zu tun. Regelmäßige Mahlzeiten mit Gemüse, Eiweiß und Ballaststoffen helfen, satt zu werden.",
+        "background": "Seltene Defekte in MC4R sind die häufigste genetische Ursache für starkes Übergewicht schon im Kindesalter. Die hier geprüfte häufige Variante hat dagegen nur einen kleinen Effekt."
+      },
+      "gene": "MC4R"
     },
     {
       "id": "comt-val158met",
       "section": "12.2",
-      "title": "COMT Val158Met und Schmerzempfinden",
+      "title": "Schmerz und Stress: COMT",
       "markers": [
         "rs4680"
       ],
@@ -2948,23 +3776,41 @@
         "confidence": "low",
         "clinical": false,
         "plain": [
-          "Du hast zwei Kopien der aktiveren Form des Enzyms.",
-          "Du hast je eine Kopie beider Formen. Das ist der häufigste Typ.",
-          "Du hast zwei Kopien der weniger aktiven Form. In einer Studie reagierten solche Menschen etwas stärker auf Schmerz."
+          "Du hast zwei Kopien der aktiveren Form. Dein Gehirn baut Dopamin wahrscheinlich etwas schneller ab.",
+          "Du hast je eine Kopie beider Formen. Das ist der häufigste Typ, mit mittlerer Enzymaktivität.",
+          "Du hast zwei Kopien der weniger aktiven Form. In einer Studie reagierten Menschen mit diesem Typ etwas stärker auf Schmerz."
+        ],
+        "headlines": [
+          "Zwei Kopien der schnellen Form (Val/Val)",
+          "Je eine Kopie beider Formen (Val/Met)",
+          "Zwei Kopien der langsamen Form (Met/Met)"
+        ],
+        "tips": [
+          null,
+          null,
+          "Achte auf Pausen und Schlaf, wenn der Druck steigt. Studien deuten an, dass Menschen mit diesem Typ unter Stress eher an Konzentration verlieren; der Effekt ist aber klein."
+        ],
+        "shares": [
+          0.2323,
+          0.4994,
+          0.2683
         ]
       },
       "questions": [
         "Bin ich schmerzempfindlich?"
       ],
       "plain": {
-        "about": "Ein Enzym, das Botenstoffe wie Dopamin abbaut. Die Variante wird mit Schmerzempfinden und Stressverarbeitung in Verbindung gebracht.",
-        "action": "Nichts zu tun. Das ist ein Ergebnis zum Neugierigsein."
-      }
+        "about": "COMT baut im Gehirn Botenstoffe wie Dopamin ab. Die Met-Form arbeitet drei- bis viermal langsamer als die Val-Form. Die Variante wird mit Schmerzempfinden und Stressverarbeitung in Verbindung gebracht.",
+        "action": "Nichts zu tun. Nimm populäre Aussagen über diese Variante mit Vorsicht, die Studienlage ist dünn.",
+        "background": "Bekannt ist die Idee von 'Krieger und Grübler': Val-Träger sollen unter Stress gelassener sein, Met-Träger bei Gedächtnisaufgaben besser. Die Belege dafür sind gemischt; viele Studien ließen sich nicht wiederholen."
+      },
+      "gene": "COMT",
+      "area": "everyday"
     },
     {
       "id": "foxo3-longevity",
       "section": "08.4",
-      "title": "FOXO3 und Langlebigkeit",
+      "title": "Langlebigkeit: FOXO3",
       "markers": [
         "rs2802292"
       ],
@@ -2995,23 +3841,35 @@
         "confidence": "low",
         "clinical": false,
         "plain": [
-          "Du hast die Variante nicht.",
+          "Du hast die Variante nicht. Das ist der häufigste Typ und sagt über deine Lebenserwartung nichts aus.",
           "Du hast eine Kopie der Variante, die bei sehr alten Menschen etwas häufiger ist.",
-          "Du hast zwei Kopien der Variante, die bei sehr alten Menschen häufiger ist."
+          "Du hast zwei Kopien der Variante, die bei sehr alten Menschen häufiger ist. Der Effekt ist klein."
+        ],
+        "headlines": [
+          "Ohne die Langlebigkeits-Variante",
+          "Eine Kopie der Langlebigkeits-Variante",
+          "Zwei Kopien der Langlebigkeits-Variante"
+        ],
+        "shares": [
+          0.3748,
+          0.4748,
+          0.1504
         ]
       },
       "questions": [
         "Habe ich Gene für ein langes Leben?"
       ],
       "plain": {
-        "about": "Ein Gen für Zellschutz, dessen Variante bei sehr alten Menschen etwas häufiger gefunden wurde.",
-        "action": "Nichts zu tun. Wie alt du wirst, hängt vor allem von Lebensstil, Umwelt und Zufall ab."
-      }
+        "about": "FOXO3 steuert Zellschutz und Stoffwechsel. Eine Variante des Gens wurde bei sehr alten Menschen etwas häufiger gefunden.",
+        "action": "Nichts zu tun. Wie alt du wirst, hängt vor allem von Lebensstil, Umwelt und Zufall ab: Nichtrauchen, Bewegung und soziale Kontakte wirken viel stärker.",
+        "background": "FOXO3 ist eines von nur zwei Genen, die in Studien weltweit immer wieder mit einem sehr langen Leben in Verbindung gebracht wurden; das andere ist APOE. Der Effekt ist aber klein: Die Variante findet sich bei Hundertjährigen nur etwas häufiger als bei anderen."
+      },
+      "gene": "FOXO3"
     },
     {
       "id": "chrna5-nicotine",
       "section": "12.4",
-      "title": "CHRNA5 und Nikotinabhängigkeit",
+      "title": "Nikotinabhängigkeit: CHRNA5",
       "markers": [
         "rs16969968"
       ],
@@ -3048,7 +3906,22 @@
         "plain": [
           "Du hast die Variante nicht.",
           "Du hast eine Kopie. Rauchende mit diesem Typ rauchen im Schnitt etwas mehr.",
-          "Du hast zwei Kopien. Rauchende mit diesem Typ werden im Schnitt stärker abhängig."
+          "Du hast zwei Kopien. Rauchende mit diesem Typ werden im Schnitt stärker abhängig. Wer nie anfängt, für den spielt das keine Rolle."
+        ],
+        "headlines": [
+          "Ohne die Abhängigkeits-Variante",
+          "Eine Kopie: bei Rauchenden etwas mehr Zigaretten",
+          "Zwei Kopien: bei Rauchenden stärkere Abhängigkeit"
+        ],
+        "tips": [
+          null,
+          "Wenn du rauchst: Der Ausstieg lohnt sich in jedem Alter. Nikotinersatz und Beratung erhöhen die Erfolgschance deutlich.",
+          "Wenn du rauchst, fällt dir der Ausstieg vielleicht schwerer. Hol dir Unterstützung: Nikotinersatz, Medikamente und Beratung erhöhen die Erfolgschance deutlich."
+        ],
+        "shares": [
+          0.4264,
+          0.4532,
+          0.1204
         ]
       },
       "questions": [
@@ -3056,14 +3929,17 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Ein Nikotin-Rezeptor im Gehirn. Bei Rauchenden hängt diese Variante damit zusammen, wie stark sie abhängig werden.",
-        "action": "Wenn du rauchst: Aufhören lohnt sich immer, unabhängig vom Ergebnis. Hilfe beim Aufhören (Beratung, Nikotinersatz) verdoppelt die Chancen. Wenn du nicht rauchst, ist nichts zu tun."
-      }
+        "about": "CHRNA5 ist Teil eines Nikotin-Rezeptors im Gehirn. Bei Rauchenden hängt die Variante D398N damit zusammen, wie stark sie abhängig werden und wie viel sie rauchen.",
+        "action": "Wenn du rauchst: Aufhören lohnt sich immer, unabhängig vom Ergebnis. Hilfe beim Aufhören, etwa Beratung und Nikotinersatz, verdoppelt die Chancen. Wenn du nicht rauchst, ist nichts zu tun.",
+        "background": "Der Rezeptor sitzt in einer Hirnregion, die bei zu viel Nikotin ein unangenehmes Bremssignal sendet. Wer die Variante trägt, spürt diese Bremse schwächer und raucht im Schnitt mehr. In einer Studie halfen Medikamente zum Aufhören Menschen mit dieser Variante sogar besonders gut."
+      },
+      "gene": "CHRNA5",
+      "area": "prevention"
     },
     {
       "id": "cad-9p21",
       "section": "09.1",
-      "title": "Chromosom 9p21 und koronare Herzkrankheit",
+      "title": "Herzinfarkt-Erbanlage: 9p21",
       "markers": [
         "rs10757278"
       ],
@@ -3101,6 +3977,21 @@
           "Du hast die Risikovariante nicht. Dein Herzrisiko hängt trotzdem vor allem vom Lebensstil ab.",
           "Du hast eine Kopie. Das ist sehr häufig und erhöht das Risiko im Mittel leicht.",
           "Du hast zwei Kopien. Das Risiko für Herzkrankheiten ist im Mittel moderat erhöht. Umso mehr lohnt es sich, auf Blutdruck und Cholesterin zu achten."
+        ],
+        "headlines": [
+          "Ohne die 9p21-Risikovariante",
+          "Eine Kopie: leicht erhöhtes Herzrisiko",
+          "Zwei Kopien: moderat erhöhtes Herzrisiko"
+        ],
+        "tips": [
+          null,
+          "Lass Blutdruck und Cholesterin regelmäßig messen und beweg dich. Diese Faktoren zählen viel mehr als die Variante.",
+          "Lass Blutdruck, Cholesterin und Blutzucker regelmäßig messen, nicht rauchen und beweg dich. So senkst du dein Herzrisiko stärker, als die Variante es erhöht."
+        ],
+        "shares": [
+          0.2639,
+          0.4996,
+          0.2365
         ]
       },
       "questions": [
@@ -3108,14 +3999,18 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Die bekannteste Erbanlage für Herzinfarkt und verengte Herzkranzgefäße. Sie ist sehr häufig und hat einen kleinen Effekt.",
-        "action": "Für dein Herz zählen Blutdruck, Cholesterin, Rauchen, Bewegung, Gewicht und Blutzucker viel mehr. Lass diese Werte regelmäßig beim Gesundheits-Check messen."
-      }
+        "about": "Die bekannteste häufige Erbanlage für Herzinfarkt und verengte Herzkranzgefäße (koronare Herzkrankheit). Sie ist sehr häufig und hat einen kleinen Effekt.",
+        "action": "Für dein Herz zählen Blutdruck, Cholesterin, Rauchen, Bewegung, Gewicht und Blutzucker viel mehr. Lass diese Werte regelmäßig beim Gesundheits-Check messen.",
+        "background": "Die Region 9p21 war 2007 einer der ersten Treffer der modernen Genforschung. Erstaunlich: Sie liegt nicht in einem Gen, sondern in einem Abschnitt, der die Teilung von Zellen in der Gefäßwand steuert.",
+        "numbers": "Jede Kopie erhöht das Risiko für koronare Herzkrankheit im Mittel um etwa ein Viertel. Rauchen verdoppelt es ungefähr."
+      },
+      "gene": "CDKN2B-AS1",
+      "area": "prevention"
     },
     {
       "id": "pitx2-atrial-fibrillation",
       "section": "09.1",
-      "title": "4q25 und Vorhofflimmern",
+      "title": "Vorhofflimmern: 4q25",
       "markers": [
         "rs2200733"
       ],
@@ -3147,8 +4042,23 @@
         "clinical": true,
         "plain": [
           "Du hast die Risikovariante nicht.",
-          "Du hast eine Kopie. Das Risiko für Vorhofflimmern ist im Mittel höher, die meisten Träger bekommen es trotzdem nicht.",
-          "Du hast zwei Kopien. Das Risiko für Vorhofflimmern ist im Mittel deutlich höher."
+          "Du hast eine Kopie. Das Risiko für Vorhofflimmern ist im Mittel höher, die meisten Menschen mit diesem Typ bekommen es trotzdem nicht.",
+          "Du hast zwei Kopien. Das Risiko für Vorhofflimmern ist im Mittel deutlich höher. Achte besonders auf einen unregelmäßigen Puls."
+        ],
+        "headlines": [
+          "Ohne die 4q25-Risikovariante",
+          "Eine Kopie: höheres Risiko für Vorhofflimmern",
+          "Zwei Kopien: deutlich höheres Risiko für Vorhofflimmern"
+        ],
+        "tips": [
+          null,
+          "Achte auf Herzstolpern oder unregelmäßigen Puls und lass das abklären. Wenig Alkohol und ein normaler Blutdruck senken das Risiko.",
+          "Taste ab und zu deinen Puls oder nutze eine Uhr mit EKG. Bei unregelmäßigem Herzschlag geh zum Arzt. Wenig Alkohol und ein normaler Blutdruck senken das Risiko."
+        ],
+        "shares": [
+          0.7515,
+          0.2308,
+          0.0177
         ]
       },
       "questions": [
@@ -3156,14 +4066,18 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Die stärkste häufige Erbanlage für Vorhofflimmern, eine Herzrhythmusstörung, die vor allem im Alter auftritt.",
-        "action": "Achte auf Herzstolpern, Herzrasen oder unregelmäßigen Puls und lass das dann ärztlich abklären. Blutdruck, Gewicht und wenig Alkohol senken das Risiko für alle."
-      }
+        "about": "Die stärkste häufige Erbanlage für Vorhofflimmern, eine Herzrhythmusstörung. Sie liegt nahe dem Gen PITX2, das die Entwicklung des linken Herzvorhofs steuert.",
+        "action": "Achte auf Herzstolpern, Herzrasen oder einen unregelmäßigen Puls und lass das ärztlich abklären. Eine Smartwatch mit EKG-Funktion kann Hinweise geben, ersetzt aber keine Untersuchung. Blutdruck, Gewicht und wenig Alkohol senken das Risiko für alle.",
+        "background": "Bei Vorhofflimmern schlagen die Herzvorhöfe unregelmäßig und schnell. Das ist selten direkt gefährlich, kann aber Blutgerinnsel im Herzen und damit Schlaganfälle begünstigen. Etwa jeder vierte Erwachsene über 40 bekommt im Lauf des Lebens Vorhofflimmern.",
+        "numbers": "Jede Kopie erhöht das Risiko für Vorhofflimmern in Studien etwa auf das 1,7-Fache."
+      },
+      "gene": "PITX2",
+      "area": "prevention"
     },
     {
       "id": "lpa-lipoprotein-a",
       "section": "16.3",
-      "title": "LPA und Lipoprotein(a)",
+      "title": "Lipoprotein(a): LPA",
       "markers": [
         "rs10455872"
       ],
@@ -3197,9 +4111,24 @@
         "confidence": "moderate",
         "clinical": true,
         "plain": [
-          "Du hast die Variante nicht. Dein Lp(a) kann trotzdem aus anderen Gründen hoch sein.",
-          "Du hast eine Kopie. Dein Lp(a)-Wert ist damit wahrscheinlich höher. Eine Messung lohnt sich.",
+          "Du hast die Variante nicht. Dein Lp(a) kann trotzdem aus anderen Gründen hoch sein; nur eine Messung zeigt das.",
+          "Du hast eine Kopie. Dein Lp(a)-Wert ist damit wahrscheinlich höher. Eine einmalige Messung lohnt sich.",
           "Du hast zwei Kopien. Dein Lp(a)-Wert ist damit wahrscheinlich deutlich höher. Eine Messung lohnt sich."
+        ],
+        "headlines": [
+          "Kein Hinweis auf erhöhtes Lp(a) an dieser Stelle",
+          "Lp(a) wahrscheinlich erhöht",
+          "Lp(a) wahrscheinlich deutlich erhöht"
+        ],
+        "tips": [
+          null,
+          "Lass einmal im Leben deinen Lipoprotein(a)-Wert im Blut messen. Ist er hoch, achtet deine Ärztin oder dein Arzt besonders auf die übrigen Herzwerte.",
+          "Lass deinen Lipoprotein(a)-Wert im Blut messen und sprich mit deiner Ärztin oder deinem Arzt darüber. Ein hoher Wert macht es wichtiger, Cholesterin und Blutdruck gut einzustellen."
+        ],
+        "shares": [
+          0.866,
+          0.1292,
+          0.0048
         ]
       },
       "questions": [
@@ -3207,14 +4136,18 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Lipoprotein(a) ist ein Blutfett, das fast nur von den Genen abhängt. Hohe Werte erhöhen das Risiko für Herzinfarkt.",
-        "action": "Lp(a) lässt sich einmal im Leben mit einer einfachen Blutabnahme messen. Das sagt viel mehr als dieser Test. Frag beim nächsten Gesundheits-Check danach, besonders wenn es in deiner Familie früh Herzinfarkte gab."
-      }
+        "about": "Lipoprotein(a), kurz Lp(a), ist ein Blutfett, das fast nur von den Genen abhängt. Hohe Werte erhöhen das Risiko für Herzinfarkt und verengte Herzklappen.",
+        "action": "Lp(a) lässt sich einmal im Leben mit einer einfachen Blutabnahme messen; das sagt viel mehr als dieser Test. Frag beim nächsten Gesundheits-Check danach, besonders wenn es in deiner Familie früh Herzinfarkte gab.",
+        "background": "Anders als LDL-Cholesterin lässt sich Lp(a) durch Ernährung und Sport kaum beeinflussen. Etwa jeder fünfte Mensch hat einen erhöhten Wert, ohne es zu wissen. Europäische Leitlinien empfehlen, Lp(a) mindestens einmal im Leben zu messen.",
+        "numbers": "In einer großen Studie war das Risiko für koronare Herzkrankheit mit dieser Variante etwa 1,7-mal so hoch."
+      },
+      "gene": "LPA",
+      "area": "prevention"
     },
     {
       "id": "pcsk9-r46l",
       "section": "16.3",
-      "title": "PCSK9 R46L und LDL-Cholesterin",
+      "title": "Niedriges LDL: PCSK9 R46L",
       "markers": [
         "rs11591147"
       ],
@@ -3251,6 +4184,16 @@
           "Du hast die Variante nicht. Das ist der häufige Typ.",
           "Du hast eine Kopie. Sie senkt im Mittel das LDL-Cholesterin und das Herzrisiko etwas.",
           "Du hast zwei Kopien. Das ist sehr selten und geht mit niedrigem LDL-Cholesterin einher."
+        ],
+        "headlines": [
+          "Häufiger Typ",
+          "Schützende Variante: eine Kopie",
+          "Schützende Variante: zwei Kopien"
+        ],
+        "shares": [
+          0.9679,
+          0.0319,
+          0.0003
         ]
       },
       "questions": [
@@ -3258,14 +4201,17 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Eine seltene, eher schützende Variante, die das schlechte Cholesterin (LDL) senkt.",
-        "action": "Nichts Besonderes zu tun. Dein Cholesterin lässt sich beim Gesundheits-Check messen."
-      }
+        "about": "PCSK9 baut in der Leber die Rezeptoren ab, die LDL-Cholesterin aus dem Blut holen. Die seltene Variante R46L schwächt PCSK9; dadurch bleibt mehr LDL-Abholung erhalten und das LDL sinkt.",
+        "action": "Nichts Besonderes zu tun. Dein Cholesterin lässt sich beim Gesundheits-Check messen.",
+        "background": "Menschen mit seltenen, ganz ausgeschalteten PCSK9-Varianten haben sehr niedriges LDL und kaum Herzinfarkte. Diese Entdeckung führte direkt zu neuen Medikamenten, den PCSK9-Hemmern. Ein Beispiel dafür, wie Genetik Medizin macht.",
+        "numbers": "In einer großen Studie hatten Menschen mit dieser Variante etwa 15 Prozent weniger LDL-Cholesterin und knapp halb so oft eine koronare Herzkrankheit."
+      },
+      "gene": "PCSK9"
     },
     {
       "id": "ackr1-duffy-null",
       "section": "09.4",
-      "title": "Duffy-Blutgruppe und Neutrophilenzahl",
+      "title": "Duffy-Blutgruppe",
       "markers": [
         "rs2814778"
       ],
@@ -3296,9 +4242,24 @@
         "confidence": "high",
         "clinical": true,
         "plain": [
-          "Du bildest die Duffy-Blutgruppe.",
-          "Du bildest die Duffy-Blutgruppe weiterhin.",
+          "Du hast die Duffy-null-Variante nicht. Deine roten Blutkörperchen tragen das Duffy-Eiweiß, wie in Europa üblich.",
+          "Du hast eine Kopie der Duffy-null-Variante. Eine funktionierende Kopie reicht; dein Blutbild ist davon nicht betroffen.",
           "Du bildest die Duffy-Blutgruppe nicht. Dein Blutbild zeigt deshalb wahrscheinlich natürlich weniger Neutrophile; das ist harmlos."
+        ],
+        "headlines": [
+          "Du bildest die Duffy-Blutgruppe",
+          "Du bildest die Duffy-Blutgruppe",
+          "Duffy-null: harmlos weniger Neutrophile"
+        ],
+        "tips": [
+          null,
+          null,
+          "Wenn ein Blutbild wenige Neutrophile zeigt, erwähne das Ergebnis. Es ist dann oft harmlos, und unnötige Abklärungen oder Therapieabbrüche lassen sich vermeiden."
+        ],
+        "shares": [
+          0.9926,
+          0.0074,
+          0.0
         ]
       },
       "questions": [
@@ -3307,14 +4268,17 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Eine Blutgruppe auf den roten Blutkörperchen. Fehlt sie, sind im Blutbild oft weniger weiße Blutkörperchen (Neutrophile) zu sehen, ganz ohne Krankheit.",
-        "action": "Bei zwei Kopien: Wenn dein Blutbild einmal niedrige Neutrophile zeigt, erwähne diesen harmlosen Typ. Er kann unnötige Abklärungen ersparen. Sonst ist nichts zu tun."
-      }
+        "about": "Duffy ist eine Blutgruppe auf den roten Blutkörperchen. Fehlt sie (Duffy-null), sind im Blutbild oft weniger weiße Blutkörperchen der Sorte Neutrophile zu sehen, ganz ohne Krankheit.",
+        "action": "Bei zwei Kopien: Wenn dein Blutbild einmal niedrige Neutrophile zeigt, erwähne diesen harmlosen Typ. Er kann unnötige Abklärungen ersparen. Sonst ist nichts zu tun.",
+        "background": "Ein Malaria-Erreger, Plasmodium vivax, braucht das Duffy-Eiweiß, um in rote Blutkörperchen einzudringen. Deshalb hat sich Duffy-null in West- und Zentralafrika fast überall durchgesetzt. Die niedrigeren Neutrophilen-Werte wurden früher oft fälschlich als Krankheit gedeutet."
+      },
+      "gene": "ACKR1",
+      "area": "medicines"
     },
     {
       "id": "serpina1-pi-z",
       "section": "09.5",
-      "title": "Alpha-1-Antitrypsin PiZ",
+      "title": "Alpha-1-Antitrypsin-Mangel (PiZ)",
       "markers": [
         "rs28929474"
       ],
@@ -3349,8 +4313,23 @@
         "clinical": true,
         "plain": [
           "Du hast die Z-Variante nicht.",
-          "Du hast eine Kopie. Du bist Trägerin oder Träger mit leicht weniger Schutz für die Lunge. Rauchen schadet dir besonders.",
+          "Du hast eine Kopie. Du hast etwas weniger Schutz für die Lunge. Rauchen schadet dir besonders.",
           "Du hast zwei Kopien. Das passt zu einem schweren Mangel. Das sollte im Labor bestätigt und ärztlich besprochen werden."
+        ],
+        "headlines": [
+          "Keine Z-Variante",
+          "Trägerin oder Träger der Z-Variante",
+          "Zwei Kopien: wahrscheinlich schwerer Mangel"
+        ],
+        "tips": [
+          null,
+          "Rauch nicht und meide Staub und Dämpfe, denn deine Lunge ist etwas weniger geschützt. Für Kinderwunsch: Ist auch der Partner Träger, kann ein Kind zwei Kopien erben.",
+          "Lass den Alpha-1-Antitrypsin-Spiegel im Blut messen und deine Lunge und Leber untersuchen. Rauch auf keinen Fall. Bei bestätigtem Mangel gibt es eine Behandlung."
+        ],
+        "shares": [
+          0.9592,
+          0.0404,
+          0.0004
         ]
       },
       "questions": [
@@ -3358,14 +4337,17 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Alpha-1-Antitrypsin schützt die Lunge. Die Z-Variante kann zu einem Mangel führen, der Lunge und Leber schadet.",
-        "action": "Nicht rauchen ist für Träger das Wichtigste. Bei zwei Kopien: Lass den Alpha-1-Antitrypsin-Wert im Blut messen und sprich mit deiner Ärztin oder deinem Arzt."
-      }
+        "about": "Alpha-1-Antitrypsin wird in der Leber gebildet und schützt das Lungengewebe vor körpereigenen Enzymen, die bei Entzündungen frei werden. Die Z-Variante führt zu einem Mangel, der Lunge und Leber schaden kann.",
+        "action": "Nicht rauchen ist für Trägerinnen und Träger das Wichtigste. Bei zwei Kopien: Lass den Alpha-1-Antitrypsin-Wert im Blut messen und sprich mit deiner Ärztin oder deinem Arzt.",
+        "background": "Die Z-Form verklumpt in der Leber und gelangt kaum ins Blut. Rauch verstärkt den Schaden enorm: Rauchende mit zwei Kopien bekommen oft schon mit 30 bis 40 Jahren ein Lungenemphysem. Nichtrauchende mit zwei Kopien bleiben oft lange gesund."
+      },
+      "gene": "SERPINA1",
+      "area": "prevention"
     },
     {
       "id": "cfh-y402h",
       "section": "05.2",
-      "title": "CFH Y402H und altersbedingte Makuladegeneration",
+      "title": "Makuladegeneration: CFH",
       "markers": [
         "rs1061170"
       ],
@@ -3399,6 +4381,21 @@
           "Du hast die Risikovariante nicht.",
           "Du hast eine Kopie. Das Risiko für die Augenkrankheit im Alter ist im Mittel höher.",
           "Du hast zwei Kopien. Das Risiko für die Augenkrankheit im Alter ist im Mittel deutlich höher."
+        ],
+        "headlines": [
+          "Ohne die CFH-Risikovariante",
+          "Eine Kopie: höheres Risiko für Makuladegeneration",
+          "Zwei Kopien: deutlich höheres Risiko für Makuladegeneration"
+        ],
+        "tips": [
+          null,
+          null,
+          "Rauch nicht, schütz deine Augen vor starker Sonne und iss viel grünes Blattgemüse. Lass ab 50 regelmäßig deine Netzhaut beim Augenarzt ansehen."
+        ],
+        "shares": [
+          0.3816,
+          0.4723,
+          0.1462
         ]
       },
       "questions": [
@@ -3407,13 +4404,17 @@
       "clinical": true,
       "plain": {
         "about": "Eine der zwei stärksten Erbanlagen für die altersbedingte Makuladegeneration, eine Augenkrankheit, die im Alter das scharfe Sehen schwächt.",
-        "action": "Nicht rauchen, Gemüse und Obst schützen die Augen. Ab etwa 50 sind regelmäßige Kontrollen beim Augenarzt sinnvoll, besonders wenn Verwandte betroffen sind."
-      }
+        "action": "Nicht rauchen, Gemüse und Obst schützen die Augen. Ab etwa 50 sind regelmäßige Kontrollen beim Augenarzt sinnvoll, besonders wenn Verwandte betroffen sind.",
+        "background": "Die Makula ist die Stelle der Netzhaut, mit der du scharf siehst, liest und Gesichter erkennst. CFH ist ein Bremser des Immunsystems. Die Risikovariante bremst schwächer, sodass es in der Netzhaut leichter zu Entzündungen kommt.",
+        "numbers": "Mit einer Kopie ist das Risiko in Studien etwa 2- bis 4-mal so hoch, mit zwei Kopien etwa 5- bis 7-mal. Rauchen erhöht es zusätzlich."
+      },
+      "gene": "CFH",
+      "area": "prevention"
     },
     {
       "id": "arms2-a69s",
       "section": "05.2",
-      "title": "ARMS2 A69S und altersbedingte Makuladegeneration",
+      "title": "Makuladegeneration: ARMS2",
       "markers": [
         "rs10490924"
       ],
@@ -3447,6 +4448,21 @@
           "Du hast die Risikovariante nicht.",
           "Du hast eine Kopie. Das Risiko für die Augenkrankheit im Alter ist im Mittel höher.",
           "Du hast zwei Kopien. Das Risiko für die Augenkrankheit im Alter ist im Mittel deutlich höher."
+        ],
+        "headlines": [
+          "Ohne die ARMS2-Risikovariante",
+          "Eine Kopie: höheres Risiko für Makuladegeneration",
+          "Zwei Kopien: deutlich höheres Risiko für Makuladegeneration"
+        ],
+        "tips": [
+          null,
+          null,
+          "Rauch nicht, schütz deine Augen vor starker Sonne und iss viel grünes Blattgemüse. Lass ab 50 regelmäßig deine Netzhaut beim Augenarzt ansehen."
+        ],
+        "shares": [
+          0.6092,
+          0.3426,
+          0.0482
         ]
       },
       "questions": [
@@ -3454,14 +4470,18 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Die zweite starke Erbanlage für die altersbedingte Makuladegeneration, eine Augenkrankheit im Alter.",
-        "action": "Nicht rauchen, Gemüse und Obst schützen die Augen. Ab etwa 50 sind regelmäßige Kontrollen beim Augenarzt sinnvoll."
-      }
+        "about": "Die zweite starke Erbanlage für die altersbedingte Makuladegeneration, eine Augenkrankheit, die im Alter das scharfe Sehen schwächt.",
+        "action": "Nicht rauchen, Gemüse und Obst schützen die Augen. Ab etwa 50 sind regelmäßige Kontrollen beim Augenarzt sinnvoll.",
+        "background": "Zusammen erklären CFH und ARMS2 einen großen Teil des erblichen Risikos. Erstaunlich ist, wie stark der Lebensstil mitspielt: Rauchende mit Risikovarianten haben in Studien ein vielfach höheres Risiko als Nichtrauchende mit denselben Varianten.",
+        "numbers": "Mit einer Kopie ist das Risiko in Studien etwa 2- bis 3-mal so hoch, mit zwei Kopien etwa 7- bis 8-mal."
+      },
+      "gene": "ARMS2",
+      "area": "prevention"
     },
     {
       "id": "hla-dq2-celiac",
       "section": "11.3",
-      "title": "HLA-DQ2.5 und Zöliakie",
+      "title": "Zöliakie-Erbanlage HLA-DQ2.5",
       "markers": [
         "rs2187668"
       ],
@@ -3495,9 +4515,24 @@
         "confidence": "moderate",
         "clinical": true,
         "plain": [
-          "An dieser Stelle zeigt sich kein HLA-DQ2.5. Die zweite Form, HLA-DQ8, wird separat geprüft.",
+          "An dieser Stelle zeigt sich kein HLA-DQ2.5. Die zweite Form, HLA-DQ8, wird eigens geprüft.",
           "Du trägst wahrscheinlich eine Kopie von HLA-DQ2.5. Das haben viele Menschen; die meisten bekommen nie Zöliakie.",
-          "Du trägst wahrscheinlich zwei Kopien von HLA-DQ2.5. Das genetische Risiko ist am höchsten, die meisten Träger bekommen trotzdem nie Zöliakie."
+          "Du trägst wahrscheinlich zwei Kopien von HLA-DQ2.5. Das genetische Risiko ist damit am höchsten, die meisten Menschen mit diesem Typ bekommen trotzdem nie Zöliakie."
+        ],
+        "headlines": [
+          "Kein HLA-DQ2.5 an dieser Stelle",
+          "Wahrscheinlich eine Kopie HLA-DQ2.5",
+          "Wahrscheinlich zwei Kopien HLA-DQ2.5"
+        ],
+        "tips": [
+          null,
+          "Nur bei Beschwerden wie Durchfall, Bauchschmerzen oder Eisenmangel: Lass Zöliakie-Antikörper bestimmen, solange du noch Gluten isst. Ohne Beschwerden ist nichts zu tun.",
+          "Bei Beschwerden wie Durchfall, Bauchschmerzen, Müdigkeit oder Eisenmangel lass Zöliakie-Antikörper bestimmen, solange du noch Gluten isst. Lass Gluten nicht vor dem Test weg."
+        ],
+        "shares": [
+          0.9902,
+          0.0098,
+          0.0
         ]
       },
       "questions": [
@@ -3506,14 +4541,18 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Zöliakie ist eine Unverträglichkeit von Gluten (Klebereiweiß in Weizen, Roggen, Gerste). Fast alle Betroffenen tragen HLA-DQ2 oder HLA-DQ8.",
-        "action": "Iss nicht auf Verdacht glutenfrei. Wenn du Bauchbeschwerden, Durchfall oder Eisenmangel hast, lass einen Bluttest auf Zöliakie machen, solange du noch Gluten isst. Ohne passende Erbanlage ist Zöliakie sehr unwahrscheinlich."
-      }
+        "about": "Zöliakie ist eine Unverträglichkeit von Gluten, dem Klebereiweiß in Weizen, Roggen und Gerste. Fast alle Betroffenen tragen HLA-DQ2 oder HLA-DQ8; diese Stelle markiert HLA-DQ2.5.",
+        "action": "Iss nicht auf Verdacht glutenfrei. Wenn du Bauchbeschwerden, Durchfall oder Eisenmangel hast, lass einen Bluttest auf Zöliakie machen, solange du noch Gluten isst. Ohne passende Erbanlage ist Zöliakie sehr unwahrscheinlich.",
+        "background": "HLA-Eiweiße zeigen dem Immunsystem Bruchstücke von allem, was im Körper ist. HLA-DQ2.5 präsentiert Gluten-Bruchstücke besonders gut. Bei wenigen Menschen hält das Immunsystem sie dann für einen Feind und greift den Dünndarm an.",
+        "numbers": "Etwa 30 bis 40 von 100 Menschen in Europa tragen HLA-DQ2 oder DQ8. Zöliakie bekommt aber nur etwa 1 von 100 Menschen."
+      },
+      "gene": "HLA-DQA1",
+      "area": "prevention"
     },
     {
       "id": "hla-dq8-celiac",
       "section": "11.3",
-      "title": "HLA-DQ8 und Zöliakie",
+      "title": "Zöliakie-Erbanlage HLA-DQ8",
       "markers": [
         "rs7454108"
       ],
@@ -3548,8 +4587,18 @@
         "clinical": true,
         "plain": [
           "An dieser Stelle zeigt sich kein HLA-DQ8.",
-          "Du trägst wahrscheinlich eine Kopie von HLA-DQ8. Die meisten Träger bekommen nie Zöliakie.",
-          "Du trägst wahrscheinlich zwei Kopien von HLA-DQ8. Die meisten Träger bekommen trotzdem nie Zöliakie."
+          "Du trägst wahrscheinlich eine Kopie von HLA-DQ8. Die meisten Menschen mit diesem Typ bekommen nie Zöliakie.",
+          "Du trägst wahrscheinlich zwei Kopien von HLA-DQ8. Die meisten Menschen mit diesem Typ bekommen trotzdem nie Zöliakie."
+        ],
+        "headlines": [
+          "Kein HLA-DQ8 an dieser Stelle",
+          "Wahrscheinlich eine Kopie HLA-DQ8",
+          "Wahrscheinlich zwei Kopien HLA-DQ8"
+        ],
+        "shares": [
+          0.8091,
+          0.1808,
+          0.0101
         ]
       },
       "questions": [
@@ -3557,9 +4606,12 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "HLA-DQ8 ist die zweite Erbanlage, die Zöliakie (Gluten-Unverträglichkeit) möglich macht.",
-        "action": "Iss nicht auf Verdacht glutenfrei. Bei Beschwerden lass einen Bluttest auf Zöliakie machen, solange du noch Gluten isst."
-      }
+        "about": "HLA-DQ8 ist die zweite Erbanlage, die Zöliakie möglich macht, eine Unverträglichkeit von Gluten in Weizen, Roggen und Gerste.",
+        "action": "Iss nicht auf Verdacht glutenfrei. Bei Beschwerden lass einen Bluttest auf Zöliakie machen, solange du noch Gluten isst.",
+        "background": "HLA-DQ8 ist die seltenere der beiden Zöliakie-Formen. Sie spielt auch bei Typ-1-Diabetes eine Rolle. Wie bei DQ2 gilt: Die Anlage ist häufig, die Krankheit selten.",
+        "numbers": "Etwa 30 bis 40 von 100 Menschen in Europa tragen HLA-DQ2 oder DQ8. Zöliakie bekommt aber nur etwa 1 von 100 Menschen."
+      },
+      "gene": "HLA-DQB1"
     },
     {
       "id": "hla-b27",
@@ -3596,8 +4648,23 @@
         "clinical": true,
         "plain": [
           "An dieser Stelle zeigt sich kein HLA-B27.",
-          "Du trägst wahrscheinlich HLA-B27. Die meisten Träger bleiben gesund, Morbus Bechterew ist bei ihnen aber häufiger.",
-          "Du trägst wahrscheinlich zwei Kopien von HLA-B27. Das ist selten; die meisten Träger bleiben gesund."
+          "Du trägst wahrscheinlich HLA-B27. Die meisten Menschen mit diesem Typ bleiben gesund, Morbus Bechterew ist bei ihnen aber häufiger.",
+          "Du trägst wahrscheinlich zwei Kopien von HLA-B27. Das ist selten; die meisten Menschen mit diesem Typ bleiben gesund."
+        ],
+        "headlines": [
+          "Kein HLA-B27 an dieser Stelle",
+          "Wahrscheinlich HLA-B27",
+          "Wahrscheinlich zwei Kopien HLA-B27"
+        ],
+        "tips": [
+          null,
+          "Wenn du länger als drei Monate Rückenschmerzen hast, die nachts oder morgens schlimmer sind und bei Bewegung besser werden, erwähne das Ergebnis beim Arzt.",
+          "Wenn du länger als drei Monate Rückenschmerzen hast, die nachts oder morgens schlimmer sind und bei Bewegung besser werden, erwähne das Ergebnis beim Arzt."
+        ],
+        "shares": [
+          0.9134,
+          0.0847,
+          0.002
         ]
       },
       "questions": [
@@ -3605,14 +4672,18 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "HLA-B27 ist die stärkste Erbanlage für Morbus Bechterew, eine entzündliche Erkrankung der Wirbelsäule.",
-        "action": "Bei Rückenschmerzen, die nachts oder morgens schlimmer sind und bei Bewegung besser werden, oder bei einem roten, schmerzenden Auge: ärztlich abklären lassen und das Ergebnis erwähnen. Sonst ist nichts zu tun."
-      }
+        "about": "HLA-B27 ist die stärkste Erbanlage für Morbus Bechterew, eine entzündliche Erkrankung der Wirbelsäule, und für eine Form der Regenbogenhautentzündung im Auge.",
+        "action": "Bei Rückenschmerzen, die nachts oder morgens schlimmer sind und bei Bewegung besser werden, oder bei einem roten, schmerzenden Auge: ärztlich abklären lassen und das Ergebnis erwähnen. Sonst ist nichts zu tun.",
+        "background": "Morbus Bechterew beginnt meist zwischen 20 und 40 Jahren mit tiefem Rückenschmerz, der nachts und morgens schlimmer ist und bei Bewegung besser wird. Bis zur Diagnose vergehen oft viele Jahre, weil er mit gewöhnlichen Rückenschmerzen verwechselt wird.",
+        "numbers": "Etwa 8 von 100 Menschen in Europa tragen HLA-B27. Von ihnen bekommen nur etwa 1 bis 6 von 100 einen Morbus Bechterew."
+      },
+      "gene": "HLA-B",
+      "area": "prevention"
     },
     {
       "id": "nod2-r702w",
       "section": "10.2",
-      "title": "NOD2 R702W und Morbus Crohn",
+      "title": "Morbus Crohn: NOD2",
       "markers": [
         "rs2066844"
       ],
@@ -3644,8 +4715,18 @@
         "clinical": true,
         "plain": [
           "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Das Risiko ist leicht erhöht, die meisten Träger bekommen nie Morbus Crohn.",
+          "Du hast eine Kopie. Das Risiko ist leicht erhöht, die meisten Menschen mit diesem Typ bekommen nie Morbus Crohn.",
           "Du hast zwei Kopien. Das Risiko für Morbus Crohn ist deutlich erhöht."
+        ],
+        "headlines": [
+          "Ohne die NOD2-Variante R702W",
+          "Eine Kopie: leicht erhöhtes Crohn-Risiko",
+          "Zwei Kopien: deutlich erhöhtes Crohn-Risiko"
+        ],
+        "shares": [
+          0.9118,
+          0.0861,
+          0.002
         ]
       },
       "questions": [
@@ -3653,14 +4734,17 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Eine Variante in einem Gen der Darmabwehr, die das Risiko für Morbus Crohn erhöht, eine chronische Darmentzündung.",
-        "action": "Nicht rauchen senkt das Risiko für Morbus Crohn. Bei länger anhaltendem Durchfall, Bauchschmerzen oder Gewichtsverlust ärztlich abklären lassen."
-      }
+        "about": "NOD2 erkennt Bestandteile von Bakterien im Darm und schlägt Alarm. Die Variante R702W ist eine von drei bekannten NOD2-Varianten, die das Risiko für Morbus Crohn erhöhen, eine chronische Darmentzündung.",
+        "action": "Nicht rauchen senkt das Risiko für Morbus Crohn. Bei länger anhaltendem Durchfall, Bauchschmerzen oder Gewichtsverlust ärztlich abklären lassen.",
+        "background": "NOD2 war 2001 das erste Gen, das mit Morbus Crohn in Verbindung gebracht wurde. Bei der Variante funktioniert das Alarmsystem schlechter, und das Gleichgewicht zwischen Darmbakterien und Abwehr gerät leichter durcheinander.",
+        "numbers": "Mit einer Kopie ist das Risiko in Studien etwa 2- bis 3-mal so hoch, mit zwei Kopien um ein Vielfaches. Morbus Crohn bleibt aber selten: Er betrifft etwa 3 von 1.000 Menschen in Europa."
+      },
+      "gene": "NOD2"
     },
     {
       "id": "ugt1a1-gilbert",
       "section": "10.3",
-      "title": "UGT1A1 und Gilbert-Syndrom",
+      "title": "Gilbert-Syndrom: UGT1A1",
       "markers": [
         "rs887829"
       ],
@@ -3699,8 +4783,18 @@
         "clinical": true,
         "plain": [
           "Du hast die Variante nicht.",
-          "Du hast eine Kopie. Dein Bilirubin ist vielleicht etwas höher, das ist harmlos.",
-          "Du hast zwei Kopien. Das passt zum harmlosen Gilbert-Syndrom: Bilirubin kann zeitweise steigen, etwa beim Fasten. Einige Medikamente werden langsamer abgebaut."
+          "Du hast eine Kopie. Dein Bilirubin ist vielleicht etwas höher; das ist harmlos.",
+          "Du hast zwei Kopien. Das passt zum Gilbert-Syndrom: Bilirubin kann zeitweise steigen, etwa beim Fasten. Einige Medikamente werden langsamer abgebaut."
+        ],
+        "headlines": [
+          "Kein Gilbert-Typ an dieser Stelle",
+          "Eine Kopie: Bilirubin vielleicht etwas höher",
+          "Passt zum harmlosen Gilbert-Syndrom"
+        ],
+        "shares": [
+          0.4614,
+          0.4357,
+          0.1028
         ]
       },
       "questions": [
@@ -3709,14 +4803,16 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Ein Enzym, das den gelben Blutfarbstoff Bilirubin abbaut. Arbeitet es langsamer, entsteht das harmlose Gilbert-Syndrom.",
-        "action": "Meist nichts zu tun. Wenn bei Blutwerten einmal leicht erhöhtes Bilirubin auffällt oder du beim Fasten leicht gelbe Augen bekommst, erwähne das Ergebnis. Vor einer Chemotherapie mit Irinotecan sollte es das Behandlungsteam wissen."
-      }
+        "about": "UGT1A1 baut Bilirubin ab, den gelben Farbstoff, der beim Abbau roter Blutkörperchen entsteht. Arbeitet es langsamer, entsteht das harmlose Gilbert-Syndrom.",
+        "action": "Meist nichts zu tun. Wenn bei Blutwerten einmal leicht erhöhtes Bilirubin auffällt oder du beim Fasten leicht gelbe Augen bekommst, erwähne das Ergebnis. Vor einer Chemotherapie mit Irinotecan sollte es das Behandlungsteam wissen.",
+        "background": "Etwa 5 bis 10 von 100 Menschen haben ein Gilbert-Syndrom, die meisten ohne es zu wissen. Es ist harmlos; manche Studien deuten sogar an, dass etwas mehr Bilirubin als Schutzstoff Herz und Gefäße schonen könnte."
+      },
+      "gene": "UGT1A1"
     },
     {
       "id": "abcg2-urate",
       "section": "16.1",
-      "title": "ABCG2 Q141K, Harnsäure und Gicht",
+      "title": "Harnsäure und Gicht: ABCG2",
       "markers": [
         "rs2231142"
       ],
@@ -3757,6 +4853,21 @@
           "Du hast die Variante nicht.",
           "Du hast eine Kopie. Deine Harnsäure ist im Mittel etwas höher und das Gichtrisiko leicht erhöht.",
           "Du hast zwei Kopien. Deine Harnsäure ist im Mittel deutlich höher und das Gichtrisiko erhöht."
+        ],
+        "headlines": [
+          "Ohne die Gicht-Variante",
+          "Eine Kopie: Harnsäure etwas höher",
+          "Zwei Kopien: Harnsäure deutlich höher"
+        ],
+        "tips": [
+          null,
+          null,
+          "Lass deine Harnsäure im Blut messen. Viel Wasser, wenig Bier, Fleisch und süße Limonaden senken sie."
+        ],
+        "shares": [
+          0.7935,
+          0.1946,
+          0.0119
         ]
       },
       "questions": [
@@ -3764,14 +4875,18 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Ein Transporter, der Harnsäure aus dem Körper schafft. Arbeitet er schlechter, steigt die Harnsäure und damit das Risiko für Gicht.",
-        "action": "Viel trinken, wenig Alkohol (vor allem Bier), wenig süße Getränke und weniger Fleisch senken die Harnsäure. Lass sie bei einem Gesundheits-Check messen. Wenn du Rosuvastatin bekommst, zeig das Ergebnis deiner Ärztin oder deinem Arzt."
-      }
+        "about": "ABCG2 ist ein Transporter, der Harnsäure über Darm und Niere aus dem Körper schafft. Arbeitet er schlechter, steigt die Harnsäure und damit das Risiko für Gicht.",
+        "action": "Viel Wasser, wenig Alkohol (vor allem Bier), wenig süße Getränke und weniger Fleisch senken die Harnsäure. Lass sie bei einem Gesundheits-Check messen. Wenn du Rosuvastatin bekommst, zeig das Ergebnis deiner Ärztin oder deinem Arzt.",
+        "background": "Gicht entsteht, wenn sich Harnsäure als Kristalle in Gelenken ablagert, oft zuerst im großen Zeh. Die Variante Q141K halbiert etwa die Leistung des Transporters und ist eine der stärksten bekannten Erbanlagen für Gicht. Sie beeinflusst auch den Spiegel des Cholesterinsenkers Rosuvastatin.",
+        "numbers": "Jede Kopie erhöht das Gichtrisiko in Studien etwa auf das 1,7-Fache."
+      },
+      "gene": "ABCG2",
+      "area": "prevention"
     },
     {
       "id": "cyp4f2-warfarin",
       "section": "15.2",
-      "title": "CYP4F2 und Warfarin",
+      "title": "Warfarin-Bedarf: CYP4F2",
       "markers": [
         "rs2108622"
       ],
@@ -3805,6 +4920,21 @@
           "Du hast die Variante nicht.",
           "Du hast eine Kopie. Du brauchst von Warfarin vielleicht etwas mehr.",
           "Du hast zwei Kopien. Du brauchst von Warfarin wahrscheinlich etwas mehr."
+        ],
+        "headlines": [
+          "Üblicher Warfarin-Bedarf an dieser Stelle",
+          "Eine Kopie: vielleicht etwas mehr Warfarin",
+          "Zwei Kopien: wahrscheinlich etwas mehr Warfarin"
+        ],
+        "tips": [
+          null,
+          null,
+          "Wenn du Warfarin bekommst, zeig das Ergebnis. Es fließt in manche Dosisrechner ein. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.5094,
+          0.4087,
+          0.082
         ]
       },
       "questions": [
@@ -3812,9 +4942,12 @@
       ],
       "clinical": true,
       "plain": {
-        "about": "Ein Enzym, das Vitamin K abbaut. Es beeinflusst, wie viel vom Blutverdünner Warfarin jemand braucht.",
-        "action": "Wenn du dieses Medikament bekommst oder bekommen sollst, zeig das Ergebnis deiner Ärztin, deinem Arzt oder in der Apotheke. Sie können es mit einem Labortest bestätigen. Ändere oder setze Medikamente nie selbst ab."
-      }
+        "about": "CYP4F2 baut Vitamin K ab. Es beeinflusst, wie viel vom Blutverdünner Warfarin jemand braucht.",
+        "action": "Wichtig nur, wenn du Warfarin bekommst oder bekommen sollst. Zeig das Ergebnis dann deiner Ärztin oder deinem Arzt. Die Dosis wird ohnehin über den INR-Wert im Blut eingestellt. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Paradox, aber logisch: Mit dieser Variante bleibt mehr Vitamin K im Körper. Weil Warfarin gegen Vitamin K arbeitet, braucht man dann etwas mehr davon. Der Effekt ist klein, etwa 5 bis 10 Prozent mehr Dosis pro Kopie."
+      },
+      "gene": "CYP4F2",
+      "area": "medicines"
     }
   ]
 }
