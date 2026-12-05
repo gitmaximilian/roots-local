@@ -108,7 +108,7 @@ fn run() -> Result<(), String> {
         let coverage = cram::coverage(
             open(&path)?,
             BufReader::new(open(&reference)?),
-            open(&index)?,
+            Some(open(&index)?),
             crai,
             &catalog.markers()?,
             &cancel,

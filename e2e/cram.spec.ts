@@ -30,6 +30,17 @@ test.beforeEach(() => {
   test.skip(![...cram, crai].every(existsSync), "run the roots-core tests with ROOTS_KEEP_CRAM=fixtures/cram first");
 });
 
+async function pick(page: Page, button: string, files: string[]) {
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: button }).first().click();
+  const picker = await chooser;
+  expect(picker.isMultiple()).toBe(true);
+  await picker.setFiles(files);
+}
+
+const checklist = (page: Page) => page.getByRole("region", { name: "Prepare CRAM" });
+const item = (page: Page, name: string) => checklist(page).getByRole("listitem").filter({ hasText: name });
+
 for (const indexed of [false, true]) {
   test(`decodes a local CRAM with its FASTA ${indexed ? "and .crai " : ""}without any request`, async ({ page }) => {
     await started(page);
@@ -37,9 +48,13 @@ for (const indexed of [false, true]) {
     await page.getByRole("button", { name: "View example" }).first().click();
     await expect(page.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
     await dataSources(page);
-    const chooser = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Open CRAM" }).click();
-    await (await chooser).setFiles(indexed ? [crai, ...cram] : cram);
+    await pick(page, "Open CRAM", indexed ? [crai, ...cram] : cram);
+    // With every file, the .crai included, coverage starts at once. Without
+    // the .crai the checklist waits, because the whole CRAM would be read.
+    if (!indexed) {
+      await expect(item(page, "CRAM index (.crai)")).toContainText("Optional");
+      await checklist(page).getByRole("button", { name: "Measure coverage" }).click();
+    }
     // Without an index every read is decoded. With the .crai only the reads
     // at catalog markers are, and the synthetic reads lie elsewhere.
     await expect(page.getByText(indexed ? /GRCh37 · 0 Reads · 0\/14/ : /GRCh37 · 4 Reads/)).toBeVisible();
@@ -50,19 +65,33 @@ for (const indexed of [false, true]) {
 test("opens raw data and a CRAM set in one selection", async ({ page }) => {
   await started(page);
   const requests = local(page);
-  const chooser = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "Open DNA file" }).first().click();
-  const picker = await chooser;
-  expect(picker.isMultiple()).toBe(true);
-  await picker.setFiles([...cram, raw, crai]);
-  await expect(page.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
+  await pick(page, "Open DNA file", [...cram, raw, crai]);
   await expect(page.getByText("CRAM coverage added.")).toBeVisible();
-  await dataSources(page);
   await expect(page.getByText(/GRCh37 · 0 Reads · 0\/14/)).toBeVisible();
   expect(requests).toEqual([]);
 });
 
-test("takes several dropped files and names what is missing", async ({ page }) => {
+test("collects a CRAM set over several selections and builds the .fai", async ({ page }) => {
+  await started(page);
+  const requests = local(page);
+  // A CRAM alone, as it comes from the testing service.
+  await pick(page, "Open DNA file", [cram[0]]);
+  await expect(item(page, "CRAM file")).toContainText("Ready");
+  await expect(item(page, "Raw data")).toContainText("Missing");
+  await expect(item(page, "Reference genome (FASTA)")).toContainText("Missing");
+  const measure = checklist(page).getByRole("button", { name: "Measure coverage" });
+  await expect(measure).toBeDisabled();
+  await pick(page, "Add files", [raw]);
+  await expect(item(page, "Raw data")).toContainText("Ready");
+  await pick(page, "Add files", [cram[1]]);
+  await expect(item(page, "FASTA index (.fai)")).toContainText("Optional");
+  await measure.click();
+  await expect(page.getByText(/GRCh37 · 4 Reads/)).toBeVisible();
+  await expect(checklist(page)).toHaveCount(0);
+  expect(requests).toEqual([]);
+});
+
+test("takes several dropped files", async ({ page }) => {
   await started(page);
   const drop = async (paths: string[]) => {
     const files = paths.map((path) => ({ name: path.split("/").pop()!, data: readFileSync(path).toString("base64") }));
@@ -78,9 +107,7 @@ test("takes several dropped files and names what is missing", async ({ page }) =
     }, files);
   };
   await drop([cram[0], cram[1]]);
-  await expect(page.getByText(/The CRAM still needs: \.fai/)).toBeVisible();
-  await drop([raw, ...cram]);
-  await expect(page.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
-  await dataSources(page);
-  await expect(page.getByText(/GRCh37 · 4 Reads/)).toBeVisible();
+  await expect(item(page, "Raw data")).toContainText("Missing");
+  await drop([raw, crai]);
+  await expect(page.getByText(/GRCh37 · 0 Reads · 0\/14/)).toBeVisible();
 });

@@ -77,13 +77,14 @@ impl<A: fasta::repository::Adapter> fasta::repository::Adapter for CheckedRefere
 /// Measures catalog marker coverage in a CRAM file.
 ///
 /// `reference` is an uncompressed FASTA and `index` its `.fai` index. Both are
-/// read with random access, so only the requested regions are loaded. With a
+/// read with random access, so only the requested regions are loaded. Without
+/// a `.fai` the FASTA is read once to build the index. With a
 /// `.crai` index only the containers around each marker are decoded;
 /// without one the whole CRAM is read once.
 pub fn coverage<R, F>(
     cram: R,
-    reference: F,
-    index: impl io::Read,
+    mut reference: F,
+    index: Option<impl io::Read>,
     crai: Option<impl io::Read>,
     markers: &[Marker],
     cancel: &AtomicBool,
@@ -98,11 +99,34 @@ where
         .transpose()
         .map_err(|_| CRAI_ERROR)?;
     use fasta::repository::adapters::IndexedReader;
+    const FASTA_ERROR: &str =
+        "Die FASTA-Datei konnte nicht gelesen werden. Sie muss entpackt sein und gleich lange Zeilen haben.";
     const REFERENCE_ERROR: &str =
         "Eine lokale FASTA-Datei mit zugehörigem .fai-Index ist erforderlich.";
-    let index = fasta::fai::io::Reader::new(io::BufReader::new(index))
-        .read_index()
-        .map_err(|_| REFERENCE_ERROR)?;
+    let index = match index {
+        Some(index) => fasta::fai::io::Reader::new(io::BufReader::new(index))
+            .read_index()
+            .map_err(|_| REFERENCE_ERROR)?,
+        None => {
+            let mut indexer = fasta::io::Indexer::new(&mut reference);
+            let mut records = Vec::new();
+            loop {
+                if cancel.load(Relaxed) {
+                    return Err("CRAM-Auswertung abgebrochen.".into());
+                }
+                match indexer.index_record() {
+                    Ok(Some(record)) => records.push(record),
+                    Ok(None) => break,
+                    Err(_) => return Err(FASTA_ERROR.into()),
+                }
+            }
+            if records.is_empty() {
+                return Err(FASTA_ERROR.into());
+            }
+            reference.seek(io::SeekFrom::Start(0)).map_err(|_| FASTA_ERROR)?;
+            fasta::fai::Index::from(records)
+        }
+    };
     let reference = fasta::io::IndexedReader::new(reference, index);
     let dictionary = Arc::new(OnceLock::new());
     let mut reader = cram::io::reader::Builder::default()
@@ -412,7 +436,7 @@ mod tests {
             coverage(
                 open(&cram),
                 io::BufReader::new(open(&fasta)),
-                open(&directory.path().join("reference.fa.fai")),
+                Some(open(&directory.path().join("reference.fa.fai"))),
                 crai,
                 &markers,
                 &cancel,
@@ -421,6 +445,17 @@ mod tests {
         let run = || run_with(None);
         let result = run().unwrap();
         let indexed = run_with(Some(open(&crai))).unwrap();
+        // Without a .fai the FASTA is indexed on the fly.
+        let unindexed = coverage(
+            open(&cram),
+            io::BufReader::new(open(&fasta)),
+            None::<fs::File>,
+            Some(open(&crai)),
+            &markers,
+            &cancel,
+        )
+        .unwrap();
+        assert_eq!(unindexed.targets[0].bases, [0, 1, 1, 0]);
         assert_eq!(indexed.reads, 4);
         assert_eq!(indexed.targets[0].depth, 2);
         assert_eq!(indexed.targets[0].bases, [0, 1, 1, 0]);
