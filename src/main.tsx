@@ -114,8 +114,40 @@ const cramRoles: { role: Role; label: Parameters<typeof t>[0]; hint: Parameters<
   { role: "crai", label: "CRAM-Index (.crai)", hint: "Optional, aber empfohlen: Ohne ihn wird die ganze CRAM gelesen, was bei Genomdaten sehr lange dauern kann.", optional: true },
 ];
 
-function CramSetup({ files, profileOpen, busy, onAdd, onStart, onCancel }: {
+interface CramReference {
+  build: "GRCh37" | "GRCh38" | null;
+  prefixed: boolean;
+  assembly: string | null;
+  source: string | null;
+  md5: string | null;
+  sequences: number;
+}
+
+/** Which reference FASTA fits, from the CRAM header. */
+function ReferenceHint({ info }: { info: CramReference }) {
+  const chr1 = info.prefixed ? "chr1" : "1";
+  const usual: Record<string, string> = {
+    "GRCh38 chr": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna (NCBI)",
+    "GRCh38 ": "Homo_sapiens.GRCh38.dna.primary_assembly.fa (Ensembl)",
+    "GRCh37 chr": "hg19.fa (UCSC)",
+    "GRCh37 ": "Homo_sapiens_assembly19.fasta (Broad Institute)",
+  };
+  const file = info.build ? usual[`${info.build} ${info.prefixed ? "chr" : ""}`] : undefined;
+  return (
+    <span className="cram-reference">
+      {info.build
+        ? `${t("Deine CRAM wurde mit dieser Referenz erstellt:")} ${info.build}, ${t("Chromosomen heißen")} „${chr1}“.`
+        : `${t("Die CRAM nennt keine bekannte Referenzversion.")}${info.assembly ? ` (${info.assembly})` : ""}`}
+      {info.source && <> {t("Laut Datei:")} <code>{info.source.split("/").pop()}</code>.</>}
+      {file && <> {t("Meist passt:")} <code>{file}</code>.</>}{" "}
+      {t("Die FASTA ist das öffentliche Referenzgenom, nicht Teil deines Tests. Entpacke eine .gz-Datei vorher. Beim Lesen prüft die App die Prüfsummen und meldet, wenn die Referenz nicht passt.")}
+    </span>
+  );
+}
+
+function CramSetup({ files, reference, profileOpen, busy, onAdd, onStart, onCancel }: {
   files: FileSet<File>;
+  reference?: CramReference;
   profileOpen: boolean;
   busy: boolean;
   onAdd: () => void;
@@ -140,6 +172,7 @@ function CramSetup({ files, profileOpen, busy, onAdd, onStart, onCancel }: {
                 <span className="cram-item">
                   <strong>{t(label)}</strong>
                   <span>{file ? file.name : t(hint)}</span>
+                  {role === "fasta" && !file && reference && <ReferenceHint info={reference} />}
                 </span>
                 <span className="cram-state">{file ? t("Bereit") : optional ? t("Optional") : t("Fehlt")}</span>
               </li>
@@ -817,6 +850,7 @@ function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [dropping, setDropping] = useState(false);
   const [cramSet, setCramSet] = useState<FileSet<File>>();
+  const [cramInfo, setCramInfo] = useState<CramReference>();
   const [showMedical, setMedicalVisible] = useState(false);
   // Medical results are shown only after an explanation of their limits,
   // once per session. The acknowledgement is not stored.
@@ -1013,6 +1047,13 @@ function App() {
     }
     const set = { ...cramSet, ...added };
     setError("");
+    if (added.cram && added.cram !== cramSet?.cram) {
+      // Only the header is read: it names the reference the FASTA must match.
+      setCramInfo(undefined);
+      void call<CramReference>("cramReference", { file: added.cram })
+        .then(setCramInfo)
+        .catch(() => setCramInfo(undefined));
+    }
     // Start at once when everything, the .crai included, came together.
     if (missing(set, !!model).length === 0 && set.crai) measureCram(set);
     else setCramSet(set);
@@ -1470,11 +1511,15 @@ function App() {
             {cramSet && (
               <CramSetup
                 files={cramSet}
+                reference={cramInfo}
                 profileOpen={!!model}
                 busy={!!busy}
                 onAdd={addFiles}
                 onStart={() => measureCram(cramSet)}
-                onCancel={() => setCramSet(undefined)}
+                onCancel={() => {
+                  setCramSet(undefined);
+                  setCramInfo(undefined);
+                }}
               />
             )}
             {update && (

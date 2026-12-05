@@ -4,7 +4,7 @@
 // FileReaderSync. This worker has no network code: the only requests it makes
 // are for the app's own WebAssembly and font files, from the same origin.
 
-import init, { Session } from "./generated/roots_wasm.js";
+import init, { Session, cram_reference } from "./generated/roots_wasm.js";
 import analysisUrl from "./generated/roots_wasm_bg.wasm?url";
 import pdfUrl from "./generated/roots_pdf_wasm_bg.wasm?url";
 import { fontUrls } from "./fonts";
@@ -99,6 +99,8 @@ async function handle(request: Request): Promise<unknown> {
       return JSON.parse(session.assume_build(request.build));
     case "saveOrigins":
       return JSON.parse(session.save_origins(request.entries));
+    case "cramReference":
+      return JSON.parse(cram_reference(request.file));
     case "loadCatalog":
       return JSON.parse(session.load_catalog(request.file, request.key));
     case "reset":

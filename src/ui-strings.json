@@ -393,5 +393,11 @@
   "Optional": "Optional",
   "Dateien hinzufügen": "Add files",
   "Abdeckung berechnen": "Measure coverage",
-  "Verwerfen": "Discard"
+  "Verwerfen": "Discard",
+  "Deine CRAM wurde mit dieser Referenz erstellt:": "Your CRAM was made with this reference:",
+  "Chromosomen heißen": "chromosomes are named",
+  "Die CRAM nennt keine bekannte Referenzversion.": "The CRAM does not name a known reference version.",
+  "Laut Datei:": "According to the file:",
+  "Meist passt:": "Usually this fits:",
+  "Die FASTA ist das öffentliche Referenzgenom, nicht Teil deines Tests. Entpacke eine .gz-Datei vorher. Beim Lesen prüft die App die Prüfsummen und meldet, wenn die Referenz nicht passt.": "The FASTA is the public reference genome, not part of your test. Unpack a .gz file first. While reading, the app checks the checksums and reports if the reference does not match."
 }
