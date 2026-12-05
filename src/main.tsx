@@ -130,7 +130,7 @@ function ReferenceHint({ info }: { info: CramReference }) {
     "GRCh38 chr": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fna (NCBI)",
     "GRCh38 ": "Homo_sapiens.GRCh38.dna.primary_assembly.fa (Ensembl)",
     "GRCh37 chr": "hg19.fa (UCSC)",
-    "GRCh37 ": "human_g1k_v37.fasta (1000 Genomes)",
+    "GRCh37 ": "Homo_sapiens_assembly19.fasta (Broad Institute)",
   };
   const file = info.build ? usual[`${info.build} ${info.prefixed ? "chr" : ""}`] : undefined;
   return (
@@ -138,7 +138,7 @@ function ReferenceHint({ info }: { info: CramReference }) {
       {info.build
         ? `${t("Deine CRAM wurde mit dieser Referenz erstellt:")} ${info.build}, ${t("Chromosomen heißen")} „${chr1}“.`
         : `${t("Die CRAM nennt keine bekannte Referenzversion.")}${info.assembly ? ` (${info.assembly})` : ""}`}
-      {info.source && <> {t("Laut Datei:")} <code>{info.source}</code>.</>}
+      {info.source && <> {t("Laut Datei:")} <code>{info.source.split("/").pop()}</code>.</>}
       {file && <> {t("Meist passt:")} <code>{file}</code>.</>}{" "}
       {t("Die FASTA ist das öffentliche Referenzgenom, nicht Teil deines Tests. Entpacke eine .gz-Datei vorher. Beim Lesen prüft die App die Prüfsummen und meldet, wenn die Referenz nicht passt.")}
     </span>
