@@ -192,6 +192,9 @@ export function ResultList({
                     {isMedical(finding) && <span className="medical">{t("Medizinisch")}</span>}
                   </span>
                   <span className="result-answer">{visibleConclusion(finding, showMedical)}</span>
+                  {finding.meaning && visibleConclusion(finding, showMedical) && (
+                    <span className="result-meaning">{resultText(finding.meaning)}</span>
+                  )}
                   {finding.confidence && <ConfidenceMeter value={finding.confidence} />}
                 </button>
               </li>
@@ -474,6 +477,10 @@ export function AskDna({
             <>
               <span className="ask-topic">{resultText(found.title)}</span>
               {conclusion && <strong>{conclusion}</strong>}
+              {conclusion && found.meaning && <p>{resultText(found.meaning)}</p>}
+              {conclusion && found.plain && (
+                <p><b>{t("Was du tun kannst")}:</b> {resultText(found.plain.action)}</p>
+              )}
               {conclusion && <p>{resultText(found.limits)}</p>}
               {hidden && (
                 <p>

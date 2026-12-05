@@ -48,6 +48,7 @@ import {
   Term,
   isMedical,
   visibleConclusion,
+  PlainWords,
 } from "./finding-ui";
 import { Atlas } from "./atlas";
 import {
@@ -261,6 +262,7 @@ function FindingDetail({
         {finding.confidence && !hidden && (
           <ConfidenceMeter value={finding.confidence} />
         )}
+        <PlainWords finding={finding} showMedical={showMedical} />
         {finding.score && !hidden && <ScoreMeter score={finding.score} />}
         <p>{resultText(finding.summary)}</p>
         {!hidden && (

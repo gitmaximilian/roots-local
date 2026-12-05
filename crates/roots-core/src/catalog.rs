@@ -76,6 +76,15 @@ pub struct Trait {
     /// Everyday questions this rule answers, used by "Ask your DNA".
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub questions: Vec<String>,
+    /// The topic and what a person can do, in everyday words.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plain: Option<Plain>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Plain {
+    pub about: String,
+    pub action: String,
 }
 impl Trait {
     pub fn is_clinical(&self) -> bool {
@@ -96,6 +105,9 @@ pub struct Outcome {
     pub conclusion: String,
     pub message: String,
     pub confidence: Confidence,
+    /// What this outcome means, in everyday words.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plain: Option<String>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -108,6 +120,9 @@ pub struct EffectAllele {
     /// Medically relevant conclusions stay hidden until the user opts in.
     #[serde(default)]
     pub clinical: bool,
+    /// Everyday meaning for zero, one, and two copies.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plain: Option<[String; 3]>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -269,6 +284,7 @@ impl Catalog {
                 !outcome.calls.is_empty()
                     && valid_text(&outcome.conclusion, 160)
                     && valid_text(&outcome.message, 600)
+                    && outcome.plain.as_ref().is_none_or(|p| valid_text(p, 400))
                     && outcome.calls.iter().all(|key| {
                         let parts: Vec<_> = key.split('/').collect();
                         parts.len() == item.markers.len()
@@ -286,10 +302,19 @@ impl Catalog {
                     && alleles_of(&effect.marker)
                         .is_some_and(|a| a.len() == 2 && a.contains(effect.allele))
                     && effect.conclusions.iter().all(|c| valid_text(c, 600))
+                    && effect
+                        .plain
+                        .as_ref()
+                        .is_none_or(|p| p.iter().all(|c| valid_text(c, 400)))
             });
+            let plain_ok = item
+                .plain
+                .as_ref()
+                .is_none_or(|p| valid_text(&p.about, 400) && valid_text(&p.action, 600));
             let questions_ok =
                 item.questions.len() <= 8 && item.questions.iter().all(|q| valid_text(q, 160));
             let signature_ok = questions_ok
+                && plain_ok
                 && outcomes_ok
                 && effect_ok
                 && match item.method {

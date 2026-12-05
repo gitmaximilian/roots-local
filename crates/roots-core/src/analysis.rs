@@ -30,6 +30,8 @@ pub struct Finding {
     pub checks: Vec<Check>,
     /// One-line answer to "what does this mean for me?".
     pub conclusion: Option<String>,
+    /// What the result means, in everyday words.
+    pub meaning: Option<String>,
     pub confidence: Option<Confidence>,
     /// Copies of the verified effect allele, when the rule defines one.
     pub dosage: Option<u8>,
@@ -307,6 +309,7 @@ pub fn resolve_bitter_phase(findings: &mut [Finding], trio: &crate::external::Tr
         finding.status = Status::Personal;
         finding.message = "Die Elterndateien ordnen die drei Marker als AVI/PAV zu. Studien verbinden diese Kombination mit mittlerer PTC-Empfindlichkeit.".into();
         finding.conclusion = Some("Wahrscheinlich mittlere Bitter-Wahrnehmung (AVI/PAV)".into());
+        finding.meaning = Some("Du schmeckst diesen Bitterstoff wahrscheinlich mittelstark.".into());
         finding.confidence = Some(Confidence::Moderate);
     }
 }
@@ -359,6 +362,7 @@ pub fn evaluate_with_coverage(
             continue;
         }
         let mut conclusion = None;
+        let mut meaning = None;
         let mut confidence = None;
         let copies = dosage(&item, &checks);
         let (status, message) = if item.method == Method::Gwas {
@@ -370,6 +374,7 @@ pub fn evaluate_with_coverage(
             )
         } else if let (Some(effect), Some(n)) = (&item.effect, copies) {
             conclusion = Some(effect.conclusions[n as usize].clone());
+            meaning = effect.plain.as_ref().map(|p| p[n as usize].clone());
             confidence = Some(effect.confidence);
             (
                 Status::Personal,
@@ -380,6 +385,7 @@ pub fn evaluate_with_coverage(
             (Status::Research, "Der dokumentierte Marker liegt in der Datei vor. Die Quelle beschreibt einen Studienzusammenhang.".into())
         } else if let Some(result) = outcome(&item, &checks) {
             conclusion = Some(result.conclusion.clone());
+            meaning = result.plain.clone();
             confidence = Some(result.confidence);
             (Status::Personal, result.message.clone())
         } else {
@@ -391,6 +397,7 @@ pub fn evaluate_with_coverage(
             message,
             checks,
             conclusion,
+            meaning,
             confidence,
             dosage: copies,
             score: None,

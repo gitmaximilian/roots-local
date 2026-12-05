@@ -86,6 +86,9 @@ const DISEASE: [&str; 5] = [
 ];
 pub const SUMMARY: &str = "Der Score fasst unabhängige Varianten aus der größten Studie zu diesem Merkmal im GWAS-Katalog zusammen. Jede Variante zählt mit ihrem Effekt aus der Studie.";
 pub const LIMITS: &str = "Ein genetischer Score erklärt meist nur einen kleinen Teil der Unterschiede zwischen Menschen. Lebensstil, Umwelt und seltene Varianten fehlen. Der Vergleich gilt für die Studienpopulation, meist europäischer Abstammung, und ist keine Diagnose.";
+pub const PLAIN_ABOUT: &str = "Ein Score zählt viele kleine Erbanlagen für dieses Merkmal zusammen und vergleicht dich mit den Menschen einer großen Studie. Jede einzelne Anlage wirkt nur winzig.";
+const PLAIN_MEASURE: &str = "Nichts zu tun. Der Score zeigt nur eine grobe Tendenz. Wenn dich der Wert interessiert, sagt eine echte Messung viel mehr.";
+const PLAIN_DISEASE: &str = "Nichts zu tun wegen dieses Scores. Für dein persönliches Risiko zählen Lebensstil, Familiengeschichte und ärztliche Untersuchungen viel mehr. Bei Sorgen sprich mit deiner Ärztin oder deinem Arzt.";
 pub const EVIDENCE: &str = "Genetischer Score aus einer genomweiten Assoziationsstudie";
 const MESSAGE: &str = "Die Kopien der Effektallele wurden aus der Rohdatei gezählt, mit den Effekten der Studie gewichtet und mit dem Durchschnitt verglichen, der aus den Allelfrequenzen zu erwarten ist.";
 const TOO_FEW: &str = "Zu wenige Varianten dieses Scores sind in der Rohdatei enthalten, um ihn auszuwerten.";
@@ -236,11 +239,16 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
                     effect: None,
                     clinical: score.clinical,
                     questions: Vec::new(),
+                    plain: Some(crate::catalog::Plain {
+                        about: PLAIN_ABOUT.into(),
+                        action: if score.disease { PLAIN_DISEASE } else { PLAIN_MEASURE }.into(),
+                    }),
                 },
                 status: if enough { Status::Personal } else { Status::Missing },
                 message: if enough { MESSAGE } else { TOO_FEW }.into(),
                 checks,
                 conclusion: z.map(|z| texts[category(z)].to_owned()),
+                meaning: None,
                 confidence: enough.then_some(Confidence::Low),
                 dosage: None,
                 score: Some(ScoreDetail {

@@ -399,5 +399,11 @@
   "Die CRAM nennt keine bekannte Referenzversion.": "The CRAM does not name a known reference version.",
   "Laut Datei:": "According to the file:",
   "Meist passt:": "Usually this fits:",
-  "Die FASTA ist das öffentliche Referenzgenom, nicht Teil deines Tests. Entpacke eine .gz-Datei vorher. Beim Lesen prüft die App die Prüfsummen und meldet, wenn die Referenz nicht passt.": "The FASTA is the public reference genome, not part of your test. Unpack a .gz file first. While reading, the app checks the checksums and reports if the reference does not match."
+  "Die FASTA ist das öffentliche Referenzgenom, nicht Teil deines Tests. Entpacke eine .gz-Datei vorher. Beim Lesen prüft die App die Prüfsummen und meldet, wenn die Referenz nicht passt.": "The FASTA is the public reference genome, not part of your test. Unpack a .gz file first. While reading, the app checks the checksums and reports if the reference does not match.",
+  "In einfachen Worten": "In plain words",
+  "Worum es geht": "What this is about",
+  "Was dein Ergebnis bedeutet": "What your result means",
+  "Was du tun kannst": "What you can do",
+  "Deine Datei enthält die nötigen Stellen nicht vollständig. Deshalb gibt es hier kein Ergebnis für dich.": "Your file does not fully contain the positions needed. That is why there is no result for you here.",
+  "Hier gibt es nur einen Hinweis aus Studien, kein persönliches Ergebnis. Er sagt über dich allein wenig aus.": "There is only a hint from studies here, not a personal result. On its own it says little about you."
 }

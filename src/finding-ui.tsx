@@ -200,6 +200,50 @@ export function visibleConclusion(finding: Finding, showMedical: boolean) {
   return resultText(finding.conclusion);
 }
 
+/** What a result means in everyday words, when there is no rule text for it. */
+function fallbackMeaning(finding: Finding, hidden: boolean): string | null {
+  if (hidden) return null;
+  if (finding.meaning) return resultText(finding.meaning);
+  if (finding.method === "score") return null;
+  if (finding.status === "missing")
+    return t("Deine Datei enthält die nötigen Stellen nicht vollständig. Deshalb gibt es hier kein Ergebnis für dich.");
+  if (finding.status === "research")
+    return t("Hier gibt es nur einen Hinweis aus Studien, kein persönliches Ergebnis. Er sagt über dich allein wenig aus.");
+  return null;
+}
+
+/** The finding explained in everyday words: the topic, the result, what to do. */
+export function PlainWords({ finding, showMedical }: { finding: Finding; showMedical: boolean }) {
+  const hidden = isMedical(finding) && !showMedical;
+  const meaning = fallbackMeaning(finding, hidden);
+  if (!finding.plain && !meaning) return null;
+  return (
+    <section className="plain-words" aria-label={t("In einfachen Worten")}>
+      <h3>{t("In einfachen Worten")}</h3>
+      <dl>
+        {finding.plain && (
+          <>
+            <dt>{t("Worum es geht")}</dt>
+            <dd>{resultText(finding.plain.about)}</dd>
+          </>
+        )}
+        {meaning && (
+          <>
+            <dt>{t("Was dein Ergebnis bedeutet")}</dt>
+            <dd>{meaning}</dd>
+          </>
+        )}
+        {finding.plain && (
+          <>
+            <dt>{t("Was du tun kannst")}</dt>
+            <dd>{resultText(finding.plain.action)}</dd>
+          </>
+        )}
+      </dl>
+    </section>
+  );
+}
+
 export type OpenVariant = (finding: Finding, marker: MarkerCheck) => void;
 
 export function Inspector({
@@ -254,6 +298,7 @@ export function Inspector({
         {finding.confidence && !hidden && (
           <ConfidenceMeter value={finding.confidence} />
         )}
+        <PlainWords finding={finding} showMedical={showMedical} />
         {finding.score && !hidden && <ScoreMeter score={finding.score} />}
         <p>{resultText(finding.summary)}</p>
         {!hidden && (

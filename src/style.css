@@ -1980,6 +1980,7 @@ tr.clickable:hover td {
   font-weight: 600;
 }
 .result-answer { font-weight: 600; font-size: 14px; line-height: 1.35; }
+.result-meaning { font-size: 13px; line-height: 1.4; color: var(--muted); }
 .hint-list button { grid-template-columns: minmax(0, 1fr) auto; }
 .hint-list small { color: var(--muted); }
 .quality-note {
@@ -2350,4 +2351,34 @@ h2 { font-size: 19px; font-weight: 750; letter-spacing: -0.02em; }
   font-family: var(--mono);
   font-size: 11px;
   overflow-wrap: anywhere;
+}
+
+/* ---------- plain words ---------- */
+.plain-words {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+}
+.plain-words h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.plain-words dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.plain-words dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.plain-words dd {
+  margin: 2px 0 0;
+  line-height: 1.45;
 }
