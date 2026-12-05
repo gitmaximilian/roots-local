@@ -2,21 +2,21 @@
 #let report = json("report.json")
 #let lang = report.options.language
 #let tr(de, en) = if lang == "de" { de } else { en }
-#let theme = rgb("#1b6b59")
-#let ink = rgb("#202f2c")
-#let secondary = rgb("#526861")
+#let theme = rgb("#2456c9")
+#let ink = rgb("#1b1f24")
+#let secondary = rgb("#5a6472")
 #set document(title: "Roots Local · " + tr("Medikamenten-Notizen", "Medicine notes"))
-#set text(font: "Libertinus Serif", lang: lang, size: 10.5pt, fill: ink)
-#set page(paper: "a4", margin: (x: 18mm, top: 18mm, bottom: 16mm))
+#set text(font: "IBM Plex Sans", lang: lang, size: 10pt, fill: ink)
+#set page(paper: "a4", margin: (x: 20mm, top: 20mm, bottom: 16mm))
 #let confidence(value) = (high: tr("hoch", "high"), moderate: tr("mittel", "moderate"), low: tr("gering", "low")).at(value)
 #let first-sentence(text) = text.split(". ").at(0).trim(".") + "."
 #let medicines = report.findings.filter(f => f.section.starts-with("15.") and f.conclusion != none)
 #let dense = medicines.len() > 6
 #let gene(f) = f.checks.at(0).gene
 
-#text(size: 9pt, weight: "bold", fill: theme, tracking: 0.1em)[ROOTS LOCAL]
+#text(size: 10pt, weight: "semibold")[Roots Local]
 #v(2mm)
-#text(size: 24pt, weight: "bold", fill: theme)[#tr("Medikamenten-Notizen", "Medicine notes")]
+#text(size: 26pt, weight: "bold")[#tr("Medikamenten-Notizen", "Medicine notes")]
 #v(1mm)
 #text(fill: secondary)[#tr("Studienwissen zu Genvarianten, die beeinflussen können, wie Medikamente wirken.", "What studies report about gene variants that can affect how medicines work.")]
 #v(6mm)
@@ -24,21 +24,21 @@
 #if medicines.len() == 0 [
   #tr("Für diese Datei liegen keine pharmakogenetischen Schlussfolgerungen vor.", "There are no drug-response conclusions for this file.")
 ] else [
-  #block(fill: rgb("#fdf3e3"), inset: 3.5mm, radius: 2mm, width: 100%)[
+  #block(fill: rgb("#fbefdc"), inset: 3.5mm, radius: 6pt, width: 100%)[
     #set text(size: 9.5pt)
     #strong(tr("Nur zur Information.", "For information only.")) #tr("Diese Seite ist kein medizinischer Befund und keine Empfehlung zu Medikamenten oder Dosen. Sie fasst zusammen, was Studien über einzelne Genvarianten berichten, die in deiner Rohdatei vorkommen.", "This page is not a medical result and not a recommendation about medicines or doses. It summarizes what studies report about individual gene variants found in your raw data file.")
   ]
   #v(if dense { 4mm } else { 6mm })
   #set text(size: if dense { 9pt } else { 10.5pt })
-  #table(columns: (22%, 1fr, 13%), stroke: (x, y) => if y > 0 { (top: 0.5pt + rgb("#dbe4df")) }, inset: (x: 0pt, y: if dense { 3pt } else { 5pt }), column-gutter: 4mm,
+  #table(columns: (22%, 1fr, 13%), stroke: (x, y) => if y > 0 { (top: 0.5pt + rgb("#e1e5eb")) }, inset: (x: 0pt, y: if dense { 3pt } else { 5pt }), column-gutter: 4mm,
     table.header(
       text(size: 8.5pt, fill: secondary)[#tr("Gen", "Gene")],
       text(size: 8.5pt, fill: secondary)[#tr("Ergebnis und Bedeutung", "Result and meaning")],
       text(size: 8.5pt, fill: secondary)[#tr("Sicherheit", "Confidence")],
     ),
     ..medicines.map(f => (
-      [#text(weight: "bold", fill: theme, gene(f)) \ #text(size: 8pt, fill: secondary, f.checks.map(c => c.id).join(", "))],
-      [#f.conclusion \ #text(size: 8.5pt, fill: secondary, f.summary)],
+      [#text(weight: "semibold", gene(f)) \ #text(size: 8pt, fill: secondary, f.checks.map(c => c.id).join(", "))],
+      [#text(weight: "medium", f.conclusion) \ #text(size: 8.5pt, fill: secondary, if "meaning" in f and f.meaning != none { f.meaning } else { f.summary })],
       text(size: 9pt, confidence(f.confidence)),
     )).flatten())
 ]

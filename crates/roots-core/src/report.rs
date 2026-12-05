@@ -126,6 +126,13 @@ fn document(model: &Model, mut options: Options) -> Document {
             if let Some(conclusion) = &mut finding.conclusion {
                 locale::translate(conclusion);
             }
+            if let Some(meaning) = &mut finding.meaning {
+                locale::translate(meaning);
+            }
+            if let Some(plain) = &mut finding.item.plain {
+                locale::translate(&mut plain.about);
+                locale::translate(&mut plain.action);
+            }
             for (label, _) in &mut finding.item.sources {
                 locale::translate(label);
             }
@@ -150,6 +157,7 @@ fn document(model: &Model, mut options: Options) -> Document {
                     continue;
                 }
                 finding.conclusion = None;
+                finding.meaning = None;
                 finding.confidence = None;
                 finding.dosage = None;
                 finding.score = None;

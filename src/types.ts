@@ -22,6 +22,8 @@ export type Finding = {
   status: Status;
   message: string;
   conclusion: string | null;
+  meaning?: string | null;
+  plain?: { about: string; action: string };
   confidence: Confidence | null;
   dosage: number | null;
   effect?: { marker: string; allele: string; clinical: boolean };

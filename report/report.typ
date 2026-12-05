@@ -4,46 +4,90 @@
 #let theme = rgb("#2456c9")
 #let ink = rgb("#1b1f24")
 #let secondary = rgb("#5a6472")
-#let paper = rgb("#e6edfb")
+#let paper = rgb("#eef2fb")
+#let panel = rgb("#f5f7fa")
+#let hairline = rgb("#e1e5eb")
+#let status-color = (personal: rgb("#1a7f43"), research: rgb("#9a5b00"), missing: rgb("#5b6675"))
 #set document(title: "Roots Local · " + tr("DNA-Report", "DNA report"))
-#set text(font: "Libertinus Serif", lang: lang, size: 11pt, fill: ink)
-#set par(leading: 0.67em, justify: false)
+#set text(font: "IBM Plex Sans", lang: lang, size: 10pt, fill: ink)
+#set par(leading: 0.72em, spacing: 1.1em, justify: false)
 #set heading(numbering: none)
-#show heading.where(level: 1): set text(size: 22pt, fill: theme)
-#show heading.where(level: 2): set text(size: 15pt, fill: theme)
+#show heading: set text(fill: ink)
+#show heading.where(level: 1): it => {
+  set text(size: 22pt, weight: "semibold")
+  block(above: 0pt, below: 7mm, it.body)
+}
+#show heading.where(level: 2): it => {
+  set text(size: 13pt, weight: "semibold")
+  block(above: 8mm, below: 3mm, it.body)
+}
+#show link: set text(fill: theme)
+#show raw: set text(font: "DejaVu Sans Mono", size: 0.9em)
 #set page(
-  paper: "a4", margin: (left: 20mm, right: 20mm, top: 21mm, bottom: 20mm),
+  paper: "a4", margin: (left: 22mm, right: 22mm, top: 22mm, bottom: 20mm),
   header: context if counter(page).get().first() > 1 {
-    text(size: 9pt, fill: secondary)[Roots Local #h(1fr) #tr("DNA-Report", "DNA report")]
-    line(length: 100%, stroke: 0.5pt + rgb("#e1e5eb"))
+    set text(size: 8pt, fill: secondary)
+    grid(columns: (1fr, auto), align: (left, right), [Roots Local], tr("DNA-Report", "DNA report"))
   },
   footer: context if counter(page).get().first() > 1 {
-    text(size: 9pt, fill: secondary)[#tr("Referenzkatalog", "Reference catalog") #report.catalog_version #h(1fr) #counter(page).display()]
+    set text(size: 8pt, fill: secondary)
+    grid(columns: (1fr, auto), align: (left, right),
+      [#tr("Referenzkatalog", "Reference catalog") #report.catalog_version],
+      [#counter(page).display() / #counter(page).final().first()])
   }
 )
 #let status(value) = (personal: tr("Ergebnis", "Result"), research: tr("Nur Studienhinweis", "Study hint only"), missing: tr("Ohne Ergebnis", "No result")).at(value)
 #let confidence(value) = (high: tr("Hohe Sicherheit", "High confidence"), moderate: tr("Mittlere Sicherheit", "Moderate confidence"), low: tr("Geringe Sicherheit", "Low confidence")).at(value)
-#let box-stat(number, title) = block(width: 100%, fill: paper, inset: 12pt, radius: 5pt)[
-  #text(size: 20pt, fill: theme, weight: "bold")[#number]
-  #linebreak()
-  #text(size: 10pt, fill: secondary)[#title]
+#let dot(color, size: 6pt) = box(baseline: -0.1em, circle(radius: size / 2, fill: color))
+#let pill(value) = box(inset: (x: 6pt, y: 3pt), radius: 8pt, fill: status-color.at(value).lighten(88%),
+  text(size: 8pt, weight: "medium", fill: status-color.at(value).darken(10%))[#dot(status-color.at(value), size: 5pt) #h(2pt) #status(value)])
+#let box-stat(number, title) = block(width: 100%, inset: (top: 9pt), stroke: (top: 0.75pt + hairline))[
+  #text(size: 20pt, weight: "semibold")[#number]
+  #v(5pt, weak: true)
+  #text(size: 8.5pt, fill: secondary)[#title]
 ]
-#let caption(body) = text(size: 9.5pt, fill: secondary, body)
-#let card(finding) = {
-  block(breakable: false, width: 100%, inset: (left: 11pt, top: 8pt, bottom: 6pt), stroke: (left: 1.6pt + theme))[
-    #text(size: 12.5pt, fill: theme, weight: "bold")[#finding.title] #h(0.5em) #caption(status(finding.status))
-    #parbreak()
-    #if finding.conclusion != none [
-      #text(size: 11.5pt, weight: "bold")[#finding.conclusion]
-      #if finding.confidence != none [ #h(0.4em) #caption(confidence(finding.confidence)) ]
-      #parbreak()
+#let caption(body) = text(size: 8.5pt, fill: secondary, body)
+// What a result means in everyday words, with fallbacks by status.
+#let is-clinical(f) = ("clinical" in f and f.clinical) or ("effect" in f and f.effect != none and f.effect.clinical)
+#let meaning(finding) = if "meaning" in finding and finding.meaning != none {
+  finding.meaning
+} else if finding.status == "missing" {
+  tr("Deine Datei enthält die nötigen Stellen nicht vollständig. Deshalb gibt es hier kein Ergebnis für dich.", "Your file does not fully contain the positions needed. That is why there is no result for you here.")
+} else if is-clinical(finding) and not report.options.include_clinical {
+  tr("Dieser medizinische Befund ist ausgeblendet. Du kannst ihn beim Export einschließen.", "This medical finding is hidden. You can include it when exporting.")
+} else if finding.status == "research" and ("method" not in finding or finding.method != "score") {
+  tr("Hier gibt es nur einen Hinweis aus Studien, kein persönliches Ergebnis. Er sagt über dich allein wenig aus.", "There is only a hint from studies here, not a personal result. On its own it says little about you.")
+} else { none }
+#let plain-words(finding) = {
+  let plain = if "plain" in finding { finding.plain } else { none }
+  let m = meaning(finding)
+  let rows = ()
+  if plain != none { rows.push((tr("Worum es geht", "What this is about"), plain.about)) }
+  if m != none { rows.push((tr("Was dein Ergebnis bedeutet", "What your result means"), m)) }
+  if plain != none { rows.push((tr("Was du tun kannst", "What you can do"), plain.action)) }
+  if rows.len() > 0 {
+    block(breakable: false, width: 100%, fill: paper, radius: 6pt, inset: (x: 11pt, y: 10pt), above: 9pt, below: 9pt)[
+      #text(size: 8.5pt, weight: "semibold", fill: theme)[#tr("In einfachen Worten", "In plain words")]
+      #v(5pt, weak: true)
+      #grid(columns: (40mm, 1fr), column-gutter: 3mm, row-gutter: 7pt,
+        ..rows.map(r => (text(size: 9pt, weight: "medium", fill: secondary, r.at(0)), text(size: 9.5pt, r.at(1)))).flatten())
     ]
-    #finding.summary #finding.message
-    #parbreak()
-    #caption([#tr("Evidenz", "Evidence") · #finding.evidence \
-      #tr("Studienpopulation", "Study population") · #finding.population \
-      #finding.limits])
-    #parbreak()
+  }
+}
+#let details(..pairs) = grid(columns: (29mm, 1fr), column-gutter: 4mm, row-gutter: 5pt,
+  ..pairs.pos().map(r => (caption(r.at(0)), text(size: 8.5pt, r.at(1)))).flatten())
+#let card(finding) = {
+  let color = status-color.at(finding.status)
+  block(breakable: true, width: 100%, above: 6mm, below: 6mm, inset: (left: 12pt, y: 2pt), stroke: (left: 2pt + color))[
+    #pill(finding.status)
+    #if finding.confidence != none [ #h(4pt) #caption(confidence(finding.confidence)) ]
+    #v(6pt, weak: true)
+    #text(size: 12.5pt, weight: "semibold")[#finding.title]
+    #if finding.conclusion != none [
+      #v(4pt, weak: true)
+      #text(size: 11pt, weight: "medium", fill: color.darken(15%))[#finding.conclusion]
+    ]
+    #plain-words(finding)
     #if "score" in finding and finding.score.percentile != none [
       #let p = finding.score.percentile
       // A coarse range instead of a point: the score is a low-confidence estimate.
@@ -57,26 +101,32 @@
         tr("70–90 %", "70–90%"),
         tr("obere 10 %", "top 10%"),
       )
-      #box(width: 60%, height: 5pt, radius: 2.5pt, fill: paper, place(dx: range.at(0) * 1%, rect(width: (range.at(1) - range.at(0)) * 1%, height: 5pt, radius: 2.5pt, fill: theme)))
-      #h(0.6em) #caption([#tr("Geschätzter Bereich", "Estimated range") · #labels.at(band)])
-      #linebreak()
-      #caption([#finding.score.matched / #finding.score.total #tr("Genorte des Scores in der Datei", "of the score's loci in the file") · GWAS Catalog #finding.score.release])
-      #parbreak()
+      #box(width: 55%, height: 6pt, radius: 3pt, fill: panel, stroke: 0.5pt + hairline, place(dx: range.at(0) * 1%, rect(width: (range.at(1) - range.at(0)) * 1%, height: 6pt, radius: 3pt, fill: theme)))
+      #h(0.6em) #caption([#tr("Geschätzter Bereich", "Estimated range"): #labels.at(band)])
+      #v(6pt, weak: true)
     ]
-    #if "study" in finding [
-      #caption([#tr("Merkmal in der Studie", "Reported trait") · #finding.study.reported_trait \
-        #tr("Signifikanz in der Studie", "Study significance") · p = #finding.study.p_value])
-      #if finding.study.effect != "" [
-        #linebreak()
-        #caption([#tr("Berichteter Effekt (OR oder Beta)", "Reported effect (OR or beta)") · #finding.study.effect #finding.study.effect_context])
-      ]
-      #parbreak()
-    ]
-    #for check in finding.checks {
-      caption([#check.id · #check.gene#if check.coordinate != none [ · #check.coordinate] · #check.status#if check.call != none [ · #check.call]])
-      linebreak()
+    #text(size: 9pt, fill: secondary)[#finding.summary #finding.message]
+    #v(7pt, weak: true)
+    #let rows = (
+      (tr("Evidenz", "Evidence"), finding.evidence),
+      (tr("Studienpopulation", "Study population"), finding.population),
+      (tr("Grenzen", "Limits"), finding.limits),
+    )
+    #if "score" in finding and finding.score.percentile != none {
+      rows.push((tr("Abdeckung", "Coverage"), [#finding.score.matched / #finding.score.total #tr("Genorte des Scores in der Datei", "of the score's loci in the file"), GWAS Catalog #finding.score.release]))
     }
-    #caption(finding.sources.map(source => link(source.at(1), source.at(0))).join([ · ]))
+    #if "study" in finding {
+      rows.push((tr("Merkmal in der Studie", "Reported trait"), finding.study.reported_trait))
+      rows.push((tr("Signifikanz", "Significance"), [p = #finding.study.p_value]))
+      if finding.study.effect != "" {
+        rows.push((tr("Berichteter Effekt", "Reported effect"), [#finding.study.effect #finding.study.effect_context]))
+      }
+    }
+    #if finding.checks.len() > 0 {
+      rows.push((tr("Marker", "Markers"), finding.checks.map(check => [#raw(check.id) #check.gene#if check.coordinate != none [, #check.coordinate]: #check.status#if check.call != none [ #h(2pt) #raw(check.call)]]).join(linebreak())))
+    }
+    #rows.push((tr("Quellen", "Sources"), finding.sources.map(source => link(source.at(1), source.at(0))).join(linebreak())))
+    #details(..rows)
   ]
 }
 
@@ -104,34 +154,37 @@
       box(width: 3.2mm, height: height, {
         place(top, rect(width: 3.2mm, height: height * length / longest, radius: 1.6mm, fill: rgb("#e3e8f0")))
         for m in marks.filter(m => m.at(0) == name) {
-          place(top + left, dx: -0.7mm, dy: height * m.at(1) / longest - 0.3mm, rect(width: 4.6mm, height: 0.7mm, fill: theme))
+          place(top + left, dx: -0.7mm, dy: height * m.at(1) / longest - 0.35mm, rect(width: 4.6mm, height: 0.7mm, radius: 0.35mm, fill: theme))
         }
       }),
       align(center, text(size: 6pt, fill: secondary, name)))
   }))
 }
 
-#v(14mm)
-#grid(columns: (auto, 1fr), column-gutter: 4mm, align: horizon,
-  mark(11mm),
-  text(size: 11pt, weight: "bold", fill: theme, tracking: 0.1em)[ROOTS LOCAL])
-#v(11mm)
-#text(size: 41pt, fill: theme, weight: "bold")[#tr("Dein DNA-Report", "Your DNA report")]
-#v(4mm)
-#text(size: 16pt, fill: secondary)[#tr("Deine DNA. Dein Gerät.", "Your DNA. Your device.")]
-#v(10mm)
-#karyogram(34mm)
-#v(9mm)
-#if report.options.name != none { text(size: 17pt, report.options.name); v(4mm) }
-#if report.example { block(fill: paper, inset: 8pt, radius: 4pt)[#tr("Synthetisches Profil", "Synthetic profile")] }
-#grid(columns: (1fr, 1fr, 1fr), gutter: 7pt,
+#grid(columns: (auto, 1fr), column-gutter: 3mm, align: horizon,
+  mark(8mm),
+  text(size: 11pt, weight: "semibold")[Roots Local])
+#v(1fr)
+#text(size: 40pt, weight: "bold", tracking: -0.02em)[#tr("Dein DNA-Report", "Your DNA report")]
+#v(3mm)
+#text(size: 15pt, weight: "medium")[#tr("Deine DNA. Dein Gerät.", "Your DNA. Your device.")]
+#v(1.5mm)
+#text(size: 11pt, fill: secondary)[#tr("Jeder Befund in einfachen Worten: was er bedeutet und was du tun kannst.", "Every finding in plain words: what it means and what you can do.")]
+#v(12mm)
+#karyogram(36mm)
+#v(2mm)
+#caption(tr("Markiert sind die Stellen, an denen deine Datei ein Ergebnis liefert.", "Marks show the positions where your file gives a result."))
+#v(1fr)
+#if report.options.name != none { text(size: 15pt, weight: "medium", report.options.name); v(3mm) }
+#if report.example { box(fill: paper, inset: (x: 7pt, y: 4pt), radius: 4pt, text(size: 9pt)[#tr("Synthetisches Profil", "Synthetic profile")]); v(3mm) }
+#grid(columns: (1fr, 1fr, 1fr), column-gutter: 6mm,
   box-stat(report.personal, tr("Ergebnisse", "Results")),
   box-stat(report.research, tr("Nur Studienhinweise", "Study hints only")),
   box-stat(report.summary.rows, tr("Genotypzeilen", "Genotype rows"))
 )
-#v(11mm)
-#caption([#tr("Genotyp-Rohdaten", "Genotype raw data")#(if report.summary.source != none [ · #report.summary.source]) · #report.summary.format · #tr("Referenzgenom", "Reference genome") #(if report.summary.build == none { tr("unbekannt", "unknown") } else { report.summary.build })#(if report.summary.assumed_build [ (#tr("vom Nutzer bestätigt", "confirmed by the user"))]) \
-  Roots Local #report.version · #tr("Referenzkatalog", "Reference catalog") #report.catalog_version])
+#v(8mm)
+#caption([#tr("Genotyp-Rohdaten", "Genotype raw data")#(if report.summary.source != none [, #report.summary.source]), #report.summary.format, #tr("Referenzgenom", "reference genome") #(if report.summary.build == none { tr("unbekannt", "unknown") } else { report.summary.build })#(if report.summary.assumed_build [ (#tr("vom Nutzer bestätigt", "confirmed by the user"))]) \
+  Roots Local #report.version, #tr("Referenzkatalog", "reference catalog") #report.catalog_version. #tr("Erstellt auf deinem Gerät, ohne Upload.", "Made on your device, without upload.")])
 #pagebreak()
 
 #heading(level: 1, [#tr("Auf einen Blick", "At a glance")])
@@ -139,18 +192,17 @@
 #if concluded.len() == 0 [
   #tr("Für diese Datei liegen noch keine Schlussfolgerungen vor.", "There are no conclusions for this file yet.")
 ] else [
-  #tr("Jede Zeile beantwortet, was ein Befund für dich bedeutet. Details und Quellen stehen im jeweiligen Kapitel.", "Each row answers what a finding means for you. Details and sources are in the chapter for each finding.")
-  #v(3mm)
-  #table(columns: (34%, 1fr, 22%), stroke: (x, y) => if y > 0 { (top: 0.5pt + rgb("#e1e5eb")) }, inset: (x: 0pt, y: 6pt), column-gutter: 4mm,
-    text(size: 9pt, fill: secondary)[#tr("Befund", "Finding")],
-    text(size: 9pt, fill: secondary)[#tr("Schlussfolgerung", "Conclusion")],
-    text(size: 9pt, fill: secondary)[#tr("Sicherheit", "Confidence")],
+  #text(fill: secondary)[#tr("Jede Zeile sagt kurz, was ein Befund für dich bedeutet. Erklärungen, Tipps und Quellen stehen im jeweiligen Kapitel.", "Each row says briefly what a finding means for you. Explanations, tips and sources are in the chapter for each finding.")]
+  #v(4mm)
+  #table(columns: (36%, 1fr), stroke: (x, y) => if y > 0 { (top: 0.5pt + hairline) }, inset: (x: 0pt, y: 7pt), column-gutter: 5mm,
+    caption(tr("Befund", "Finding")),
+    caption(tr("Was es für dich bedeutet", "What it means for you")),
     ..concluded.map(f => (
-      text(weight: "bold", fill: theme, f.title),
-      f.conclusion,
-      text(size: 9.5pt, fill: secondary, confidence(f.confidence)),
+      [#dot(status-color.at(f.status)) #h(4pt) #link(label("finding-" + f.id), text(fill: ink, weight: "medium", f.title))],
+      [#f.conclusion#if "meaning" in f and f.meaning != none [ \ #text(size: 8.5pt, fill: secondary, f.meaning)]#if f.confidence != none [ \ #text(size: 8pt, fill: secondary, confidence(f.confidence))]],
     )).flatten())
   #if not report.options.include_clinical [
+    #v(2mm)
     #caption(tr("Medizinische Befunde zu Medikamenten und Erkrankungsrisiken sind ausgeblendet. Sie lassen sich beim Export einschließen.", "Medical findings about medicines and disease risk are hidden. You can include them when exporting."))
   ]
 ]
@@ -237,7 +289,7 @@
   let has-import = (chapter.id == "01" and (report.external.origins.len() > 0 or report.maternal_lineage != none)) or (chapter.id == "02" and report.external.matches.len() + report.external.segments.len() > 0)
   if not report.options.short or has-import or (chapter.id == "14" and (report.scores.len() > 0 or report.clinical != none)) or chapter-findings.any(f => f.status != "missing") {
     if not report.options.short { pagebreak(weak: true) }
-    heading(level: 1, [#chapter.id · #chapter.title])
+    heading(level: 1, [#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title])
     if chapter.id == "01" and report.external.origins.len() > 0 {
       heading(level: 2, tr("Übernommene Herkunftsangaben", "Imported ancestry results"))
       for origin in report.external.origins {
@@ -263,7 +315,7 @@
       let has-scores = section.id == "14.4" and report.scores.len() > 0
       let has-maternal = section.id == "01.3" and report.maternal_lineage != none
       if not report.options.short or own.len() > 0 or has-clinvar or has-scores or has-maternal {
-        heading(level: 2, [#section.id · #section.title])
+        heading(level: 2, [#text(fill: secondary, weight: "regular")[#section.id ·] #section.title])
         if not report.options.short { caption(section.scope); parbreak() }
         if has-maternal {
           let result = report.maternal_lineage
