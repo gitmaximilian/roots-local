@@ -101,10 +101,15 @@ fn run() -> Result<(), String> {
     if let Some((path, reference)) = sequencing {
         let mut index = reference.clone();
         index.push(".fai");
+        // Uses the CRAM's .crai index when it lies next to the CRAM.
+        let mut crai = path.clone();
+        crai.push(".crai");
+        let crai = std::path::Path::new(&crai).exists().then(|| open(&crai)).transpose()?;
         let coverage = cram::coverage(
             open(&path)?,
             BufReader::new(open(&reference)?),
             open(&index)?,
+            crai,
             &catalog.markers()?,
             &cancel,
         )?;

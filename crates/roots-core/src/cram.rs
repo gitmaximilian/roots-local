@@ -77,18 +77,26 @@ impl<A: fasta::repository::Adapter> fasta::repository::Adapter for CheckedRefere
 /// Measures catalog marker coverage in a CRAM file.
 ///
 /// `reference` is an uncompressed FASTA and `index` its `.fai` index. Both are
-/// read with random access, so only the requested regions are loaded.
+/// read with random access, so only the requested regions are loaded. With a
+/// `.crai` index only the containers around each marker are decoded;
+/// without one the whole CRAM is read once.
 pub fn coverage<R, F>(
     cram: R,
     reference: F,
     index: impl io::Read,
+    crai: Option<impl io::Read>,
     markers: &[Marker],
     cancel: &AtomicBool,
 ) -> Result<Coverage, String>
 where
-    R: io::Read,
+    R: io::Read + io::Seek,
     F: io::BufRead + io::Seek + Send + Sync + 'static,
 {
+    const CRAI_ERROR: &str = "Der .crai-Index konnte nicht gelesen werden.";
+    let crai = crai
+        .map(|source| cram::crai::io::Reader::new(source).read_index())
+        .transpose()
+        .map_err(|_| CRAI_ERROR)?;
     use fasta::repository::adapters::IndexedReader;
     const REFERENCE_ERROR: &str =
         "Eine lokale FASTA-Datei mit zugehörigem .fai-Index ist erforderlich.";
@@ -175,7 +183,27 @@ where
             ));
         }
     }
-    let reads = count(&mut reader, &header, &mut sites, cancel)?;
+    let reads = match &crai {
+        None => count(reader.records(&header), &mut sites, cancel)?,
+        Some(crai) => {
+            let mut reads = 0;
+            for site in 0..sites.len() {
+                let (reference, position, _) = sites[site];
+                let name = header
+                    .reference_sequences()
+                    .get_index(reference)
+                    .map(|(name, _)| name.clone())
+                    .ok_or(READ_ERROR)?;
+                let position = noodles::core::Position::new(position).ok_or(READ_ERROR)?;
+                let region = noodles::core::Region::new(name, position..=position);
+                let query = reader.query(&header, crai, &region).map_err(|_| READ_ERROR)?;
+                // Each query counts only its own site, so a read that covers
+                // two nearby markers is still counted once per marker.
+                reads += count(query.records(), &mut sites[site..=site], cancel)?;
+            }
+            reads
+        }
+    };
     Ok(Coverage {
         build,
         reads,
@@ -183,9 +211,8 @@ where
     })
 }
 
-fn count<R: std::io::Read>(
-    reader: &mut cram::io::Reader<R>,
-    header: &sam::Header,
+fn count(
+    records: impl Iterator<Item = io::Result<sam::alignment::RecordBuf>>,
     sites: &mut [(usize, usize, Target)],
     cancel: &AtomicBool,
 ) -> Result<u64, String> {
@@ -200,7 +227,7 @@ fn count<R: std::io::Read>(
         entries.sort_unstable();
     }
     let mut reads = 0;
-    for item in reader.records(header) {
+    for item in records {
         if cancel.load(Relaxed) {
             return Err("CRAM-Auswertung abgebrochen.".into());
         }
@@ -378,22 +405,35 @@ mod tests {
             "CG".into(),
         )];
         let cancel = AtomicBool::new(false);
-        let run = || {
-            let open = |path: &std::path::Path| fs::File::open(path).unwrap();
+        let crai = directory.path().join("synthetic.cram.crai");
+        cram::crai::fs::write(&crai, &cram::fs::index(&cram).unwrap()).unwrap();
+        let open = |path: &std::path::Path| fs::File::open(path).unwrap();
+        let run_with = |crai: Option<fs::File>| {
             coverage(
                 open(&cram),
                 io::BufReader::new(open(&fasta)),
                 open(&directory.path().join("reference.fa.fai")),
+                crai,
                 &markers,
                 &cancel,
             )
         };
+        let run = || run_with(None);
         let result = run().unwrap();
+        let indexed = run_with(Some(open(&crai))).unwrap();
+        assert_eq!(indexed.reads, 4);
+        assert_eq!(indexed.targets[0].depth, 2);
+        assert_eq!(indexed.targets[0].bases, [0, 1, 1, 0]);
         // Keeps the synthetic files for the browser test in e2e/cram.spec.ts.
         if let Some(target) = std::env::var_os("ROOTS_KEEP_CRAM") {
             let target = std::path::Path::new(&target);
             fs::create_dir_all(target).unwrap();
-            for name in ["synthetic.cram", "reference.fa", "reference.fa.fai"] {
+            for name in [
+                "synthetic.cram",
+                "synthetic.cram.crai",
+                "reference.fa",
+                "reference.fa.fai",
+            ] {
                 fs::copy(directory.path().join(name), target.join(name)).unwrap();
             }
         }

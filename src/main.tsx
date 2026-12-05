@@ -30,6 +30,7 @@ import {
   isApple,
   registerOffline,
 } from "./platform";
+import { CRAM_ACCEPT, OPEN_ACCEPT, sortFiles, type Sorted } from "./files";
 import { LEGAL_URL, MedicalNotice, Privacy } from "./privacy";
 import { PdfPreview, preparePdfPreview } from "./pdf-preview";
 import { usePanelFocus } from "./panel-focus";
@@ -922,19 +923,76 @@ function App() {
       );
       return;
     }
-    void pickFiles(".csv,.tsv,.txt,.zip").then(([file]) => {
-      if (file) importFile(file);
+    void pickFiles(OPEN_ACCEPT, true).then((files) => {
+      if (files.length) openFiles(files);
     });
   }
-  function importFile(file: File) {
-    if (!/\.(csv|tsv|txt|zip)$/i.test(file.name)) {
-      setError(t("Bitte eine CSV-, TSV-, TXT- oder ZIP-Datei verwenden."));
+  function fileProblem({ problem, names = [] }: Sorted<File>): string {
+    const list = names.join(", ");
+    switch (problem) {
+      case "several-dna":
+        return `${t("Bitte nur eine eigene Rohdatendatei auswählen. Dateien von Verwandten öffnest du unter Datenquellen.")} (${list})`;
+      case "unknown":
+        return `${t("Diese Dateien kann Roots Local nicht öffnen:")} ${list}. ${t("Möglich sind Rohdaten (CSV, TSV, TXT, ZIP) und CRAM mit FASTA, .fai und optional .crai.")}`;
+      case "cram-incomplete":
+        return `${t("Für CRAM fehlt noch:")} ${list}. ${t("Wähle CRAM, die passende FASTA und ihren .fai-Index zusammen aus.")}`;
+      case "cram-duplicate":
+        return `${t("Bitte nur einen CRAM-Satz auf einmal auswählen:")} ${list}`;
+      case "fasta-compressed":
+        return `${t("Die FASTA muss entpackt sein (.fa, .fasta oder .fna):")} ${list}`;
+      default:
+        return "";
+    }
+  }
+  /** Opens one selection: a raw data file, a CRAM set, or both together. */
+  function openFiles(files: File[]) {
+    const sorted = sortFiles(files);
+    if (sorted.problem) {
+      if (sorted.problem !== "nothing") setError(fileProblem(sorted));
+      return;
+    }
+    const { dna, cram } = sorted;
+    if (dna && !cram) {
+      void run(
+        t("DNA-Datei einlesen"),
+        () => call<Report>("importDna", { file: dna }),
+        imported,
+      );
+      return;
+    }
+    if (!cram) return;
+    if (!dna && !model) {
+      setError(
+        t("CRAM ergänzt deine Rohdaten. Wähle die CRAM-Dateien zusammen mit deiner Rohdatendatei (CSV, TSV, TXT oder ZIP) aus oder öffne zuerst die Rohdaten."),
+      );
       return;
     }
     void run(
-      t("DNA-Datei einlesen"),
-      () => call<Report>("importDna", { file }),
-      imported,
+      t("CRAM-Abdeckung berechnen"),
+      async () => {
+        let base: Report | undefined;
+        if (dna) base = await call<Report>("importDna", { file: dna });
+        try {
+          return { base, result: await call<Report>("importExtra", { kind: "cram", files: cram }) };
+        } catch (cause) {
+          // Keep the raw data that did open, and report the CRAM problem.
+          if (base) return { base, result: base, cause };
+          throw cause;
+        }
+      },
+      ({ base, result, cause }: { base?: Report; result: Report; cause?: unknown }) => {
+        if (base) imported(base);
+        setReport(result);
+        if (cause !== undefined) {
+          setError(
+            typeof cause === "string" && cause
+              ? resultText(cause)
+              : t("Der Vorgang konnte nicht abgeschlossen werden."),
+          );
+        } else {
+          setNotice(t("CRAM-Abdeckung übernommen."));
+        }
+      },
     );
   }
   async function extraFiles(kind: ExtraKind): Promise<File[] | string> {
@@ -945,7 +1003,7 @@ function App() {
       clinical: ".vcf,.gz",
       gene_validity: ".csv",
       maternal_lineage: ".json",
-      cram: ".cram,.fa,.fasta,.fna,.fai",
+      cram: CRAM_ACCEPT,
     };
     const files = await pickFiles(accept[kind], kind === "trio" || kind === "cram");
     if (files.length === 0) return [];
@@ -955,13 +1013,11 @@ function App() {
         : t("Bitte genau zwei Elterndateien auswählen.");
     }
     if (kind === "cram") {
-      const find = (pattern: RegExp) => files.find((f) => pattern.test(f.name));
-      const cram = find(/\.cram$/i);
-      const fasta = find(/\.(fa|fasta|fna)$/i);
-      const index = find(/\.fai$/i);
-      return cram && fasta && index && files.length === 3
-        ? [cram, fasta, index]
-        : t("Bitte CRAM, FASTA und den .fai-Index gemeinsam auswählen.");
+      const sorted = sortFiles(files);
+      if (sorted.problem) return fileProblem(sorted);
+      return sorted.dna || !sorted.cram
+        ? t("Bitte CRAM, FASTA und den .fai-Index gemeinsam auswählen.")
+        : sorted.cram;
     }
     return files.slice(0, 1);
   }
@@ -1024,13 +1080,13 @@ function App() {
 
   const latest = React.useRef({
     importData,
-    importFile,
+    openFiles,
     savePdf,
     navigate,
     busy,
     model,
   });
-  latest.current = { importData, importFile, savePdf, navigate, busy, model };
+  latest.current = { importData, openFiles, savePdf, navigate, busy, model };
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -1085,8 +1141,8 @@ function App() {
       event.preventDefault();
       depth = 0;
       setDropping(false);
-      const file = event.dataTransfer?.files[0];
-      if (file && !latest.current.busy) latest.current.importFile(file);
+      const files = [...(event.dataTransfer?.files ?? [])];
+      if (files.length && !latest.current.busy) latest.current.openFiles(files);
     }
     window.addEventListener("dragenter", enter);
     window.addEventListener("dragover", over);
@@ -1640,6 +1696,8 @@ function App() {
                         {t("Genotyp-Rohdaten: rsID, Chromosom, Position und Genotyp")}
                         <br />
                         {t("Exporte von 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA oder Living DNA")} · {t("CSV, TSV, TXT oder ZIP")}
+                        <br />
+                        {t("Mehrere Dateien auf einmal möglich: Rohdaten zusammen mit CRAM, FASTA, .fai und optional .crai.")}
                       </p>
                       <div className="actions">
                         <button
@@ -2443,7 +2501,7 @@ function App() {
                         <h2>{t("Sequenzierdaten")}</h2>
                         <p>
                           {t(
-                            "CRAM und passende lokale FASTA mit Index. Die App ermittelt die Abdeckung der Katalogmarker.",
+                            "CRAM und passende lokale FASTA mit .fai-Index, optional mit .crai-Index für schnelles Lesen. Die App ermittelt die Abdeckung der Katalogmarker.",
                           )}
                         </p>
                         <button
