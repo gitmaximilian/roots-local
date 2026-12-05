@@ -272,9 +272,17 @@ impl Session {
             "cram" => {
                 let cram_file = BufReader::with_capacity(CHUNK as usize, next()?);
                 let reference = BufReader::with_capacity(64 * 1024, next()?);
-                let index = next()?;
-                // The optional fourth file is the CRAM's .crai index.
-                let crai = files.next().map(reader).transpose()?;
+                // The .fai and the .crai are optional: an empty Blob stands
+                // for a file that was not supplied.
+                let mut optional = || {
+                    files
+                        .next()
+                        .filter(|blob| blob.size() > 0.0)
+                        .map(reader)
+                        .transpose()
+                };
+                let index = optional()?;
+                let crai = optional()?;
                 Extra::Cram(cram::coverage(cram_file, reference, index, crai, &markers()?, &CANCEL)?)
             }
             _ => return Err("Unbekannter Importtyp.".into()),
