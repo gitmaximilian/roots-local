@@ -8,10 +8,12 @@ Roots Local is a web app. The macOS desktop app (v0.2.0) was retired on 2026-11-
 | Web ↔ native parity | `scripts/parity.mjs`: the analysis model from the shipped WebAssembly is byte-identical to the native core; full report EN and DE, summary report, and medicine pass have identical text |
 | 0.2.0 ↔ 0.3.0 | Model JSON for the synthetic fixture byte-identical in EN and DE; PDF text identical on all pages except the version number |
 | Privacy suite | `e2e/privacy.spec.ts`, 8 runs: Chromium, WebKit, iPhone 15 and Pixel 7 emulation, each online and offline |
-| CRAM in the browser | `e2e/cram.spec.ts`: synthetic CRAM, FASTA, and `.fai` decoded in the worker in all four configurations without any request |
+| CRAM in the browser | `e2e/cram.spec.ts`: synthetic CRAM, FASTA, and `.fai` decoded in the worker with and without the `.crai` index, opened from the Data sources card, together with raw data in one picker, and by multi-file drop, in all four configurations without any request |
 | Python | 5 tests for the GWAS importer and Haplogrep helper |
 
 ## Verification log
+
+**2026-12-05, several files and CRAM index.** `roots-core` checks that indexed and full CRAM reads give the same depth and bases. `tests/files.test.mjs` covers how a selection is sorted (unit tests: 13 passed). The full Playwright suite passed locally (89 passed, 15 skipped), and the privacy, CRAM, score, and layout suites passed on the preview and on the custom domain (60 passed, 12 skipped each).
 
 **2026-11-27, icons, PDF palette, overview overlap.** `e2e/layout.spec.ts` gained a check that the ask card and the radar never overlap and the ask card stays wider than 320 px at 1000 to 1700 px, with and without the inspector. Unit tests passed 10 cases; Playwright passed per project in Chromium (21), WebKit (19), iPhone (18), and Android (19), with intentional skips. Against production, the privacy, score, and layout suites passed in all four profiles.
 
