@@ -4,7 +4,20 @@ Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs 
 
 ## November 27, 2026 UI/UX review release
 
-[Production](https://rootslocal.maximilianauer.at/) serves build `3cb294599ad1559a` from [`bb2a304`](https://github.com/gitmaximilian/roots-local/commit/bb2a304) ([gitmaximilian/roots-local#17](https://github.com/gitmaximilian/roots-local/pull/17), [gitmaximilian/roots-local#18](https://github.com/gitmaximilian/roots-local/pull/18)) via [Pages deployment 01f3f771](https://01f3f771.rootslocal.pages.dev/). Rollback target: build `a40666befce0ce9c` ([ddfc603a](https://ddfc603a.rootslocal.pages.dev/)). Changes: every finding is explained in plain words (what it is about, what the result means, what you can do) in the web app and the PDF, in German and English; the PDF report is redesigned with IBM Plex Sans and status colours; the CRAM checklist names the reference FASTA recorded in the CRAM header. On the custom domain all 27 served files matched `SHA256SUMS`, and the privacy, CRAM, score, and layout suites passed in all four profiles (64 passed, 12 skipped). The portfolio was not changed.
+[Production](https://rootslocal.maximilianauer.at/) serves build `698fce9e131ffb93` from [`938da76`](https://github.com/gitmaximilian/roots-local/commit/938da76) ([gitmaximilian/roots-local#20](https://github.com/gitmaximilian/roots-local/pull/20)) via [Pages deployment 75f731a0](https://75f731a0.rootslocal.pages.dev/). Rollback target: build `3cb294599ad1559a` ([01f3f771](https://01f3f771.rootslocal.pages.dev/)).
+
+Changes in this release (catalog 1.8.0):
+
+- Every finding opens with the result in one plain sentence, followed by what it is about, what it means for you, how common the result is, background, and what you can do.
+- *Your recommendations* collects result-specific tips by area at the top of the overview and the PDF.
+- All 150 scores are explained one by one.
+- A reading guide explains the genetic terms.
+
+Verification:
+
+- On the custom domain all 27 served files matched `SHA256SUMS`.
+- The privacy, CRAM, score, and layout suites passed in all four profiles: 63 passed and 12 skipped. The WebKit offline test passed on two reruns after one flaky failure.
+- The portfolio was not changed.
 
 Previous release: [Production](https://rootslocal.maximilianauer.at/) serves build `6263a07f088443e5` from [`006e99b`](https://github.com/gitmaximilian/roots-local/commit/006e99b) ([gitmaximilian/roots-local#13](https://github.com/gitmaximilian/roots-local/pull/13)) via [Pages deployment 874a66aa](https://874a66aa.rootslocal.pages.dev/). Rollback target: build `6a9bb47f0b0f4675` ([57aed64e](https://57aed64e.rootslocal.pages.dev/)). Changes: *Open DNA file* and drag and drop take several files and sort them into the raw data file and a CRAM set; CRAM coverage reads only the regions around catalog markers when the `.crai` index is supplied. The preview [ad4bae5a](https://ad4bae5a.rootslocal.pages.dev/) passed the privacy, CRAM, score, and layout suites before production. On the custom domain all 27 served files matched `SHA256SUMS`, and the same suites passed in Chromium, WebKit, iPhone, and Android emulation (60 passed, 12 skipped). The portfolio was not changed.
 
