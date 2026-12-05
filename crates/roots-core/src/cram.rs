@@ -29,6 +29,60 @@ pub struct Coverage {
     pub targets: Vec<Target>,
 }
 
+/// What a CRAM header says about the reference it was made with.
+#[derive(Clone, Debug, Serialize)]
+pub struct Reference {
+    /// Recognized from the lengths of chromosomes 1 and 2.
+    pub build: Option<Build>,
+    /// Whether chromosomes are named `chr1` rather than `1`.
+    pub prefixed: bool,
+    /// The assembly name (`AS`) of chromosome 1, if recorded.
+    pub assembly: Option<String>,
+    /// Where the reference came from (`UR`) for chromosome 1, if recorded.
+    pub source: Option<String>,
+    /// The MD5 checksum (`M5`) of chromosome 1, if recorded.
+    pub md5: Option<String>,
+    pub sequences: usize,
+}
+
+/// Reads only the CRAM header and reports the reference it names.
+pub fn reference(cram: impl io::Read) -> Result<Reference, String> {
+    use sam::header::record::value::map::reference_sequence::tag::{
+        ASSEMBLY_ID, MD5_CHECKSUM, URI,
+    };
+    let header = cram::io::Reader::new(cram)
+        .read_header()
+        .map_err(|_| "Die CRAM-Datei konnte nicht gelesen werden.")?;
+    let sequences = header.reference_sequences();
+    let length = |names: [&[u8]; 2]| {
+        sequences
+            .iter()
+            .find(|(name, _)| names.contains(&name.as_slice()))
+            .map(|(_, entry)| entry.length().get())
+    };
+    let build = match (length([b"1", b"chr1"]), length([b"2", b"chr2"])) {
+        (Some(249250621), Some(243199373)) => Some(Build::Grch37),
+        (Some(248956422), Some(242193529)) => Some(Build::Grch38),
+        _ => None,
+    };
+    let first = sequences
+        .iter()
+        .find(|(name, _)| matches!(name.as_slice(), b"1" | b"chr1"));
+    let field = |tag| {
+        first
+            .and_then(|(_, entry)| entry.other_fields().get(&tag))
+            .map(|value| String::from_utf8_lossy(value).into_owned())
+    };
+    Ok(Reference {
+        build,
+        prefixed: first.is_some_and(|(name, _)| name.starts_with(b"chr")),
+        assembly: field(ASSEMBLY_ID),
+        source: field(URI),
+        md5: field(MD5_CHECKSUM),
+        sequences: sequences.len(),
+    })
+}
+
 const READ_ERROR: &str =
     "CRAM konnte mit dieser lokalen Referenz nicht vollständig gelesen werden.";
 
@@ -443,6 +497,11 @@ mod tests {
             )
         };
         let run = || run_with(None);
+        let named = reference(open(&cram)).unwrap();
+        assert_eq!(named.build, Some(Build::Grch37));
+        assert!(named.prefixed);
+        assert_eq!(named.md5.as_deref(), Some("00000000000000000000000000000000"));
+        assert_eq!(named.sequences, 3);
         let result = run().unwrap();
         let indexed = run_with(Some(open(&crai))).unwrap();
         // Without a .fai the FASTA is indexed on the fly.

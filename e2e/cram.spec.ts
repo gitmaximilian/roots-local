@@ -79,6 +79,11 @@ test("collects a CRAM set over several selections and builds the .fai", async ({
   await expect(item(page, "CRAM file")).toContainText("Ready");
   await expect(item(page, "Raw data")).toContainText("Missing");
   await expect(item(page, "Reference genome (FASTA)")).toContainText("Missing");
+  // The header of the synthetic CRAM names GRCh37 with chr-prefixed names.
+  await expect(item(page, "Reference genome (FASTA)")).toContainText(
+    "Your CRAM was made with this reference: GRCh37, chromosomes are named „chr1“.",
+  );
+  await expect(item(page, "Reference genome (FASTA)")).toContainText("hg19.fa (UCSC)");
   const measure = checklist(page).getByRole("button", { name: "Measure coverage" });
   await expect(measure).toBeDisabled();
   await pick(page, "Add files", [raw]);

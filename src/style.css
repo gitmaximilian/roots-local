@@ -2337,3 +2337,17 @@ h2 { font-size: 19px; font-weight: 750; letter-spacing: -0.02em; }
 .cram-checklist .done .cram-state {
   color: var(--result);
 }
+.cram-item .cram-reference {
+  display: block;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: var(--radius-small);
+  background: var(--accent-soft);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.cram-item .cram-reference code {
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}

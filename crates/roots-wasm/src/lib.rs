@@ -359,6 +359,12 @@ enum Extra {
     Maternal(lineage::Maternal),
 }
 
+/// The reference named in a CRAM header. Reads only the header.
+#[wasm_bindgen]
+pub fn cram_reference(file: Blob) -> Result<String, String> {
+    json(&cram::reference(BufReader::new(reader(file)?))?)
+}
+
 /// The report chapter structure (German, like the desktop command it replaces).
 #[wasm_bindgen]
 pub fn chapters() -> Result<String, String> {
