@@ -85,6 +85,7 @@ impl Model {
     ) -> Result<(), String> {
         let (gwas_total, mut findings) = crate::analysis::evaluate_with_coverage(data, catalog)?;
         findings.extend(crate::trait_scores::evaluate(data));
+        findings.extend(crate::genome::evaluate(data));
         self.findings = findings;
         if let Some(trio) = &self.trio {
             crate::analysis::resolve_bitter_phase(&mut self.findings, trio);

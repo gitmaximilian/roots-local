@@ -206,6 +206,8 @@ pub enum Method {
     Gwas,
     /// Built-in genetic scores; never accepted from a catalog package.
     Score,
+    /// Built-in genome-wide readings; never accepted from a catalog package.
+    Genome,
 }
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -386,7 +388,7 @@ impl Catalog {
                             && !item.outcomes.is_empty()
                     }
                     Method::Research => item.outcomes.is_empty(),
-                    Method::Score => false,
+                    Method::Score | Method::Genome => false,
                     Method::Gwas => {
                         item.markers.len() == 1
                             && item.study.as_ref().is_some_and(Study::valid)

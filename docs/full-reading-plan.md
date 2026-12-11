@@ -1,0 +1,37 @@
+# Read everything a consumer DNA file can tell: plan
+
+Status: December 11, 2026. Goal from the owner: read everything from the file that is reliable, and turn it into conclusions and next steps. This plan extends [insights-plan.md](insights-plan.md) (W3–W7) and the candidates in [redesign-plan.md](redesign-plan.md#2-categories).
+
+## Ground rules
+
+These stay, because they make the results trustworthy:
+
+- Only what a genotyping array or a whole-genome CRAM can actually measure. Out of reach: CYP2D6 copy number, full HLA typing, structural variants, repeat expansions, and rare disease variants from arrays (array calls for rare pathogenic variants are wrong far more often than right, see Weedon et al., BMJ 2021).
+- Every rule has a verified plus-strand effect allele, GRCh37 and GRCh38 positions, a result per genotype, limits, sources, and tests for positive, negative, and unresolved files.
+- Health and medicine results stay behind the medical opt-in, with "not a diagnosis / not a medical device".
+- Everything runs on the device. New reference data ships as static catalog files; no request leaves the app.
+- Synthetic data only in tests, screenshots, issues, and pull requests.
+
+## Phases
+
+| Phase | What the person gets | Data needed | Status |
+|---|---|---|---|
+| P1 | **Genome overview from the file itself:** call rate, heterozygosity, runs of homozygosity (total length and longest run, with a plain explanation), chromosomal sex pattern | None beyond the file | Planned |
+| P2 | **Lineage from the file itself:** paternal line (Y haplogroup, main branches) and maternal line (mtDNA haplogroup, main branches) without an extra Haplogrep file | Curated marker tree with verified SNP positions and alleles (YBrowse/ISOGG, PhyloTree), main branches only | Planned |
+| P3 | **More rules (catalog 1.9.0):** ABO blood group, HFE H63D next to C282Y, sickle cell trait (HBB), G6PD A−, APOL1 G1/G2, male pattern hair loss (AR), NAT2 acetylator, BCHE, CYP2B6, IFNL3, HLA tag SNPs for abacavir, carbamazepine and allopurinol | dbSNP/Ensembl alleles and positions, CPIC/PharmGKB and primary studies | Planned |
+| P4 | **Medicine types from several genes:** one combined result per gene (diplotype and CPIC phenotype, e.g. "intermediate metaboliser") for CYP2C19, CYP2C9, TPMT, NUDT15, DPYD, SLCO1B1, CYP3A5, NAT2, UGT1A1, plus warfarin from VKORC1, CYP2C9 and CYP4F2. The medicine pass lists drug groups with what to tell the doctor or pharmacy | CPIC allele definition and phenotype tables for the alleles an array can type | Planned |
+| P5 | **Own ancestry estimate:** continental shares from ancestry-informative markers, with a confidence range | Allele frequencies of a published AIM panel in the 1000 Genomes super-populations | Planned |
+| P6 | **More next steps:** every new result with a tip links to an action; new actions for blood group, iron, medicines, kidney, and hair loss; steps name who to ask (self, doctor, pharmacy) | `catalog/actions.json` | Planned |
+| P7 | **Own context (optional, stays in memory):** age range, sex, smoking, and medicines taken today. Steps that fit the context move up, for example a statin and SLCO1B1 | None | Planned |
+| P8 | **Calibrated scores:** score ranges from a reference distribution, matched to the ancestry estimate | 1000 Genomes genotypes for the 41,557 score variants | Later: needs a large one-off data build |
+
+## Order and release
+
+P1 → P3 → P4 → P6 → P2 → P5 → P7, then one release with the portfolio update. Each phase lands with its tests, the PDF chapters, both languages, and the overview. P8 stays open.
+
+## Acceptance
+
+- `cargo test`, unit tests, parity, and Playwright in all four profiles pass.
+- Every new rule has its dbSNP/Ensembl check recorded in `docs/catalogs.md`.
+- The synthetic example shows each new result at least once.
+- The PDF check still finds 17 chapters; new sections are added to `docs/report-structure.md`.

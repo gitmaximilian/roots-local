@@ -3,6 +3,7 @@ pub mod catalog;
 pub mod clinical;
 pub mod cram;
 pub mod external;
+pub mod genome;
 pub mod import;
 pub mod lineage;
 pub mod locale;
