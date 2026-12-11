@@ -2922,11 +2922,12 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .evidence-ladder p { margin: 0; font-size: 13px; }
 
 @container content (max-width: 900px) {
-  .priority { grid-template-columns: minmax(0, 1fr); }
+  .priority { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .file-check,
   .ancestry-panel { grid-template-columns: minmax(0, 1fr); }
 }
 @container content (max-width: 640px) {
+  .priority { grid-template-columns: minmax(0, 1fr); }
   .file-check, .ancestry-panel, .couple { padding: 20px 18px; }
   .file-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .file-stats b { font-size: 18px; }
