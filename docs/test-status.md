@@ -4,7 +4,7 @@ Roots Local is a web app. The macOS desktop app (v0.2.0) was retired on 2026-11-
 
 | Check | Result |
 |---|---|
-| Rust core and PDF renderer | 21 tests (4 unit, 17 integration) including PDF content checks across 16 language, length, and privacy combinations, rendered with the same Typst crate and fonts as the browser |
+| Rust core and PDF renderer | 35 tests (13 unit, 22 integration) including PDF content checks across 16 language, length, and privacy combinations, rendered with the same Typst crate and fonts as the browser |
 | Web ↔ native parity | `scripts/parity.mjs`: the analysis model from the shipped WebAssembly is byte-identical to the native core; full report EN and DE, summary report, and medicine pass have identical text |
 | 0.2.0 ↔ 0.3.0 | Model JSON for the synthetic fixture byte-identical in EN and DE; PDF text identical on all pages except the version number |
 | Privacy suite | `e2e/privacy.spec.ts`, 8 runs: Chromium, WebKit, iPhone 15 and Pixel 7 emulation, each online and offline |

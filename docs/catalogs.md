@@ -43,7 +43,7 @@ python3 scripts/plain_language.py
   - `share` gives the share of people of European ancestry with the same result. It is computed from gnomAD genome allele frequencies for non-Finnish Europeans (`scripts/plain_content/allele_frequencies.json`, via the Ensembl REST API), assuming Hardy–Weinberg equilibrium and independent markers.
   - TPMT and the bitter-taste haplotype have no share, because their markers are inherited together.
 - **Effect rules** carry the same per-result fields as arrays for zero, one, and two copies: `headlines`, `plain`, `shares`, and `tips`.
-- **Recommendations.** `tip` (or `tips` on effect rules) holds a concrete recommendation for results that call for action, and `area` sorts it into medicines, prevention, nutrition, or everyday life. The app and the PDF collect them under *Your recommendations*.
+- **Recommendations.** `tip` (or `tips` on effect rules) holds a concrete recommendation for results that call for action, and `area` sorts it into medicines, prevention, nutrition, or everyday life. The tip appears with the finding. A result with a tip also leads to a step under *Your next steps* if `catalog/actions.json` maps its rule to an action (see below).
   - Medical tips follow the medical opt-in.
   - Tips about medicines always end with "never change or stop a medicine on your own".
 - **Scores.** Every built-in score has its own `about` and `action` text in `catalog/score-plain.json`. The headline names the range. The percentile is shown as a count: "of 100 people in the study, about N have a lower score than you".
@@ -56,6 +56,16 @@ python3 scripts/plain_language.py
   | `background`, `numbers`, `action` | 600 |
   | `gene` | 60 |
   | Share | between 0 and 1 |
+
+## Next steps
+
+`catalog/actions.json` turns results into plain actions for the overview and the PDF. It has three parts:
+
+- `actions`: each with `id`, `area` (one of `food`, `heart`, `mind`, `body`, `medicines`, `looks`, `origins`, `health`), `when` (`now`, `checkup`, `yearly`, `situation`, `habit`), `who` (`self`, `doctor`, `pharmacy`), `clinical`, `title` (at most 60 characters), and `short` (at most 90 characters).
+- `rules`: catalog rule id to action id. The link applies only to results with a `tip`.
+- `scores`: score id, `at_least` or `at_most` a percentile, and the action id.
+
+Add the English title and short text to `catalog/result-strings.json`. `cargo test -p roots-core overview` checks ids, lengths, translations, that every action is used, that every rule with a tip has an action, and that every score exists. The ranking and the merge into steps are described in [insights-plan.md](insights-plan.md#w1-next-steps).
 
 ## Built-in genetic scores
 

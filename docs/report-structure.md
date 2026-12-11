@@ -142,7 +142,8 @@ Stable chapter and section IDs used in the app, PDF, and catalog. The outline de
 
 ## Report layout
 
-- Cover, report date, provider, report version, and catalog version.
+- Overview pages in the app's look: the most important results, the areas of life, the next steps, comparisons with other people, and a note that the report is not a diagnosis. [Design](design.md#pdf)
+- Report date, provider, report version, and catalog version.
 - Summary, clickable contents, and PDF bookmarks.
 - All 17 chapters with individual results, research associations, and coverage gaps.
 - Data source, coverage, status, evidence, method, and references for every finding.
