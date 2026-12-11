@@ -1,30 +1,31 @@
 #let report = json("report.json")
 #let lang = report.options.language
 #let tr(de, en) = if lang == "de" { de } else { en }
-#let theme = rgb("#2456c9")
-#let ink = rgb("#1b1f24")
-#let secondary = rgb("#5a6472")
-#let paper = rgb("#eef2fb")
-#let panel = rgb("#f5f7fa")
-#let hairline = rgb("#e1e5eb")
+#let theme = rgb("#1f3a8a")
+#let sun = rgb("#ffd166")
+#let ink = rgb("#17181c")
+#let secondary = rgb("#555b6b")
+#let paper = rgb("#e6eaf8")
+#let panel = rgb("#f3f4f9")
+#let hairline = rgb("#e3e5ee")
 #let status-color = (personal: rgb("#1a7f43"), research: rgb("#9a5b00"), missing: rgb("#5b6675"))
 #set document(title: "Roots Local · " + tr("DNA-Report", "DNA report"))
-#set text(font: "IBM Plex Sans", lang: lang, size: 10pt, fill: ink)
+#set text(font: "Figtree", lang: lang, size: 10pt, fill: ink)
 #set par(leading: 0.72em, spacing: 1.1em, justify: false)
 #set heading(numbering: none)
 #show heading: set text(fill: ink)
 #show heading.where(level: 1): it => {
-  set text(size: 22pt, weight: "semibold")
-  block(above: 0pt, below: 7mm, it.body)
+  set text(size: 24pt, weight: "extrabold", tracking: -0.02em)
+  block(above: 12mm, below: 7mm, it.body)
 }
 #show heading.where(level: 2): it => {
-  set text(size: 13pt, weight: "semibold")
+  set text(size: 14pt, weight: "bold")
   block(above: 8mm, below: 3mm, it.body)
 }
 #show link: set text(fill: theme)
 #show raw: set text(font: "DejaVu Sans Mono", size: 0.9em)
 #set page(
-  paper: "a4", margin: (left: 22mm, right: 22mm, top: 22mm, bottom: 20mm),
+  paper: "a4", margin: (x: 18mm, top: 18mm, bottom: 18mm),
   header: context if counter(page).get().first() > 1 {
     set text(size: 8pt, fill: secondary)
     grid(columns: (1fr, auto), align: (left, right), [Roots Local], tr("DNA-Report", "DNA report"))
@@ -37,7 +38,7 @@
   }
 )
 #let status(value) = (personal: tr("Ergebnis", "Result"), research: tr("Nur Studienhinweis", "Study hint only"), missing: tr("Ohne Ergebnis", "No result")).at(value)
-#let confidence(value) = (high: tr("Hohe Sicherheit", "High confidence"), moderate: tr("Mittlere Sicherheit", "Moderate confidence"), low: tr("Geringe Sicherheit", "Low confidence")).at(value)
+#let confidence(value) = (high: tr("Gut belegt", "Well proven"), moderate: tr("Wahrscheinlich", "Likely"), low: tr("Nur ein Hinweis", "Just a hint")).at(value)
 #let dot(color, size: 6pt) = box(baseline: -0.1em, circle(radius: size / 2, fill: color))
 #let pill(value) = box(inset: (x: 6pt, y: 3pt), radius: 8pt, fill: status-color.at(value).lighten(88%),
   text(size: 8pt, weight: "medium", fill: status-color.at(value).darken(10%))[#dot(status-color.at(value), size: 5pt) #h(2pt) #status(value)])
@@ -67,7 +68,7 @@
   let g = field(f, "gene")
   if g != none and not g.split("/").any(part => f.title.contains(part)) {
     box(inset: (x: 4pt, y: 1.5pt), radius: 3pt, stroke: 0.5pt + hairline, baseline: 15%,
-      text(size: 7.5pt, weight: "regular", style: "italic", fill: secondary, g))
+      text(size: 7.5pt, weight: "medium", fill: secondary, g))
   }
 }
 // 1300 → "1.300" in German, "1,300" in English.
@@ -193,97 +194,201 @@
   place(dx: size * 0.26, dy: size * 0.26, circle(radius: size * 0.24, stroke: size * 0.08 + white))
   place(dx: size * 0.48, dy: size * 0.48, circle(radius: size * 0.08, fill: white))
 })
-// GRCh37 chromosome lengths in Mb; the cover motif marks personal findings.
-#let chromosome-sizes = (("1", 249.25), ("2", 243.2), ("3", 198.02), ("4", 191.15), ("5", 180.92), ("6", 171.12), ("7", 159.14), ("8", 146.36), ("9", 141.21), ("10", 135.53), ("11", 135.01), ("12", 133.85), ("13", 115.17), ("14", 107.35), ("15", 102.53), ("16", 90.35), ("17", 81.2), ("18", 78.08), ("19", 59.13), ("20", 63.03), ("21", 48.13), ("22", 51.3), ("X", 155.27), ("Y", 59.37))
-#let karyogram(height) = {
-  let longest = 249.25
-  let marks = ()
-  for finding in report.findings.filter(f => f.status == "personal") {
-    for check in finding.checks {
-      if check.coordinate != none {
-        let parts = check.coordinate.split(":")
-        marks.push((parts.at(0), float(parts.at(1)) / 1000000))
-      }
+
+// ---------- Overview pages, the same look as the app ----------
+#let area-tint = (food: rgb("#fff1e3"), heart: rgb("#ffe5ea"), mind: rgb("#e6e8ff"), body: rgb("#dcf5ee"), medicines: rgb("#e2efff"), looks: rgb("#f4e9ff"), origins: rgb("#f6ecd6"), health: rgb("#eef1f4"))
+#let area-ink = (food: rgb("#9a4600"), heart: rgb("#a3122f"), mind: rgb("#2f3aa6"), body: rgb("#0b6352"), medicines: rgb("#0d4fa3"), looks: rgb("#6b2fa0"), origins: rgb("#6f5200"), health: rgb("#3d4a5c"))
+#let area-order = ("food", "heart", "mind", "body", "medicines", "looks", "origins", "health")
+#let area-name(id) = (
+  food: tr("Essen & Trinken", "Food & drink"),
+  heart: tr("Herz & Kreislauf", "Heart & circulation"),
+  mind: tr("Schlaf & Kopf", "Sleep & mind"),
+  body: tr("Bewegung & Körper", "Exercise & body"),
+  medicines: tr("Medikamente", "Medicines"),
+  looks: tr("Aussehen & Sinne", "Looks & senses"),
+  origins: tr("Herkunft", "Origins"),
+  health: tr("Gesundheit", "Health"),
+).at(id)
+#let when-order = ("now", "checkup", "yearly", "situation", "habit")
+#let when-name(id) = (
+  now: tr("Jetzt", "Now"),
+  checkup: tr("Beim nächsten Arzttermin", "At your next doctor's visit"),
+  yearly: tr("Regelmäßig", "Regularly"),
+  situation: tr("Wenn es dich betrifft", "If it applies to you"),
+  habit: tr("Im Alltag", "Every day"),
+).at(id)
+#let by-id = {
+  let map = (:)
+  for f in report.findings { map.insert(f.id, f) }
+  map
+}
+#let ov = report.overview
+#let ranked = ov.findings.filter(e => e.id in by-id)
+#let steps = ov.steps
+#let short-headline(f) = if field(f, "headline") != none { f.headline } else if f.conclusion != none { f.conclusion } else { f.title }
+// Three round dots for how well the research backs a result.
+#let sure-dots(value) = {
+  let n = (high: 3, moderate: 2, low: 1).at(value)
+  box(baseline: -0.05em, stack(dir: ltr, spacing: 2pt, ..range(3).map(i => circle(radius: 2.6pt, fill: if i < n { theme } else { hairline }))))
+  h(4pt)
+  text(size: 8.5pt, fill: secondary, confidence(value))
+}
+// Where a person lies among 100 people: a line, the middle, a dot.
+#let spread(p, width: 100%) = box(width: width, height: 9pt, {
+  place(horizon, rect(width: 100%, height: 3pt, radius: 1.5pt, fill: hairline))
+  place(dx: 50% - 0.5pt, rect(width: 1pt, height: 9pt, fill: secondary.lighten(30%)))
+  place(dx: p * 1% - 4.5pt, circle(radius: 4.5pt, fill: theme, stroke: 1.5pt + white))
+})
+// A double helix with one bright spot: this is you.
+#let helix(w, h) = {
+  let n = 48
+  let wave(sign) = curve(stroke: (paint: white.transparentize(if sign > 0 { 10% } else { 65% }), thickness: 3.2pt, cap: "round"),
+    curve.move((0pt, h / 2 + sign * calc.sin(0rad) * h * 0.38)),
+    ..range(1, n + 1).map(i => curve.line((w * i / n, h / 2 + sign * calc.sin(i / n * 2.6 * calc.pi * 1rad) * h * 0.38))))
+  box(width: w, height: h, {
+    for i in range(1, 9) {
+      let x = w * i / 9
+      let y = calc.sin(i / 9 * 2.6 * calc.pi * 1rad) * h * 0.38
+      place(dx: x, dy: h / 2 - calc.abs(y), line(length: calc.abs(y) * 2, angle: 90deg, stroke: (paint: white.transparentize(70%), thickness: 2pt, cap: "round")))
     }
-  }
-  grid(columns: chromosome-sizes.len(), column-gutter: 2.6mm, ..chromosome-sizes.map(entry => {
-    let (name, length) = entry
-    stack(spacing: 1.6mm,
-      box(width: 3.2mm, height: height, {
-        place(top, rect(width: 3.2mm, height: height * length / longest, radius: 1.6mm, fill: rgb("#e3e8f0")))
-        for m in marks.filter(m => m.at(0) == name) {
-          place(top + left, dx: -0.7mm, dy: height * m.at(1) / longest - 0.35mm, rect(width: 4.6mm, height: 0.7mm, radius: 0.35mm, fill: theme))
-        }
-      }),
-      align(center, text(size: 6pt, fill: secondary, name)))
-  }))
+    place(wave(1))
+    place(wave(-1))
+    let x = w * 0.58
+    place(dx: x - 6pt, dy: h / 2 + calc.sin(0.58 * 2.6 * calc.pi * 1rad) * h * 0.38 - 6pt, circle(radius: 6pt, fill: sun))
+  })
 }
 
-#grid(columns: (auto, 1fr), column-gutter: 3mm, align: horizon,
-  mark(8mm),
-  text(size: 11pt, weight: "semibold")[Roots Local])
+#grid(columns: (auto, 1fr, auto), column-gutter: 3mm, align: horizon,
+  mark(7mm),
+  text(size: 11pt, weight: "bold")[Roots Local],
+  if report.example { box(fill: sun, inset: (x: 8pt, y: 4pt), radius: 8pt, text(size: 8.5pt, weight: "bold")[#tr("Synthetisches Beispielprofil", "Synthetic example profile")]) })
+#v(5mm)
+#block(width: 100%, fill: theme, radius: 7mm, inset: (x: 10mm, y: 9mm), breakable: false)[
+  #set text(fill: white)
+  #grid(columns: (1fr, 52mm), column-gutter: 6mm, align: horizon,
+    [
+      #if report.options.name != none [#text(size: 11pt, weight: "semibold", fill: sun, report.options.name) #v(2mm)]
+      #text(size: 30pt, weight: "extrabold", tracking: -0.03em)[#par(leading: 0.42em, tr("Was deine DNA für deinen Alltag bedeutet", "What your DNA means for your everyday life"))]
+      #v(4mm)
+      #let areas-used = area-order.filter(a => ranked.any(e => e.area == a))
+      #text(size: 12pt, fill: rgb("#c9d3f5"))[
+        #text(fill: white, weight: "extrabold", str(ranked.len())) #tr("Ergebnisse in", "results in")
+        #text(fill: white, weight: "extrabold", str(areas-used.len())) #if steps.len() > 0 [#tr("Lebensbereichen,", "areas of life,") #text(fill: white, weight: "extrabold", str(steps.len())) #tr("Vorschläge für dich.", "suggestions for you.")] else [#tr("Lebensbereichen.", "areas of life.")]
+      ]
+    ],
+    helix(52mm, 34mm))
+]
+#v(7mm)
+#if ranked.len() > 0 [
+  #text(size: 15pt, weight: "extrabold")[#tr("Das Wichtigste zuerst", "Most important first")]
+  #v(3mm)
+  #for entry in ranked.slice(0, calc.min(5, ranked.len())) {
+    let f = by-id.at(entry.id)
+    let step = steps.find(s => s.id == entry.action)
+    block(width: 100%, fill: panel, radius: 4mm, inset: (x: 4mm, y: 3.2mm), below: 2.2mm, breakable: false,
+      grid(columns: (9mm, 1fr, auto), column-gutter: 4mm, align: horizon,
+        box(width: 9mm, height: 9mm, radius: 2.6mm, fill: area-tint.at(entry.area), align(center + horizon, circle(radius: 2.2mm, fill: area-ink.at(entry.area)))),
+        [
+          #text(size: 8.5pt, weight: "bold", fill: area-ink.at(entry.area), area-name(entry.area)) \
+          #link(label("finding-" + f.id), text(size: 11.5pt, weight: "bold", fill: ink, short-headline(f)))
+          #if field(f, "score") != none and f.score.percentile != none [ \ #v(1mm) #spread(f.score.percentile, width: 55%)]
+        ],
+        align(right)[
+          #if f.confidence != none { sure-dots(f.confidence) }
+          #if step != none [ \ #v(1mm) #box(fill: area-tint.at(entry.area), radius: 6pt, inset: (x: 7pt, y: 3pt), text(size: 8.5pt, weight: "bold", fill: area-ink.at(entry.area), step.title))]
+        ]))
+  }
+]
 #v(1fr)
-#text(size: 40pt, weight: "bold", tracking: -0.02em)[#tr("Dein DNA-Report", "Your DNA report")]
-#v(3mm)
-#text(size: 15pt, weight: "medium")[#tr("Deine DNA. Dein Gerät.", "Your DNA. Your device.")]
-#v(1.5mm)
-#text(size: 11pt, fill: secondary)[#tr("Jeder Befund in einfachen Worten: was er bedeutet und was du tun kannst.", "Every finding in plain words: what it means and what you can do.")]
-#v(12mm)
-#karyogram(36mm)
-#v(2mm)
-#caption(tr("Markiert sind die Stellen, an denen deine Datei ein Ergebnis liefert.", "Marks show the positions where your file gives a result."))
-#v(1fr)
-#if report.options.name != none { text(size: 15pt, weight: "medium", report.options.name); v(3mm) }
-#if report.example { box(fill: paper, inset: (x: 7pt, y: 4pt), radius: 4pt, text(size: 9pt)[#tr("Synthetisches Profil", "Synthetic profile")]); v(3mm) }
-#grid(columns: (1fr, 1fr, 1fr), column-gutter: 6mm,
-  box-stat(report.personal, tr("Ergebnisse", "Results")),
-  box-stat(report.research, tr("Nur Studienhinweise", "Study hints only")),
-  box-stat(report.summary.rows, tr("Genotypzeilen", "Genotype rows"))
-)
-#v(8mm)
-#caption([#tr("Genotyp-Rohdaten", "Genotype raw data")#(if report.summary.source != none [, #report.summary.source]), #report.summary.format, #tr("Referenzgenom", "reference genome") #(if report.summary.build == none { tr("unbekannt", "unknown") } else { report.summary.build })#(if report.summary.assumed_build [ (#tr("vom Nutzer bestätigt", "confirmed by the user"))]) \
-  Roots Local #report.version, #tr("Referenzkatalog", "reference catalog") #report.catalog_version. #tr("Erstellt auf deinem Gerät, ohne Upload.", "Made on your device, without upload.")])
+#block(width: 100%, fill: area-tint.health, radius: 4mm, inset: (x: 5mm, y: 4mm))[
+  #text(size: 9pt)[*#tr("Keine Diagnose.", "Not a diagnosis.")* #tr("Roots Local ist kein Medizinprodukt und ersetzt keine ärztliche Beratung. Ergebnisse zu Gesundheit und Medikamenten bestätigt nur ein Labortest. Ändere oder setze Medikamente nie selbst ab.", "Roots Local is not a medical device and does not replace medical advice. Only a lab test confirms results about health and medicines. Never change or stop a medicine on your own.")#if not report.options.include_clinical [ #tr("Medizinische Ergebnisse sind in diesem Bericht ausgeblendet.", "Medical results are hidden in this report.")]]
+]
 #pagebreak()
 
-#heading(level: 1, [#tr("Deine Empfehlungen", "Your recommendations")])
-#let areas = (
-  ("medicines", tr("Medikamente", "Medicines")),
-  ("prevention", tr("Vorsorge", "Prevention")),
-  ("nutrition", tr("Ernährung", "Nutrition")),
-  ("everyday", tr("Alltag und Sport", "Everyday life and sport")),
-)
-#let advised = report.findings.filter(f => f.conclusion != none and field(f, "tip") != none and field(f, "area") != none)
-#if advised.len() == 0 [
-  #if report.options.include_clinical [
-    #tr("Aus deinen Ergebnissen folgt nichts, was du anders machen solltest. Die Erklärungen zu jedem Befund stehen in den Kapiteln.", "Nothing in your results calls for you to do anything differently. Each finding is explained in its chapter.")
-  ] else [
-    #tr("Aus deinen Ergebnissen ohne medizinische Befunde folgt nichts, was du anders machen solltest. Die Erklärungen zu jedem Befund stehen in den Kapiteln.", "Nothing in your results without medical findings calls for you to do anything differently. Each finding is explained in its chapter.")
-  ]
-] else [
-  #text(fill: secondary)[#tr("Was du aus deinen Ergebnissen machen kannst. Jede Empfehlung gilt für dein Ergebnis, nicht für alle Menschen.", "What you can do with your results. Each recommendation applies to your result, not to everyone.")]
-  #for (key, area-name) in areas {
-    let items = advised.filter(f => f.area == key)
+#let areas-used = area-order.filter(a => ranked.any(e => e.area == a))
+#if areas-used.len() > 0 [
+  #text(size: 18pt, weight: "extrabold")[#tr("Deine Lebensbereiche", "Your areas of life")]
+  #v(4mm)
+  #grid(columns: (1fr, 1fr), gutter: 4mm,
+    ..areas-used.map(a => {
+      let entries = ranked.filter(e => e.area == a)
+      let lead = by-id.at(entries.first().id)
+      let step = steps.find(s => s.reasons.any(id => entries.any(e => e.id == id)))
+      block(width: 100%, fill: area-tint.at(a), radius: 5mm, inset: 5mm, breakable: false)[
+        #grid(columns: (1fr, auto), align: horizon,
+          text(size: 10pt, weight: "extrabold", fill: area-ink.at(a), area-name(a)),
+          box(fill: area-ink.at(a), radius: 6pt, inset: (x: 6pt, y: 2pt), text(size: 8.5pt, weight: "bold", fill: area-tint.at(a), str(entries.len()))))
+        #v(2.5mm)
+        #link(label("finding-" + lead.id), text(size: 13pt, weight: "extrabold", fill: ink, short-headline(lead)))
+        #for e in entries.slice(1, calc.min(3, entries.len())) [
+          #v(1.2mm)
+          #link(label("finding-" + e.id), text(size: 9.5pt, fill: ink, short-headline(by-id.at(e.id))))
+        ]
+        #if step != none [
+          #v(3mm)
+          #block(width: 100%, fill: white, radius: 3mm, inset: (x: 3.5mm, y: 2.5mm))[
+            #text(size: 8.5pt, weight: "bold", fill: area-ink.at(a), tr("Das kannst du tun", "What you can do")) \
+            #text(size: 9.5pt, step.title)
+          ]
+        ]
+      ]
+    }))
+]
+
+#if steps.len() > 0 [
+  #v(8mm)
+  #text(size: 18pt, weight: "extrabold")[#tr("Deine nächsten Schritte", "Your next steps")]
+  #v(3mm)
+  #for w in when-order {
+    let items = steps.filter(s => s.when == w)
     if items.len() > 0 {
-      heading(level: 2, area-name)
-      for f in items {
-        block(breakable: false, width: 100%, inset: (left: 10pt, y: 3pt), stroke: (left: 2pt + theme), below: 4mm)[
-          #text(size: 8.5pt, weight: "semibold", fill: secondary)[#link(label("finding-" + f.id), text(fill: secondary, f.title)) · #headline(f)]
-          #v(3pt, weak: true)
-          #text(size: 10pt, f.tip)
+      block(below: 2mm, text(size: 11pt, weight: "bold", when-name(w)))
+      for s in items {
+        block(width: 100%, fill: panel, radius: (right: 3mm), stroke: (left: 2.5pt + area-ink.at(s.area)), inset: (x: 4mm, y: 2.8mm), below: 2mm, breakable: false)[
+          #text(size: 10.5pt, weight: "bold", s.title) \
+          #text(size: 9.5pt, fill: secondary, s.short) \
+          #text(size: 8.5pt)[#tr("Weil:", "Because:") #s.reasons.slice(0, calc.min(3, s.reasons.len())).filter(id => id in by-id).map(id => link(label("finding-" + id), text(fill: theme, short-headline(by-id.at(id))))).join(", ")]
         ]
       }
+      v(2mm)
     }
   }
 ]
-#if not report.options.include_clinical [
-  #v(2mm)
-  #caption(tr("Empfehlungen zu medizinischen Befunden sind ausgeblendet. Sie lassen sich beim Export einschließen.", "Recommendations for medical findings are hidden. You can include them when exporting."))
-]
-#v(4mm)
-#caption(tr("Roots Local ersetzt keine ärztliche Beratung. Medizinische Ergebnisse aus Verbraucherdaten müssen im Labor bestätigt werden. Ändere oder setze Medikamente nie selbst ab.", "Roots Local does not replace medical advice. Medical results from consumer data must be confirmed in a lab. Never change or stop a medicine on your own."))
-// A short recommendation page shares its page with the reading guide.
-#if advised.len() > 4 { pagebreak(weak: true) } else { v(12mm) }
 
+#let compared = ranked.map(e => by-id.at(e.id)).filter(f => field(f, "score") != none and f.score.percentile != none).sorted(key: f => -calc.abs(f.score.percentile - 50)).slice(0, calc.min(8, ranked.filter(e => { let f = by-id.at(e.id); field(f, "score") != none and f.score.percentile != none }).len()))
+#v(8mm)
+#grid(columns: if compared.len() > 0 { (1.5fr, 1fr) } else { (1fr,) }, column-gutter: 7mm,
+  ..(if compared.len() > 0 {
+    ([
+      #text(size: 14pt, weight: "extrabold")[#tr("Wo du im Vergleich liegst", "Where you stand compared to others")]
+      #v(1.5mm)
+      #text(size: 8.5pt, fill: secondary, tr("Der Punkt zeigt, wie viele von 100 Menschen einen niedrigeren Wert haben. Die Mitte ist 50.", "The dot shows how many of 100 people have a lower value. The middle is 50."))
+      #v(3mm)
+      #for f in compared {
+        grid(columns: (1fr, 38mm, 8mm), column-gutter: 3mm, align: horizon, row-gutter: 0pt,
+          link(label("finding-" + f.id), text(size: 9pt, fill: ink, f.title)),
+          spread(f.score.percentile),
+          align(right, text(size: 9.5pt, weight: "extrabold", str(int(calc.round(f.score.percentile))))))
+        v(2.2mm)
+      }
+    ],)
+  } else { () }),
+  block(width: 100%, fill: paper, radius: 5mm, inset: 5mm, breakable: false)[
+    #text(size: 14pt, weight: "extrabold")[#tr("Wie sicher ist das?", "How sure is this?")]
+    #v(1.5mm)
+    #text(size: 9pt, tr("Die Punkte zeigen, wie gut die Forschung ist. Nicht, wie wichtig das Thema ist.", "The dots show how good the research is. Not how important the topic is."))
+    #v(3mm)
+    #for level in ("high", "moderate", "low") {
+      grid(columns: (1fr, auto), align: horizon,
+        sure-dots(level),
+        text(size: 11pt, weight: "extrabold", str(ranked.filter(e => by-id.at(e.id).confidence == level).len())))
+      v(1.5mm)
+    }
+  ])
+#pagebreak(weak: true)
+
+
+#if not report.options.short [
 #heading(level: 1, [#tr("So liest du deine Ergebnisse", "How to read your results")])
 #tr("Jeder Befund beginnt mit deinem Ergebnis in einem Satz. Darunter steht, worum es geht, was es für dich bedeutet, wie häufig es ist, was gut zu wissen ist und was du tun kannst. Fachbegriffe, Marker und Quellen stehen darunter in den Details.", "Every finding starts with your result in one sentence. Below it you find what it is about, what it means for you, how common it is, what is good to know and what you can do. Technical terms, markers and sources follow in the details.")
 #v(4mm)
@@ -326,13 +431,14 @@
   ]
 ]
 #pagebreak(weak: true)
+]
 
-#outline(title: [#tr("Inhalt", "Contents")], depth: 1, indent: auto)
 #if not report.options.short [
+  #outline(title: [#tr("Inhalt", "Contents")], depth: 1, indent: auto)
   #pagebreak(weak: true)
   #outline(title: [#tr("Unterkapitel", "Sections")], depth: 2, indent: auto)
+  #pagebreak(weak: true)
 ]
-#pagebreak(weak: true)
 
 #heading(level: 1, [#tr("Datenübersicht", "Data overview")])
 #grid(columns: (1fr, 1fr, 1fr), gutter: 7pt,
@@ -390,16 +496,25 @@
   ]
 ]
 #if report.sequence != none [
-  #heading(level: 2, [#tr("Sequenzierdaten", "Sequencing data")])
-  #report.sequence.build · #report.sequence.reads #tr("untersuchte Reads.", "reads examined.") #report.sequence.targets.filter(target => target.depth > 0).len() / #report.sequence.targets.len() #tr("Marker mit Basen nach Qualitätsfilter.", "markers with bases passing quality filters.")
+  #let seq = report.sequence
+  #heading(level: 2, [#tr("Ganzgenom-Datei", "Whole-genome file")])
+  #thousands(seq.sites) #tr("Stellen in deinem Erbgut geprüft, jede im Mittel", "places in your genome checked, each read on average") #seq.median_depth#tr("-mal.", " times.")
+  #thousands(seq.called) #tr("davon sicher genug bestimmt, um sie zu nutzen.", "of them were clear enough to use.")
   #parbreak()
-  #tr("Die Lesetiefe bezieht sich auf die ausgewählten Positionen. Sie liefert hier keine Genotypen.", "Read depth is reported for the selected positions. The analysis does not call genotypes.")
-  #for target in report.sequence.targets [
-    #caption([#target.id · #target.coordinate · #target.depth #tr("qualifizierte Basen", "bases passing quality filters")])
-    #if report.options.include_calls [
-      #caption([A #target.bases.at(0) · C #target.bases.at(1) · G #target.bases.at(2) · T #target.bases.at(3)])
-    ]
-    #linebreak()
+  #if seq.merge.applied [
+    #seq.merge.filled #tr("Lücken in deiner Rohdatei gefüllt", "gaps in your raw data filled"),
+    #seq.merge.confirmed #tr("Werte aus der Rohdatei bestätigt", "values from your raw data confirmed"),
+    #seq.merge.conflicts #tr("Widersprüche. Dort zählt die Rohdatei.", "disagreements. Your raw data wins there.")
+  ] else [
+    #tr("Die Datei passt nicht zum Referenzgenom deiner Rohdaten. Sie wurde gelesen, aber nicht eingerechnet.", "The file uses a different reference genome than your raw data. It was read but not included.")
+  ]
+  #parbreak()
+  #caption([#tr("Referenz", "Reference") #seq.build, #thousands(seq.reads) #tr("Lesestücke ausgewertet.", "reads used.")])
+  #if report.options.include_calls and seq.targets.len() > 0 [
+    #v(2mm)
+    #table(columns: (1fr, 1.4fr, auto, auto), stroke: (x, y) => if y > 0 { (top: 0.5pt + hairline) }, inset: (x: 0pt, y: 4pt), column-gutter: 4mm,
+      caption([Marker]), caption([Position]), caption(tr("Lesetiefe", "Read depth")), caption(tr("Ergebnis", "Result")),
+      ..seq.targets.map(target => (raw(target.id), text(size: 8.5pt, target.coordinate), text(size: 8.5pt, str(target.depth)), if target.call != none { raw(target.call) } else { text(size: 8.5pt, fill: secondary, "–") })).flatten())
   ]
 ]
 

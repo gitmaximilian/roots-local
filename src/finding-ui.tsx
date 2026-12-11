@@ -91,12 +91,12 @@ const confidenceLevel: Record<Confidence, number> = {
 
 export function ConfidenceMeter({ value }: { value: Confidence }) {
   const label = {
-    high: t("Hohe Sicherheit"),
-    moderate: t("Mittlere Sicherheit"),
-    low: t("Geringe Sicherheit"),
+    high: t("Gut belegt"),
+    moderate: t("Wahrscheinlich"),
+    low: t("Nur ein Hinweis"),
   }[value];
   return (
-    <span className="confidence" title={t("Einstufung der Katalogregel, keine persönliche Wahrscheinlichkeit.")}>
+    <span className="confidence" title={t("Wie gut die Forschung dazu ist. Nicht, wie wichtig das Thema für dich ist.")}>
       <b aria-hidden="true">
         {[1, 2, 3].map((n) => (
           <i key={n} className={n <= confidenceLevel[value] ? "on" : ""} />
@@ -313,64 +313,6 @@ function scoreDirectionSentence(score: NonNullable<Finding["score"]>) {
   const band = scoreBand(score.z);
   if (band === 2) return t("Damit liegst du im Mittelfeld, wie die meisten Menschen.");
   return t("Das ist eine leichte Tendenz, keine Vorhersage: Die Gene erklären nur einen kleinen Teil der Unterschiede.");
-}
-
-const AREAS = ["medicines", "prevention", "nutrition", "everyday"] as const;
-const areaLabels = () => ({
-  medicines: t("Medikamente"),
-  prevention: t("Vorsorge"),
-  nutrition: t("Ernährung"),
-  everyday: t("Alltag und Sport"),
-});
-
-/** Recommendations that follow from the personal results, grouped by area. */
-export function Recommendations({
-  findings,
-  showMedical,
-  onOpen,
-}: {
-  findings: Finding[];
-  showMedical: boolean;
-  onOpen: (finding: Finding) => void;
-}) {
-  const withTip = findings.filter((f) => f.tip && f.conclusion && f.area);
-  const visible = withTip.filter((f) => showMedical || !isMedical(f));
-  const hidden = withTip.length - visible.length;
-  return (
-    <section className="recommendations" aria-labelledby="recommendations-heading">
-      <header className="section-heading">
-        <h2 id="recommendations-heading">{t("Deine Empfehlungen")}</h2>
-      </header>
-      <p className="muted">
-        {visible.length
-          ? t("Was du aus deinen Ergebnissen machen kannst. Jede Empfehlung gilt für dein Ergebnis, nicht für alle Menschen.")
-          : t("Aus deinen sichtbaren Ergebnissen folgt nichts, was du anders machen solltest.")}
-        {hidden > 0 && ` ${hidden} ${t("weitere Empfehlungen gehören zu ausgeblendeten medizinischen Befunden.")}`}
-      </p>
-      {AREAS.map((area) => {
-        const items = visible.filter((f) => f.area === area);
-        if (!items.length) return null;
-        return (
-          <div key={area} className="recommendation-group">
-            <h3>{areaLabels()[area]}</h3>
-            <ul>
-              {items.map((f) => (
-                <li key={f.id}>
-                  <button type="button" data-finding={f.id} onClick={() => onOpen(f)}>
-                    <span className="recommendation-topic">{resultText(f.title)}</span>
-                    <span>{resultText(f.tip!)}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-      })}
-      <p className="muted small">
-        {t("Roots Local ersetzt keine ärztliche Beratung. Medizinische Ergebnisse aus Verbraucherdaten müssen im Labor bestätigt werden.")}
-      </p>
-    </section>
-  );
 }
 
 /** A short guide to the words used in the results. */

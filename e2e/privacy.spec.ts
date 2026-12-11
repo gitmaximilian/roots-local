@@ -36,7 +36,7 @@ async function openFile(page: Page) {
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: /^(Open DNA file|DNA-Datei öffnen)/ }).first().click();
   await (await chooser).setFiles(SAMPLE);
-  await expect(page.getByRole("heading", { name: /What your DNA says|Was deine DNA sagt/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /What your DNA means for your everyday life|Was deine DNA für deinen Alltag bedeutet/ })).toBeVisible();
 }
 
 async function go(page: Page, label: RegExp) {
@@ -71,7 +71,7 @@ async function workflow(page: Page, source: "file" | "example" = "file") {
     await openFile(page);
   } else {
     await page.getByRole("button", { name: /^(View example|Beispiel ansehen)$/ }).first().click();
-    await expect(page.getByRole("heading", { name: /What your DNA says|Was deine DNA sagt/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /What your DNA means for your everyday life|Was deine DNA für deinen Alltag bedeutet/ })).toBeVisible();
   }
   for (const view of [/Chapters|Kapitel/, /Atlas/, /Variants|Varianten/, /Medicine notes|Medikamenten-Notizen/, /Data sources|Datenquellen/, /Overview|Übersicht/]) {
     await go(page, view);

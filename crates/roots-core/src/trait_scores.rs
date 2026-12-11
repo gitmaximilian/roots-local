@@ -152,6 +152,28 @@ fn complement(base: char) -> char {
     }
 }
 
+/// Every score variant as a catalog-style marker, for reading genotypes from a
+/// CRAM file. Each position appears once.
+pub fn markers() -> Vec<crate::catalog::Marker> {
+    let mut seen = std::collections::HashSet::new();
+    let mut out = Vec::new();
+    for score in &data().traits {
+        for (rsid, chromosome, old, new, effect, other, _, _, gene, _) in &score.variants {
+            if seen.insert((chromosome.clone(), *old)) {
+                out.push(crate::catalog::Marker(
+                    rsid.clone(),
+                    gene.clone(),
+                    chromosome.clone(),
+                    *old,
+                    *new,
+                    format!("{effect}{other}"),
+                ));
+            }
+        }
+    }
+    out
+}
+
 /// Scores every built-in trait against the imported genotypes.
 pub fn evaluate(data: &Import) -> Vec<Finding> {
     let Some(build) = data.build else {

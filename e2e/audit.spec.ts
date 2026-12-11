@@ -4,7 +4,7 @@ import { started } from "./startup";
 test("finding can be closed by its button and by Escape without losing focus", async ({ page, hasTouch }) => {
   await started(page);
   await page.getByRole("button", { name: "View example", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What your DNA means for your everyday life" })).toBeVisible();
   await page.getByPlaceholder(/Can I drink milk/).fill("Can I drink milk?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   const details = page.getByRole("button", { name: "Details and sources" });
@@ -41,7 +41,7 @@ test("starts in German, preserves the profile on language switch, and restores f
   await expect(dialog).toBeHidden();
   await expect(search).toBeFocused();
   await page.getByRole("button", { name: "Beispiel ansehen", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Was deine DNA sagt" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Was deine DNA für deinen Alltag bedeutet" })).toBeVisible();
   const mobileMenu = page.getByRole("button", { name: "Menü", exact: true });
   if (await mobileMenu.isVisible()) await mobileMenu.click();
   const english = page.getByRole("button", { name: "English", exact: true });
@@ -51,7 +51,7 @@ test("starts in German, preserves the profile on language switch, and restores f
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   const closeMenu = page.getByRole("button", { name: "Close menu" });
   if (await closeMenu.isVisible()) await closeMenu.click();
-  await expect(page.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What your DNA means for your everyday life" })).toBeVisible();
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   if (await menu.isVisible()) {
     await menu.focus();
@@ -125,7 +125,7 @@ test("phone dock, first-use guide, and first-tap controls", async ({ page }, inf
   await expect(input).toBeHidden();
   await dock.getByRole("button", { name: "Overview", exact: true }).tap();
   await page.getByRole("button", { name: "View example", exact: true }).tap();
-  await expect(page.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What your DNA means for your everyday life" })).toBeVisible();
   await expect(page.locator(".topbar")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Deutsch", exact: true })).toHaveCount(0);
   await dock.getByRole("button", { name: "Menu", exact: true }).tap();

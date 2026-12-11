@@ -486,7 +486,13 @@ fn pdf_full_and_short() {
             coordinate: "22:2".into(),
             depth: 2,
             bases: [0, 1, 1, 0],
+            call: None,
+            quality: 0,
         }],
+        sites: 1,
+        called: 0,
+        median_depth: 2,
+        merge: Default::default(),
     });
     let full = render(&model, report::Options::default()).unwrap();
     let short = render(
@@ -500,6 +506,22 @@ fn pdf_full_and_short() {
     .unwrap();
     assert!(full.starts_with(b"%PDF") && short.starts_with(b"%PDF"));
     assert!(full.len() > short.len());
+    // ROOTS_PDF_OUT=dir keeps the files for a look at the layout.
+    if let Ok(dir) = std::env::var("ROOTS_PDF_OUT") {
+        let medical = render(
+            &model,
+            report::Options {
+                short: true,
+                include_clinical: true,
+                language: roots_core::locale::Language::De,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        for (name, bytes) in [("full", &full), ("short", &short), ("short-medical", &medical)] {
+            std::fs::write(format!("{dir}/report-{name}.pdf"), bytes).unwrap();
+        }
+    }
 }
 
 #[test]

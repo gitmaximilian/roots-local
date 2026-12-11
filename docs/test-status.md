@@ -13,6 +13,8 @@ Roots Local is a web app. The macOS desktop app (v0.2.0) was retired on 2026-11-
 
 ## Verification log
 
+**2026-12-11, life overview, next steps, whole-genome genotypes.** The core ranks personal results by how sure and how unusual they are and links them to 27 plain actions in `catalog/actions.json` (`overview.rs`, 4 tests: every rule with a tip leads to a step, every score trigger exists, every action has an English text). A CRAM now yields genotypes (Phred-scaled genotype quality, at least 8 reads and quality 20) at catalog markers and score variants; they fill gaps in the raw data, a disagreeing raw call wins (`cram.rs`, 2 new tests). Rust: 13 unit and 22 integration tests passed. Parity: 5 identical comparisons. Unit tests: 13 passed, with the contrast test extended to the eight life-area colour pairs, the hero and the sun accent. Playwright in Chromium (20 passed, 7 skipped) and Pixel 7 emulation (18 passed, 9 skipped) with the preinstalled Chromium; WebKit and iPhone were not run in this environment.
+
 **2026-12-05, CRAM checklist.** `roots-core` checks that a FASTA without `.fai` is indexed on the fly with the same counts. `e2e/cram.spec.ts` adds a CRAM-alone → raw data → FASTA sequence over three selections. Locally 93 passed and 15 skipped; on the preview and the custom domain 64 passed and 12 skipped.
 
 **2026-12-05, several files and CRAM index.** `roots-core` checks that indexed and full CRAM reads give the same depth and bases. `tests/files.test.mjs` covers how a selection is sorted (unit tests: 13 passed). The full Playwright suite passed locally (89 passed, 15 skipped), and the privacy, CRAM, score, and layout suites passed on the preview and on the custom domain (60 passed, 12 skipped each).

@@ -171,8 +171,40 @@ export type Report = {
       coordinate: string;
       depth: number;
       bases: number[];
+      call: string | null;
+      quality: number;
     }[];
+    sites: number;
+    called: number;
+    median_depth: number;
+    merge: { filled: number; confirmed: number; conflicts: number; applied: boolean };
   } | null;
+  overview: Overview;
+};
+export type LifeArea =
+  | "food"
+  | "heart"
+  | "mind"
+  | "body"
+  | "medicines"
+  | "looks"
+  | "origins"
+  | "health";
+export type When = "now" | "checkup" | "yearly" | "situation" | "habit";
+export type Step = {
+  id: string;
+  area: LifeArea;
+  when: When;
+  who: "self" | "doctor" | "pharmacy";
+  clinical: boolean;
+  title: string;
+  short: string;
+  reasons: string[];
+  rank: number;
+};
+export type Overview = {
+  findings: { id: string; area: LifeArea; rank: number; action: string | null; clinical: boolean }[];
+  steps: Step[];
 };
 export type Variant = {
   id: string;

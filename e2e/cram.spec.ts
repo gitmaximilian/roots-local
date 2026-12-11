@@ -46,7 +46,7 @@ for (const indexed of [false, true]) {
     await started(page);
     const requests = local(page);
     await page.getByRole("button", { name: "View example" }).first().click();
-    await expect(page.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "What your DNA means for your everyday life" })).toBeVisible();
     await dataSources(page);
     await pick(page, "Open CRAM", indexed ? [crai, ...cram] : cram);
     // With every file, the .crai included, coverage starts at once. Without
@@ -57,7 +57,7 @@ for (const indexed of [false, true]) {
     }
     // Without an index every read is decoded. With the .crai only the reads
     // at catalog markers are, and the synthetic reads lie elsewhere.
-    await expect(page.getByText(indexed ? /GRCh37 · 0 Reads · 0\/14/ : /GRCh37 · 4 Reads/)).toBeVisible();
+    await expect(page.getByText(indexed ? /Reference GRCh37, 0 reads used/ : /Reference GRCh37, 4 reads used/)).toBeVisible();
     expect(requests).toEqual([]);
   });
 }
@@ -67,7 +67,7 @@ test("opens raw data and a CRAM set in one selection", async ({ page }) => {
   const requests = local(page);
   await pick(page, "Open DNA file", [...cram, raw, crai]);
   await expect(page.getByText("CRAM coverage added.")).toBeVisible();
-  await expect(page.getByText(/GRCh37 · 0 Reads · 0\/14/)).toBeVisible();
+  await expect(page.getByText(/Reference GRCh37, 0 reads used/)).toBeVisible();
   expect(requests).toEqual([]);
 });
 
@@ -91,7 +91,7 @@ test("collects a CRAM set over several selections and builds the .fai", async ({
   await pick(page, "Add files", [cram[1]]);
   await expect(item(page, "FASTA index (.fai)")).toContainText("Optional");
   await measure.click();
-  await expect(page.getByText(/GRCh37 · 4 Reads/)).toBeVisible();
+  await expect(page.getByText(/Reference GRCh37, 4 reads used/)).toBeVisible();
   await expect(checklist(page)).toHaveCount(0);
   expect(requests).toEqual([]);
 });
@@ -114,5 +114,5 @@ test("takes several dropped files", async ({ page }) => {
   await drop([cram[0], cram[1]]);
   await expect(item(page, "Raw data")).toContainText("Missing");
   await drop([raw, crai]);
-  await expect(page.getByText(/GRCh37 · 0 Reads · 0\/14/)).toBeVisible();
+  await expect(page.getByText(/Reference GRCh37, 0 reads used/)).toBeVisible();
 });

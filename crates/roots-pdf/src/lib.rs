@@ -15,17 +15,17 @@ use typst::{
 };
 use typst_layout::PagedDocument;
 
-/// The font files the templates use, copied unchanged from `typst-assets` 0.15.1
-/// into `fonts/`. The web app serves the same files from its own origin.
+/// The font files the templates use, copied unchanged into `fonts/`: Figtree
+/// from its upstream release, DejaVu Sans Mono from `typst-assets` 0.15.1.
+/// The web app serves the same files from its own origin.
 ///
-/// The templates set IBM Plex Sans for text and DejaVu Sans Mono for code.
+/// The templates set Figtree for text and DejaVu Sans Mono for code.
 pub const FONT_FILES: &[&str] = &[
-    "IBMPlexSans-Regular.otf",
-    "IBMPlexSans-Medium.otf",
-    "IBMPlexSans-SemiBold.otf",
-    "IBMPlexSans-Bold.otf",
-    "IBMPlexSans-Italic.otf",
-    "IBMPlexSans-SemiBoldItalic.otf",
+    "Figtree-Regular.ttf",
+    "Figtree-Medium.ttf",
+    "Figtree-SemiBold.ttf",
+    "Figtree-Bold.ttf",
+    "Figtree-ExtraBold.ttf",
     "DejaVuSansMono.ttf",
     "DejaVuSansMono-Bold.ttf",
     "DejaVuSansMono-Oblique.ttf",
@@ -66,12 +66,11 @@ impl Fonts {
         FONTS.get_or_init(|| {
             Self::new(
                 embed!(
-                    "IBMPlexSans-Regular.otf",
-                    "IBMPlexSans-Medium.otf",
-                    "IBMPlexSans-SemiBold.otf",
-                    "IBMPlexSans-Bold.otf",
-                    "IBMPlexSans-Italic.otf",
-                    "IBMPlexSans-SemiBoldItalic.otf",
+                    "Figtree-Regular.ttf",
+                    "Figtree-Medium.ttf",
+                    "Figtree-SemiBold.ttf",
+                    "Figtree-Bold.ttf",
+                    "Figtree-ExtraBold.ttf",
                     "DejaVuSansMono.ttf",
                     "DejaVuSansMono-Bold.ttf",
                     "DejaVuSansMono-Oblique.ttf",

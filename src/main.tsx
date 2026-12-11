@@ -51,15 +51,11 @@ import {
   technicalConclusion,
   GeneTag,
   ReadingGuide,
-  Recommendations,
   PlainWords,
 } from "./finding-ui";
 import { Atlas } from "./atlas";
+import { Overview } from "./overview";
 import {
-  AskDna,
-  LifeAreas,
-  NucleusRadar,
-  RadarLegend,
   ResultList,
   areaOf,
   areas,
@@ -758,13 +754,46 @@ function TrioSummary({ trio }: { trio: NonNullable<Report["trio"]> }) {
 
 function SequenceCoverage({ data }: { data: NonNullable<Report["sequence"]> }) {
   const [limit, setLimit] = useState(25);
-  const covered = data.targets.filter((target) => target.depth > 0).length;
+  const { merge } = data;
   return (
     <>
-      <p>
-        {data.build} · {number.format(data.reads)} Reads · {covered}/
-        {data.targets.length} {t("Marker mit Basen nach Qualitätsfilter")}
-      </p>
+      <div className="sequence-facts">
+        <p>
+          <b className="num">{number.format(data.sites)}</b>{" "}
+          {t("Stellen in deinem Erbgut geprüft, jede im Mittel")}{" "}
+          <b className="num">{number.format(data.median_depth)}</b>
+          {t("-mal.")}
+        </p>
+        <p>
+          <b className="num">{number.format(data.called)}</b>{" "}
+          {t("davon sicher genug bestimmt, um sie zu nutzen.")}
+        </p>
+        {merge.applied ? (
+          <ul>
+            <li>
+              <b className="num">{number.format(merge.filled)}</b>{" "}
+              {t("Lücken in deiner Rohdatei gefüllt")}
+            </li>
+            <li>
+              <b className="num">{number.format(merge.confirmed)}</b>{" "}
+              {t("Werte aus der Rohdatei bestätigt")}
+            </li>
+            <li>
+              <b className="num">{number.format(merge.conflicts)}</b>{" "}
+              {t("Widersprüche. Dort zählt die Rohdatei.")}
+            </li>
+          </ul>
+        ) : (
+          <p>
+            {t(
+              "Die Datei passt nicht zum Referenzgenom deiner Rohdaten. Sie wurde gelesen, aber nicht eingerechnet.",
+            )}
+          </p>
+        )}
+        <p className="muted">
+          {t("Referenz")} {data.build}, {number.format(data.reads)} {t("Lesestücke ausgewertet.")}
+        </p>
+      </div>
       {data.targets.length > 0 && (
         <details>
           <summary>{t("Lesetiefe pro Marker")}</summary>
@@ -775,6 +804,7 @@ function SequenceCoverage({ data }: { data: NonNullable<Report["sequence"]> }) {
                   <th>Marker</th>
                   <th>Position</th>
                   <th>{t("Lesetiefe")}</th>
+                  <th>{t("Ergebnis")}</th>
                   {["A", "C", "G", "T"].map((base) => (
                     <th key={base}>{base}</th>
                   ))}
@@ -786,6 +816,7 @@ function SequenceCoverage({ data }: { data: NonNullable<Report["sequence"]> }) {
                     <td>{target.id}</td>
                     <td>{target.coordinate}</td>
                     <td>{number.format(target.depth)}</td>
+                    <td><Genotype call={target.call} /></td>
                     {target.bases.map((count, i) => (
                       <td key={i}>{number.format(count)}</td>
                     ))}
@@ -1286,7 +1317,6 @@ function App() {
   const shownConclusions = conclusions.filter(
     (finding) => showMedical || !isMedical(finding),
   );
-  const hiddenMedical = showMedical ? 0 : tally.hidden;
   const medicines = results.filter(
     (finding) => finding.section.startsWith("15.") && finding.conclusion,
   );
@@ -1578,121 +1608,40 @@ function App() {
             {page === "home" &&
               (model ? (
                 <>
-                  <Heading
-                    title={t("Was deine DNA sagt")}
-                    description={[
-                      t("Genotyp-Rohdaten"),
-                      model.summary.source,
-                      model.summary.format,
-                      model.summary.build
-                        ? `${model.summary.build}${model.summary.assumed_build ? ` (${t("von dir bestätigt")})` : ""}`
-                        : t("Referenzgenom unbekannt"),
-                      `${t("Katalog")} ${model.catalog_version}`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  />
-                  {model.example && <p className="example example-mobile">{t("Synthetisches Beispielprofil")}</p>}
-                  <div className="stats" aria-label={t("Auswertung in Zahlen")}>
-                    <div>
-                      <strong className="num">{tally.results}</strong>
-                      <small>{t("Ergebnisse")}</small>
-                    </div>
-                    <div>
-                      <strong className="num">{tally.scores}</strong>
-                      <small>{t("Genetische Scores")}</small>
-                    </div>
-                    <div>
-                      <strong className="num">{tally.hints}</strong>
-                      <small>{t("Nur Studienhinweis")}</small>
-                    </div>
-                    <div>
-                      <strong className="num">{tally.none}</strong>
-                      <small>{t("Ohne Ergebnis")}</small>
-                    </div>
-                  </div>
-                  {hiddenMedical > 0 && (
-                    <div className="notice-card">
-                      <LockKeyhole size={18} aria-hidden="true" />
-                      <p>
-                        <strong>
-                          {hiddenMedical}{" "}
-                          {t("medizinische Befunde ausgeblendet.")}
-                        </strong>{" "}
-                        {t(
-                          "Sie betreffen Medikamente oder Erkrankungsrisiken und brauchen eine Laborbestätigung.",
-                        )}
-                      </p>
-                      <button
-                        className="button secondary compact"
-                        onClick={() => setShowMedical(true)}
-                      >
-                        {t("Anzeigen")}
-                      </button>
-                    </div>
-                  )}
-                  {!area && (
-                    <Recommendations
-                      findings={results}
-                      showMedical={showMedical}
-                      onOpen={(finding) => setInspected(finding.id)}
-                    />
-                  )}
-                  <div className="overview-hero">
-                    <AskDna
-                      findings={results}
-                      showMedical={showMedical}
-                      onShowMedical={() => setShowMedical(true)}
-                      onOpen={(finding) => setInspected(finding.id)}
-                    />
-                    {!phone && (
-                      <figure className="radar-wrap">
-                        <NucleusRadar
-                          findings={results.filter((finding) => finding.method !== "score")}
-                          showMedical={showMedical}
-                          selected={inspected}
-                          onOpen={(finding) => setInspected(finding.id)}
-                          onSelectArea={(id) =>
-                            id === "medicines" ? navigate("pass") : selectArea(id)
-                          }
-                        />
-                        <RadarLegend />
-                      </figure>
-                    )}
-                  </div>
-                  <header className="section-heading">
-                    <h2>{t("Deine Lebensbereiche")}</h2>
-                  </header>
-                  <LifeAreas
-                    findings={results}
+                  <Overview
+                    model={model}
                     showMedical={showMedical}
-                    selected={area}
-                    onSelect={(id) => selectArea(area === id ? undefined : id)}
+                    selectedArea={area}
+                    onShowMedical={() => setShowMedical(true)}
+                    onOpen={(finding) => setInspected(finding.id)}
+                    onSelectArea={selectArea}
                     onOpenPass={() => navigate("pass")}
+                    onOpenScores={() =>
+                      document.getElementById("scores")?.scrollIntoView({
+                        block: "start",
+                        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                      })
+                    }
                   />
+                  {(area || !shownConclusions.length) && (
                   <section className="results-block" id="results" aria-labelledby="results-heading">
                     <header className="section-heading">
                       <h2 id="results-heading">
-                        {area
-                          ? areas().find((a) => a.id === area)?.label
-                          : t("Ergebnisse")}
+                        {area ? areas().find((a) => a.id === area)?.label : t("Alle Ergebnisse")}
                       </h2>
                       {area && (
                         <button className="text-button" onClick={() => setArea(undefined)}>
-                          {t("Alle Bereiche")}
+                          {t("Liste schließen")}
                         </button>
                       )}
                     </header>
                     {shownConclusions.length ? (
                       <ResultList
-                        key={area ?? "all"}
-                        findings={shownConclusions.filter((finding) =>
-                          area ? areaOf(finding) === area : finding.method !== "score",
-                        )}
+                        key={area}
+                        findings={shownConclusions.filter((finding) => areaOf(finding) === area)}
                         showMedical={showMedical}
                         inspected={inspected}
-                        grouped={!area}
-                        limit={area ? undefined : 6}
+                        grouped={false}
                         onOpen={(finding) =>
                           setInspected(inspected === finding.id ? undefined : finding.id)
                         }
@@ -1739,13 +1688,16 @@ function App() {
                     </div>
                     )}
                   </section>
+                  )}
                   {!area && <ReadingGuide />}
                   {!area && (
-                    <ScoreOverview
-                      findings={results}
-                      showMedical={showMedical}
-                      onOpen={(finding) => setInspected(finding.id)}
-                    />
+                    <div id="scores">
+                      <ScoreOverview
+                        findings={results}
+                        showMedical={showMedical}
+                        onOpen={(finding) => setInspected(finding.id)}
+                      />
+                    </div>
                   )}
                   {!area && tally.hints > 0 && (
                     <section aria-labelledby="hints-heading">
@@ -1767,9 +1719,6 @@ function App() {
                                 onClick={() => setInspected(f.id)}
                               >
                                 <span>{resultText(f.title)}</span>
-                                <small className="mono">
-                                  {f.checks.map((check) => check.id).join(", ")}
-                                </small>
                               </button>
                             </li>
                           ))}
@@ -1783,7 +1732,6 @@ function App() {
                         }}
                       >
                         {t("In den Kapiteln ansehen")} ({tally.hints})
-                        <ArrowRight size={15} aria-hidden="true" />
                       </button>
                     </section>
                   )}
