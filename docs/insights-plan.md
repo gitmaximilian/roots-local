@@ -27,12 +27,12 @@ Starting point: a whole-genome CRAM (about 2 GB from MyHeritage) changed nothing
 | `now` | Now | 2 |
 | `checkup` | At your next doctor's visit | 4 |
 | `yearly` | Regularly | 2 |
-| `situation` | If it applies to you | 6 |
+| `situation` | If it applies to you | 7 |
 | `habit` | Every day | 13 |
 
 Two kinds of links lead to an action:
 
-- **Rules.** `rules` maps 40 catalog rules to an action. A rule leads to its action only for results that carry a `tip` in the catalog, so a result that calls for nothing leads to nothing. All drug-response rules lead to the medicine pass.
+- **Rules.** `rules` maps 48 catalog rules to an action. A rule leads to its action only for results that carry a `tip` in the catalog, so a result that calls for nothing leads to nothing. All drug-response rules lead to the medicine pass.
 - **Scores.** `scores` lists percentile thresholds, for example LDL cholesterol at or above 80 to *have blood lipids and Lp(a) measured*, the vitamin D score at or below 20 to *have vitamin D checked*, and the type 2 diabetes score at or above 80 to *sugar and movement habits*.
 
 `crates/roots-core/src/overview.rs` builds the overview from the findings with a personal result:

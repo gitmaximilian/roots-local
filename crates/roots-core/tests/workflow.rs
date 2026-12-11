@@ -143,17 +143,25 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
         [
             "actn3",
             "alcohol",
+            "bche-atypical",
             "bitter",
             "caffeine",
             "cilantro",
             "clotting-study",
+            "cyp2b6",
             "diabetes",
             "earwax",
             "eye",
+            "hbb-sickle",
+            "hfe-h63d",
+            "hla-b5701",
             "iron",
             "lactase",
             "lactase-evolution",
-            "slco"
+            "nat2",
+            "serpina1-pi-s",
+            "slco",
+            "ugt1a1-gilbert"
         ]
     );
     let by_id = |id: &str| findings.iter().find(|f| f.item.id == id).unwrap();
@@ -189,7 +197,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
         76
     );
     assert_eq!(model.chapters.len(), 17);
-    assert_eq!(model.summary.rows, 15);
+    assert_eq!(model.summary.rows, 425);
     assert_eq!(model.summary.no_call, 1);
     assert_eq!(
         model
@@ -348,7 +356,7 @@ fn zip_and_cancellation_are_safe_and_repeatable() {
     for _ in 0..2 {
         let imported =
             import::file(fs::File::open(&path).unwrap(), &AtomicBool::new(false)).unwrap();
-        assert_eq!(imported.rows.len(), 15);
+        assert_eq!(imported.rows.len(), 425);
         assert_eq!(imported.format, "ZIP / CSV");
     }
     fs::write(&path, b"PK\x03\x04not a zip").unwrap();
