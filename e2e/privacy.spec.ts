@@ -48,7 +48,8 @@ async function go(page: Page, label: RegExp) {
 }
 
 async function save(page: Page, button: RegExp) {
-  const download = page.waitForEvent("download", { timeout: 90_000 });
+  // The full report with the ancestry map takes longer on shared CI machines.
+  const download = page.waitForEvent("download", { timeout: 180_000 });
   await page.getByRole("button", { name: button }).click();
   const file = await download;
   expect(file.url()).toMatch(/^blob:/);

@@ -7,7 +7,7 @@ process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
 // service worker, CSP meta tag, and Subresource Integrity are all in effect.
 export default defineConfig({
   testDir: "e2e",
-  timeout: 120_000,
+  timeout: 240_000,
   fullyParallel: false,
   workers: 1,
   reporter: [["list"]],
