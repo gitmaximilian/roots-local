@@ -110,19 +110,29 @@ fn run() -> Result<(), String> {
             BufReader::new(open(&reference)?),
             Some(open(&index)?),
             crai,
-            &catalog.markers()?,
+            &[catalog.markers()?, roots_core::trait_scores::markers()].concat(),
             &cancel,
         )?;
+        println!(
+            "{} positions read, {} genotypes called, median depth {}",
+            coverage.sites, coverage.called, coverage.median_depth
+        );
         let covered = coverage
             .targets
             .iter()
             .filter(|site| site.depth > 0)
             .count();
         println!(
-            "{covered}/{} catalog targets with qualifying bases",
+            "{covered}/{} positions with qualifying bases",
             coverage.targets.len()
         );
-        model.sequence = Some(coverage);
+        model.apply_sequence(&data, &catalog, &coverage)?;
+        if let Some(sequence) = &model.sequence {
+            println!(
+                "{} filled, {} confirmed, {} conflicting positions",
+                sequence.merge.filled, sequence.merge.confirmed, sequence.merge.conflicts
+            );
+        }
     }
     if let Some(path) = maternal {
         model.maternal_lineage = Some(lineage::maternal_file(open(&path)?)?);

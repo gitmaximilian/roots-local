@@ -37,6 +37,8 @@ pub struct Model {
     pub scores: Vec<crate::pgs::Result>,
     pub provenance: Option<crate::catalog::Manifest>,
     pub gwas_total: usize,
+    /// Findings ranked by importance and the steps they lead to.
+    pub overview: crate::overview::Overview,
 }
 #[derive(Serialize)]
 struct Document {
@@ -57,6 +59,7 @@ impl Model {
         findings: Vec<Finding>,
         example: bool,
     ) -> Self {
+        let overview = crate::overview::build(&findings);
         Self {
             summary,
             catalog_version,
@@ -72,6 +75,7 @@ impl Model {
             scores: Vec::new(),
             provenance: None,
             gwas_total: 0,
+            overview,
         }
     }
     pub fn apply_catalog(
@@ -89,12 +93,41 @@ impl Model {
         self.catalog_version = catalog.version.clone();
         self.scores = crate::pgs::calculate(data, &catalog.scores);
         self.provenance = catalog.provenance.clone();
+        self.refresh_overview();
         Ok(())
     }
 
     pub fn apply_trio(&mut self, trio: crate::external::Trio) {
         crate::analysis::resolve_bitter_phase(&mut self.findings, &trio);
         self.trio = Some(trio);
+        self.refresh_overview();
+    }
+
+    /// Adds genotypes read from a CRAM file to the analysis.
+    ///
+    /// Positions the raw data file lacks are filled from the reads and every
+    /// finding is evaluated again. `coverage` holds all positions read; the
+    /// stored copy keeps only catalog markers, so the app and the PDF list
+    /// those and not the thousands of score variants.
+    pub fn apply_sequence(
+        &mut self,
+        data: &crate::import::Import,
+        catalog: &crate::catalog::Catalog,
+        coverage: &crate::cram::Coverage,
+    ) -> Result<(), String> {
+        let mut coverage = coverage.clone();
+        let merged = crate::cram::merge(data, &mut coverage);
+        self.apply_catalog(&merged, catalog)?;
+        let ids: std::collections::HashSet<String> =
+            catalog.markers()?.into_iter().map(|m| m.0).collect();
+        coverage.targets.retain(|t| ids.contains(&t.id));
+        self.sequence = Some(coverage);
+        Ok(())
+    }
+
+    /// Ranks the findings again after they changed.
+    pub fn refresh_overview(&mut self) {
+        self.overview = crate::overview::build(&self.findings);
     }
 }
 
@@ -158,7 +191,25 @@ fn document(model: &Model, mut options: Options) -> Document {
             locale::translate(&mut score.population);
         }
     }
+    if options.language == Language::En {
+        for step in &mut model.overview.steps {
+            locale::translate(&mut step.action.title);
+            locale::translate(&mut step.action.short);
+        }
+    }
     if !options.include_clinical {
+        let hidden: std::collections::HashSet<String> = model
+            .overview
+            .findings
+            .iter()
+            .filter(|f| f.clinical)
+            .map(|f| f.id.clone())
+            .collect();
+        model.overview.findings.retain(|f| !f.clinical);
+        model.overview.steps.retain_mut(|step| {
+            step.reasons.retain(|id| !hidden.contains(id));
+            !step.action.clinical && !step.reasons.is_empty()
+        });
         model.clinical = None;
         for finding in &mut model.findings {
             if finding.item.is_clinical() {

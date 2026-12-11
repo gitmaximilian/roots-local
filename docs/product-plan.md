@@ -26,3 +26,5 @@ Roots Local helps someone inspect a consumer DNA export in their own browser and
 The [implementation brief](implementation-brief.md) defines the engineering requirements. The [report outline](report-structure.md) defines the report contents. The [verification record](test-status.md) documents what has run and what remains open.
 
 The P0 report changes and automated content checks are implemented. P1 includes the missing assembly explanation and a reproducible comparison against HTSlib on synthetic CRAM records. P2 includes curated hair research and a local Haplogrep workflow for prepared rCRS inputs, with a versioned tree, fit score, quality checks, and separate export consent. MyHeritage provider validation and validation of the remaining inference methods are open.
+
+December 2026: the [deeper insights plan](insights-plan.md) adds next steps, CRAM genotypes, and a new overview design. Validation of CRAM genotypes against an established caller on a consented real file is open.

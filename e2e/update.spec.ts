@@ -38,13 +38,13 @@ test("a waiting update preserves a second tab until it is closed", async ({ cont
     const second = await context.newPage();
     await second.goto(origin);
     await second.getByRole("button", { name: "View example", exact: true }).click();
-    await expect(second.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
+    await expect(second.getByRole("heading", { name: "What your DNA means for your everyday life" })).toBeVisible();
     release = "replacement";
     await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
     const reload = page.getByRole("button", { name: "Reload", exact: true });
     await reload.click();
     await expect(page.getByText("Close your other Roots Local tabs and try again.")).toBeVisible();
-    await expect(second.getByRole("heading", { name: "What your DNA says" })).toBeVisible();
+    await expect(second.getByRole("heading", { name: "What your DNA means for your everyday life" })).toBeVisible();
     await second.close();
     const navigation = page.waitForEvent("framenavigated");
     await reload.click();

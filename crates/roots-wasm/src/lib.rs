@@ -131,6 +131,9 @@ pub struct Session {
     catalog: Option<Catalog>,
     profile: Option<Profile>,
     model: Option<Model>,
+    /// Every position read from the last CRAM, kept to merge again after a
+    /// catalog change.
+    cram: Option<cram::Coverage>,
 }
 
 #[derive(Serialize)]
@@ -157,6 +160,7 @@ impl Session {
     pub fn reset(&mut self) {
         self.model = None;
         self.profile = None;
+        self.cram = None;
     }
 
     /// Imports a raw data file, or the built-in synthetic example when `file` is null.
@@ -183,6 +187,7 @@ impl Session {
         let out = json(&model)?;
         self.profile = Some(Profile { data, conflicts });
         self.model = Some(model);
+        self.cram = None;
         Ok(out)
     }
 
@@ -212,6 +217,7 @@ impl Session {
         model.apply_catalog(&profile.data, active)?;
         let out = json(&model)?;
         self.model = Some(model);
+        self.cram = None;
         Ok(out)
     }
 
@@ -283,12 +289,32 @@ impl Session {
                 };
                 let index = optional()?;
                 let crai = optional()?;
-                Extra::Cram(cram::coverage(cram_file, reference, index, crai, &markers()?, &CANCEL)?)
+                // Catalog markers and every score variant: with enough reads,
+                // genotypes from the CRAM fill what the raw data file lacks.
+                let sites = [markers()?, roots_core::trait_scores::markers()].concat();
+                Extra::Cram(cram::coverage(cram_file, reference, index, crai, &sites, &CANCEL)?)
             }
             _ => return Err("Unbekannter Importtyp.".into()),
         };
         if cancelled() {
             return Err("Import abgebrochen.".into());
+        }
+        if let Extra::Cram(coverage) = &extra {
+            let starter;
+            let active = match &self.catalog {
+                Some(catalog) => catalog,
+                None => {
+                    starter = Catalog::starter()?;
+                    &starter
+                }
+            };
+            let model = self.model.as_mut().ok_or(NO_PROFILE)?;
+            model.apply_sequence(&profile.data, active, coverage)?;
+            let out = json(model)?;
+            if let Extra::Cram(coverage) = extra {
+                self.cram = Some(coverage);
+            }
+            return Ok(out);
         }
         let model = self.model.as_mut().ok_or(NO_PROFILE)?;
         match extra {
@@ -306,7 +332,7 @@ impl Session {
             Extra::GeneValidity(validity) => {
                 model.clinical.as_mut().ok_or(NO_CLINVAR)?.gene_validity = Some(validity);
             }
-            Extra::Cram(coverage) => model.sequence = Some(coverage),
+            Extra::Cram(_) => unreachable!("handled above"),
             Extra::Maternal(lineage) => model.maternal_lineage = Some(lineage),
         }
         json(model)
@@ -325,8 +351,10 @@ impl Session {
             return Err("Katalogimport abgebrochen.".into());
         }
         if let (Some(profile), Some(model)) = (&self.profile, &mut self.model) {
-            model.apply_catalog(&profile.data, &fresh)?;
-            model.sequence = None;
+            match &self.cram {
+                Some(coverage) => model.apply_sequence(&profile.data, &fresh, coverage)?,
+                None => model.apply_catalog(&profile.data, &fresh)?,
+            }
         }
         self.catalog = Some(fresh);
         let catalog = self.catalog.as_ref().ok_or(NO_PROFILE)?;

@@ -41,6 +41,11 @@ const pairs = [
   ["accent-ink", "accent"],
   ["ink", "accent-soft"], ["ink", "result-soft"], ["warn", "warn-soft"], ["danger", "danger-soft"],
   ...["base-a", "base-c", "base-g", "base-t"].map((bg) => ["base-chip-ink", bg]),
+  ["hero-ink", "hero"], ["hero-muted", "hero"], ["sun-ink", "sun"],
+  ...["food", "heart", "mind", "body", "medicines", "looks", "origins", "health"].flatMap((area) => [
+    [`ink-${area}`, `tint-${area}`],
+    ["ink", `tint-${area}`],
+  ]),
 ];
 
 for (const [scheme, set] of [["light", light], ["dark", dark]]) {

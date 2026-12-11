@@ -12,7 +12,7 @@ test("shows genetic scores with percentile and coverage", async ({ page }) => {
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: /^(Open DNA file|DNA-Datei öffnen)/ }).first().click();
   await (await chooser).setFiles(SCORES);
-  await expect(page.getByRole("heading", { name: /What your DNA says|Was deine DNA sagt/ })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("heading", { name: /What your DNA means for your everyday life|Was deine DNA für deinen Alltag bedeutet/ })).toBeVisible({ timeout: 60_000 });
 
   const overview = page.locator(".score-overview");
   await expect(overview.getByRole("heading", { name: "Genetic scores" })).toBeVisible();
@@ -32,7 +32,7 @@ test("shows genetic scores with percentile and coverage", async ({ page }) => {
   const inspector = page.locator(".inspector");
   // A coarse range, not a precise percentile, and the low confidence stays.
   await expect(inspector.getByText(/Estimated range/)).toBeVisible();
-  await expect(inspector.getByText("Low confidence", { exact: true })).toBeVisible();
+  await expect(inspector.getByText("Just a hint", { exact: true })).toBeVisible();
   await expect(inspector.getByText(/of the score are in your file/)).toBeVisible();
   await expect(inspector.getByText(/Raises the score|Lowers the score/).first()).toBeVisible();
   // For a score the last column says how each locus moves the score.

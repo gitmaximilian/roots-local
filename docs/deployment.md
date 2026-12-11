@@ -2,6 +2,17 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## Not yet released: life overview
+
+Branch `claude/fervent-hopper-wao5m8`. Not deployed; production still serves the November 27 build.
+
+- New overview by areas of life with the most important results, next steps, and comparison lines; new colours and the Figtree font. [Design](design.md)
+- 27 actions in `catalog/actions.json` link results to next steps. [Plan](insights-plan.md)
+- A CRAM now yields genotypes that fill gaps in the raw data.
+- The PDF opens with the same overview; Figtree replaces IBM Plex Sans.
+
+Before release: run the full suite in all four profiles (WebKit and iPhone did not run in the development environment), deploy a preview, then production, and update the portfolio page (screenshots and copy, see *Portfolio changes* below).
+
 ## November 27, 2026 UI/UX review release
 
 [Production](https://rootslocal.maximilianauer.at/) serves build `698fce9e131ffb93` from [`938da76`](https://github.com/gitmaximilian/roots-local/commit/938da76) ([gitmaximilian/roots-local#20](https://github.com/gitmaximilian/roots-local/pull/20)) via [Pages deployment 75f731a0](https://75f731a0.rootslocal.pages.dev/). Rollback target: build `3cb294599ad1559a` ([01f3f771](https://01f3f771.rootslocal.pages.dev/)).

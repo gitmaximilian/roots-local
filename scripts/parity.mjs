@@ -18,8 +18,8 @@ await analysis.default({ module_or_path: readFileSync(join(root, "src/generated/
 const pdf = await import(join(root, "src/generated/roots_pdf_wasm.js"));
 await pdf.default({ module_or_path: readFileSync(join(root, "src/generated/roots_pdf_wasm_bg.wasm")) });
 const fonts = [
-  "IBMPlexSans-Regular.otf", "IBMPlexSans-Medium.otf", "IBMPlexSans-SemiBold.otf",
-  "IBMPlexSans-Bold.otf", "IBMPlexSans-Italic.otf", "IBMPlexSans-SemiBoldItalic.otf",
+  "Figtree-Regular.ttf", "Figtree-Medium.ttf", "Figtree-SemiBold.ttf",
+  "Figtree-Bold.ttf", "Figtree-ExtraBold.ttf",
   "DejaVuSansMono.ttf", "DejaVuSansMono-Bold.ttf", "DejaVuSansMono-Oblique.ttf", "DejaVuSansMono-BoldOblique.ttf",
 ].map((name) => new Uint8Array(readFileSync(join(root, "fonts", name))));
 pdf.load_fonts(fonts);
