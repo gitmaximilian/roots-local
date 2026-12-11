@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import qrcode from "qrcode-generator";
 import { getLanguage, t } from "./locale";
 import type { Finding, MedicineEntry, MedicineLevel } from "./types";
 
@@ -67,7 +68,6 @@ export function passText(entries: MedicineEntry[]) {
 
 /** The QR modules for a text as rows of "0" and "1", encoded as UTF-8. */
 export async function qrRows(text: string): Promise<string[]> {
-  const { default: qrcode } = await import("qrcode-generator");
   const bytes = new TextEncoder().encode(text);
   const qr = qrcode(0, "M");
   qr.addData(String.fromCharCode(...bytes), "Byte");

@@ -95,7 +95,7 @@ async function workflow(page: Page, source: "file" | "example" = "file") {
   await page.getByRole("button", { name: /^(Show|Anzeigen)$/ }).first().click();
   // Medical topics are shown only after the explanation of their limits.
   await page.getByRole("button", { name: /I understand, show them|Verstanden, einblenden/ }).click();
-  const pass = await save(page, /Export notes as PDF|Notizen als PDF exportieren/);
+  const pass = await save(page, /Export pass as PDF|Pass als PDF exportieren/);
   expect(pass.name).toContain("Medicine Pass");
 
   const menu = page.getByRole("button", { name: "Menu", exact: true });

@@ -19,7 +19,7 @@ const kinds = (): Record<CoupleKind, string> => ({
   none: t("keine Variante"),
 });
 
-const copyName = (copy: string) => copy || t("üblich");
+const copyName = (copy: string) => (copy === "BCHE atypisch" ? t("BCHE atypisch") : copy || t("üblich"));
 
 /** Two gene copies per parent on the axes, the four equally likely children in the cells. */
 function Square({ result }: { result: Result }) {

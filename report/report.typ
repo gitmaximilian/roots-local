@@ -129,6 +129,115 @@
 }
 #let details(..pairs) = grid(columns: (29mm, 1fr), column-gutter: 4mm, row-gutter: 5pt,
   ..pairs.pos().map(r => (caption(r.at(0)), text(size: 8.5pt, r.at(1)))).flatten())
+#let world-rows = (
+  "...................xx..x..x.xxxxxx...xxxxxxxxxxxxxxxe.............................x...........xxx.......................",
+  "...................xx...x.xxxxx.xx.......xxxxxxxxxxxe.........................x........xxxxxxxxxxxxx.x.....x............",
+  "......xxxx............xxxx..x.xxxxxxx.....xxxxxxxxx.................ee............xx.xxxxxxxxxxxxxxxxxxxxxxxxxxxx.......",
+  "x....xxxxxxxxxxxxxxxxxxxxxxxxxxxx.x.xxx...xxxxxxx................eeeeeeeex..xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......xxxxxxxxxxxxxxxxxxxxxxxxxxx.xxxx.....xxx.......ee.........eee.eeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.",
+  ".....xxxxxxxxxxxxxxxxxxxxxxxx.....xx........xx................eeee.eeeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.x.xxx..",
+  "........x.....xxxxxxxxxxxxxxx.....xxx.x...................e...e.ee..eeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx......x......",
+  "................xxxxxxxxxxxxxxx...xxxxxx..................e.....e..eeeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xx......",
+  ".................xxxxxxxxxxxxxxxx.xxxxxxx................e.eeeeeeeeeeeeeexxxxxxxxxxxxxxxxxxooooooooooooooooo....x.......",
+  "...................xxxxxxxxxxxxxxxxxxx.....................eeeeeeeeeeeeeexxxxxxxxxxxxxxxxxxooooooooooooooooo............",
+  "...................xxxxxxxxxxxxxxxxxxx.....................eeeeeeeeeee.e.xxxxxxxxxxxxxxxxxxooooooooooooooo.o............",
+  "...................xxxxxxxxxxxxxxxxxx....................e.eee.eeeeee....xxxxxxxxxxxxxxxxxxoooooooooooooo..o............",
+  "...................xxxxxxxxxxxxxxxx......................eee.....eee..xxxxxxxxxxxxxxxxxxxxxooooooooo.oo.................",
+  "...................xxxxxxxxxxxxxxxx......................eee....e..e.xxxxxxxxxxxxxxxxxxxxxxoooooooooo.o...o.............",
+  "....................xxxxxxxxxxxxxx........................aaaaa.........xxxxxxxxsssssssssssooooooooo....oo..............",
+  ".....................xxxxxxxxxxxx........................aaaaaaaa..aa...xxxxxxxxsssssssssssoooooooooo..o................",
+  ".......................xxxxx....x.......................aaaaaaaaaaaaaaa.xxxx.xxxsssssssssssoooooooooo...................",
+  "........................xxxx...........................aaaaaaaaaaaaaaaaxxxxxx...sssssssssssooooooooo....................",
+  ".........................xx......x.....................aaaaaaaaaaaaaaaax.xxxxxxx...sssssss.ooooooo......................",
+  ".........................xxx..x.....x..................aaaaaaaaaaaaaaaax..xxxxx.....ssss...oooo.o.......................",
+  "...........................xxxx.......................aaaaaaaaaaaaaaaaaxx.xxxx......sss....ooooo....o...................",
+  "..............................xx......................aaaaaaaaaaaaaaaaaxxxxx.........ss......ooo........................",
+  "...............................x...xxx.x...............aaaaaaaaaaaaaaaaaaaaaa........ss........o........................",
+  "..................................xxxxxx................aaaaaaaaaaaaaaaaaaaaa........................o..................",
+  "..................................xxxxxxxxx..............a....aaaaaaaaaaaaaa................o.....oo....................",
+  "..................................xxxxxxxxx....................aaaaaaaaaaaa..................oo.ooo.....................",
+  ".................................xxxxxxxxxxxx..................aaaaaaaaaaa....................o..oo.o...o...............",
+  ".................................xxxxxxxxxxxxxx.................aaaaaaaaa.....................o..........ooo............",
+  ".................................xxxxxxxxxxxxxxx................aaaaaaaaa.......................oo........ooo...........",
+  "..................................xxxxxxxxxxxxxx................aaaaaaaaa...............................................",
+  "...................................xxxxxxxxxxxx.................aaaaaaaaaa..a..........................xx..x............",
+  "....................................xxxxxxxxxxx.................aaaaaaaaa..aa........................xxxxx.xx...........",
+  ".....................................xxxxxxxxxx.................aaaaaaaa...a........................xxxxxxxxx...........",
+  ".....................................xxxxxxxxx...................aaaaaaa..aa......................xxxxxxxxxxxx..........",
+  "....................................xxxxxxxx.....................aaaaaa...........................xxxxxxxxxxxxx.........",
+  "....................................xxxxxxxx.....................aaaaaa...........................xxxxxxxxxxxxx.........",
+  "....................................xxxxxxx.......................aaaa.............................xxxxxxxxxxxx.........",
+  "....................................xxxxxx........................a................................x......xxxx..........",
+  "...................................xxxxxx..................................................................xxx........x.",
+  "...................................xxxx...............................................................................x.",
+  "....................................xx...............................................................................x..",
+  "...................................xxx..............................................................................x...",
+  "...................................xx...................................................................................",
+  "...................................xx...................................................................................",
+)
+
+// ---------- Shared pieces of the insights pages ----------
+#let region-color = (AFR: rgb("#b5651d"), EUR: rgb("#2456c9"), EAS: rgb("#0b7a63"), SAS: rgb("#b0284a"), NWE: rgb("#2456c9"), FIN: rgb("#5b7fe0"), SEU: rgb("#1f3a8a"))
+#let region-name(id) = (AFR: tr("Afrika", "Africa"), EUR: tr("Europa", "Europe"), EAS: tr("Ostasien", "East Asia"), SAS: tr("Südasien", "South Asia"), NWE: tr("Nord- und Westeuropa", "North and West Europe"), FIN: tr("Finnland", "Finland"), SEU: tr("Südeuropa", "Southern Europe")).at(id)
+#let pct(v) = str(int(calc.round(v * 100))) + " %"
+// Land as dots on a 3° grid; each reference region is filled as strongly as its share.
+#let world-map(regions, width) = {
+  let codes = (a: "AFR", e: "EUR", o: "EAS", s: "SAS")
+  let share = (:)
+  for r in regions { share.insert(r.id, r.share) }
+  let cols = world-rows.first().len()
+  let step = width / cols
+  box(width: width, height: step * world-rows.len(), {
+    for (y, row) in world-rows.enumerate() {
+      for (x, cell) in row.clusters().enumerate() {
+        if cell != "." {
+          let id = codes.at(cell, default: none)
+          let fill = if id == none { rgb("#d9dde6") } else {
+            let v = share.at(id, default: 0)
+            region-color.at(id).transparentize(if v < 0.01 { 84% } else { 70% - 70% * calc.sqrt(v) })
+          }
+          place(dx: x * step + step * 0.15, dy: y * step + step * 0.15, circle(radius: step * 0.35, fill: fill))
+        }
+      }
+    }
+  })
+}
+// Bars with the calibrated range as a line with end marks.
+#let share-bars(regions, width: 62mm) = grid(columns: (30mm, width, 1fr), row-gutter: 3mm, column-gutter: 3mm, align: horizon,
+  ..regions.sorted(key: r => -r.share).map(r => (
+    text(size: 9.5pt, region-name(r.id)),
+    box(width: width, height: 3.4mm, {
+      place(rect(width: 100%, height: 100%, radius: 1.7mm, fill: rgb("#eef1f4")))
+      place(rect(width: calc.max(r.share * width, 0.8mm), height: 100%, radius: 1.7mm, fill: region-color.at(r.id)))
+      place(dx: r.low * width, dy: 1.7mm - 0.3pt, line(length: calc.max((r.high - r.low) * width, 0.4mm), stroke: 0.6pt + ink))
+      place(dx: r.low * width, dy: 0.6mm, line(length: 2.2mm, angle: 90deg, stroke: 0.6pt + ink))
+      place(dx: r.high * width, dy: 0.6mm, line(length: 2.2mm, angle: 90deg, stroke: 0.6pt + ink))
+    }),
+    [#text(size: 9.5pt, weight: "bold", pct(r.share)) #text(size: 7.5pt, fill: secondary)[#pct(r.low)–#pct(r.high)]],
+  )).flatten())
+// The four steps of evidence, this result's step marked.
+#let evidence-steps = (
+  (tr("Eine Studie", "One study"), tr("Ein Zusammenhang aus einzelnen Studien oder dem Labor.", "A link from single studies or the lab.")),
+  (tr("Mehrere Studien", "Several studies"), tr("Mehrere große Studien fanden denselben Zusammenhang.", "Several large studies found the same link.")),
+  (tr("Klinisch belegt", "Clinically proven"), tr("Die Variante ist in der Medizin gut untersucht.", "The variant is well studied in medicine.")),
+  (tr("Leitlinie", "Guideline"), tr("Eine ärztliche Leitlinie (CPIC oder DPWG) nennt diese Variante.", "A medical guideline (CPIC or DPWG) names this variant.")),
+)
+#let evidence-ladder(tier) = box(grid(columns: 4, column-gutter: 1mm,
+  ..evidence-steps.enumerate().map(((i, step)) => box(
+    fill: if i == tier { theme } else if i < tier { theme.lighten(75%) } else { panel },
+    radius: 2pt, inset: (x: 1.6mm, y: 1mm),
+    text(size: 7.5pt, weight: if i == tier { "bold" } else { "regular" }, fill: if i == tier { white } else { secondary }, step.at(0))))))
+#let med-levels = (
+  strong: (tr("Vorher mit Ärztin oder Arzt sprechen", "Talk to your doctor first"), rgb("#b3261e"), rgb("#fbe9e7")),
+  check: (tr("Dosis oder Wahl prüfen lassen", "Have the dose or choice checked"), rgb("#9a5b00"), rgb("#fbefdc")),
+  unclear: (tr("Nicht eindeutig", "Not clear"), rgb("#5b6675"), rgb("#eef1f4")),
+  usual: (tr("Übliche Dosis", "Usual dose"), rgb("#1a7f43"), rgb("#e3f3e9")),
+)
+#let med-chip(level) = {
+  let (label, fg, bg) = med-levels.at(level)
+  box(fill: bg, inset: (x: 2mm, y: 1.1mm), radius: 3pt, text(size: 8pt, weight: "semibold", fill: fg, label))
+}
+
 #let card(finding) = {
   let color = status-color.at(finding.status)
   block(breakable: true, width: 100%, above: 6mm, below: 6mm, inset: (left: 12pt, y: 2pt), stroke: (left: 2pt + color))[
@@ -166,7 +275,13 @@
     }
     #{
       rows += (
-        (tr("Evidenz", "Evidence"), finding.evidence),
+        (tr("Evidenz", "Evidence"), {
+          let tier = report.at("evidence", default: (:)).at(finding.id, default: none)
+          if tier != none [#evidence-ladder(tier) \ #text(size: 8.5pt, fill: secondary, evidence-steps.at(tier).at(1)) \ ]
+          finding.evidence
+          let m = report.at("measured", default: (:)).at(finding.id, default: none)
+          if m != none [ \ #text(size: 8.5pt, fill: secondary)[#tr("Gemessen", "Measured"): #m.at(0) #tr("von", "of") #m.at(1) #tr("nötigen Stellen", "needed positions")]]
+        }),
         (tr("Studienpopulation", "Study population"), finding.population),
         (tr("Grenzen", "Limits"), finding.limits),
       )
@@ -279,29 +394,117 @@
     helix(52mm, 34mm))
 ]
 #v(7mm)
+#let act = ranked.filter(e => e.action != none)
+#let know = ranked.filter(e => e.action == none and e.area in ("medicines", "health", "heart"))
+#let curious = ranked.filter(e => e.action == none and e.area not in ("medicines", "health", "heart"))
+#let priority-columns = (
+  (tr("Handeln", "Act"), tr("Hier lohnt sich ein Schritt.", "A step is worth taking here."), act, sun),
+  (tr("Gut zu wissen", "Good to know"), tr("Für Ärztin, Arzt oder Apotheke.", "For your doctor or pharmacy."), know, theme.lighten(55%)),
+  (tr("Neugier", "Curiosity"), tr("Aussehen, Sinne, Herkunft und Alltag.", "Looks, senses, ancestry and everyday life."), curious, hairline),
+).filter(c => c.at(2).len() > 0 or (c.at(0) == tr("Handeln", "Act") and not report.options.include_clinical))
 #if ranked.len() > 0 [
-  #text(size: 15pt, weight: "extrabold")[#tr("Das Wichtigste zuerst", "Most important first")]
+  #text(size: 15pt, weight: "extrabold")[#tr("Was zu tun ist, was gut zu wissen ist", "What to do, what is good to know")]
   #v(3mm)
-  #for entry in ranked.slice(0, calc.min(5, ranked.len())) {
-    let f = by-id.at(entry.id)
-    let step = steps.find(s => s.id == entry.action)
-    block(width: 100%, fill: panel, radius: 4mm, inset: (x: 4mm, y: 3.2mm), below: 2.2mm, breakable: false,
-      grid(columns: (9mm, 1fr, auto), column-gutter: 4mm, align: horizon,
-        box(width: 9mm, height: 9mm, radius: 2.6mm, fill: area-tint.at(entry.area), align(center + horizon, circle(radius: 2.2mm, fill: area-ink.at(entry.area)))),
-        [
-          #text(size: 8.5pt, weight: "bold", fill: area-ink.at(entry.area), area-name(entry.area)) \
-          #link(label("finding-" + f.id), text(size: 11.5pt, weight: "bold", fill: ink, short-headline(f)))
-          #if field(f, "score") != none and f.score.percentile != none [ \ #v(1mm) #spread(f.score.percentile, width: 55%)]
-        ],
-        align(right)[
-          #if f.confidence != none { sure-dots(f.confidence) }
-          #if step != none [ \ #v(1mm) #box(fill: area-tint.at(entry.area), radius: 6pt, inset: (x: 7pt, y: 3pt), text(size: 8.5pt, weight: "bold", fill: area-ink.at(entry.area), step.title))]
-        ]))
-  }
+  #grid(columns: priority-columns.map(_ => 1fr), column-gutter: 3.5mm,
+    ..priority-columns.map(((title, note, entries, accent)) => block(width: 100%, fill: panel, radius: 4mm, stroke: (top: 2.5pt + accent), inset: (x: 3.5mm, y: 3.5mm), breakable: false)[
+      #text(size: 11.5pt, weight: "extrabold", title) \
+      #text(size: 8pt, fill: secondary, note)
+      #v(2.5mm)
+      #if entries.len() == 0 [#text(size: 8.5pt, fill: secondary, tr("Medizinische Ergebnisse sind ausgeblendet.", "Medical results are hidden."))]
+      #for entry in entries.slice(0, calc.min(4, entries.len())) {
+        let f = by-id.at(entry.id)
+        let step = steps.find(s => s.id == entry.action)
+        block(below: 2.6mm, breakable: false, grid(columns: (3.2mm, 1fr), column-gutter: 2mm,
+          box(inset: (top: 1.2mm), circle(radius: 1.4mm, fill: area-ink.at(entry.area))),
+          [
+            #link(label("finding-" + f.id), text(size: 9.5pt, weight: "bold", fill: ink, short-headline(f)))
+            #if step != none [ \ #text(size: 8pt, weight: "semibold", fill: area-ink.at(entry.area), step.title)] else [ \ #text(size: 8pt, fill: secondary, area-name(entry.area))]
+            #if f.confidence != none [ \ #v(0.6mm) #sure-dots(f.confidence)]
+          ]))
+      }
+      #if entries.len() > 4 [#text(size: 8pt, fill: secondary)[#tr("und", "and") #(entries.len() - 4) #tr("weitere", "more")]]
+    ]))
 ]
 #v(1fr)
 #block(width: 100%, fill: area-tint.health, radius: 4mm, inset: (x: 5mm, y: 4mm))[
   #text(size: 9pt)[*#tr("Keine Diagnose.", "Not a diagnosis.")* #tr("Roots Local ist kein Medizinprodukt und ersetzt keine ärztliche Beratung. Ergebnisse zu Gesundheit und Medikamenten bestätigt nur ein Labortest. Ändere oder setze Medikamente nie selbst ab.", "Roots Local is not a medical device and does not replace medical advice. Only a lab test confirms results about health and medicines. Never change or stop a medicine on your own.")#if not report.options.include_clinical [ #tr("Medizinische Ergebnisse sind in diesem Bericht ausgeblendet.", "Medical results are hidden in this report.")]]
+]
+#pagebreak()
+
+// ---------- Your file and your ancestry ----------
+#let chr-lengths = (("1", 249), ("2", 243), ("3", 198), ("4", 191), ("5", 181), ("6", 171), ("7", 159), ("8", 146), ("9", 141), ("10", 136), ("11", 135), ("12", 134), ("13", 115), ("14", 107), ("15", 103), ("16", 90), ("17", 81), ("18", 78), ("19", 59), ("20", 63), ("21", 48), ("22", 51), ("X", 155), ("Y", 59))
+#let rule-findings = report.findings.filter(f => f.method not in ("score", "gwas", "genome") and "study" not in f)
+#let off-chip = rule-findings.filter(f => f.status == "missing" and f.checks.len() > 0 and report.at("measured", default: (:)).at(f.id, default: (1, 1)).at(0) == 0)
+#let file-check = {
+  let s = report.summary
+  let called = s.rows - s.no_call
+  let rate = if s.rows > 0 { called / s.rows } else { 0 }
+  let read = rule-findings.filter(f => f.status != "missing").len()
+  let counts = (:)
+  for (name, count) in s.chromosomes { counts.insert(name, count) }
+  let density = chr-lengths.map(((name, mb)) => counts.at(name, default: 0) / mb)
+  let densest = calc.max(1, ..density.slice(0, 22))
+  let small = s.rows < 100000
+  let verdict = if s.build == none { tr("Das Referenzgenom fehlt", "The reference genome is missing") } else if rate >= 0.99 and not small { tr("Sehr gut lesbar", "Very well readable") } else if rate >= 0.97 and not small { tr("Gut lesbar", "Well readable") } else if small { tr("Kleine Datei: nur ein Teil ist auswertbar", "Small file: only part can be analysed") } else { tr("Eingeschränkt lesbar", "Limited readability") }
+  let sex = if s.sex_check.pattern == "xx" { "XX" } else if s.sex_check.pattern == "xy" { "XY" } else { "–" }
+  let stat(label, value, note) = [#box(height: 2.2em, text(size: 8.5pt, fill: secondary, label)) \ #text(size: 17pt, weight: "extrabold", value) \ #text(size: 8pt, fill: secondary, note)]
+  block(width: 100%, fill: panel, radius: 5mm, inset: 6mm, breakable: false)[
+    #grid(columns: (1fr, 68mm), column-gutter: 7mm, align: horizon,
+      [
+        #text(size: 9pt, weight: "bold", fill: theme, tr("Deine Datei", "Your file")) \
+        #text(size: 16pt, weight: "extrabold", verdict)
+        #v(3mm)
+        #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm, align: top,
+          stat(tr("Gelesene Stellen", "Positions read"), str(calc.round(rate * 1000) / 10).replace(".", if lang == "de" { "," } else { "." }) + " %", [#thousands(called) #tr("von", "of") #thousands(s.rows)]),
+          stat(tr("Regeln mit Ergebnis", "Rules with a result"), str(read), [#tr("von", "of") #rule-findings.len()]),
+          stat(tr("Chromosomen X und Y", "Chromosomes X and Y"), sex, if sex == "–" { tr("nicht bestimmbar", "undetermined") } else { tr("aus dem X-Muster", "from the X pattern") }))
+        #v(2mm)
+        #text(size: 8pt, fill: secondary)[#if s.build != none [#s.build] else [#tr("Referenzgenom unbekannt", "Reference genome unknown")]#if s.source != none [ · #s.source]#if s.conflicts > 0 [ · #thousands(s.conflicts) #tr("widersprüchliche Stellen", "conflicting positions")]]
+      ],
+      [
+        #box(width: 100%, height: 26mm, grid(columns: chr-lengths.map(_ => 1fr), column-gutter: 0.8mm, align: bottom,
+          ..chr-lengths.enumerate().map(((i, (name, mb))) => {
+            let v = density.at(i) / densest
+            let n = counts.at(name, default: 0)
+            box(width: 100%, height: 22mm * mb / 249, radius: 1.2mm, fill: if n > 0 { theme.transparentize(75% - 75% * calc.min(1, v)) } else { hairline })
+          })))
+        #grid(columns: chr-lengths.map(_ => 1fr), column-gutter: 0.8mm,
+          ..chr-lengths.enumerate().map(((i, (name, _))) => align(center, text(size: 5pt, fill: secondary, if calc.rem(i, 2) == 0 or i >= 22 { name } else { "" }))))
+        #v(1mm)
+        #text(size: 7.5pt, fill: secondary, tr("Je dunkler, desto mehr Stellen pro Chromosom.", "The darker, the more positions per chromosome."))
+      ])
+    #if off-chip.len() > 0 [
+      #v(3mm)
+      #text(size: 8.5pt)[*#off-chip.len() #tr("Regeln sind nicht auf deinem Chip:", "rules are not on your chip:")* #text(fill: secondary, off-chip.slice(0, calc.min(14, off-chip.len())).map(f => f.title).join(", "))#if off-chip.len() > 14 [ #tr("und", "and") #(off-chip.len() - 14) #tr("weitere", "more")].]
+    ]
+    #if report.at("sequence", default: none) != none [
+      #v(2mm)
+      #text(size: 8.5pt)[*#tr("Ganzgenom-Datei:", "Whole-genome file:")* #thousands(report.sequence.called) #tr("von", "of") #thousands(report.sequence.sites) #tr("Stellen sicher bestimmt, mittlere Lesetiefe", "positions called with confidence, median read depth") #report.sequence.median_depth×.]
+    ]
+  ]
+}
+#text(size: 18pt, weight: "extrabold")[#tr("Deine Datei und deine Herkunft", "Your file and your ancestry")]
+#v(4mm)
+#file-check
+#if report.at("ancestry", default: none) != none [
+  #v(5mm)
+  #block(width: 100%, fill: area-tint.origins, radius: 5mm, inset: 6mm, breakable: false)[
+    #let lead = report.ancestry.regions.sorted(key: r => -r.share).first()
+    #text(size: 9pt, weight: "bold", fill: area-ink.origins, tr("Woher deine Vorfahren stammen", "Where your ancestors come from")) \
+    #text(size: 16pt, weight: "extrabold")[#if lead.share >= 0.8 [#tr("Vor allem aus ", "Mostly from ")#region-name(lead.id).] else [#tr("Eine Mischung mehrerer Regionen.", "A mix of several regions.")]]
+    #v(3mm)
+    #align(center, world-map(report.ancestry.regions, 150mm))
+    #v(4mm)
+    #share-bars(report.ancestry.regions, width: 80mm)
+    #if report.ancestry.at("europe", default: none) != none [
+      #v(3mm)
+      #text(size: 9.5pt, weight: "bold", tr("Innerhalb Europas, nur ein Hinweis", "Within Europe, just a hint"))
+      #v(1.5mm)
+      #share-bars(report.ancestry.europe, width: 80mm)
+    ]
+    #v(2mm)
+    #text(size: 8pt, fill: secondary)[#tr("Geschätzt aus ", "Estimated from ")#thousands(report.ancestry.markers)#tr(" Stellen deiner Datei. Die Linie zeigt den Bereich, der in Simulationen den wahren Anteil in 9 von 10 Fällen enthält. Nur vier große Weltregionen; Länder lassen sich so nicht unterscheiden.", " positions in your file. The line shows the range that held the true share in 9 of 10 simulated cases. Only four large world regions; countries cannot be told apart this way.")]
+  ]
 ]
 #pagebreak()
 
@@ -385,6 +588,63 @@
       v(1.5mm)
     }
   ])
+#if report.at("medicines", default: ()).len() > 0 or report.at("couple", default: none) != none { pagebreak() }
+#if report.at("medicines", default: ()).len() > 0 [
+  #text(size: 18pt, weight: "extrabold")[#tr("Deine Medikamente", "Your medicines")]
+  #v(1.5mm)
+  #text(size: 8.5pt, fill: secondary, tr("Nur zur Information: was Studien und Leitlinien zu deinen Genvarianten sagen. Ändere nie selbst eine Dosis. Den Medikamentenpass mit QR-Code gibt es als eigene Seite.", "For information only: what studies and guidelines say about your gene variants. Never change a dose on your own. The medicine pass with a QR code is available as a page of its own."))
+  #v(3mm)
+  #table(columns: (1fr, 20%, 36%), stroke: (x, y) => if y > 0 { (top: 0.5pt + hairline) }, inset: (x: 0pt, y: 5pt), column-gutter: 4mm,
+    table.header(caption(tr("Wirkstoff", "Medicine")), caption(tr("Gen", "Gene")), caption(tr("Was das heißt", "What it means"))),
+    ..report.medicines.map(e => (
+      link(label("finding-" + e.id), text(size: 9.5pt, fill: ink, e.drugs.map(d => if lang == "de" { d.at(0) } else { d.at(1) }).join(", "))),
+      text(size: 9pt, e.gene),
+      med-chip(e.level),
+    )).flatten())
+]
+
+#if report.at("couple", default: none) != none [
+  #let couple-names = ("sickle-cell": tr("Sichelzellkrankheit", "Sickle cell disease"), "alpha-1": tr("Alpha-1-Antitrypsin-Mangel", "Alpha-1 antitrypsin deficiency"), haemochromatosis: tr("Erbliche Eisenüberladung", "Hereditary iron overload"), bche: tr("Lange Wirkung bestimmter Narkosemittel", "Long effect of some anaesthetics"))
+  #let kinds = (severe: (tr("betroffen", "affected"), rgb("#b3261e"), rgb("#fbe9e7")), mild: (tr("leicht betroffen", "mildly affected"), rgb("#9a5b00"), rgb("#fbefdc")), situational: (tr("nur bei Narkose wichtig", "matters only for anaesthesia"), rgb("#9a5b00"), rgb("#fbefdc")), carrier: (tr("Anlageträger", "carrier"), theme, paper), "none": (tr("keine Variante", "no variant"), secondary, white))
+  #let copy-name(c) = if c == "" { tr("üblich", "usual") } else if c == "BCHE atypisch" { tr("BCHE atypisch", "BCHE atypical") } else { c }
+  #let results = report.couple.results
+  #let shown = results.filter(r => r.first != none and r.second != none and (r.first.any(c => c != "") or r.second.any(c => c != "")))
+  #let clear = results.filter(r => r.first != none and r.second != none and r not in shown)
+  #let unread = results.filter(r => r.first == none or r.second == none)
+  #let pct(v) = str(int(calc.round(v * 100))) + " %"
+  #v(8mm)
+  #text(size: 18pt, weight: "extrabold")[#tr("Paar-Check", "Couple check")]
+  #v(1.5mm)
+  #text(size: 8.5pt, fill: secondary, tr("Was ihr gemeinsam an ein Kind weitergeben könntet, für vier gut untersuchte Anlagen, die ein Chip direkt liest. Jedes Feld ist ein mögliches Kind mit gleicher Chance.", "What you could pass on together to a child, for four well-studied conditions a chip reads directly. Each cell is a possible child with the same chance."))
+  #v(3mm)
+  #grid(columns: (1fr, 1fr), gutter: 4mm,
+    ..shown.map(r => {
+      let carrier = r.outcomes.filter(o => o.kind == "carrier").map(o => o.chance).sum(default: 0)
+      let kind-of(x, y) = {
+        let pair = (x, y).sorted(key: c => (if c == "" { 1 } else { 0 }, c))
+        let found = r.outcomes.find(o => o.copies == pair)
+        if found == none { "none" } else { found.kind }
+      }
+      block(width: 100%, fill: panel, radius: 4mm, inset: 4mm, breakable: false)[
+        #text(size: 11pt, weight: "extrabold", couple-names.at(r.id)) \
+        #text(size: 9pt)[#if r.affected > 0 [#tr("Jedes Kind hätte eine Chance von ", "Each child would have a chance of ")*#pct(r.affected)*#tr(", betroffen zu sein.", " of being affected.")] else if carrier > 0 [#tr("Ein Kind kann die Anlage tragen (", "A child may carry the variant (")#pct(carrier)#tr("), wäre aber nicht betroffen.", "), but would not be affected.")] else [#tr("Keiner von euch trägt eine der geprüften Varianten.", "Neither of you carries one of the checked variants.")]]
+        #v(2mm)
+        #table(columns: (22mm, 1fr, 1fr), stroke: 0.5pt + hairline, inset: 4pt, align: center + horizon,
+          text(size: 7pt, fill: secondary)[#tr("Partner", "Partner") → \ #tr("Du", "You") ↓],
+          ..r.second.map(y => text(size: 8pt, weight: if y != "" { "bold" } else { "regular" }, copy-name(y))),
+          ..r.first.map(x => (text(size: 8pt, weight: if x != "" { "bold" } else { "regular" }, copy-name(x)),
+            ..r.second.map(y => {
+              let (label, fg, bg) = kinds.at(kind-of(x, y))
+              table.cell(fill: bg, text(size: 7.5pt, weight: "semibold", fill: fg, label))
+            }))).flatten())
+      ]
+    }))
+  #if clear.len() > 0 [#v(2mm) #text(size: 9pt)[#tr("Keine Variante bei euch beiden:", "No variant in either of you:") #clear.map(r => couple-names.at(r.id)).join(", ").]]
+  #if unread.len() > 0 [#v(1mm) #text(size: 8.5pt, fill: secondary)[#tr("Nicht in beiden Dateien lesbar:", "Not readable in both files:") #unread.map(r => couple-names.at(r.id)).join(", ").]]
+  #v(1mm)
+  #text(size: 8pt, fill: secondary, tr("Ein Chip kann Varianten falsch lesen, und viele andere Anlagen sind nicht geprüft. Vor einer Entscheidung hilft eine genetische Beratung mit Labortest.", "A chip can misread variants, and many other conditions are not checked. Before a decision, genetic counselling with a lab test helps."))
+]
+
 #pagebreak(weak: true)
 
 

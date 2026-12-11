@@ -57,7 +57,37 @@ struct Document {
     research: usize,
     missing: usize,
     variant_index: Vec<(String, String, String)>,
+    /// How each result is backed, 0 (a single study) to 3 (a guideline), by id.
+    evidence: std::collections::BTreeMap<String, u8>,
+    /// Positions of each rule with a genotype, and all of its positions.
+    measured: std::collections::BTreeMap<String, (usize, usize)>,
     version: &'static str,
+}
+
+/// How a result is backed: 3 a treatment guideline, 2 clinically studied,
+/// 1 several large studies, 0 a single study or a score. None for readings
+/// of the whole genome. The app's `evidenceTier` uses the same rules.
+pub fn evidence_tier(finding: &crate::analysis::Finding) -> Option<u8> {
+    use crate::catalog::Method;
+    match finding.item.method {
+        Method::Genome => return None,
+        Method::Score | Method::Gwas => return Some(0),
+        _ => {}
+    }
+    if finding.item.study.is_some() {
+        return Some(0);
+    }
+    let e = finding.item.evidence.as_str();
+    let any = |words: &[&str]| words.iter().any(|w| e.contains(w));
+    Some(if any(&["Leitlinie", "Gen-Wirkstoff"]) {
+        3
+    } else if any(&["Klinisch", "Risikofaktor", "Gut untersucht", "Funktionelle Variante"]) {
+        2
+    } else if any(&["Repliziert", "Genomweit", "Pigmentierung", "Kombination", "Bevölkerungsgenetik"]) {
+        1
+    } else {
+        0
+    })
 }
 
 impl Model {
@@ -163,6 +193,17 @@ fn document(model: &Model, mut options: Options) -> Document {
                 .collect()
         })
         .filter(|s: &String| !s.is_empty());
+    let evidence = model
+        .findings
+        .iter()
+        .filter_map(|f| Some((f.item.id.clone(), evidence_tier(f)?)))
+        .collect();
+    let measured = model
+        .findings
+        .iter()
+        .filter(|f| !f.checks.is_empty() && f.score.is_none())
+        .map(|f| (f.item.id.clone(), (f.checks.iter().filter(|c| c.call.is_some()).count(), f.checks.len())))
+        .collect();
     let mut model = model.clone();
     model.chapters = crate::catalog::localized_structure(options.language);
     if options.language == Language::En {
@@ -332,6 +373,8 @@ fn document(model: &Model, mut options: Options) -> Document {
         research,
         missing,
         variant_index,
+        evidence,
+        measured,
         version: env!("CARGO_PKG_VERSION"),
     }
 }

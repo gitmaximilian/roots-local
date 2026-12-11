@@ -85,7 +85,7 @@ export function Finder({
       <p className="muted finder-count" role="status">
         {formatNumber(matches.length)} {matches.length === 1 ? t("Ergebnis") : t("Ergebnisse")}
       </p>
-      {matches.length > 0 ? (
+      {!query.trim() && !area && !notable ? null : matches.length > 0 ? (
         <ResultList key={`${query}|${area}|${notable}`} findings={matches} showMedical={showMedical}
           inspected={inspected} grouped={!area} limit={8} onOpen={onOpen} />
       ) : (

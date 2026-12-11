@@ -92,6 +92,6 @@
   #v(3mm)
 ]
 #text(size: 8.5pt, fill: secondary)[
-  #tr("Diese Notizen stammen aus einem Verbraucher-Rohdatenexport und sind nicht im Labor bestätigt. Andere, nicht getestete Varianten können das Ergebnis ändern. Roots Local ist kein Medizinprodukt. Ändere keine Medikamente und keine Dosis aufgrund dieser Seite. Wenn dich ein Ergebnis beschäftigt, sprich mit einer Ärztin oder einem Arzt; nur eine Laboruntersuchung kann es bestätigen.", "These notes come from a consumer raw data export and are not lab-confirmed. Untested variants can change the result. Roots Local is not a medical device. Do not change any medicine or dose because of this page. If a result concerns you, talk to a physician; only a laboratory test can confirm it.") \
+  #tr("Dieser Pass stammt aus einem Verbraucher-Rohdatenexport und ist nicht im Labor bestätigt. Andere, nicht getestete Varianten können das Ergebnis ändern. Roots Local ist kein Medizinprodukt. Ändere keine Medikamente und keine Dosis aufgrund dieser Seite. Wenn dich ein Ergebnis beschäftigt, sprich mit einer Ärztin oder einem Arzt; nur eine Laboruntersuchung kann es bestätigen.", "This pass comes from a consumer raw data export and is not lab-confirmed. Untested variants can change the result. Roots Local is not a medical device. Do not change any medicine or dose because of this page. If a result concerns you, talk to a physician; only a laboratory test can confirm it.") \
   #tr("Referenzkatalog", "Reference catalog") #report.catalog_version · Roots Local #report.version
 ]

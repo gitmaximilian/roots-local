@@ -11,7 +11,7 @@ const LENGTHS: [string, number][] = [
 ];
 
 /** Findings that come from catalog rules, not from scores or the whole file. */
-export const isRule = (f: Finding) => !f.score && !f.study && f.method !== "genome";
+export const isRule = (f: Finding) => !f.study && !["score", "gwas", "genome"].includes(f.method ?? "");
 
 /** A rule result is missing because the chip does not read its positions. */
 export const notOnChip = (f: Finding) =>

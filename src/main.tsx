@@ -56,6 +56,7 @@ import {
 import { Atlas } from "./atlas";
 import { Overview } from "./overview";
 import { CouplePanel } from "./couple";
+import partnerSample from "../fixtures/synthetic-partner.txt?raw";
 import { Finder } from "./finder";
 import { MedicineTable, PassQr, passText, qrRows } from "./med-pass";
 import {
@@ -1190,8 +1191,7 @@ function App() {
     void run(
       t("Partnerdatei vergleichen"),
       async () => {
-        const { default: text } = await import("../fixtures/synthetic-partner.txt?raw");
-        const file = new File([text], "synthetic-partner.txt", { type: "text/plain" });
+        const file = new File([partnerSample], "synthetic-partner.txt", { type: "text/plain" });
         return call<Report>("importExtra", { kind: "partner", files: [file] });
       },
       (result) => {

@@ -303,9 +303,12 @@ impl Session {
                 };
                 let index = optional()?;
                 let crai = optional()?;
-                // Catalog markers and every score variant: with enough reads,
-                // genotypes from the CRAM fill what the raw data file lacks.
-                let sites = [markers()?, roots_core::trait_scores::markers()].concat();
+                // Catalog markers, every score variant and every ancestry
+                // marker: with enough reads, genotypes from the CRAM fill what
+                // the raw data file lacks.
+                let mut sites = [markers()?, roots_core::trait_scores::markers(), roots_core::ancestry::markers()].concat();
+                let mut seen = std::collections::HashSet::new();
+                sites.retain(|m| seen.insert((m.2.clone(), m.3)));
                 Extra::Cram(cram::coverage(cram_file, reference, index, crai, &sites, &CANCEL)?)
             }
             _ => return Err("Unbekannter Importtyp.".into()),

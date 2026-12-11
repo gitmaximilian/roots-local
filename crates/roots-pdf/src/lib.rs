@@ -154,9 +154,15 @@ pub fn render(pass: bool, data: Vec<u8>, fonts: &Fonts) -> Result<Vec<u8>, Strin
         data_id: file_id("/report.json"),
         fonts,
     };
-    let document: PagedDocument = typst::compile(&world)
-        .output
-        .map_err(|_| "Der Report konnte nicht gerendert werden.")?;
+    let document: PagedDocument = typst::compile(&world).output.map_err(|errors| {
+        // Template errors show up in development builds; users get one plain sentence.
+        #[cfg(debug_assertions)]
+        for e in errors.iter() {
+            eprintln!("typst: {} {:?} {:?}", e.message, e.hints, e.trace);
+        }
+        let _ = errors;
+        "Der Report konnte nicht gerendert werden."
+    })?;
     typst_pdf::pdf(&document, &typst_pdf::PdfOptions::default())
         .map_err(|_| "Der Report konnte nicht gerendert werden.".into())
 }

@@ -27,9 +27,11 @@ def main():
     lines = FIXTURE.read_text().splitlines()
     header = [l for l in lines if l.startswith("#") or l.startswith("RSID")]
     rows = [l for l in lines if l and not l.startswith("#") and not l.startswith("RSID")]
-    # Rule rows stay; everything else in the fixture is synthetic ancestry data.
-    kept = [r for r in rows if r.split(",")[0] in rule_ids]
+    # Rule rows and the no-call row stay; the rest is synthetic ancestry data.
+    kept = [r for r in rows if r.split(",")[0] in rule_ids or r.endswith(",--")]
     taken = {(r.split(",")[1], int(r.split(",")[2])) for r in kept}
+    # Catalog rule positions never become ancestry rows, so the rule results stay as they are.
+    taken |= {(m[2], m[3]) for m in starter["markers"]} | {(m[2], m[4]) for m in starter["markers"]}
     rng = random.Random(20261211)
     groups = data["groups"]
 
@@ -39,14 +41,14 @@ def main():
 
     new = []
     for v in rng.sample(data["variants"], WORLD):
-        if (v[1], v[2]) in taken:
+        if (v[1], v[2]) in taken or v[0] in rule_ids:
             continue
         taken.add((v[1], v[2]))
         p = sum(share * v[6][groups.index(g)] for g, share in MIX.items())
         new.append(call(v, p))
     europe = data["europe"]
     nwe = europe["groups"].index("NWE")
-    candidates = [v for v in europe["variants"] if (v[1], v[2]) not in taken]
+    candidates = [v for v in europe["variants"] if (v[1], v[2]) not in taken and v[0] not in rule_ids]
     for v in rng.sample(candidates, EUROPE):
         taken.add((v[1], v[2]))
         new.append(call(v, v[6][nwe]))

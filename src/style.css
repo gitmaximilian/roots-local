@@ -2755,6 +2755,9 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .karyo-centromere { position: absolute; left: 0; right: 0; top: 38%; height: 3px; background: var(--surface); }
 .karyo-chr small { font-size: 10px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .karyogram figcaption { font-size: 12px; }
+@container content (max-width: 640px) {
+  .karyo-chr:nth-child(even):not(:nth-child(24)) small { visibility: hidden; }
+}
 
 /* Three columns: act, good to know, curiosity. Only "act" carries the sun. */
 .priority { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 16px; align-items: start; }

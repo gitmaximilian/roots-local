@@ -45,6 +45,8 @@ struct Data {
 
 /// European share from which the split within Europe is shown.
 const EUROPE_FROM: f64 = 0.8;
+/// The split within Europe is shown only when its leading range is narrower than this.
+const EUROPE_WIDEST: f64 = 0.6;
 
 fn data() -> &'static Data {
     static SET: OnceLock<Data> = OnceLock::new();
@@ -231,6 +233,19 @@ fn regions(estimate: &Estimate, set: &Set) -> Vec<Region> {
         .collect()
 }
 
+/// Every reference position of both sets, so a whole-genome file reads them all.
+pub fn markers() -> Vec<crate::catalog::Marker> {
+    let set = data();
+    let mut seen = std::collections::HashSet::new();
+    set.world
+        .variants
+        .iter()
+        .chain(set.europe.iter().flat_map(|e| e.variants.iter()))
+        .filter(|v| seen.insert((v.1.clone(), v.2)))
+        .map(|v| crate::catalog::Marker(v.0.clone(), String::new(), v.1.clone(), v.2, v.3, format!("{}{}", v.4, v.5)))
+        .collect()
+}
+
 /// The finding and the chart numbers from one estimate.
 pub fn analyse(data: &Import) -> (Vec<Finding>, Option<View>) {
     let estimate = calculate(data);
@@ -239,7 +254,12 @@ pub fn analyse(data: &Import) -> (Vec<Finding>, Option<View>) {
         .as_ref()
         .filter(|e| set.world.groups.iter().position(|g| g == "EUR").is_some_and(|k| e.shares[k].0 >= EUROPE_FROM))
         .and_then(|_| Some((calculate_europe(data)?, set.europe.as_ref()?)))
-        .map(|(e, s)| regions(&e, s));
+        .map(|(e, s)| regions(&e, s))
+        .filter(|r| {
+            r.iter()
+                .max_by(|a, b| a.share.total_cmp(&b.share))
+                .is_some_and(|best| best.high - best.low < EUROPE_WIDEST)
+        });
     let view = estimate.as_ref().map(|e| View {
         markers: e.markers,
         regions: regions(e, &set.world),

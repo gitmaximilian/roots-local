@@ -146,3 +146,31 @@ test("stacked chapter navigation scrolls above the chapter text", async ({ page 
   await page.locator(".content").evaluate((element) => element.scrollTop = 400);
   await expect.poll(async () => (await list.boundingBox())!.y).toBeLessThan(endBefore);
 });
+
+test("overview shows the file check, ancestry, search, couple check and the medicine pass QR", async ({ page }) => {
+  await started(page);
+  await page.getByRole("button", { name: "View example", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Your file" })).toBeVisible();
+  await expect(page.getByRole("figure", { name: "Positions read per chromosome" })).toBeVisible();
+  const ancestry = page.getByRole("region", { name: "Where your ancestors come from" });
+  await expect(ancestry.getByRole("img").first()).toBeVisible();
+  await expect(ancestry.getByText("%").first()).toBeVisible();
+
+  const finder = page.getByRole("region", { name: "Search all results" });
+  await finder.getByRole("searchbox", { name: "Topic, gene or medicine" }).fill("milk");
+  await expect(finder.getByRole("button").filter({ hasText: /milk/i }).first()).toBeVisible();
+
+  const isPhone = (page.viewportSize()?.width ?? 1000) < 700;
+  if (isPhone) await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.getByRole("navigation").getByRole("button", { name: /Medicine pass/ }).first().click();
+  await page.getByRole("button", { name: "Show", exact: true }).first().click();
+  await page.getByRole("button", { name: /I understand, show them/ }).click();
+  await expect(page.locator(".pass-qr-card svg")).toBeVisible();
+
+  if (isPhone) await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.getByRole("navigation").getByRole("button", { name: /Overview/ }).first().click();
+  const couple = page.getByRole("region", { name: "Couple check" });
+  await couple.getByRole("button", { name: "Load example partner" }).click();
+  await expect(couple.getByRole("table").first()).toBeVisible();
+  await expect(couple.getByText("25 %").first()).toBeVisible();
+});
