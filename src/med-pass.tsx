@@ -4,8 +4,8 @@ import { getLanguage, t } from "./locale";
 import type { Finding, MedicineEntry, MedicineLevel } from "./types";
 
 export const levelLabels = (): Record<MedicineLevel, string> => ({
-  strong: t("Vorher mit Ärztin oder Arzt sprechen"),
-  check: t("Dosis oder Wahl prüfen lassen"),
+  strong: t("Vorher ärztlich klären"),
+  check: t("Dosis prüfen lassen"),
   unclear: t("Nicht eindeutig"),
   usual: t("Übliche Dosis"),
 });

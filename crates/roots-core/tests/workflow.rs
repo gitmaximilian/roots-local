@@ -917,7 +917,7 @@ fn medicine_pass_is_one_page_and_includes_medicines() {
         "VKORC1",
         "SLCO1B1",
     ] {
-        assert!(text.contains(expected), "Missing {expected:?}");
+        assert!(text.contains(expected), "Missing {expected:?} in {text}");
     }
     assert!(!text.contains("Lactase"));
 }

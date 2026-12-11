@@ -516,8 +516,6 @@
   "Alle nötigen Stellen wurden in deiner Datei gemessen.": "All positions needed were measured in your file.",
   "Keine der nötigen Stellen ist in deiner Datei.": "None of the positions needed is in your file.",
   "nötigen Stellen wurden in deiner Datei gemessen.": "positions needed were measured in your file.",
-  "Vorher mit Ärztin oder Arzt sprechen": "Talk to your doctor first",
-  "Dosis oder Wahl prüfen lassen": "Have the dose or choice checked",
   "Nicht eindeutig": "Not clear",
   "Übliche Dosis": "Usual dose",
   "Wirkstoff": "Medicine",
@@ -541,5 +539,7 @@
   "Geschätzt aus {n} Stellen deiner Datei. Die Linie zeigt den Bereich, in dem der Wert mit 90 % Sicherheit liegt.": "Estimated from {n} positions in your file. The line shows the range that holds the value with 90 % certainty.",
   "Chromosomen X und Y": "Chromosomes X and Y",
   "Methode und Grenzen": "Method and limits",
-  "BCHE atypisch": "BCHE atypical"
+  "BCHE atypisch": "BCHE atypical",
+  "Vorher ärztlich klären": "Ask your doctor first",
+  "Dosis prüfen lassen": "Have the dose checked"
 }

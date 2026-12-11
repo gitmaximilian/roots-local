@@ -228,8 +228,8 @@
     radius: 2pt, inset: (x: 1.6mm, y: 1mm),
     text(size: 7.5pt, weight: if i == tier { "bold" } else { "regular" }, fill: if i == tier { white } else { secondary }, step.at(0))))))
 #let med-levels = (
-  strong: (tr("Vorher mit Ärztin oder Arzt sprechen", "Talk to your doctor first"), rgb("#b3261e"), rgb("#fbe9e7")),
-  check: (tr("Dosis oder Wahl prüfen lassen", "Have the dose or choice checked"), rgb("#9a5b00"), rgb("#fbefdc")),
+  strong: (tr("Vorher ärztlich klären", "Ask your doctor first"), rgb("#b3261e"), rgb("#fbe9e7")),
+  check: (tr("Dosis prüfen lassen", "Have the dose checked"), rgb("#9a5b00"), rgb("#fbefdc")),
   unclear: (tr("Nicht eindeutig", "Not clear"), rgb("#5b6675"), rgb("#eef1f4")),
   usual: (tr("Übliche Dosis", "Usual dose"), rgb("#1a7f43"), rgb("#e3f3e9")),
 )
