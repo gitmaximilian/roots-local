@@ -36,7 +36,7 @@ for (const scheme of ["light", "dark"]) {
     await nav(page, "Atlas");
     await shot(page, "rootslocal-atlas-light");
   } else {
-    await nav(page, "Medicine notes");
+    await nav(page, "Medicine pass");
     await page.getByRole("button", { name: "Show", exact: true }).first().click();
     await page.getByRole("button", { name: "I understand, show them" }).click();
     await page.waitForTimeout(400);

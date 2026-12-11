@@ -180,6 +180,32 @@ export type Report = {
     merge: { filled: number; confirmed: number; conflicts: number; applied: boolean };
   } | null;
   overview: Overview;
+  couple: Couple | null;
+  medicines: MedicineEntry[];
+  ancestry: AncestryView | null;
+};
+export type CoupleKind = "severe" | "mild" | "situational" | "carrier" | "none";
+export type Couple = {
+  results: {
+    id: "sickle-cell" | "alpha-1" | "haemochromatosis" | "bche";
+    first: string[] | null;
+    second: string[] | null;
+    outcomes: { copies: [string, string]; chance: number; kind: CoupleKind }[];
+    affected: number;
+  }[];
+};
+export type MedicineLevel = "usual" | "check" | "strong" | "unclear";
+export type MedicineEntry = {
+  id: string;
+  gene: string;
+  drugs: [string, string][];
+  level: MedicineLevel;
+};
+export type AncestryRegion = { id: string; share: number; low: number; high: number };
+export type AncestryView = {
+  markers: number;
+  regions: AncestryRegion[];
+  europe?: AncestryRegion[] | null;
 };
 export type LifeArea =
   | "food"

@@ -68,4 +68,4 @@ The ranking and the steps come from the core, see [insights-plan.md](insights-pl
 - **Page 1.** The indigo block with the helix, the five most important results, and the note that the report is not a diagnosis.
 - **Following pages.** The area cards, the next steps, the comparison lines, and the sureness legend.
 
-The full report then continues with the reading guide, the table of results, the contents, and the chapters. The short report goes straight to the data overview and the chapters with results. The medicine notes (`report/pass.typ`) use the same font and colours.
+The full report then continues with the reading guide, the table of results, the contents, and the chapters. The short report goes straight to the data overview and the chapters with results. The medicine pass (`report/pass.typ`) use the same font and colours.

@@ -19,6 +19,8 @@ pub struct Options {
     /// Render the one-page medicine pass instead of the report. Exporting the
     /// pass is the explicit opt-in for its medication findings.
     pub pass: bool,
+    /// The QR code of the medicine pass as rows of 0 and 1, drawn by the app.
+    pub qr: Option<Vec<String>>,
 }
 
 #[derive(Clone, Serialize)]
@@ -30,6 +32,8 @@ pub struct Model {
     pub external: External,
     pub family: Option<Family>,
     pub trio: Option<crate::external::Trio>,
+    /// What two people could pass on together, after a partner file was read.
+    pub couple: Option<crate::couple::Couple>,
     pub clinical: Option<crate::clinical::Matches>,
     pub maternal_lineage: Option<crate::lineage::Maternal>,
     pub sequence: Option<crate::cram::Coverage>,
@@ -39,6 +43,10 @@ pub struct Model {
     pub gwas_total: usize,
     /// Findings ranked by importance and the steps they lead to.
     pub overview: crate::overview::Overview,
+    /// Drugs per drug-response result, for the medicine pass.
+    pub medicines: Vec<crate::medicines::Entry>,
+    /// The ancestry estimate as numbers, when the file has enough markers.
+    pub ancestry: Option<crate::ancestry::View>,
 }
 #[derive(Serialize)]
 struct Document {
@@ -60,6 +68,7 @@ impl Model {
         example: bool,
     ) -> Self {
         let overview = crate::overview::build(&findings);
+        let medicines = crate::medicines::pass(&findings);
         Self {
             summary,
             catalog_version,
@@ -68,6 +77,7 @@ impl Model {
             external: External::default(),
             family: None,
             trio: None,
+            couple: None,
             clinical: None,
             maternal_lineage: None,
             sequence: None,
@@ -76,6 +86,8 @@ impl Model {
             provenance: None,
             gwas_total: 0,
             overview,
+            medicines,
+            ancestry: None,
         }
     }
     pub fn apply_catalog(
@@ -86,7 +98,9 @@ impl Model {
         let (gwas_total, mut findings) = crate::analysis::evaluate_with_coverage(data, catalog)?;
         findings.extend(crate::trait_scores::evaluate(data));
         findings.extend(crate::genome::evaluate(data));
-        findings.extend(crate::ancestry::evaluate(data));
+        let (ancestry, view) = crate::ancestry::analyse(data);
+        findings.extend(ancestry);
+        self.ancestry = view;
         self.findings = findings;
         if let Some(trio) = &self.trio {
             crate::analysis::resolve_bitter_phase(&mut self.findings, trio);
@@ -130,6 +144,7 @@ impl Model {
     /// Ranks the findings again after they changed.
     pub fn refresh_overview(&mut self) {
         self.overview = crate::overview::build(&self.findings);
+        self.medicines = crate::medicines::pass(&self.findings);
     }
 }
 
@@ -199,7 +214,17 @@ fn document(model: &Model, mut options: Options) -> Document {
             locale::translate(&mut step.action.short);
         }
     }
+    // A QR code is a square of at most 177 modules (version 40), only for the pass.
+    if !options.pass
+        || options.qr.as_ref().is_some_and(|rows| {
+            rows.len() > 177 || rows.iter().any(|r| r.len() != rows.len() || !r.bytes().all(|b| b == b'0' || b == b'1'))
+        })
+    {
+        options.qr = None;
+    }
     if !options.include_clinical {
+        model.medicines.clear();
+        model.couple = None;
         let hidden: std::collections::HashSet<String> = model
             .overview
             .findings

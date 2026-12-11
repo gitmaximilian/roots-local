@@ -260,6 +260,20 @@ impl Session {
                 let relative = import::file(next()?, &CANCEL)?;
                 Extra::Family(external::compare_with_cancel(&profile.data, &relative, &CANCEL)?)
             }
+            "partner" => {
+                let partner = import::file(next()?, &CANCEL)?;
+                let starter;
+                let active = match &self.catalog {
+                    Some(catalog) => catalog,
+                    None => {
+                        starter = Catalog::starter()?;
+                        &starter
+                    }
+                };
+                let theirs = roots_core::analysis::evaluate(&partner, active)?;
+                let ours = &self.model.as_ref().ok_or(NO_PROFILE)?.findings;
+                Extra::Couple(roots_core::couple::compare(ours, &theirs))
+            }
             "trio" => {
                 let first = import::file(next()?, &CANCEL)?;
                 let second = import::file(next()?, &CANCEL)?;
@@ -328,6 +342,7 @@ impl Session {
             }
             Extra::Family(family) => model.family = Some(family),
             Extra::Trio(trio) => model.apply_trio(trio),
+            Extra::Couple(couple) => model.couple = Some(couple),
             Extra::Clinical(matches) => model.clinical = Some(matches),
             Extra::GeneValidity(validity) => {
                 model.clinical.as_mut().ok_or(NO_CLINVAR)?.gene_validity = Some(validity);
@@ -385,6 +400,7 @@ enum Extra {
     GeneValidity(clinical::GeneValidity),
     Cram(cram::Coverage),
     Maternal(lineage::Maternal),
+    Couple(roots_core::couple::Couple),
 }
 
 /// The reference named in a CRAM header. Reads only the header.

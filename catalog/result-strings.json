@@ -2080,13 +2080,17 @@
   "Herkunft: deine eigene Schätzung": "Ancestry: your own estimate",
   "Schätzung aus Referenzfrequenzen": "Estimate from reference frequencies",
   "Für jede Weltregion ist bekannt, wie häufig eine Variante dort vorkommt. Aus deinen Genotypen an vielen solchen Stellen schätzt das Modell, welcher Anteil deiner Vorfahren aus welcher Region stammt.": "For each world region, it is known how common a variant is there. From your genotypes at many such positions, the model estimates which share of your ancestors comes from which region.",
-  "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Länder oder Volksgruppen lassen sich so nicht unterscheiden.": "There are only four large reference regions. The Americas, Oceania, and North Africa and the Middle East have no group of their own and appear as a mix. Countries or ethnic groups cannot be told apart this way.",
   "1000 Genomes: Afrika, Europa, Ostasien und Südasien": "1000 Genomes: Africa, Europe, East Asia and South Asia",
-  "Die Anteile wurden mit festen Referenzfrequenzen geschätzt. Der Bereich zeigt, wie stark die Schätzung schwankt, wenn andere Stellen gezählt werden.": "The shares were estimated with fixed reference frequencies. The range shows how much the estimate varies when other positions are counted.",
   "Die Datei enthält zu wenige Referenzstellen für eine Herkunftsschätzung.": "The file contains too few reference positions for an ancestry estimate.",
   "Aus welchen großen Weltregionen deine Vorfahren stammen, geschätzt direkt aus deiner Datei. Anders als bei Testanbietern gibt es keine Länder, dafür bleibt alles auf deinem Gerät.": "Which large world regions your ancestors come from, estimated directly from your file. Unlike test providers it shows no countries, but everything stays on your device.",
   "Nichts zu tun. Die Schätzung hilft, andere Ergebnisse einzuordnen: Viele Studien stammen aus Europa und passen für andere Herkunft weniger gut.": "Nothing to do. The estimate helps to put other results in context: many studies come from Europe and fit other ancestry less well.",
   "Mehrere Regionen haben einen deutlichen Anteil. Das ist bei vielen Menschen so, etwa wenn Eltern aus verschiedenen Weltregionen stammen.": "Several regions have a clear share. This is true of many people, for example when parents come from different world regions.",
   "Der größte Teil deiner Vorfahren stammt aus einer Weltregion. Kleine Anteile anderer Regionen liegen oft im Rahmen der Messungenauigkeit.": "Most of your ancestors come from one world region. Small shares of other regions are often within the margin of error.",
-  "Woher stammen meine Vorfahren?": "Where do my ancestors come from?"
+  "Woher stammen meine Vorfahren?": "Where do my ancestors come from?",
+  "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Innerhalb Europas unterscheidet das Modell nur grob Nord- und Westeuropa, Finnland und Südeuropa, und nur bei überwiegend europäischer Herkunft. Länder oder Volksgruppen lassen sich so nicht unterscheiden.": "There are only four large reference regions. The Americas, Oceania, and North Africa and the Middle East are missing as groups of their own and appear as a mix. Within Europe the model only roughly tells North and West Europe, Finland and Southern Europe apart, and only for mostly European ancestry. Countries or ethnic groups cannot be told apart this way.",
+  "Die Anteile wurden mit festen Referenzfrequenzen geschätzt. Der Bereich enthält den wahren Anteil in Simulationen in 9 von 10 Fällen.": "The shares were estimated with fixed reference frequencies. In simulations, the range holds the true share in 9 of 10 cases.",
+  "Europa: Nord- und Westeuropa": "Europe: North and West Europe",
+  "Europa: Finnland": "Europe: Finland",
+  "Europa: Südeuropa": "Europe: Southern Europe",
+  "Hinweis": "Hint"
 }

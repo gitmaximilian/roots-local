@@ -22,7 +22,7 @@ const en: Copy = {
       heading: "What happens to your files",
       body: [
         "When you open a file, your browser hands it to Roots Local directly. A background worker in this tab reads it piece by piece and analyzes it in memory. There is no server that could receive it: the app is a set of static files without any backend, API, or form.",
-        "PDF reports and the medicine notes are created in your browser and saved with your browser's normal download. They are not sent anywhere either.",
+        "PDF reports and the medicine pass are created in your browser and saved with your browser's normal download. They are not sent anywhere either.",
         "Closing the tab or selecting Close session clears the analysis from the app. Downloaded exports remain on your device until you delete them. Your device settings determine whether your downloads folder is synced.",
       ],
     },
@@ -36,7 +36,7 @@ const en: Copy = {
       heading: "How this is enforced",
       body: [
         "The Content Security Policy allows workers to load program files from this site. The page itself cannot open network connections to send data. Roots Local has no account, cookies, analytics, or advertising.",
-        "Browser tests import a synthetic DNA file, open the results, and export both reports and the medicine notes. They check for network requests after start-up and repeat the workflow offline.",
+        "Browser tests import a synthetic DNA file, open the results, and export both reports and the medicine pass. They check for network requests after start-up and repeat the workflow offline.",
         "Cloudflare Pages processes technical connection data when it serves the app files, such as IP address, time, browser and requested path. Depending on the host, your browser may send Cloudflare reports about failed connections. See the legal notice for details.",
       ],
     },
@@ -83,7 +83,7 @@ const de: Copy = {
       heading: "Was mit deinen Dateien passiert",
       body: [
         "Wenn du eine Datei öffnest, übergibt dein Browser sie direkt an Roots Local. Ein Hintergrundprozess in diesem Tab liest sie stückweise und wertet sie im Arbeitsspeicher aus. Es gibt keinen Server, der sie empfangen könnte: Die App besteht aus statischen Dateien ohne Backend, API oder Formular.",
-        "PDF-Reports und die Medikamenten-Notizen entstehen in deinem Browser und werden über den normalen Download gespeichert. Auch sie werden nirgendwohin gesendet.",
+        "PDF-Reports und der Medikamentenpass entstehen in deinem Browser und werden über den normalen Download gespeichert. Auch sie werden nirgendwohin gesendet.",
         "Wenn du den Tab schließt oder „Sitzung schließen“ wählst, wird die Analyse aus der App entfernt. Heruntergeladene Exporte bleiben auf deinem Gerät, bis du sie löschst. Deine Geräteeinstellungen bestimmen, ob der Download-Ordner synchronisiert wird.",
       ],
     },
@@ -97,7 +97,7 @@ const de: Copy = {
       heading: "Wie das erzwungen wird",
       body: [
         "Die Content Security Policy erlaubt Hintergrundprozessen, Programmdateien von dieser Website zu laden. Die Seite selbst kann keine Netzwerkverbindung zum Senden von Daten öffnen. Roots Local hat kein Konto und verwendet keine Cookies, Analyse- oder Werbedienste.",
-        "Browsertests importieren eine synthetische DNA-Datei, öffnen die Ergebnisse und exportieren beide Reports und die Medikamenten-Notizen. Sie prüfen Netzwerkanfragen nach dem Start und wiederholen den Ablauf offline.",
+        "Browsertests importieren eine synthetische DNA-Datei, öffnen die Ergebnisse und exportieren beide Reports und den Medikamentenpass. Sie prüfen Netzwerkanfragen nach dem Start und wiederholen den Ablauf offline.",
         "Cloudflare Pages verarbeitet beim Abruf der Programmdateien technische Verbindungsdaten, etwa IP-Adresse, Zeitpunkt, Browser und angefragten Pfad. Je nach Host kann dein Browser Cloudflare technische Fehlermeldungen senden. Details stehen in der Datenschutzerklärung.",
       ],
     },

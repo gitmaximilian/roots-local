@@ -524,6 +524,34 @@
   if not report.options.short or has-import or (chapter.id == "14" and (report.scores.len() > 0 or report.clinical != none)) or chapter-findings.any(f => f.status != "missing") {
     if not report.options.short { pagebreak(weak: true) }
     heading(level: 1, [#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title])
+    if chapter.id == "01" and report.at("ancestry", default: none) != none {
+      let names = (AFR: tr("Afrika", "Africa"), EUR: tr("Europa", "Europe"), EAS: tr("Ostasien", "East Asia"), SAS: tr("Südasien", "South Asia"), NWE: tr("Nord- und Westeuropa", "North and West Europe"), FIN: tr("Finnland", "Finland"), SEU: tr("Südeuropa", "Southern Europe"))
+      let colors = (AFR: rgb("#b5651d"), EUR: rgb("#2456c9"), EAS: rgb("#0b7a63"), SAS: rgb("#b0284a"), NWE: rgb("#2456c9"), FIN: rgb("#5b7fe0"), SEU: rgb("#1f3a8a"))
+      let pct(v) = str(calc.round(v * 100)) + " %"
+      let bars(regions) = {
+        let width = 90mm
+        grid(columns: (34mm, width, 1fr), row-gutter: 2.6mm, column-gutter: 4mm, align: horizon,
+          ..regions.sorted(key: r => -r.share).map(r => (
+            text(size: 9.5pt, names.at(r.id)),
+            box(width: width, height: 3.2mm, {
+              place(rect(width: 100%, height: 100%, radius: 1.6mm, fill: rgb("#eef1f4")))
+              place(rect(width: calc.max(r.share * width, 0.6mm), height: 100%, radius: 1.6mm, fill: colors.at(r.id)))
+              place(dx: r.low * width, dy: 1.6mm - 0.3pt, line(length: calc.max((r.high - r.low) * width, 0.4mm), stroke: 0.6pt + ink))
+            }),
+            [#text(size: 9.5pt, weight: "bold", pct(r.share)) #text(size: 8pt, fill: secondary)[#pct(r.low)–#pct(r.high)]],
+          )).flatten())
+      }
+      heading(level: 2, tr("Deine Herkunft in Zahlen", "Your ancestry in numbers"))
+      bars(report.ancestry.regions)
+      if report.ancestry.at("europe", default: none) != none {
+        v(2mm)
+        text(size: 9.5pt, weight: "semibold", tr("Innerhalb Europas, nur ein Hinweis", "Within Europe, just a hint"))
+        v(1mm)
+        bars(report.ancestry.europe)
+      }
+      v(1mm)
+      text(size: 8.5pt, fill: secondary, tr("Die Linie zeigt den Bereich, der den wahren Anteil in Simulationen in 9 von 10 Fällen enthält. Geschätzt aus ", "The line shows the range that holds the true share in 9 of 10 simulated cases. Estimated from ") + str(report.ancestry.markers) + tr(" Stellen deiner Datei.", " positions in your file."))
+    }
     if chapter.id == "01" and report.external.origins.len() > 0 {
       heading(level: 2, tr("Übernommene Herkunftsangaben", "Imported ancestry results"))
       for origin in report.external.origins {

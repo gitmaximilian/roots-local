@@ -911,7 +911,7 @@ fn medicine_pass_is_one_page_and_includes_medicines() {
     let text = String::from_utf8(result.stdout).unwrap();
     assert!(text.starts_with("1\n"), "{text}");
     for expected in [
-        "Medicine notes",
+        "Medicine pass",
         "For information only",
         "*2 marker ×0, *3 marker ×1",
         "VKORC1",
