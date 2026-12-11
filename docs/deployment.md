@@ -2,6 +2,15 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 11, 2026 full reading: ancestry, diversity, catalog 1.9.0
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `45d275338e8e8902` from `028df82` ([gitmaximilian/roots-local#24](https://github.com/gitmaximilian/roots-local/pull/24), [gitmaximilian/roots-local#25](https://github.com/gitmaximilian/roots-local/pull/25)) via Pages deployment [3d58ae7a](https://3d58ae7a.rootslocal.pages.dev/). Preview [98a6d338](https://98a6d338.rootslocal.pages.dev/) and the custom domain each passed 90 tests with 18 skipped in all four profiles, and all 27 files matched `SHA256SUMS`. `/version.txt` reported the new build for five minutes before any asset was fetched on the custom domain.
+
+Rollback targets: build `590dec0fc2cb92b8` ([1eb39fad](https://1eb39fad.rootslocal.pages.dev/)) has the same features, but Vienna cached the fallback page for one of its fonts, which breaks offline setup there. Build `e566343abb25fb2d` (`6318f04e`) has the same problem with `Figtree-Bold`. Before rolling back to either on the custom domain, prefer a fresh build of the older commit with new asset URLs.
+
+- Own continental ancestry estimate, genetic diversity (runs of homozygosity), seven new rules including NAT2, and a genetic counselling step. [Catalogs](catalogs.md) · [Plan](full-reading-plan.md)
+- Build `590dec0fc2cb92b8` was live briefly (`1eb39fad`); a checksum request reached an edge server that still had the previous build, so #25 moved all assets to 14-character hashes.
+
 ## December 11, 2026 life overview
 
 Production served build `e566343abb25fb2d` from `main` after [gitmaximilian/roots-local#22](https://github.com/gitmaximilian/roots-local/pull/22) and [gitmaximilian/roots-local#23](https://github.com/gitmaximilian/roots-local/pull/23), via Pages deployment `6318f04e`. Preview deployment `57170836` passed 90 tests with 18 skipped in all four profiles; the custom domain passed 45 with 18 skipped. Rollback target: build `698fce9e131ffb93` ([75f731a0](https://75f731a0.rootslocal.pages.dev/)).
