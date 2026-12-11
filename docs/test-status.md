@@ -4,7 +4,7 @@ Roots Local is a web app. The macOS desktop app (v0.2.0) was retired on 2026-11-
 
 | Check | Result |
 |---|---|
-| Rust core and PDF renderer | 35 tests (13 unit, 22 integration) including PDF content checks across 16 language, length, and privacy combinations, rendered with the same Typst crate and fonts as the browser |
+| Rust core and PDF renderer | 44 tests (22 unit, 22 integration) including PDF content checks across 16 language, length, and privacy combinations, rendered with the same Typst crate and fonts as the browser |
 | Web ↔ native parity | `scripts/parity.mjs`: the analysis model from the shipped WebAssembly is byte-identical to the native core; full report EN and DE, summary report, and medicine pass have identical text |
 | 0.2.0 ↔ 0.3.0 | Model JSON for the synthetic fixture byte-identical in EN and DE; PDF text identical on all pages except the version number |
 | Privacy suite | `e2e/privacy.spec.ts`, 8 runs: Chromium, WebKit, iPhone 15 and Pixel 7 emulation, each online and offline |
@@ -12,6 +12,10 @@ Roots Local is a web app. The macOS desktop app (v0.2.0) was retired on 2026-11-
 | Python | 5 tests for the GWAS importer and Haplogrep helper |
 
 ## Verification log
+
+**2026-12-11, full reading: ancestry, diversity, catalog 1.9.0.** Rust: 22 unit and 22 integration tests passed. New: `genome.rs` (5 tests: run detection, gap and heterozygous breaks, thresholds, too few calls) and `ancestry.rs` (4 tests: data consistency, EM recovers a known mixture, each reference group is found from its most likely genotypes, small files stay unresolved). A simulation from the reference frequencies gave 94–99 % for pure groups and mixtures within about 5 points (50/50 Europe/East Asia: 48/46). The synthetic example now holds the seven new rule markers and 400 synthetic ancestry markers; all provider layouts give identical findings. Unit tests: 13 passed. Parity: 5 identical comparisons. Playwright in Chromium, WebKit, iPhone and Android: 93 passed, 15 skipped. The German PDF (with medical content) has 134 pages and 17 chapters and contains the ancestry, diversity, NAT2 and HbS results.
+
+**2026-12-11, life overview release.** Branch `claude/fervent-hopper-wao5m8` in all four profiles locally, then on preview `57170836` (90 passed, 18 skipped) and on the custom domain (45 passed, 18 skipped). Headers and 26 of 27 asset checksums matched; see the edge cache incident in [deployment](deployment.md).
 
 **2026-12-11, life overview, next steps, whole-genome genotypes.** The core ranks personal results by how sure and how unusual they are and links them to 27 plain actions in `catalog/actions.json` (`overview.rs`, 4 tests: every rule with a tip leads to a step, every score trigger exists, every action has an English text). A CRAM now yields genotypes (Phred-scaled genotype quality, at least 8 reads and quality 20) at catalog markers and score variants; they fill gaps in the raw data, a disagreeing raw call wins (`cram.rs`, 2 new tests). Rust: 13 unit and 22 integration tests passed. Parity: 5 identical comparisons. Unit tests: 13 passed, with the contrast test extended to the eight life-area colour pairs, the hero and the sun accent. Playwright in Chromium (20 passed, 7 skipped) and Pixel 7 emulation (18 passed, 9 skipped) with the preinstalled Chromium; WebKit and iPhone were not run in this environment.
 
