@@ -2,16 +2,18 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
-## Not yet released: life overview
+## December 11, 2026 life overview
 
-Branch `claude/fervent-hopper-wao5m8`. Not deployed; production still serves the November 27 build.
+Production served build `e566343abb25fb2d` from `main` after [gitmaximilian/roots-local#22](https://github.com/gitmaximilian/roots-local/pull/22) and [gitmaximilian/roots-local#23](https://github.com/gitmaximilian/roots-local/pull/23), via Pages deployment `6318f04e`. Preview deployment `57170836` passed 90 tests with 18 skipped in all four profiles; the custom domain passed 45 with 18 skipped. Rollback target: build `698fce9e131ffb93` ([75f731a0](https://75f731a0.rootslocal.pages.dev/)).
 
-- New overview by areas of life with the most important results, next steps, and comparison lines; new colours and the Figtree font. [Design](design.md)
+- Overview by areas of life with the most important results, next steps, and comparison lines; new colours and the Figtree font. [Design](design.md)
 - 27 actions in `catalog/actions.json` link results to next steps. [Plan](insights-plan.md)
-- A CRAM now yields genotypes that fill gaps in the raw data.
-- The PDF opens with the same overview; Figtree replaces IBM Plex Sans.
+- A CRAM yields genotypes that fill gaps in the raw data.
+- The PDF opens with the same overview.
 
-Before release: run the full suite in all four profiles (WebKit and iPhone did not run in the development environment), deploy a preview, then production, and update the portfolio page (screenshots and copy, see *Portfolio changes* below).
+### Edge cache incident
+
+Requesting a new build's hashed asset URLs on the custom domain before the deployment was live made Pages answer with the app's fallback HTML. Because `_headers` marks `/assets/*` immutable for a year, one edge location (Vienna) kept that HTML for `Figtree-Bold-*.ttf`. The OAuth token used for deploys has no cache-purge permission. Fix: [gitmaximilian/roots-local#23](https://github.com/gitmaximilian/roots-local/pull/23) changed the hash length so every asset gets a new URL, and the next release uses 12-character hashes for the same reason. Rule: never fetch a new build's asset URLs on the custom domain until `/version.txt` reports that build. Verify new builds on the `*.rootslocal.pages.dev` deployment URL first.
 
 ## November 27, 2026 UI/UX review release
 

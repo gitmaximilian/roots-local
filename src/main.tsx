@@ -240,6 +240,7 @@ function FindingDetail({
   const showMedical = useContext(MedicalContext);
   const conclusion = visibleConclusion(finding, showMedical);
   const hidden = isMedical(finding) && !showMedical;
+  const whole = finding.method === "genome";
   return (
     <details className="finding" id={`finding-${finding.id}`}>
       <summary>
@@ -301,14 +302,21 @@ function FindingDetail({
         <table>
           <thead>
             <tr>
-              <th>Marker</th>
+              <th>{whole ? t("Messung") : "Marker"}</th>
               <th>Position</th>
-              <th><Term name="genotype">{t("Genotyp")}</Term></th>
+              <th>{whole ? t("Wert") : <Term name="genotype">{t("Genotyp")}</Term>}</th>
               <th>{finding.score ? t("Wirkung") : t("Datenqualität")}</th>
             </tr>
           </thead>
           <tbody>
-            {finding.checks.map((c) => (
+            {finding.checks.map((c) => whole ? (
+              <tr key={c.id}>
+                <td>{resultText(c.id)}</td>
+                <td>–</td>
+                <td className="mono">{hidden ? "•••" : c.call}</td>
+                <td>{resultText(c.status)}</td>
+              </tr>
+            ) : (
               <tr key={c.id}>
                 <td>
                   <button

@@ -32,15 +32,20 @@ from plain_content.scores import SCORES  # noqa: E402
 from plain_content.tips import TIPS  # noqa: E402
 from plain_content.traits_everyday import TRAITS as EVERYDAY  # noqa: E402
 from plain_content.traits_health import TRAITS as HEALTH  # noqa: E402
+from plain_content.traits_more import TRAITS as MORE  # noqa: E402
 
-TRAITS = {**EVERYDAY, **HEALTH}
-assert len(TRAITS) == len(EVERYDAY) + len(HEALTH), "duplicate trait ids"
+TRAITS = {**EVERYDAY, **HEALTH, **MORE}
+assert len(TRAITS) == len(EVERYDAY) + len(HEALTH) + len(MORE), "duplicate trait ids"
 
 # Population whose frequencies are shown, and rules where a frequency per
 # result would be misleading: TPMT *3B and *3C sit on one haplotype, and the
 # three TAS2R38 markers are inherited together.
 POPULATION = "gnomADg:nfe"
 NO_SHARE = {"tpmt", "bitter"}
+# NAT2: the slow alleles *5, *6, *7 and *14 sit on separate haplotypes, so the
+# share per result follows from the haplotype frequencies (gnomAD nfe: 0.4469,
+# 0.2921, 0.0257, 0.0004; fast 0.2349) and not from independent markers.
+FIXED_SHARES = {"nat2": [0.0552, 0.3594, 0.5854, None]}
 UNCLEAR = "Ergebnis nicht eindeutig"
 
 # Strings the Rust core uses, with their translations.
@@ -314,8 +319,12 @@ def main():
                     else:
                         outcome.pop("tip", None)
 
-        for outcome in outcomes:
+        for index, outcome in enumerate(outcomes):
             outcome.pop("share", None)
+            if tid in FIXED_SHARES:
+                if FIXED_SHARES[tid][index] is not None:
+                    outcome["share"] = FIXED_SHARES[tid][index]
+                continue
             if tid in NO_SHARE or outcome["headline"] == UNCLEAR:
                 continue
             share = outcome_share(trait, outcome, frequencies)

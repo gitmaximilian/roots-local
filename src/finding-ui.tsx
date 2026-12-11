@@ -368,6 +368,7 @@ export function Inspector({
   usePanelFocus(panel, true, modal, onClose);
   const conclusion = visibleConclusion(finding, showMedical);
   const hidden = isMedical(finding) && !showMedical;
+  const whole = finding.method === "genome";
   return (
     <aside ref={panel} className="inspector" role={modal ? "dialog" : undefined}
       aria-modal={modal || undefined} aria-label={t("Befunddetails")} tabIndex={-1}>
@@ -421,16 +422,23 @@ export function Inspector({
           <dt>{t("Grenzen")}</dt>
           <dd>{resultText(finding.limits)}</dd>
         </dl>
+        {/* Findings from the whole file list measurements, not markers. */}
         <table className="marker-table">
           <thead>
             <tr>
-              <th>Marker</th>
-              <th><Term name="genotype">{t("Genotyp")}</Term></th>
+              <th>{whole ? t("Messung") : "Marker"}</th>
+              <th>{whole ? t("Wert") : <Term name="genotype">{t("Genotyp")}</Term>}</th>
               <th>{finding.score ? t("Wirkung") : t("Datenqualität")}</th>
             </tr>
           </thead>
           <tbody>
-            {finding.checks.map((check) => (
+            {finding.checks.map((check) => whole ? (
+              <tr key={check.id}>
+                <td>{resultText(check.id)}</td>
+                <td className="mono" data-label={t("Wert")}>{hidden ? "•••" : check.call}</td>
+                <td data-label={t("Datenqualität")}>{resultText(check.status)}</td>
+              </tr>
+            ) : (
               <tr key={check.id}>
                 <td>
                   <button

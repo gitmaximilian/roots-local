@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "markers": [
     [
       "rs4988235",
@@ -552,6 +552,86 @@
       15990431,
       15879621,
       "CT"
+    ],
+    [
+      "rs1799945",
+      "HFE",
+      "6",
+      26091179,
+      26090951,
+      "CG"
+    ],
+    [
+      "rs334",
+      "HBB",
+      "11",
+      5248232,
+      5227002,
+      "AT"
+    ],
+    [
+      "rs17580",
+      "SERPINA1",
+      "14",
+      94847262,
+      94380925,
+      "AT"
+    ],
+    [
+      "rs1799807",
+      "BCHE",
+      "3",
+      165548529,
+      165830741,
+      "CT"
+    ],
+    [
+      "rs3745274",
+      "CYP2B6",
+      "19",
+      41512841,
+      41006936,
+      "GT"
+    ],
+    [
+      "rs2395029",
+      "HCP5 / HLA-B",
+      "6",
+      31431780,
+      31464003,
+      "GT"
+    ],
+    [
+      "rs1801280",
+      "NAT2",
+      "8",
+      18257854,
+      18400344,
+      "CT"
+    ],
+    [
+      "rs1799930",
+      "NAT2",
+      "8",
+      18258103,
+      18400593,
+      "AG"
+    ],
+    [
+      "rs1799931",
+      "NAT2",
+      "8",
+      18258370,
+      18400860,
+      "AG"
+    ],
+    [
+      "rs1801279",
+      "NAT2",
+      "8",
+      18257704,
+      18400194,
+      "AG"
     ]
   ],
   "traits": [
@@ -4947,6 +5027,593 @@
         "background": "Paradox, aber logisch: Mit dieser Variante bleibt mehr Vitamin K im Körper. Weil Warfarin gegen Vitamin K arbeitet, braucht man dann etwas mehr davon. Der Effekt ist klein, etwa 5 bis 10 Prozent mehr Dosis pro Kopie."
       },
       "gene": "CYP4F2",
+      "area": "medicines"
+    },
+    {
+      "id": "hfe-h63d",
+      "section": "14.1",
+      "title": "Eisenspeicher: HFE H63D",
+      "markers": [
+        "rs1799945"
+      ],
+      "method": "research",
+      "require_identifier": true,
+      "evidence": "Klinisch untersuchte Variante",
+      "summary": "HFE p.His63Asp (H63D) ist die zweite häufige Variante im Hämochromatose-Gen HFE.",
+      "limits": "Der Rohdateneintrag ist unbestätigt. H63D allein erklärt selten eine Eisenüberladung; Eisenwerte entscheiden.",
+      "population": "Kohorten mit europäischer Herkunft",
+      "sources": [
+        [
+          "dbSNP rs1799945",
+          "https://www.ncbi.nlm.nih.gov/snp/rs1799945"
+        ],
+        [
+          "GeneReviews: HFE Hemochromatosis",
+          "https://www.ncbi.nlm.nih.gov/books/NBK1440/"
+        ]
+      ],
+      "cross": [
+        "10.3"
+      ],
+      "effect": {
+        "marker": "rs1799945",
+        "allele": "G",
+        "conclusions": [
+          "Keine Kopie von HFE H63D.",
+          "Eine Kopie von HFE H63D. Allein führt sie praktisch nie zu Eisenüberladung.",
+          "Zwei Kopien von HFE H63D. Das führt nur selten zu einer leichten Eisenüberladung."
+        ],
+        "confidence": "high",
+        "clinical": true,
+        "headlines": [
+          "Keine H63D-Variante",
+          "Eine Kopie H63D, meist ohne Folgen",
+          "Zwei Kopien H63D, selten etwas mehr Eisen"
+        ],
+        "plain": [
+          "Du hast die Variante H63D nicht.",
+          "Du hast eine Kopie. Allein hat das fast nie Folgen. Nur zusammen mit einer Kopie C282Y kann sich etwas mehr Eisen ansammeln.",
+          "Du hast zwei Kopien. Bei wenigen Menschen mit diesem Typ steigen die Eisenwerte leicht an, Schäden sind sehr selten."
+        ],
+        "tips": [
+          null,
+          null,
+          "Wenn ohnehin Blut abgenommen wird, lass auch Ferritin und Transferrinsättigung messen. Nimm Eisenpräparate nur nach ärztlichem Rat."
+        ],
+        "shares": [
+          0.722,
+          0.2554,
+          0.0226
+        ]
+      },
+      "questions": [
+        "Habe ich die Eisenvariante H63D?"
+      ],
+      "clinical": true,
+      "gene": "HFE",
+      "plain": {
+        "about": "H63D ist die zweite häufige Variante im Eisengen HFE, neben C282Y. Sie macht das Eiweiß nur wenig schwächer. Allein führt sie fast nie zu zu viel Eisen im Körper.",
+        "action": "Meist ist nichts zu tun. Bei zwei Kopien oder zusammen mit C282Y: Wenn ohnehin Blut abgenommen wird, lass auch Ferritin und Transferrinsättigung messen. Nimm Eisenpräparate nur nach ärztlichem Rat.",
+        "background": "Etwa jeder vierte Mensch in Europa trägt H63D. Zusammen mit einer Kopie C282Y (siehe HFE C282Y) kann eine leichte Eisenüberladung entstehen, meist ohne Beschwerden."
+      },
+      "area": "prevention"
+    },
+    {
+      "id": "hbb-sickle",
+      "section": "09.4",
+      "title": "Sichelzell-Anlage: HbS",
+      "markers": [
+        "rs334"
+      ],
+      "method": "research",
+      "require_identifier": true,
+      "evidence": "Gut untersuchte Variante",
+      "summary": "HBB p.Glu7Val (HbS) verursacht in zwei Kopien die Sichelzellkrankheit; eine Kopie ist die Sichelzell-Anlage.",
+      "limits": "Seltene Varianten werden von Verbrauchertests häufig falsch gemeldet, besonders bei Menschen ohne Vorfahren aus Afrika, dem Nahen Osten, Indien oder dem Mittelmeerraum. Eine Hämoglobin-Analyse im Labor ist nötig.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs334",
+          "https://www.ncbi.nlm.nih.gov/snp/rs334"
+        ],
+        [
+          "GeneReviews: Sickle Cell Disease",
+          "https://www.ncbi.nlm.nih.gov/books/NBK1377/"
+        ]
+      ],
+      "cross": [
+        "14.1"
+      ],
+      "effect": {
+        "marker": "rs334",
+        "allele": "A",
+        "conclusions": [
+          "Keine Kopie von HbS.",
+          "Eine Kopie von HbS (Sichelzell-Anlage). Trägerinnen und Träger sind meist gesund; eine Laborbestätigung ist nötig.",
+          "Zwei Kopien von HbS. Das entspräche einer Sichelzellkrankheit und muss im Labor geprüft werden."
+        ],
+        "confidence": "high",
+        "clinical": true,
+        "headlines": [
+          "Keine Sichelzell-Variante",
+          "Wahrscheinlich Sichelzell-Anlage",
+          "Zwei Kopien HbS: bitte im Labor prüfen"
+        ],
+        "plain": [
+          "Du hast die Variante HbS nicht.",
+          "Du hast laut Rohdaten eine Kopie. Trägerinnen und Träger sind meist gesund. Weil Chips seltene Varianten oft falsch lesen, braucht das eine Bestätigung im Labor.",
+          "Laut Rohdaten hast du zwei Kopien. Das würde einer Sichelzellkrankheit entsprechen, die sich meist schon in der Kindheit zeigt. Ohne Beschwerden ist ein Lesefehler wahrscheinlicher."
+        ],
+        "tips": [
+          null,
+          "Lass das Ergebnis mit einer Hämoglobin-Analyse im Labor bestätigen, vor allem bei Kinderwunsch. Sind beide Eltern Träger, kann ein Kind die Sichelzellkrankheit erben.",
+          "Lass das Ergebnis im Labor prüfen und besprich es mit deiner Ärztin oder deinem Arzt."
+        ],
+        "shares": [
+          0.9996,
+          0.0004,
+          0.0
+        ]
+      },
+      "questions": [
+        "Trage ich die Sichelzell-Anlage?"
+      ],
+      "clinical": true,
+      "gene": "HBB",
+      "plain": {
+        "about": "Hämoglobin trägt den Sauerstoff in den roten Blutkörperchen. Die Variante HbS verändert es so, dass die Zellen bei Sauerstoffmangel sichelförmig werden können. Mit einer Kopie ist man Trägerin oder Träger, mit zwei Kopien hat man die Sichelzellkrankheit.",
+        "action": "Lass ein Ergebnis mit HbS im Labor mit einer Hämoglobin-Analyse bestätigen, vor allem bei Kinderwunsch. Sind beide Eltern Träger, kann ein Kind die Sichelzellkrankheit erben.",
+        "background": "HbS ist in Afrika, im Nahen Osten, in Indien und im Mittelmeerraum häufig, weil eine Kopie vor schwerer Malaria schützt. In Nordeuropa ist sie selten, und Chips melden seltene Varianten oft falsch."
+      },
+      "area": "prevention"
+    },
+    {
+      "id": "serpina1-pi-s",
+      "section": "09.5",
+      "title": "Alpha-1-Antitrypsin: S-Variante",
+      "markers": [
+        "rs17580"
+      ],
+      "method": "research",
+      "require_identifier": true,
+      "evidence": "Gut belegter Risikofaktor",
+      "summary": "Die S-Variante (p.Glu288Val, A-Allel) senkt den Alpha-1-Antitrypsin-Spiegel leicht. Zusammen mit der Z-Variante (PiSZ) entsteht ein mäßiger Mangel.",
+      "limits": "Die Rohdaten zeigen nicht, ob S und Z auf verschiedenen Genkopien liegen. Ein Mangel wird mit einem Bluttest bestätigt.",
+      "population": "Europäische Studienpopulationen",
+      "sources": [
+        [
+          "dbSNP rs17580",
+          "https://www.ncbi.nlm.nih.gov/snp/rs17580"
+        ],
+        [
+          "GeneReviews: Alpha-1 Antitrypsin Deficiency",
+          "https://www.ncbi.nlm.nih.gov/books/NBK1519/"
+        ]
+      ],
+      "cross": [
+        "10.3"
+      ],
+      "effect": {
+        "marker": "rs17580",
+        "allele": "A",
+        "conclusions": [
+          "Keine Kopie der S-Variante.",
+          "Eine Kopie der S-Variante (PiMS). Der Spiegel ist kaum vermindert.",
+          "Zwei Kopien der S-Variante (PiSS). Der Spiegel ist leicht vermindert."
+        ],
+        "confidence": "high",
+        "clinical": true,
+        "headlines": [
+          "Keine S-Variante",
+          "Eine Kopie der S-Variante",
+          "Zwei Kopien der S-Variante"
+        ],
+        "plain": [
+          "Du hast die S-Variante nicht.",
+          "Du hast eine Kopie. Dein Spiegel ist kaum niedriger, das hat allein meist keine Folgen. Zusammen mit einer Z-Variante ist das anders.",
+          "Du hast zwei Kopien (PiSS). Dein Spiegel ist leicht niedriger. Ein höheres Lungenrisiko ist dafür nicht belegt, Rauchen schadet aber immer."
+        ],
+        "tips": [
+          null,
+          "Hast du zusätzlich eine Kopie der Z-Variante, lass den Alpha-1-Antitrypsin-Spiegel im Blut messen. Rauch nicht.",
+          "Rauch nicht und schütze deine Lunge vor Staub und Dämpfen."
+        ],
+        "shares": [
+          0.9185,
+          0.0797,
+          0.0017
+        ]
+      },
+      "questions": [
+        "Habe ich die S-Variante von Alpha-1-Antitrypsin?"
+      ],
+      "clinical": true,
+      "gene": "SERPINA1",
+      "plain": {
+        "about": "Alpha-1-Antitrypsin schützt die Lunge vor den eigenen Entzündungsenzymen. Die S-Variante senkt den Spiegel nur wenig. Wichtig wird sie zusammen mit der Z-Variante (siehe PiZ).",
+        "action": "Rauch nicht und schütze deine Lunge vor Staub und Dämpfen. Hast du eine S- und eine Z-Variante, lass den Alpha-1-Antitrypsin-Spiegel im Blut messen.",
+        "background": "Die S-Variante ist auf der Iberischen Halbinsel am häufigsten. Eine Kopie S und eine Kopie Z (PiSZ) ergeben einen mäßigen Mangel, der bei Raucherinnen und Rauchern die Lunge schädigen kann."
+      },
+      "area": "prevention"
+    },
+    {
+      "id": "bche-atypical",
+      "section": "15.4",
+      "title": "Narkose: Butyrylcholinesterase",
+      "markers": [
+        "rs1799807"
+      ],
+      "method": "research",
+      "require_identifier": true,
+      "evidence": "Gut untersuchte Variante",
+      "summary": "Die atypische Variante von BCHE (p.Asp98Gly, C-Allel) senkt die Aktivität der Butyrylcholinesterase. Succinylcholin und Mivacurium wirken dann länger.",
+      "limits": "Andere BCHE-Varianten, etwa die K-Variante, werden hier nicht geprüft. Die Enzymaktivität wird mit einem Bluttest bestimmt.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs1799807",
+          "https://www.ncbi.nlm.nih.gov/snp/rs1799807"
+        ],
+        [
+          "MedlinePlus Genetics: Pseudocholinesterase deficiency",
+          "https://medlineplus.gov/genetics/condition/pseudocholinesterase-deficiency/"
+        ]
+      ],
+      "cross": [
+        "15.2"
+      ],
+      "effect": {
+        "marker": "rs1799807",
+        "allele": "C",
+        "conclusions": [
+          "Keine Kopie der atypischen BCHE-Variante.",
+          "Eine Kopie der atypischen BCHE-Variante. Succinylcholin und Mivacurium können etwas länger wirken.",
+          "Zwei Kopien der atypischen BCHE-Variante. Succinylcholin und Mivacurium können stundenlang wirken."
+        ],
+        "confidence": "high",
+        "clinical": true,
+        "headlines": [
+          "Keine atypische Variante",
+          "Eine Kopie der atypischen Variante",
+          "Zwei Kopien: Narkosemittel wirken viel länger"
+        ],
+        "plain": [
+          "Du hast die atypische Variante nicht. Narkosemittel wirken bei dir von dieser Stelle aus normal lang.",
+          "Du hast eine Kopie. Succinylcholin und Mivacurium wirken bei dir vielleicht etwas länger, meist ohne Folgen.",
+          "Du hast zwei Kopien. Succinylcholin und Mivacurium können bei dir stundenlang wirken. Das Narkoseteam muss das vorher wissen."
+        ],
+        "tips": [
+          null,
+          "Sag vor einer Narkose, dass du eine Kopie der atypischen Butyrylcholinesterase trägst.",
+          "Sag vor jeder Narkose, dass Succinylcholin und Mivacurium bei dir sehr lange wirken können. Ein Bluttest kann das bestätigen; ein Notfallausweis hilft."
+        ],
+        "shares": [
+          0.9629,
+          0.0367,
+          0.0003
+        ]
+      },
+      "questions": [
+        "Vertrage ich Narkosemittel normal?"
+      ],
+      "clinical": true,
+      "gene": "BCHE",
+      "plain": {
+        "about": "Das Enzym Butyrylcholinesterase baut zwei Mittel zur Muskelentspannung bei Narkosen schnell ab: Succinylcholin und Mivacurium. Die atypische Variante arbeitet kaum. Dann wirken diese Mittel viel länger.",
+        "action": "Sag vor jeder Narkose, dass du die atypische Variante trägst. Ein Bluttest (Cholinesterase-Aktivität) kann das bestätigen.",
+        "background": "Mit zwei Kopien kann die Atemlähmung nach Succinylcholin statt Minuten mehrere Stunden dauern. Im Krankenhaus ist das gut beherrschbar, wenn das Team Bescheid weiß."
+      },
+      "area": "medicines"
+    },
+    {
+      "id": "cyp2b6",
+      "section": "15.1",
+      "title": "Medikamentenabbau: CYP2B6",
+      "markers": [
+        "rs3745274"
+      ],
+      "method": "research",
+      "require_identifier": true,
+      "evidence": "Gen-Wirkstoff-Beziehung in Leitlinie",
+      "summary": "CYP2B6 516G>T (T-Allel) gehört zu den Allelen *6 und *9 und verringert die Enzymaktivität. Efavirenz wird dann langsamer abgebaut.",
+      "limits": "Dieser Marker erfasst nur einen Teil der bekannten Varianten und bestimmt keinen vollständigen Alleltyp oder Stoffwechseltyp. Er erlaubt keine Dosisempfehlung.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs3745274",
+          "https://www.ncbi.nlm.nih.gov/snp/rs3745274"
+        ],
+        [
+          "CPIC-Leitlinie: Efavirenz und CYP2B6",
+          "https://cpicpgx.org/guidelines/cpic-guideline-for-efavirenz-based-on-cyp2b6-genotype/"
+        ]
+      ],
+      "cross": [
+        "15.2"
+      ],
+      "effect": {
+        "marker": "rs3745274",
+        "allele": "T",
+        "conclusions": [
+          "CYP2B6 516T ×0",
+          "CYP2B6 516T ×1",
+          "CYP2B6 516T ×2"
+        ],
+        "confidence": "moderate",
+        "clinical": true,
+        "headlines": [
+          "Normaler Abbau über CYP2B6",
+          "Langsamerer Abbau über CYP2B6",
+          "Deutlich langsamerer Abbau über CYP2B6"
+        ],
+        "plain": [
+          "Du hast die geprüfte Variante nicht. Dein Enzym arbeitet wahrscheinlich normal schnell.",
+          "Du hast eine Kopie. Dein Enzym arbeitet wahrscheinlich etwas langsamer. Efavirenz bleibt dann länger im Blut.",
+          "Du hast zwei Kopien. Dein Enzym arbeitet wahrscheinlich deutlich langsamer. Bei Efavirenz passt oft eine niedrigere Dosis."
+        ],
+        "tips": [
+          null,
+          "Zeig das Ergebnis, wenn du Efavirenz oder Methadon bekommen sollst. Ändere oder setze Medikamente nie selbst ab.",
+          "Zeig das Ergebnis, wenn du Efavirenz oder Methadon bekommen sollst; bei Efavirenz passt oft eine niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.5819,
+          0.3619,
+          0.0563
+        ]
+      },
+      "questions": [
+        "Wie baue ich Efavirenz ab?"
+      ],
+      "clinical": true,
+      "gene": "CYP2B6",
+      "plain": {
+        "about": "CYP2B6 baut unter anderem das HIV-Mittel Efavirenz, Methadon und das Rauchstopp-Mittel Bupropion ab. Die Variante 516T (Teil von *6 und *9) macht das Enzym langsamer.",
+        "action": "Zeig das Ergebnis, wenn du Efavirenz oder Methadon bekommen sollst. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Bei langsamem Abbau bleibt Efavirenz länger im Blut und macht häufiger Schwindel, Albträume und Konzentrationsprobleme. Die CPIC-Leitlinie empfiehlt dann eine niedrigere Dosis."
+      },
+      "area": "medicines"
+    },
+    {
+      "id": "hla-b5701",
+      "section": "15.3",
+      "title": "Überempfindlichkeit: HLA-B*57:01",
+      "markers": [
+        "rs2395029"
+      ],
+      "method": "research",
+      "require_identifier": true,
+      "evidence": "Gen-Wirkstoff-Beziehung in Leitlinie",
+      "summary": "Das G-Allel von rs2395029 in HCP5 markiert in europäischen Populationen HLA-B*57:01, das mit Überempfindlichkeit gegen Abacavir und Leberschäden durch Flucloxacillin verbunden ist.",
+      "limits": "Ein Markierungs-SNP gibt den HLA-Typ nur näherungsweise wieder, vor allem außerhalb europäischer Populationen. Vor Abacavir ist eine HLA-Typisierung im Labor vorgeschrieben.",
+      "population": "Europäische Studienpopulationen",
+      "sources": [
+        [
+          "dbSNP rs2395029",
+          "https://www.ncbi.nlm.nih.gov/snp/rs2395029"
+        ],
+        [
+          "CPIC-Leitlinie: Abacavir und HLA-B",
+          "https://cpicpgx.org/guidelines/guideline-for-abacavir-and-hla-b/"
+        ]
+      ],
+      "cross": [
+        "15.2"
+      ],
+      "effect": {
+        "marker": "rs2395029",
+        "allele": "G",
+        "conclusions": [
+          "Kein Hinweis auf HLA-B*57:01 an diesem Markierungs-SNP.",
+          "Der Markierungs-SNP weist auf eine Kopie von HLA-B*57:01 hin.",
+          "Der Markierungs-SNP weist auf zwei Kopien von HLA-B*57:01 hin."
+        ],
+        "confidence": "moderate",
+        "clinical": true,
+        "headlines": [
+          "Kein Hinweis auf HLA-B*57:01",
+          "Wahrscheinlich HLA-B*57:01",
+          "Wahrscheinlich HLA-B*57:01, zwei Kopien"
+        ],
+        "plain": [
+          "Der Marker zeigt kein HLA-B*57:01.",
+          "Der Marker weist auf eine Kopie von HLA-B*57:01 hin. Abacavir solltest du dann nicht bekommen, und Flucloxacillin belastet die Leber eher.",
+          "Der Marker weist auf zwei Kopien von HLA-B*57:01 hin. Abacavir solltest du dann nicht bekommen, und Flucloxacillin belastet die Leber eher."
+        ],
+        "tips": [
+          null,
+          "Erwähne das Ergebnis, wenn du Abacavir oder Flucloxacillin bekommen sollst. Ändere oder setze Medikamente nie selbst ab.",
+          "Erwähne das Ergebnis, wenn du Abacavir oder Flucloxacillin bekommen sollst. Ändere oder setze Medikamente nie selbst ab."
+        ],
+        "shares": [
+          0.9279,
+          0.0707,
+          0.0013
+        ]
+      },
+      "questions": [
+        "Vertrage ich Abacavir?"
+      ],
+      "clinical": true,
+      "gene": "HLA-B",
+      "plain": {
+        "about": "Die Gewebeform HLA-B*57:01 kann eine schwere Überempfindlichkeit gegen das HIV-Mittel Abacavir auslösen. Sie erhöht auch das Risiko für Leberschäden durch das Antibiotikum Flucloxacillin.",
+        "action": "Erwähne das Ergebnis, wenn du Abacavir oder Flucloxacillin bekommen sollst. Vor Abacavir wird HLA-B*57:01 ohnehin im Labor getestet. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "Seit vor Abacavir auf HLA-B*57:01 getestet wird, ist die Überempfindlichkeit fast verschwunden. Der Marker in den Rohdaten zeigt die Gewebeform nur näherungsweise."
+      },
+      "area": "medicines"
+    },
+    {
+      "id": "nat2",
+      "section": "15.1",
+      "title": "Medikamentenabbau: NAT2",
+      "markers": [
+        "rs1801280",
+        "rs1799930",
+        "rs1799931",
+        "rs1801279"
+      ],
+      "method": "single",
+      "clinical": true,
+      "evidence": "Gut untersuchte Gen-Wirkstoff-Beziehung",
+      "summary": "NAT2 hängt eine Acetylgruppe an Medikamente wie Isoniazid, Hydralazin und Sulfasalazin. Die Allele *5, *6, *7 und *14 machen das Enzym langsam; zwei Langsam-Allele ergeben einen langsamen Acetylierer.",
+      "limits": "Vier Positionen erfassen die häufigsten Langsam-Allele, aber nicht alle. Ob zwei Varianten auf derselben Genkopie liegen, zeigen die Rohdaten nicht. Eine Dosisempfehlung ist daraus nicht ableitbar.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs1801280",
+          "https://www.ncbi.nlm.nih.gov/snp/rs1801280"
+        ],
+        [
+          "dbSNP rs1799930",
+          "https://www.ncbi.nlm.nih.gov/snp/rs1799930"
+        ],
+        [
+          "dbSNP rs1799931",
+          "https://www.ncbi.nlm.nih.gov/snp/rs1799931"
+        ],
+        [
+          "dbSNP rs1801279",
+          "https://www.ncbi.nlm.nih.gov/snp/rs1801279"
+        ],
+        [
+          "PharmGKB: NAT2",
+          "https://www.pharmgkb.org/gene/PA18"
+        ]
+      ],
+      "outcomes": [
+        {
+          "calls": [
+            "TT/GG/GG/GG"
+          ],
+          "conclusion": "NAT2: keine der vier Langsam-Varianten",
+          "message": "Gezählt wurden die Langsam-Allele *5, *6, *7 und *14 an vier Positionen. Die Rohdaten zeigen nicht, auf welcher Genkopie sie liegen.",
+          "confidence": "moderate",
+          "headline": "Schneller Acetylierer (NAT2)",
+          "plain": "Du hast keine der vier geprüften Langsam-Varianten. Dein Enzym arbeitet wahrscheinlich schnell.",
+          "share": 0.0552
+        },
+        {
+          "calls": [
+            "CT/GG/GG/GG",
+            "TT/AG/GG/GG",
+            "TT/GG/AG/GG",
+            "TT/GG/GG/AG"
+          ],
+          "conclusion": "NAT2: eine Kopie einer Langsam-Variante",
+          "message": "Gezählt wurden die Langsam-Allele *5, *6, *7 und *14 an vier Positionen. Die Rohdaten zeigen nicht, auf welcher Genkopie sie liegen.",
+          "confidence": "moderate",
+          "headline": "Mittlerer Acetylierer (NAT2)",
+          "plain": "Du hast eine Langsam-Variante. Dein Enzym arbeitet wahrscheinlich mittelschnell.",
+          "share": 0.3594
+        },
+        {
+          "calls": [
+            "CC/GG/GG/GG",
+            "CT/AG/GG/GG",
+            "CT/GG/AG/GG",
+            "CT/GG/GG/AG",
+            "TT/AA/GG/GG",
+            "TT/AG/AG/GG",
+            "TT/AG/GG/AG",
+            "TT/GG/AA/GG",
+            "TT/GG/AG/AG",
+            "TT/GG/GG/AA"
+          ],
+          "conclusion": "NAT2: zwei Kopien von Langsam-Varianten",
+          "message": "Gezählt wurden die Langsam-Allele *5, *6, *7 und *14 an vier Positionen. Die Rohdaten zeigen nicht, auf welcher Genkopie sie liegen.",
+          "confidence": "moderate",
+          "headline": "Langsamer Acetylierer (NAT2)",
+          "plain": "Du hast zwei Langsam-Varianten. Dein Enzym arbeitet wahrscheinlich langsam. Isoniazid, Hydralazin und Sulfasalazin bleiben dann länger im Blut und machen häufiger Nebenwirkungen.",
+          "tip": "Zeig das Ergebnis, wenn du Isoniazid, Hydralazin oder Sulfasalazin bekommen sollst; oft passt eine niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.5854
+        },
+        {
+          "calls": [
+            "CC/AA/AA/AA",
+            "CC/AA/AA/AG",
+            "CC/AA/AA/GG",
+            "CC/AA/AG/AA",
+            "CC/AA/AG/AG",
+            "CC/AA/AG/GG",
+            "CC/AA/GG/AA",
+            "CC/AA/GG/AG",
+            "CC/AA/GG/GG",
+            "CC/AG/AA/AA",
+            "CC/AG/AA/AG",
+            "CC/AG/AA/GG",
+            "CC/AG/AG/AA",
+            "CC/AG/AG/AG",
+            "CC/AG/AG/GG",
+            "CC/AG/GG/AA",
+            "CC/AG/GG/AG",
+            "CC/AG/GG/GG",
+            "CC/GG/AA/AA",
+            "CC/GG/AA/AG",
+            "CC/GG/AA/GG",
+            "CC/GG/AG/AA",
+            "CC/GG/AG/AG",
+            "CC/GG/AG/GG",
+            "CC/GG/GG/AA",
+            "CC/GG/GG/AG",
+            "CT/AA/AA/AA",
+            "CT/AA/AA/AG",
+            "CT/AA/AA/GG",
+            "CT/AA/AG/AA",
+            "CT/AA/AG/AG",
+            "CT/AA/AG/GG",
+            "CT/AA/GG/AA",
+            "CT/AA/GG/AG",
+            "CT/AA/GG/GG",
+            "CT/AG/AA/AA",
+            "CT/AG/AA/AG",
+            "CT/AG/AA/GG",
+            "CT/AG/AG/AA",
+            "CT/AG/AG/AG",
+            "CT/AG/AG/GG",
+            "CT/AG/GG/AA",
+            "CT/AG/GG/AG",
+            "CT/GG/AA/AA",
+            "CT/GG/AA/AG",
+            "CT/GG/AA/GG",
+            "CT/GG/AG/AA",
+            "CT/GG/AG/AG",
+            "CT/GG/GG/AA",
+            "TT/AA/AA/AA",
+            "TT/AA/AA/AG",
+            "TT/AA/AA/GG",
+            "TT/AA/AG/AA",
+            "TT/AA/AG/AG",
+            "TT/AA/AG/GG",
+            "TT/AA/GG/AA",
+            "TT/AA/GG/AG",
+            "TT/AG/AA/AA",
+            "TT/AG/AA/AG",
+            "TT/AG/AA/GG",
+            "TT/AG/AG/AA",
+            "TT/AG/AG/AG",
+            "TT/AG/GG/AA",
+            "TT/GG/AA/AA",
+            "TT/GG/AA/AG",
+            "TT/GG/AG/AA"
+          ],
+          "conclusion": "NAT2: mehr als zwei Kopien von Langsam-Varianten",
+          "message": "Gezählt wurden die Langsam-Allele *5, *6, *7 und *14 an vier Positionen. Die Rohdaten zeigen nicht, auf welcher Genkopie sie liegen.",
+          "confidence": "low",
+          "headline": "Wahrscheinlich langsamer Acetylierer (NAT2)",
+          "plain": "Du hast mehr als zwei Langsam-Varianten. Einige liegen dann wohl auf derselben Genkopie. Wahrscheinlich bist du ein langsamer Acetylierer.",
+          "tip": "Zeig das Ergebnis, wenn du Isoniazid, Hydralazin oder Sulfasalazin bekommen sollst; oft passt eine niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab."
+        }
+      ],
+      "questions": [
+        "Bin ich ein langsamer Acetylierer?"
+      ],
+      "gene": "NAT2",
+      "plain": {
+        "about": "Das Leberenzym NAT2 macht einige Medikamente unwirksam, indem es eine kleine Gruppe anhängt. Dazu gehören das Tuberkulose-Mittel Isoniazid, das Blutdruckmittel Hydralazin und Sulfasalazin gegen Darm- und Gelenkentzündungen. Wer zwei langsame Varianten hat, ist ein langsamer Acetylierer.",
+        "action": "Zeig das Ergebnis, wenn du Isoniazid, Hydralazin oder Sulfasalazin bekommen sollst. Ändere oder setze Medikamente nie selbst ab.",
+        "background": "In Europa ist etwa jeder zweite Mensch ein langsamer Acetylierer, in Ostasien nur etwa jeder zehnte. Bei langsamem Abbau bleiben diese Mittel länger im Blut; Isoniazid schädigt dann häufiger Leber und Nerven."
+      },
       "area": "medicines"
     }
   ]

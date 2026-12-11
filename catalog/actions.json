@@ -26,6 +26,7 @@
     { "id": "train-your-type", "area": "body", "when": "habit", "who": "self", "clinical": false, "title": "Training nach deinen Muskeln wählen", "short": "Ausdauer liegt dir. Kraft geht auch, nur langsamer." },
     { "id": "sun-protect", "area": "looks", "when": "habit", "who": "self", "clinical": false, "title": "Haut gut vor Sonne schützen", "short": "Hoher Schutzfaktor, mittags Schatten." },
     { "id": "stress-breaks", "area": "mind", "when": "habit", "who": "self", "clinical": false, "title": "Unter Druck Pausen einplanen", "short": "Pausen und Schlaf helfen dir, konzentriert zu bleiben." },
+    { "id": "carrier-counselling", "area": "health", "when": "situation", "who": "doctor", "clinical": false, "title": "Bei Kinderwunsch genetische Beratung nutzen", "short": "Sie klärt, ob ein Trägertest für dich und deinen Partner sinnvoll ist." },
     { "id": "morning-light", "area": "mind", "when": "habit", "who": "self", "clinical": false, "title": "Morgens Tageslicht, abends wenig Bildschirm", "short": "Hilft der inneren Uhr, wenn du eher spät müde wirst." }
   ],
   "rules": {
@@ -68,7 +69,15 @@
     "arms2-a69s": "eyes-check",
     "hla-dq2-celiac": "celiac-test",
     "hla-b27": "back-pain",
-    "abcg2-urate": "urate-check"
+    "abcg2-urate": "urate-check",
+    "hfe-h63d": "iron-check",
+    "hbb-sickle": "carrier-counselling",
+    "serpina1-pi-s": "lungs-protect",
+    "bche-atypical": "medicine-pass",
+    "cyp2b6": "medicine-pass",
+    "hla-b5701": "medicine-pass",
+    "nat2": "medicine-pass",
+    "genome-roh": "carrier-counselling"
   },
   "scores": [
     { "score": "score-oba-1000968", "at_most": 20, "action": "vitamin-d" },

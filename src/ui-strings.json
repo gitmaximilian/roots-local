@@ -444,5 +444,7 @@
   "Die Datei passt nicht zum Referenzgenom deiner Rohdaten. Sie wurde gelesen, aber nicht eingerechnet.": "The file uses a different reference genome than your raw data. It was read but not included.",
   "Stellen in deinem Erbgut geprüft, jede im Mittel": "places in your genome checked, each read on average",
   "Referenz": "Reference",
-  "Lesestücke ausgewertet.": "reads used."
+  "Lesestücke ausgewertet.": "reads used.",
+  "Messung": "Measurement",
+  "Wert": "Value"
 }
