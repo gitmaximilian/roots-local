@@ -21,11 +21,11 @@ assert all(f"{section} ·" in text for section in sections)
 arguments = [value for value in sys.argv[2:] if not value.startswith("--")]
 language = arguments[0] if arguments else "en"
 expected = {
-    "en": ["Your DNA. Your device.", "Synthetic profile", "Digesting milk as an adult", "Variant index"],
-    "de": ["Deine DNA. Dein Gerät.", "Synthetisches Profil", "Milch vertragen als Erwachsener", "Variantenregister"],
+    "en": ["Most important first", "Synthetic example profile", "Digesting milk as an adult", "Variant index"],
+    "de": ["Das Wichtigste zuerst", "Synthetisches Beispielprofil", "Milch vertragen als Erwachsener", "Variantenregister"],
 }[language]
 if "--imported" in sys.argv:
-    expected = [value for value in expected if value not in ("Synthetic profile", "Synthetisches Profil")]
+    expected = [value for value in expected if value not in ("Synthetic example profile", "Synthetisches Beispielprofil")]
 assert all(value in text for value in expected), expected
 links = 0
 for page in pdf.pages:
