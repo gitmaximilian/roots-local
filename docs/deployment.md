@@ -2,6 +2,18 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 12, 2026 insights: file check, ancestry map, medicine pass, couple check, everything in the PDF
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `89bfcd0fbf24d117` from `0c3bf70` ([gitmaximilian/roots-local#27](https://github.com/gitmaximilian/roots-local/pull/27)) via Pages deployment [309facb8](https://309facb8.rootslocal.pages.dev/). Preview [01c1a45d](https://01c1a45d.rootslocal.pages.dev/) passed 94 tests with 18 skipped in all four profiles, and so did the custom domain; all 27 files matched `SHA256SUMS` (`index.html` through `/`, `_headers` locally). `/version.txt` reported the new build for five minutes before any asset was fetched on the custom domain. Portfolio deployment [fd0112d5](https://fd0112d5.maximilianauer.pages.dev/) (rollback: d8ccbff9) adds the new screenshots and texts; backup `before-rootslocal-insights-2026-12-11/`.
+
+Rollback target: build `45d275338e8e8902` ([3d58ae7a](https://3d58ae7a.rootslocal.pages.dev/)).
+
+- File check with karyogram, three columns (act, good to know, curiosity), search and filters, evidence scale per result.
+- Ancestry from 4,260 world and 2,586 Europe markers with a range calibrated by simulation, bars and a dot map; whole-genome CRAM files read every ancestry marker.
+- Medicine pass with one row per gene, levels and a QR code; couple check as Punnett squares.
+- The full PDF report shows all of these. [Plan](full-reading-plan.md) · [Catalogs](catalogs.md)
+- The Ensembl responses used to build the reference set were lost with a temporary folder; `catalog/ancestry.json` is kept in the repository, and `scripts/build_ancestry.py` rebuilds it from fresh responses.
+
 ## December 11, 2026 full reading: ancestry, diversity, catalog 1.9.0
 
 [Production](https://rootslocal.maximilianauer.at/) serves build `45d275338e8e8902` from `028df82` ([gitmaximilian/roots-local#24](https://github.com/gitmaximilian/roots-local/pull/24), [gitmaximilian/roots-local#25](https://github.com/gitmaximilian/roots-local/pull/25)) via Pages deployment [3d58ae7a](https://3d58ae7a.rootslocal.pages.dev/). Preview [98a6d338](https://98a6d338.rootslocal.pages.dev/) and the custom domain each passed 90 tests with 18 skipped in all four profiles, and all 27 files matched `SHA256SUMS`. `/version.txt` reported the new build for five minutes before any asset was fetched on the custom domain.
