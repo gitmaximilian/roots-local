@@ -17,6 +17,7 @@ fn run() -> Result<(), String> {
     let mut include_lineage = false;
     let mut short = false;
     let mut pass = false;
+    let mut test_qr = false;
     let mut model_json: Option<std::ffi::OsString> = None;
     let mut catalog = None;
     let mut clinvar = None;
@@ -24,6 +25,7 @@ fn run() -> Result<(), String> {
     let mut parents = None;
     let mut sequencing = None;
     let mut maternal = None;
+    let mut partner = None;
     while let Some(option) = args.next() {
         match option.to_str() {
             Some("--synthetic") if !example => example = true,
@@ -33,6 +35,7 @@ fn run() -> Result<(), String> {
             Some("--include-lineage") => include_lineage = true,
             Some("--short") => short = true,
             Some("--pass") => pass = true,
+            Some("--test-qr") => test_qr = true,
             Some("--model-json") if model_json.is_none() => {
                 model_json = Some(args.next().ok_or("Missing model JSON path.")?);
             }
@@ -51,6 +54,9 @@ fn run() -> Result<(), String> {
                 let path = args.next().ok_or("Missing CRAM file.")?;
                 let reference = args.next().ok_or("Missing indexed FASTA file.")?;
                 sequencing = Some((path, reference));
+            }
+            Some("--partner") if partner.is_none() => {
+                partner = Some(args.next().ok_or("Missing partner file.")?);
             }
             Some("--lineage") if maternal.is_none() => {
                 maternal = Some(args.next().ok_or("Missing Haplogrep summary JSON.")?);
@@ -110,7 +116,7 @@ fn run() -> Result<(), String> {
             BufReader::new(open(&reference)?),
             Some(open(&index)?),
             crai,
-            &[catalog.markers()?, roots_core::trait_scores::markers()].concat(),
+            &[catalog.markers()?, roots_core::trait_scores::markers(), roots_core::ancestry::markers()].concat(),
             &cancel,
         )?;
         println!(
@@ -134,6 +140,10 @@ fn run() -> Result<(), String> {
             );
         }
     }
+    if let Some(path) = partner {
+        let theirs = analysis::evaluate(&import::file(open(&path)?, &cancel)?, &catalog)?;
+        model.couple = Some(roots_core::couple::compare(&model.findings, &theirs));
+    }
     if let Some(path) = maternal {
         model.maternal_lineage = Some(lineage::maternal_file(open(&path)?)?);
     }
@@ -146,6 +156,8 @@ fn run() -> Result<(), String> {
             include_lineage,
             short,
             pass,
+            // A fixed test pattern stands in for the QR code the app draws.
+            qr: (pass && test_qr).then(|| (0..25).map(|r| (0..25).map(|c| if (r * 7 + c * 3) % 5 < 2 || r < 7 && c < 7 { '1' } else { '0' }).collect()).collect()),
             ..Default::default()
         },
     )?;

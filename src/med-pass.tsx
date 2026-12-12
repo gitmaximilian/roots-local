@@ -1,0 +1,103 @@
+import { useEffect, useState } from "react";
+import qrcode from "qrcode-generator";
+import { getLanguage, t } from "./locale";
+import type { Finding, MedicineEntry, MedicineLevel } from "./types";
+
+export const levelLabels = (): Record<MedicineLevel, string> => ({
+  strong: t("Vorher ärztlich klären"),
+  check: t("Dosis prüfen lassen"),
+  unclear: t("Nicht eindeutig"),
+  usual: t("Übliche Dosis"),
+});
+
+const drugName = (drug: [string, string]) => (getLanguage() === "de" ? drug[0] : drug[1]);
+
+/** One row per drug group, the strongest results first. */
+export function MedicineTable({
+  entries,
+  findings,
+  onOpen,
+}: {
+  entries: MedicineEntry[];
+  findings: Finding[];
+  onOpen: (finding: Finding) => void;
+}) {
+  return (
+    <table className="medicine-table">
+      <thead>
+        <tr>
+          <th>{t("Wirkstoff")}</th>
+          <th>{t("Gen")}</th>
+          <th>{t("Was das heißt")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {entries.flatMap((entry) =>
+          entry.drugs.map((drug, i) => {
+            const finding = findings.find((f) => f.id === entry.id);
+            return (
+              <tr key={`${entry.id}-${i}`} data-level={entry.level} className={finding ? "clickable" : undefined}
+                onClick={finding ? () => onOpen(finding) : undefined}>
+                <td><strong>{drugName(drug)}</strong></td>
+                <td className="medicine-gene">{entry.gene}</td>
+                <td><span className="level-chip" data-level={entry.level}>{levelLabels()[entry.level]}</span></td>
+              </tr>
+            );
+          }),
+        )}
+      </tbody>
+    </table>
+  );
+}
+
+/** The pass as plain text: what the QR code holds. */
+export function passText(entries: MedicineEntry[]) {
+  const lines = entries
+    .filter((e) => e.level !== "usual")
+    .map((e) => `${e.gene}: ${levelLabels()[e.level]} – ${e.drugs.map(drugName).join("; ")}`);
+  const usual = entries.filter((e) => e.level === "usual").map((e) => e.gene);
+  return [
+    `Roots Local · ${t("Medikamentenpass")}`,
+    ...lines,
+    usual.length ? `${t("Übliche Dosis")}: ${usual.join(", ")}` : "",
+    t("Aus Verbraucher-Rohdaten, nicht im Labor bestätigt. Nur zur Information."),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** The QR modules for a text as rows of "0" and "1", encoded as UTF-8. */
+export async function qrRows(text: string): Promise<string[]> {
+  const bytes = new TextEncoder().encode(text);
+  const qr = qrcode(0, "M");
+  qr.addData(String.fromCharCode(...bytes), "Byte");
+  qr.make();
+  const n = qr.getModuleCount();
+  return Array.from({ length: n }, (_, y) =>
+    Array.from({ length: n }, (_, x) => (qr.isDark(y, x) ? "1" : "0")).join(""),
+  );
+}
+
+/** A QR code drawn from the text, without network access. */
+export function PassQr({ text }: { text: string }) {
+  const [cells, setCells] = useState<boolean[][]>();
+  useEffect(() => {
+    let live = true;
+    void qrRows(text).then((rows) => {
+      if (live) setCells(rows.map((row) => [...row].map((bit) => bit === "1")));
+    });
+    return () => {
+      live = false;
+    };
+  }, [text]);
+  if (!cells) return <div className="pass-qr" aria-hidden="true" />;
+  const n = cells.length;
+  const path = cells.flatMap((row, y) => row.map((dark, x) => (dark ? `M${x + 2} ${y + 2}h1v1h-1z` : ""))).join("");
+  return (
+    <svg className="pass-qr" viewBox={`0 0 ${n + 4} ${n + 4}`} role="img" aria-label={t("QR-Code mit deinem Medikamentenpass")}
+      shapeRendering="crispEdges">
+      <rect width={n + 4} height={n + 4} fill="#fff" />
+      <path d={path} fill="#17181c" />
+    </svg>
+  );
+}

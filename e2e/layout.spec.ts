@@ -19,11 +19,11 @@ test("life area cards keep their height and open their list", async ({ page }, i
     expect((await card.boundingBox())!.height).toBeGreaterThanOrEqual(100);
   }
   // The full list appears only for a chosen area, and only with that area.
-  await expect(page.locator(".result-list")).toHaveCount(0);
+  await expect(page.locator(".result-list:not(.finder *)")).toHaveCount(0);
   const looks = page.locator('.area-card[data-area="looks"]');
   await looks.locator(".area-open").click();
   await expect(page.getByRole("heading", { name: "Looks & senses", exact: true })).toBeVisible();
-  const rows = page.locator(".result-list li");
+  const rows = page.locator(".result-list:not(.finder *) li");
   expect(await rows.count()).toBeGreaterThan(0);
   for (const row of await rows.all()) await expect(row).toHaveAttribute("data-area", "looks");
 });
@@ -66,11 +66,12 @@ test("positions use the number format of the interface language", async ({ page 
 
 test("overview counts consistently and keeps medical results behind a notice", async ({ page }) => {
   await example(page);
-  // The hero counts what the list of top results and the area cards show.
+  // The hero counts what the area cards show; the three columns list them by what to do.
   const counted = Number(await page.locator(".hero-sum b").first().textContent());
   const perArea = (await page.locator(".area-count").allTextContents()).map(Number);
   expect(perArea.reduce((a, b) => a + b, 0)).toBe(counted);
-  await expect(page.locator(".top-item")).toHaveCount(Math.min(5, counted));
+  expect(await page.locator(".priority-item").count()).toBeGreaterThan(0);
+  expect(await page.locator(".priority-item").count()).toBeLessThanOrEqual(counted);
   // The medical notice is neutral and keeps the confirmation step.
   const notice = page.locator(".medical-hint");
   await expect(notice).toContainText("results about health and medicines are hidden");
@@ -107,9 +108,10 @@ test("phone layout: language below the intro, nothing under the dock, list atlas
   const dock = (await page.getByRole("navigation", { name: "Quick navigation" }).boundingBox())!;
   const last = (await page.locator(".quality-note").boundingBox())!;
   expect(last.y + last.height).toBeLessThanOrEqual(dock.y);
-  // The overview stays short enough to scan.
+  // The overview stays short enough to scan: file check, three columns,
+  // ancestry, areas, search and steps fit in eight screens.
   const height = await content.evaluate((el) => el.scrollHeight);
-  expect(height).toBeLessThan(page.viewportSize()!.height * 5);
+  expect(height).toBeLessThan(page.viewportSize()!.height * 8);
   // Atlas: chromosomes as a list with large targets.
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Atlas" }).click();
@@ -133,14 +135,14 @@ test("sources are links and the inspector keeps the chosen entry in view", async
   test.skip(Boolean(info.project.use.isMobile), "desktop inspector");
   await page.setViewportSize({ width: 1280, height: 800 });
   await example(page);
-  const entry = page.locator(".top-item").last();
+  const entry = page.locator(".priority-item").last();
   await entry.scrollIntoViewIfNeeded();
   await entry.click();
   const inspector = page.locator(".inspector");
   await expect(inspector).toBeVisible();
   await expect(entry).toBeInViewport();
   // The answer keeps a readable width next to the open inspector.
-  const answer = (await page.locator(".top-text strong").first().boundingBox())!;
+  const answer = (await page.locator(".priority-text strong").first().boundingBox())!;
   expect(answer.width).toBeGreaterThan(240);
   expect((await inspector.boundingBox())!.width).toBeGreaterThanOrEqual(430);
   const link = inspector.locator(".sources a").first();
@@ -166,7 +168,7 @@ test("keyboard focus stays visible", async ({ page }, info) => {
   test.skip(Boolean(info.project.use.isMobile), "keyboard");
   await example(page);
   // Safari reaches buttons with Option-Tab, other browsers with Tab.
-  await page.locator(".top-item").first().focus();
+  await page.locator(".priority-item").first().focus();
   await page.keyboard.press(info.project.name === "webkit" ? "Alt+Tab" : "Tab");
   expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BUTTON");
   const outline = await page.evaluate(() => {
@@ -182,7 +184,7 @@ test("the question field keeps its room, also with the inspector open", async ({
   for (const width of [1000, 1150, 1280, 1440, 1700]) {
     await page.setViewportSize({ width, height: 900 });
     for (const inspector of [false, true]) {
-      if (inspector) await page.locator(".top-item").first().click();
+      if (inspector) await page.locator(".priority-item").first().click();
       const ask = (await page.locator(".hero-band .ask-field").boundingBox())!;
       const hero = (await page.locator(".hero-band").boundingBox())!;
       expect(ask.width, `${width}px, inspector ${inspector}`).toBeGreaterThan(280);

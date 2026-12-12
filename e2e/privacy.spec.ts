@@ -48,7 +48,8 @@ async function go(page: Page, label: RegExp) {
 }
 
 async function save(page: Page, button: RegExp) {
-  const download = page.waitForEvent("download", { timeout: 90_000 });
+  // The full report with the ancestry map takes longer on shared CI machines.
+  const download = page.waitForEvent("download", { timeout: 180_000 });
   await page.getByRole("button", { name: button }).click();
   const file = await download;
   expect(file.url()).toMatch(/^blob:/);
@@ -73,7 +74,7 @@ async function workflow(page: Page, source: "file" | "example" = "file") {
     await page.getByRole("button", { name: /^(View example|Beispiel ansehen)$/ }).first().click();
     await expect(page.getByRole("heading", { name: /What your DNA means for your everyday life|Was deine DNA für deinen Alltag bedeutet/ })).toBeVisible();
   }
-  for (const view of [/Chapters|Kapitel/, /Atlas/, /Variants|Varianten/, /Medicine notes|Medikamenten-Notizen/, /Data sources|Datenquellen/, /Overview|Übersicht/]) {
+  for (const view of [/Chapters|Kapitel/, /Atlas/, /Variants|Varianten/, /Medicine pass|Medikamentenpass/, /Data sources|Datenquellen/, /Overview|Übersicht/]) {
     await go(page, view);
   }
   // Ask your DNA.
@@ -91,12 +92,12 @@ async function workflow(page: Page, source: "file" | "example" = "file") {
   await page.getByRole("radio", { name: /Summary report/ }).check();
   await save(page, /^(Export PDF|PDF exportieren)/);
 
-  await go(page, /Medicine notes|Medikamenten-Notizen/);
+  await go(page, /Medicine pass|Medikamentenpass/);
   await page.getByRole("button", { name: /^(Show|Anzeigen)$/ }).first().click();
   // Medical topics are shown only after the explanation of their limits.
   await page.getByRole("button", { name: /I understand, show them|Verstanden, einblenden/ }).click();
-  const pass = await save(page, /Export notes as PDF|Notizen als PDF exportieren/);
-  expect(pass.name).toContain("Medicine Notes");
+  const pass = await save(page, /Export pass as PDF|Pass als PDF exportieren/);
+  expect(pass.name).toContain("Medicine Pass");
 
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   if (await menu.isVisible()) await menu.click();

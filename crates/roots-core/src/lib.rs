@@ -1,6 +1,7 @@
 pub mod analysis;
 pub mod catalog;
 pub mod clinical;
+pub mod couple;
 pub mod cram;
 pub mod external;
 pub mod ancestry;
@@ -8,6 +9,7 @@ pub mod genome;
 pub mod import;
 pub mod lineage;
 pub mod locale;
+pub mod medicines;
 pub mod overview;
 pub mod pgs;
 pub mod report;

@@ -4,6 +4,8 @@ import { formatNumber, resultText, t } from "./locale";
 import { AskDna, areas as lifeAreas } from "./life";
 import { ConfidenceMeter, isMedical, visibleConclusion } from "./finding-ui";
 import type { Confidence, Finding, LifeArea, Report, Step, When } from "./types";
+import { FileCheck } from "./file-check";
+import { AncestryPanel } from "./ancestry-view";
 
 const whenOrder: When[] = ["now", "checkup", "yearly", "situation", "habit"];
 const whenLabel = (when: When) =>
@@ -59,6 +61,7 @@ export function Overview({
   onSelectArea,
   onOpenPass,
   onOpenScores,
+  onShowMissing,
 }: {
   model: Report;
   showMedical: boolean;
@@ -68,6 +71,7 @@ export function Overview({
   onSelectArea: (area: LifeArea | undefined) => void;
   onOpenPass: () => void;
   onOpenScores: () => void;
+  onShowMissing: () => void;
 }) {
   const byId = useMemo(
     () => new Map(model.findings.map((finding) => [finding.id, finding])),
@@ -85,7 +89,29 @@ export function Overview({
     .map((step) => ({ ...step, reasons: step.reasons.filter(visible) }))
     .filter((step) => step.reasons.length > 0);
   const top = ranked.slice(0, 5).map((entry) => ({ entry, finding: byId.get(entry.id)! }));
-  const topIds = new Set(ranked.slice(0, 5).map((entry) => entry.id));
+  const topIds = new Set(top.map(({ entry }) => entry.id));
+  const all = ranked.map((entry) => ({ entry, finding: byId.get(entry.id)! }));
+  const careAreas: LifeArea[] = ["medicines", "health", "heart"];
+  const columns = [
+    {
+      id: "act",
+      title: t("Handeln"),
+      text: t("Hier lohnt sich ein Schritt."),
+      items: all.filter(({ entry }) => entry.action),
+    },
+    {
+      id: "know",
+      title: t("Gut zu wissen"),
+      text: t("Für später, etwa beim Arzt oder in der Apotheke."),
+      items: all.filter(({ entry }) => !entry.action && careAreas.includes(entry.area)),
+    },
+    {
+      id: "curious",
+      title: t("Neugier"),
+      text: t("Aussehen, Sinne, Herkunft und Alltag."),
+      items: all.filter(({ entry }) => !entry.action && !careAreas.includes(entry.area)),
+    },
+  ];
   const areas = lifeAreas()
     .map((area) => {
       const all = ranked.filter((entry) => entry.area === area.id);
@@ -172,34 +198,63 @@ export function Overview({
         </section>
       )}
 
-      {top.length > 0 && (
-        <section className="top-five" aria-labelledby="top-heading">
-          <h2 id="top-heading">{t("Das Wichtigste zuerst")}</h2>
-          <ol>
-            {top.map(({ entry, finding }) => {
-              const area = lifeAreas().find((a) => a.id === entry.area)!;
-              const step = steps.find((s) => s.id === entry.action);
-              return (
-                <li key={finding.id} data-area={entry.area}>
-                  <button className="top-item" data-finding={finding.id} onClick={() => onOpen(finding)}>
-                    <span className="area-mark" aria-hidden="true">
-                      <area.Icon size={20} />
-                    </span>
-                    <span className="top-text">
-                      <small>{area.label}</small>
-                      <strong>{headlineOf(finding, showMedical)}</strong>
-                      {finding.score?.percentile != null && <Spread percentile={finding.score.percentile} />}
-                    </span>
-                    <span className="top-side">
-                      {finding.confidence && <ConfidenceMeter value={finding.confidence} />}
-                      {step && <span className="do-chip">{resultText(step.title)}</span>}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+      <FileCheck model={model} onShowMissing={onShowMissing} />
+
+      {columns.some((c) => c.items.length > 0) && (
+        <section className="priority" aria-labelledby="priority-heading">
+          <h2 id="priority-heading" className="sr-only">{t("Das Wichtigste zuerst")}</h2>
+          {columns.filter((c) => c.items.length > 0 || (c.id === "act" && hiddenMedical > 0)).map((column) => (
+            <div key={column.id} className="priority-column" data-column={column.id}>
+              <header>
+                <h3>{column.title}</h3>
+                <p>{column.text}</p>
+              </header>
+              {column.items.length ? (
+                <ol>
+                  {column.items.slice(0, 4).map(({ entry, finding }) => {
+                    const area = lifeAreas().find((a) => a.id === entry.area)!;
+                    const step = steps.find((s) => s.id === entry.action);
+                    return (
+                      <li key={finding.id} data-area={entry.area}>
+                        <button className="priority-item" data-finding={finding.id} onClick={() => onOpen(finding)}>
+                          <span className="area-mark" aria-hidden="true">
+                            <area.Icon size={16} />
+                          </span>
+                          <span className="priority-text">
+                            <strong>{headlineOf(finding, showMedical)}</strong>
+                            {step ? <small className="do-line">{resultText(step.title)}</small> : <small>{area.label}</small>}
+                          </span>
+                          {finding.confidence && <ConfidenceMeter value={finding.confidence} />}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p className="priority-empty">
+                  {column.id === "act" && hiddenMedical > 0
+                    ? t("Medizinische Ergebnisse sind ausgeblendet.")
+                    : t("Nichts in dieser Spalte.")}
+                </p>
+              )}
+              {column.items.length > 4 && (
+                <p className="muted priority-more">
+                  {t("und {n} weitere").replace("{n}", formatNumber(column.items.length - 4))}
+                </p>
+              )}
+            </div>
+          ))}
         </section>
+      )}
+
+      {model.ancestry && (
+        <AncestryPanel
+          view={model.ancestry}
+          onOpen={() => {
+            const finding = byId.get("genome-ancestry");
+            if (finding) onOpen(finding);
+          }}
+        />
       )}
 
       {areas.length > 0 && (

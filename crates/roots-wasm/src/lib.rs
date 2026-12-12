@@ -260,6 +260,20 @@ impl Session {
                 let relative = import::file(next()?, &CANCEL)?;
                 Extra::Family(external::compare_with_cancel(&profile.data, &relative, &CANCEL)?)
             }
+            "partner" => {
+                let partner = import::file(next()?, &CANCEL)?;
+                let starter;
+                let active = match &self.catalog {
+                    Some(catalog) => catalog,
+                    None => {
+                        starter = Catalog::starter()?;
+                        &starter
+                    }
+                };
+                let theirs = roots_core::analysis::evaluate(&partner, active)?;
+                let ours = &self.model.as_ref().ok_or(NO_PROFILE)?.findings;
+                Extra::Couple(roots_core::couple::compare(ours, &theirs))
+            }
             "trio" => {
                 let first = import::file(next()?, &CANCEL)?;
                 let second = import::file(next()?, &CANCEL)?;
@@ -289,9 +303,12 @@ impl Session {
                 };
                 let index = optional()?;
                 let crai = optional()?;
-                // Catalog markers and every score variant: with enough reads,
-                // genotypes from the CRAM fill what the raw data file lacks.
-                let sites = [markers()?, roots_core::trait_scores::markers()].concat();
+                // Catalog markers, every score variant and every ancestry
+                // marker: with enough reads, genotypes from the CRAM fill what
+                // the raw data file lacks.
+                let mut sites = [markers()?, roots_core::trait_scores::markers(), roots_core::ancestry::markers()].concat();
+                let mut seen = std::collections::HashSet::new();
+                sites.retain(|m| seen.insert((m.2.clone(), m.3)));
                 Extra::Cram(cram::coverage(cram_file, reference, index, crai, &sites, &CANCEL)?)
             }
             _ => return Err("Unbekannter Importtyp.".into()),
@@ -328,6 +345,7 @@ impl Session {
             }
             Extra::Family(family) => model.family = Some(family),
             Extra::Trio(trio) => model.apply_trio(trio),
+            Extra::Couple(couple) => model.couple = Some(couple),
             Extra::Clinical(matches) => model.clinical = Some(matches),
             Extra::GeneValidity(validity) => {
                 model.clinical.as_mut().ok_or(NO_CLINVAR)?.gene_validity = Some(validity);
@@ -385,6 +403,7 @@ enum Extra {
     GeneValidity(clinical::GeneValidity),
     Cram(cram::Coverage),
     Maternal(lineage::Maternal),
+    Couple(roots_core::couple::Couple),
 }
 
 /// The reference named in a CRAM header. Reads only the header.

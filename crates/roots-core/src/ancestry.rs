@@ -9,7 +9,7 @@
 use crate::analysis::{Check, Finding, Status};
 use crate::catalog::{Confidence, Method, Plain, Trait};
 use crate::import::{Build, Import};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -19,13 +19,34 @@ const ITERATIONS: usize = 300;
 const BOOTSTRAP: usize = 40;
 
 #[derive(Deserialize)]
-struct Data {
-    release: String,
+struct Set {
     groups: Vec<String>,
     /// rsID, chromosome, GRCh37 and GRCh38 position, counted and other allele
     /// on the plus strand, frequency of the counted allele per group.
     variants: Vec<(String, String, u32, u32, char, char, Vec<f64>)>,
+    /// How much the bootstrap range is widened so that it holds the true
+    /// share nine times in ten in simulations (scripts/calibrate_ancestry.py).
+    #[serde(default = "one")]
+    scale: f64,
 }
+
+fn one() -> f64 {
+    1.0
+}
+
+#[derive(Deserialize)]
+struct Data {
+    release: String,
+    #[serde(flatten)]
+    world: Set,
+    /// Three parts of Europe, read only for mostly European ancestry.
+    europe: Option<Set>,
+}
+
+/// European share from which the split within Europe is shown.
+const EUROPE_FROM: f64 = 0.8;
+/// The split within Europe is shown only when its leading range is narrower than this.
+const EUROPE_WIDEST: f64 = 0.6;
 
 fn data() -> &'static Data {
     static SET: OnceLock<Data> = OnceLock::new();
@@ -110,8 +131,16 @@ pub struct Estimate {
 }
 
 pub fn calculate(data: &Import) -> Option<Estimate> {
+    run(data, &self::data().world)
+}
+
+/// Shares of North-West Europe, Finland and Southern Europe.
+pub fn calculate_europe(data: &Import) -> Option<Estimate> {
+    run(data, self::data().europe.as_ref()?)
+}
+
+fn run(data: &Import, set: &Set) -> Option<Estimate> {
     let build = data.build?;
-    let set = self::data();
     let reverse = data.strand == "Rückwärtsstrang";
     let wanted: HashMap<(&str, u32), usize> = set
         .variants
@@ -164,21 +193,88 @@ pub fn calculate(data: &Import) -> Option<Estimate> {
         .zip(samples.iter_mut())
         .map(|(&share, values)| {
             values.sort_by(f64::total_cmp);
-            let low = values[(BOOTSTRAP as f64 * 0.05) as usize];
-            let high = values[((BOOTSTRAP as f64 * 0.95) as usize).min(BOOTSTRAP - 1)];
-            (share, low.min(share), high.max(share))
+            let low = values[(BOOTSTRAP as f64 * 0.05) as usize].min(share);
+            let high = values[((BOOTSTRAP as f64 * 0.95) as usize).min(BOOTSTRAP - 1)].max(share);
+            (
+                share,
+                (share - set.scale * (share - low)).max(0.0),
+                (share + set.scale * (high - share)).min(1.0),
+            )
         })
         .collect();
     Some(Estimate { markers: markers.len(), shares })
+}
+
+/// One region of the estimate, for the chart.
+#[derive(Clone, Debug, Serialize, PartialEq)]
+pub struct Region {
+    /// AFR, EUR, EAS or SAS.
+    pub id: String,
+    pub share: f64,
+    pub low: f64,
+    pub high: f64,
+}
+
+/// The estimate as numbers for the chart and the map.
+#[derive(Clone, Debug, Serialize, PartialEq)]
+pub struct View {
+    pub markers: usize,
+    pub regions: Vec<Region>,
+    /// The split within Europe, for mostly European ancestry.
+    pub europe: Option<Vec<Region>>,
+}
+
+fn regions(estimate: &Estimate, set: &Set) -> Vec<Region> {
+    estimate
+        .shares
+        .iter()
+        .zip(&set.groups)
+        .map(|(&(share, low, high), id)| Region { id: id.clone(), share, low, high })
+        .collect()
+}
+
+/// Every reference position of both sets, so a whole-genome file reads them all.
+pub fn markers() -> Vec<crate::catalog::Marker> {
+    let set = data();
+    let mut seen = std::collections::HashSet::new();
+    set.world
+        .variants
+        .iter()
+        .chain(set.europe.iter().flat_map(|e| e.variants.iter()))
+        .filter(|v| seen.insert((v.1.clone(), v.2)))
+        .map(|v| crate::catalog::Marker(v.0.clone(), String::new(), v.1.clone(), v.2, v.3, format!("{}{}", v.4, v.5)))
+        .collect()
+}
+
+/// The finding and the chart numbers from one estimate.
+pub fn analyse(data: &Import) -> (Vec<Finding>, Option<View>) {
+    let estimate = calculate(data);
+    let set = self::data();
+    let europe = estimate
+        .as_ref()
+        .filter(|e| set.world.groups.iter().position(|g| g == "EUR").is_some_and(|k| e.shares[k].0 >= EUROPE_FROM))
+        .and_then(|_| Some((calculate_europe(data)?, set.europe.as_ref()?)))
+        .map(|(e, s)| regions(&e, s))
+        .filter(|r| {
+            r.iter()
+                .max_by(|a, b| a.share.total_cmp(&b.share))
+                .is_some_and(|best| best.high - best.low < EUROPE_WIDEST)
+        });
+    let view = estimate.as_ref().map(|e| View {
+        markers: e.markers,
+        regions: regions(e, &set.world),
+        europe: europe.clone(),
+    });
+    (findings_for(estimate, europe.as_deref()), view)
 }
 
 pub const ID: &str = "genome-ancestry";
 const TITLE: &str = "Herkunft: deine eigene Schätzung";
 const EVIDENCE: &str = "Schätzung aus Referenzfrequenzen";
 const SUMMARY: &str = "Für jede Weltregion ist bekannt, wie häufig eine Variante dort vorkommt. Aus deinen Genotypen an vielen solchen Stellen schätzt das Modell, welcher Anteil deiner Vorfahren aus welcher Region stammt.";
-const LIMITS: &str = "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Länder oder Volksgruppen lassen sich so nicht unterscheiden.";
+const LIMITS: &str = "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Innerhalb Europas unterscheidet das Modell nur grob Nord- und Westeuropa, Finnland und Südeuropa, und nur bei überwiegend europäischer Herkunft. Länder oder Volksgruppen lassen sich so nicht unterscheiden.";
 const POPULATION: &str = "1000 Genomes: Afrika, Europa, Ostasien und Südasien";
-const MESSAGE: &str = "Die Anteile wurden mit festen Referenzfrequenzen geschätzt. Der Bereich zeigt, wie stark die Schätzung schwankt, wenn andere Stellen gezählt werden.";
+const MESSAGE: &str = "Die Anteile wurden mit festen Referenzfrequenzen geschätzt. Der Bereich enthält den wahren Anteil in Simulationen in 9 von 10 Fällen.";
 const TOO_FEW: &str = "Die Datei enthält zu wenige Referenzstellen für eine Herkunftsschätzung.";
 const ABOUT: &str = "Aus welchen großen Weltregionen deine Vorfahren stammen, geschätzt direkt aus deiner Datei. Anders als bei Testanbietern gibt es keine Länder, dafür bleibt alles auf deinem Gerät.";
 const ACTION: &str = "Nichts zu tun. Die Schätzung hilft, andere Ergebnisse einzuordnen: Viele Studien stammen aus Europa und passen für andere Herkunft weniger gut.";
@@ -190,7 +286,16 @@ fn percent(value: f64) -> String {
 }
 
 pub fn evaluate(data: &Import) -> Vec<Finding> {
-    let estimate = calculate(data);
+    analyse(data).0
+}
+
+const EUROPE_LABELS: [(&str, &str); 3] = [
+    ("NWE", "Nord- und Westeuropa"),
+    ("FIN", "Finnland"),
+    ("SEU", "Südeuropa"),
+];
+
+fn findings_for(estimate: Option<Estimate>, europe: Option<&[Region]>) -> Vec<Finding> {
     let (status, message, checks, headline, meaning, conclusion) = match &estimate {
         Some(e) => {
             let mut order: Vec<usize> = (0..e.shares.len()).collect();
@@ -209,6 +314,17 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
                     }
                 })
                 .collect();
+            let mut checks: Vec<Check> = checks;
+            for region in europe.unwrap_or_default() {
+                let label = EUROPE_LABELS.iter().find(|(id, _)| *id == region.id).map_or(region.id.as_str(), |(_, l)| l);
+                checks.push(Check {
+                    id: format!("Europa: {label}"),
+                    gene: String::new(),
+                    coordinate: None,
+                    call: Some(format!("{} ({}–{})", percent(region.share), percent(region.low), percent(region.high))),
+                    status: "Hinweis",
+                });
+            }
             let main = e.shares[top].0 >= 0.7;
             (
                 Status::Personal,
@@ -280,7 +396,7 @@ mod tests {
 
     #[test]
     fn data_is_consistent() {
-        let set = data();
+        let set = &data().world;
         assert_eq!(set.groups, ["AFR", "EUR", "EAS", "SAS"]);
         assert!(set.variants.len() >= MIN_MARKERS * 2);
         for v in &set.variants {
@@ -311,6 +427,7 @@ mod tests {
     fn import_for(group: usize) -> Import {
         // The most likely genotype of each reference marker for one group.
         let rows = data()
+            .world
             .variants
             .iter()
             .map(|v| {
@@ -339,6 +456,29 @@ mod tests {
             assert_eq!(best, group, "{:?}", estimate.shares);
             assert!(estimate.shares[group].0 > 0.7, "{:?}", estimate.shares);
         }
+    }
+
+    #[test]
+    fn europe_is_split_for_european_ancestry() {
+        // World markers at European frequencies, Europe markers at Finnish ones.
+        let mut file = import_for(1);
+        let europe = data().europe.as_ref().expect("europe set");
+        let fin = europe.groups.iter().position(|g| g == "FIN").unwrap();
+        let taken: std::collections::HashSet<u32> = file.rows.iter().map(|r| r.position).collect();
+        for v in &europe.variants {
+            if taken.contains(&v.2) {
+                continue;
+            }
+            let p = v.6[fin];
+            let copies = if p > 0.65 { 2 } else if p > 0.35 { 1 } else { 0 };
+            let call: String = std::iter::repeat_n(v.4, copies).chain(std::iter::repeat_n(v.5, 2 - copies)).collect();
+            file.rows.push(Variant { id: v.0.clone(), chromosome: v.1.clone(), position: v.2, alleles: Some(call) });
+        }
+        let (_, view) = analyse(&file);
+        let split = view.unwrap().europe.expect("split shown");
+        let best = split.iter().max_by(|a, b| a.share.total_cmp(&b.share)).unwrap();
+        assert_eq!(best.id, "FIN", "{split:?}");
+        assert!(split.iter().all(|r| r.low <= r.share && r.share <= r.high));
     }
 
     #[test]

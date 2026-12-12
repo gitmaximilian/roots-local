@@ -4,6 +4,7 @@ export type ExtraKind =
   | "relatives"
   | "family"
   | "trio"
+  | "partner"
   | "clinical"
   | "gene_validity"
   | "maternal_lineage"
@@ -18,6 +19,7 @@ export type PdfOptions = {
   include_lineage?: boolean;
   language: "en" | "de";
   pass?: boolean;
+  qr?: string[] | null;
 };
 
 type Call =

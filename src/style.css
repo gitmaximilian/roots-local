@@ -2450,26 +2450,6 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 [data-area="origins"] { --tint: var(--tint-origins); --tone: var(--ink-origins); }
 [data-area="health"] { --tint: var(--tint-health); --tone: var(--ink-health); }
 
-.top-five ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.top-item {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 18px 14px 14px;
-  border: 2px solid transparent;
-  border-radius: var(--radius);
-  background: var(--surface);
-  text-align: left;
-}
-.top-item:hover { border-color: var(--tint); }
 .area-mark {
   display: grid;
   place-items: center;
@@ -2479,11 +2459,6 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   background: var(--tint);
   color: var(--tone);
 }
-.top-text { display: grid; gap: 4px; min-width: 0; }
-.top-text small { color: var(--tone); font-weight: 700; font-size: 13px; }
-.top-text strong { font-size: 17px; line-height: 1.3; font-weight: 700; }
-.top-text .spread { max-width: 320px; margin-top: 4px; }
-.top-side { display: grid; gap: 8px; justify-items: end; }
 .do-chip {
   padding: 4px 12px;
   border-radius: 99px;
@@ -2675,9 +2650,7 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   .hero-band { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; }
   .helix-art { display: none; }
   .overview-pair { grid-template-columns: minmax(0, 1fr); }
-  .top-item { grid-template-columns: 40px minmax(0, 1fr); }
   .area-mark { width: 40px; height: 40px; border-radius: 13px; }
-  .top-side { grid-column: 2; justify-items: start; }
   .do-chip { white-space: normal; }
   .medical-hint { grid-template-columns: auto minmax(0, 1fr); }
   .medical-hint .button { grid-column: 1 / -1; justify-self: start; }
@@ -2717,3 +2690,250 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .sequence-facts { display: grid; gap: 6px; }
 .sequence-facts ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
 .sequence-facts b { font-weight: 800; }
+
+/* ---------- insights: file check, priorities, ancestry, couple, pass, finder ----------
+   Regions keep one hue each across bars and map: Africa ochre, Europe the
+   score blue, East Asia teal, South Asia crimson. Levels of the medicine pass
+   reuse the base colours: A green usual, G amber check, danger strong. */
+:root {
+  --region-AFR: #b5651d;
+  --region-EUR: #2456c9;
+  --region-EAS: #0b7a63;
+  --region-SAS: #b0284a;
+  --region-NWE: #2456c9;
+  --region-FIN: #5b7fe0;
+  --region-SEU: #1f3a8a;
+  --map-land: #dfe3ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --region-AFR: #f0a35c;
+    --region-EUR: #8aacff;
+    --region-EAS: #4fd1b0;
+    --region-SAS: #ff8fa8;
+    --region-NWE: #8aacff;
+    --region-FIN: #bccdff;
+    --region-SEU: #5f84f5;
+    --map-land: #2c303b;
+  }
+}
+
+/* File check: the verdict reads first, the karyogram shows the file at a glance. */
+.file-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+  gap: 28px;
+  align-items: center;
+  padding: 24px 26px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.file-check h2 { margin: 0 0 2px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.file-verdict { margin: 0 0 16px; font-size: 24px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.file-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 12px; }
+.file-stats div { display: grid; gap: 2px; }
+.file-stats dt { font-size: 13px; color: var(--muted); }
+.file-stats dd { margin: 0; display: grid; }
+.file-stats b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.file-stats small { color: var(--muted); font-size: 12px; }
+.file-meta { margin: 0; font-size: 13px; }
+.file-absent { margin-top: 10px; }
+.file-absent ul { margin: 8px 0; padding-left: 18px; columns: 2; column-gap: 24px; font-size: 13px; color: var(--muted); }
+.karyogram { margin: 0; display: grid; gap: 8px; }
+.karyo-bars { display: flex; align-items: flex-end; gap: 4px; height: 128px; }
+.karyo-chr { flex: 1; display: grid; grid-template-rows: 1fr auto; justify-items: center; height: 100%; gap: 4px; min-width: 0; }
+.karyo-body {
+  position: relative;
+  align-self: end;
+  width: 100%;
+  max-width: 12px;
+  border-radius: 99px;
+  background: var(--map-land);
+  overflow: hidden;
+}
+.karyo-fill { position: absolute; inset: 0; background: var(--accent); border-radius: inherit; }
+.karyo-centromere { position: absolute; left: 0; right: 0; top: 38%; height: 3px; background: var(--surface); }
+.karyo-chr small { font-size: 10px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.karyogram figcaption { font-size: 12px; }
+@container content (max-width: 640px) {
+  .karyo-chr:nth-child(even):not(:nth-child(24)) small { visibility: hidden; }
+}
+
+/* Three columns: act, good to know, curiosity. Only "act" carries the sun. */
+.priority { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.priority-column {
+  display: grid;
+  gap: 10px;
+  padding: 18px 16px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.priority-column[data-column="act"] { background: var(--elevated); box-shadow: inset 0 4px 0 var(--sun), 0 0 0 1px var(--line); }
+.priority-column header h3 { margin: 0; font-size: 18px; font-weight: 800; }
+.priority-column header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.priority-column ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.priority-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: start;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  text-align: left;
+}
+.priority-item:hover { background: var(--tint, var(--accent-soft)); }
+.priority-item .area-mark { width: 32px; height: 32px; border-radius: 10px; }
+.priority-text { display: grid; gap: 2px; min-width: 0; }
+.priority-text strong { font-size: 15px; line-height: 1.3; font-weight: 700; }
+.priority-text small { font-size: 12px; color: var(--muted); }
+.priority-text .do-line { color: var(--tone); font-weight: 700; }
+.priority-item .confidence { grid-column: 2; font-size: 12px; color: var(--muted); }
+.priority-empty { margin: 0; font-size: 14px; color: var(--muted); }
+.priority-more { margin: 0; font-size: 13px; }
+
+/* Ancestry: bars with a range line, beside a dot map tinted by share. */
+.ancestry-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: center;
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.ancestry-panel h2 { margin: 0; font-size: 14px; font-weight: 700; color: var(--tone); }
+.ancestry-lead { margin: 2px 0 18px; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+.ancestry-copy > .muted { margin: 14px 0 0; font-size: 13px; color: var(--ink); opacity: 0.75; }
+.ancestry-details { margin-top: 6px; font-size: 13px; }
+.europe-split { margin-top: 18px; }
+.europe-split h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.europe-split .muted { margin: 8px 0 0; font-size: 12px; }
+.share-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.share-bars li {
+  --region: var(--accent);
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 84px;
+  gap: 12px;
+  align-items: center;
+}
+.share-bars li[data-region] { --region: var(--region-EUR); }
+.share-bars li[data-region="AFR"] { --region: var(--region-AFR); }
+.share-bars li[data-region="EAS"] { --region: var(--region-EAS); }
+.share-bars li[data-region="SAS"] { --region: var(--region-SAS); }
+.share-bars li[data-region="FIN"] { --region: var(--region-FIN); }
+.share-bars li[data-region="SEU"] { --region: var(--region-SEU); }
+.share-name { font-size: 14px; font-weight: 600; }
+.share-track { position: relative; height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--elevated) 70%, transparent); }
+.share-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--region); }
+.share-range { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--ink); opacity: 0.55; }
+.share-range::before,
+.share-range::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: inherit; }
+.share-range::before { left: 0; }
+.share-range::after { right: 0; }
+.share-value { display: grid; justify-items: end; line-height: 1.15; }
+.share-value b { font-size: 16px; font-weight: 800; }
+.share-value small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.world-map { width: 100%; height: auto; display: block; }
+.world-map .dot { fill: var(--map-land); }
+.world-map .dot.AFR { fill: var(--region-AFR); }
+.world-map .dot.EUR { fill: var(--region-EUR); }
+.world-map .dot.EAS { fill: var(--region-EAS); }
+.world-map .dot.SAS { fill: var(--region-SAS); }
+.world-map .dot.other { fill: var(--map-land); }
+
+/* Couple check: one Punnett square per trait someone carries. */
+.couple { display: grid; gap: 16px; padding: 24px 26px; border-radius: var(--radius); background: var(--surface); }
+.couple > header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+.couple > header svg { color: var(--ink-heart); margin-top: 3px; }
+.couple h2 { margin: 0 0 4px; }
+.couple p { margin: 0; max-width: 72ch; }
+.couple-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.couple-card { display: grid; gap: 10px; align-content: start; padding: 18px; border-radius: var(--radius-small); background: var(--elevated); box-shadow: 0 0 0 1px var(--line); }
+.couple-card[data-risk="yes"] { box-shadow: inset 0 4px 0 var(--sun), 0 0 0 1px var(--line); }
+.couple-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.punnett { border-collapse: separate; border-spacing: 4px; font-size: 12px; margin-left: -4px; }
+.punnett td.corner { background: none; height: auto; padding: 0 6px 0 0; text-align: right; vertical-align: bottom; display: table-cell; }
+.punnett td.corner span { display: block; font-size: 11px; color: var(--faint); white-space: nowrap; }
+.punnett th { padding: 4px 6px; font-weight: 700; color: var(--muted); text-align: center; white-space: nowrap; }
+.punnett th[scope="row"] { text-align: right; min-width: 64px; }
+.punnett th.variant { color: var(--ink); }
+.punnett td { width: 84px; height: 46px; padding: 4px; border-radius: 10px; text-align: center; vertical-align: middle; background: var(--surface); line-height: 1.2; }
+.punnett td[data-kind="carrier"] { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.punnett td[data-kind="severe"] { background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+.punnett td[data-kind="mild"],
+.punnett td[data-kind="situational"] { background: var(--danger-soft); color: var(--danger); font-weight: 600; opacity: 0.85; }
+.punnett td[data-kind="none"] { color: var(--muted); }
+
+/* Medicine pass: drug, gene, level; the QR card beside it. */
+.pass-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: start; }
+.medicine-table { width: 100%; border-collapse: collapse; }
+.medicine-table th { padding: 0 12px 8px 0; font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; }
+.medicine-table td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.medicine-table tr.clickable { cursor: pointer; }
+.medicine-table tr.clickable:hover td { background: var(--surface); }
+.medicine-gene { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.level-chip { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.level-chip[data-level="usual"] { background: var(--result-soft); color: var(--result); }
+.level-chip[data-level="check"] { background: var(--warn-soft); color: var(--warn); }
+.level-chip[data-level="strong"] { background: var(--danger-soft); color: var(--danger); }
+.level-chip[data-level="unclear"] { background: var(--surface); color: var(--none); }
+.pass-qr-card { margin: 0; display: grid; gap: 10px; padding: 16px; border-radius: var(--radius); background: var(--surface); }
+.pass-qr { width: 100%; aspect-ratio: 1; border-radius: 10px; background: #fff; }
+.pass-qr-card figcaption { display: grid; gap: 4px; font-size: 13px; }
+.pass-qr-card figcaption span { color: var(--muted); }
+.pass-disclaimer { margin: 0; font-size: 13px; }
+
+/* Finder: one search field and filter chips above the result list. */
+.finder-controls { display: grid; gap: 12px; margin-bottom: 8px; }
+.finder-controls .search { max-width: 520px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--elevated);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.chip[data-area] svg { color: var(--tone); }
+.chip:hover { border-color: var(--tone, var(--accent)); }
+.chip[aria-pressed="true"] { background: var(--tint, var(--accent)); border-color: var(--tone, var(--accent)); color: var(--tone, var(--accent-ink)); }
+.chip:not([data-area])[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.finder-count { margin: 0 0 6px; font-size: 13px; }
+
+/* Evidence: four steps, this result's step filled. */
+.evidence-ladder { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--radius-small); background: var(--surface); }
+.evidence-ladder h3 { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.evidence-ladder ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.evidence-ladder li { display: grid; gap: 6px; font-size: 12px; color: var(--faint); }
+.evidence-ladder li::before { content: ""; height: 6px; border-radius: 99px; background: var(--line); }
+.evidence-ladder li.below::before { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.evidence-ladder li.on::before { background: var(--accent); }
+.evidence-ladder li.on { color: var(--ink); font-weight: 700; }
+.evidence-ladder p { margin: 0; font-size: 13px; }
+
+@container content (max-width: 900px) {
+  .priority { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .file-check,
+  .ancestry-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@container content (max-width: 640px) {
+  .priority { grid-template-columns: minmax(0, 1fr); }
+  .file-check, .ancestry-panel, .couple { padding: 20px 18px; }
+  .file-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .file-stats b { font-size: 18px; }
+  .file-absent ul { columns: 1; }
+  .share-bars li { grid-template-columns: 84px minmax(0, 1fr) 70px; gap: 8px; }
+  .pass-sheet { grid-template-columns: minmax(0, 1fr); }
+  .pass-qr-card { grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
+  .karyo-bars { gap: 2px; height: 100px; }
+}

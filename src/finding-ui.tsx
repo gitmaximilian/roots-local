@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, X } from "lucide-react";
 import { formatNumber, resultText, t } from "./locale";
 import type { Confidence, Finding, MarkerCheck, Status } from "./types";
 import { usePanelFocus } from "./panel-focus";
+import { EvidenceLadder } from "./evidence";
 
 export const statusLabels = () => ({
   personal: t("Ergebnis"),
@@ -403,6 +404,7 @@ export function Inspector({
           <ConfidenceMeter value={finding.confidence} />
         )}
         <PlainWords finding={finding} showMedical={showMedical} />
+        {!hidden && <EvidenceLadder finding={finding} />}
         {finding.score && !hidden && <ScoreMeter score={finding.score} />}
         <p>{resultText(finding.summary)}</p>
         {!hidden && (

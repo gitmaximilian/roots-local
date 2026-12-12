@@ -55,6 +55,10 @@ import {
 } from "./finding-ui";
 import { Atlas } from "./atlas";
 import { Overview } from "./overview";
+import { CouplePanel } from "./couple";
+import partnerSample from "../fixtures/synthetic-partner.txt?raw";
+import { Finder } from "./finder";
+import { MedicineTable, PassQr, passText, qrRows } from "./med-pass";
 import {
   ResultList,
   areaOf,
@@ -209,7 +213,7 @@ const navigation = (): { id: Page; label: string; Icon: LucideIcon }[] => [
   { id: "atlas", label: t("Atlas"), Icon: MapIcon },
   { id: "variants", label: t("Varianten"), Icon: ScanLine },
   { id: "report", label: t("PDF-Report"), Icon: FileText },
-  { id: "pass", label: t("Medikamenten-Notizen"), Icon: Pill },
+  { id: "pass", label: t("Medikamentenpass"), Icon: Pill },
   { id: "data", label: t("Datenquellen"), Icon: Database },
 ];
 
@@ -1151,6 +1155,7 @@ function App() {
       relatives: ".csv,.tsv,.txt",
       family: ".csv,.tsv,.txt,.zip",
       trio: ".csv,.tsv,.txt,.zip",
+      partner: ".csv,.tsv,.txt,.zip",
       clinical: ".vcf,.gz",
       gene_validity: ".csv",
       maternal_lineage: ".json",
@@ -1182,9 +1187,23 @@ function App() {
       );
     });
   }
-  function pdfBytes(pass: boolean) {
+  function partnerExample() {
+    void run(
+      t("Partnerdatei vergleichen"),
+      async () => {
+        const file = new File([partnerSample], "synthetic-partner.txt", { type: "text/plain" });
+        return call<Report>("importExtra", { kind: "partner", files: [file] });
+      },
+      (result) => {
+        setReport(result);
+        setNotice(t("Begleitdaten übernommen."));
+      },
+    );
+  }
+  async function pdfBytes(pass: boolean) {
+    const qr = pass && model?.medicines.length ? await qrRows(passText(model.medicines)) : null;
     return call<Uint8Array>("renderPdf", {
-      options: { ...options, language, pass },
+      options: { ...options, language, pass, qr },
     });
   }
   function renderPdf() {
@@ -1206,8 +1225,8 @@ function App() {
       t("PDF exportieren"),
       () => pdfBytes(true),
       (bytes) => {
-        download(bytes, "Roots Local Medicine Notes.pdf");
-        setNotice(t("Die Medikamenten-Notizen wurden gespeichert."));
+        download(bytes, "Roots Local Medicine Pass.pdf");
+        setNotice(t("Der Medikamentenpass wurde gespeichert."));
       },
     );
   }
@@ -1624,6 +1643,11 @@ function App() {
                     onOpen={(finding) => setInspected(finding.id)}
                     onSelectArea={selectArea}
                     onOpenPass={() => navigate("pass")}
+                    onShowMissing={() => {
+                      setQuery("");
+                      setFilter("missing");
+                      navigate("chapters");
+                    }}
                     onOpenScores={() =>
                       document.getElementById("scores")?.scrollIntoView({
                         block: "start",
@@ -1631,6 +1655,24 @@ function App() {
                       })
                     }
                   />
+                  {showMedical && (
+                    <CouplePanel
+                      couple={model.couple}
+                      example={model.example}
+                      busy={!!busy}
+                      onOpen={() => extra("partner", t("Partnerdatei vergleichen"))}
+                      onExample={partnerExample}
+                    />
+                  )}
+                  {!area && shownConclusions.length > 0 && (
+                    <Finder
+                      findings={results}
+                      medicines={model.medicines}
+                      showMedical={showMedical}
+                      inspected={inspected}
+                      onOpen={(finding) => setInspected(inspected === finding.id ? undefined : finding.id)}
+                    />
+                  )}
                   {(area || !shownConclusions.length) && (
                   <section className="results-block" id="results" aria-labelledby="results-heading">
                     <header className="section-heading">
@@ -1810,7 +1852,7 @@ function App() {
             {page === "pass" && (
               <>
                 <Heading
-                  title={t("Medikamenten-Notizen")}
+                  title={t("Medikamentenpass")}
                   description={t(
                     "Was Studien über Genvarianten berichten, die beeinflussen können, wie Medikamente wirken. Nur zur Information.",
                   )}
@@ -1823,7 +1865,7 @@ function App() {
                   <div className="notice-card">
                     <p>
                       <strong>
-                        {t("Die Notizen zeigen medizinische Studienergebnisse.")}
+                        {t("Der Pass zeigt medizinische Studienergebnisse.")}
                       </strong>{" "}
                       {t(
                         "Sie stammen aus Verbraucherdaten und brauchen eine Laborbestätigung.",
@@ -1838,46 +1880,31 @@ function App() {
                   </div>
                 ) : (
                   <div className="pass-layout">
-                    <div className="pass-card">
-                      <div className="pass-head">
-                        <strong>{t("Medikamenten-Notizen")}</strong>
-                        <span>Roots Local</span>
+                    {model.medicines.length ? (
+                      <div className="pass-sheet">
+                        <MedicineTable entries={model.medicines} findings={results}
+                          onOpen={(finding) => setInspected(finding.id)} />
+                        <figure className="pass-qr-card">
+                          <PassQr text={passText(model.medicines)} />
+                          <figcaption>
+                            <strong>{t("Pass zum Scannen")}</strong>
+                            <span>{t("Der QR-Code enthält diese Liste als kurzen Text, ohne Link und ohne Daten im Internet.")}</span>
+                          </figcaption>
+                        </figure>
                       </div>
-                      {medicines.length ? (
-                        <dl>
-                          {medicines.slice(0, 7).map((finding) => {
-                            const gene = finding.checks[0]?.gene ?? "";
-                            let line = resultText(finding.conclusion!).split(
-                              ". ",
-                            )[0];
-                            if (line.startsWith(`${gene} `))
-                              line = line.slice(gene.length + 1);
-                            return (
-                              <React.Fragment key={finding.id}>
-                                <dt>{gene}</dt>
-                                <dd>{line.replace(/\.$/, "")}</dd>
-                              </React.Fragment>
-                            );
-                          })}
-                        </dl>
-                      ) : (
-                        <p>
-                          {t("Keine pharmakogenetischen Schlussfolgerungen.")}
-                        </p>
-                      )}
-                      <small>
-                        {t(
-                          "Nur zur Information · kein Medizinprodukt · nicht für Entscheidungen über Medikamente",
-                        )}
-                      </small>
-                    </div>
+                    ) : (
+                      <p>{t("Keine pharmakogenetischen Schlussfolgerungen.")}</p>
+                    )}
+                    <p className="muted pass-disclaimer">
+                      {t("Nur zur Information · kein Medizinprodukt · nicht für Entscheidungen über Medikamente")}
+                    </p>
                     <div className="actions">
                       <button
                         className="button"
                         disabled={!!busy}
                         onClick={savePass}
                       >
-                        {t("Notizen als PDF exportieren")}
+                        {t("Pass als PDF exportieren")}
                         <ArrowDownToLine size={16} />
                       </button>
                       <button

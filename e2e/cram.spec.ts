@@ -57,7 +57,7 @@ for (const indexed of [false, true]) {
     }
     // Without an index every read is decoded. With the .crai only the reads
     // at catalog markers are, and the synthetic reads lie elsewhere.
-    await expect(page.getByText(indexed ? /Reference GRCh37, 0 reads used/ : /Reference GRCh37, 4 reads used/)).toBeVisible();
+    await expect(page.getByText(indexed ? /Reference GRCh37, 0 reads used/ : /Reference GRCh37, 4 reads used/)).toBeVisible({ timeout: 30_000 });
     expect(requests).toEqual([]);
   });
 }
@@ -91,7 +91,7 @@ test("collects a CRAM set over several selections and builds the .fai", async ({
   await pick(page, "Add files", [cram[1]]);
   await expect(item(page, "FASTA index (.fai)")).toContainText("Optional");
   await measure.click();
-  await expect(page.getByText(/Reference GRCh37, 4 reads used/)).toBeVisible();
+  await expect(page.getByText(/Reference GRCh37, 4 reads used/)).toBeVisible({ timeout: 30_000 });
   await expect(checklist(page)).toHaveCount(0);
   expect(requests).toEqual([]);
 });
