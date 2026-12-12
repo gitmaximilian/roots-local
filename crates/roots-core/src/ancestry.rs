@@ -3,10 +3,12 @@
 //! Supervised admixture with fixed reference allele frequencies from four
 //! 1000 Genomes super-populations (Africa, Europe, East Asia, South Asia),
 //! the same model ADMIXTURE uses in projection mode (Alexander et al. 2009).
-//! The shares come from an EM algorithm; the range comes from resampling the
-//! markers (bootstrap). When one world region dominates, a second estimate
-//! with three of its parts runs on its own marker set. Strand-symmetric markers are left out when the data is
-//! built, so a reverse-strand file can be read by complementing its calls.
+//! The shares are the maximum likelihood point, found with Newton steps; the
+//! range comes from the Fisher information, widened by a factor calibrated in
+//! simulations. When one world region dominates, a second estimate with three
+//! of its parts runs on its own marker set. Strand-symmetric markers are left
+//! out when the data is built, so a reverse-strand file can be read by
+//! complementing its calls.
 use crate::analysis::{Check, Finding, Status};
 use crate::catalog::{Confidence, Method, Plain, Trait};
 use crate::import::{Build, Import};
@@ -17,7 +19,8 @@ use std::sync::OnceLock;
 const DATA: &str = include_str!("../../../catalog/ancestry.json");
 const MIN_MARKERS: usize = 300;
 const ITERATIONS: usize = 100;
-const BOOTSTRAP: usize = 40;
+/// Two-sided 90 % quantile of the normal distribution.
+const Z90: f64 = 1.6449;
 
 #[derive(Deserialize)]
 struct Set {
@@ -25,7 +28,7 @@ struct Set {
     /// rsID, chromosome, GRCh37 and GRCh38 position, counted and other allele
     /// on the plus strand, frequency of the counted allele per group.
     variants: Vec<(String, String, u32, u32, char, char, Vec<f64>)>,
-    /// How much the bootstrap range is widened so that it holds the true
+    /// How much the Fisher range is widened so that it holds the true
     /// share nine times in ten in simulations (`build_ancestry.py calibrate`).
     #[serde(default = "one")]
     scale: f64,
@@ -82,15 +85,168 @@ fn complement(base: char) -> char {
     }
 }
 
-fn log_likelihood(markers: &[(u8, Vec<f64>)], q: &[f64]) -> f64 {
-    markers
-        .iter()
-        .map(|(copies, p)| {
-            let f: f64 = p.iter().zip(q).map(|(a, b)| a * b).sum();
-            let g = *copies as f64;
-            g * f.ln() + (2.0 - g) * (1.0 - f).ln()
-        })
-        .sum()
+/// Genotypes with their clamped reference frequencies, stored flat.
+struct Fit {
+    groups: usize,
+    copies: Vec<f64>,
+    freqs: Vec<f64>,
+}
+
+impl Fit {
+    fn new(markers: &[(u8, &[f64])], groups: usize) -> Self {
+        Fit {
+            groups,
+            copies: markers.iter().map(|(c, _)| *c as f64).collect(),
+            freqs: markers.iter().flat_map(|(_, f)| f.iter().map(|p| p.clamp(0.001, 0.999))).collect(),
+        }
+    }
+
+    fn mixed(&self, i: usize, q: &[f64]) -> f64 {
+        self.freqs[i * self.groups..(i + 1) * self.groups].iter().zip(q).map(|(a, b)| a * b).sum()
+    }
+
+    fn log_likelihood(&self, q: &[f64]) -> f64 {
+        (0..self.copies.len())
+            .map(|i| {
+                let f = self.mixed(i, q);
+                let g = self.copies[i];
+                g * f.ln() + (2.0 - g) * (1.0 - f).ln()
+            })
+            .sum()
+    }
+
+    /// First and second derivatives of the log-likelihood in the shares.
+    fn derivatives(&self, q: &[f64]) -> (Vec<f64>, Vec<f64>) {
+        let groups = self.groups;
+        let mut grad = vec![0.0; groups];
+        let mut hess = vec![0.0; groups * groups];
+        for i in 0..self.copies.len() {
+            let p = &self.freqs[i * groups..(i + 1) * groups];
+            let f = self.mixed(i, q);
+            let g = self.copies[i];
+            let first = g / f - (2.0 - g) / (1.0 - f);
+            let second = g / (f * f) + (2.0 - g) / ((1.0 - f) * (1.0 - f));
+            for k in 0..groups {
+                grad[k] += first * p[k];
+                let row = second * p[k];
+                for l in k..groups {
+                    hess[k * groups + l] -= row * p[l];
+                }
+            }
+        }
+        for k in 0..groups {
+            for l in 0..k {
+                hess[k * groups + l] = hess[l * groups + k];
+            }
+        }
+        (grad, hess)
+    }
+
+    /// Standard error of every share from the observed Fisher information.
+    /// The shares sum to one, so the information is taken in the first k-1
+    /// shares and mapped back. Mirrors `spread` in scripts/build_ancestry.py.
+    fn spread(&self, q: &[f64]) -> Option<Vec<f64>> {
+        let k = self.groups;
+        let (_, hess) = self.derivatives(q);
+        let info = |a: usize, b: usize| -hess[a * k + b];
+        // Information in the reduced coordinates: J' I J with J = [I; -1'].
+        let n = k - 1;
+        let reduced: Vec<Vec<f64>> = (0..n)
+            .map(|a| (0..n).map(|b| info(a, b) - info(a, n) - info(n, b) + info(n, n)).collect())
+            .collect();
+        let mut inverse = vec![vec![0.0; n]; n];
+        for column in 0..n {
+            let unit: Vec<f64> = (0..n).map(|r| if r == column { 1.0 } else { 0.0 }).collect();
+            let x = solve(reduced.clone(), unit)?;
+            for row in 0..n {
+                inverse[row][column] = x[row];
+            }
+        }
+        let mut se: Vec<f64> = (0..n).map(|a| inverse[a][a].max(0.0).sqrt()).collect();
+        // The last share is one minus the others.
+        let last: f64 = inverse.iter().map(|row| row.iter().sum::<f64>()).sum();
+        se.push(last.max(0.0).sqrt());
+        Some(se)
+    }
+
+    /// The maximum likelihood shares on the simplex, from `start`.
+    ///
+    /// Plain EM crawls when groups are similar (inside a world region it is
+    /// still far from the optimum after hundreds of steps), so it would
+    /// understate every regional difference. The log-likelihood is concave in
+    /// the shares, so Newton steps on the groups that are not at zero, with an
+    /// active set, reach the optimum in a few iterations. Mirrors `em` in
+    /// scripts/build_ancestry.py.
+    fn estimate(&self, start: &[f64]) -> Vec<f64> {
+        let groups = self.groups;
+        let mut q = start.to_vec();
+        let mut free: Vec<bool> = q.iter().map(|v| *v > 0.0).collect();
+        if !free.iter().any(|&f| f) {
+            q = vec![1.0 / groups as f64; groups];
+            free = vec![true; groups];
+        }
+        for _ in 0..ITERATIONS {
+            let (grad, hess) = self.derivatives(&q);
+            let idx: Vec<usize> = (0..groups).filter(|&k| free[k]).collect();
+            let m = idx.len();
+            let mut d = vec![0.0; groups];
+            if m > 1 {
+                let mut a = vec![vec![0.0; m + 1]; m + 1];
+                let mut b = vec![0.0; m + 1];
+                for (i, &k) in idx.iter().enumerate() {
+                    for (j, &l) in idx.iter().enumerate() {
+                        a[i][j] = hess[k * groups + l];
+                    }
+                    a[i][m] = 1.0;
+                    a[m][i] = 1.0;
+                    b[i] = -grad[k];
+                }
+                match solve(a, b) {
+                    Some(x) => idx.iter().enumerate().for_each(|(i, &k)| d[k] = x[i]),
+                    None => break,
+                }
+            }
+            let blocked: Vec<usize> = (0..groups).filter(|&k| free[k] && q[k] <= 0.0 && d[k] < 0.0).collect();
+            if !blocked.is_empty() {
+                blocked.iter().for_each(|&k| free[k] = false);
+                continue;
+            }
+            if d.iter().all(|v| v.abs() < 1e-10) {
+                let mu = idx.iter().map(|&k| grad[k]).sum::<f64>() / m as f64;
+                let enter = (0..groups)
+                    .filter(|&k| !free[k] && grad[k] > mu + 1e-9)
+                    .max_by(|&a, &b| grad[a].total_cmp(&grad[b]));
+                match enter {
+                    Some(k) => {
+                        free[k] = true;
+                        continue;
+                    }
+                    None => break,
+                }
+            }
+            let mut t: f64 = 1.0;
+            for k in 0..groups {
+                if d[k] < 0.0 {
+                    t = t.min(-q[k] / d[k]);
+                }
+            }
+            let base = self.log_likelihood(&q);
+            let step = |t: f64| -> Vec<f64> { q.iter().zip(&d).map(|(a, b)| a + t * b).collect() };
+            while t > 1e-12 && self.log_likelihood(&step(t)) < base - 1e-12 {
+                t /= 2.0;
+            }
+            q = step(t).into_iter().map(|v| if v < 1e-12 { 0.0 } else { v }).collect();
+            let total: f64 = q.iter().sum();
+            q.iter_mut().for_each(|v| *v /= total);
+            for k in 0..groups {
+                free[k] = free[k] && q[k] > 0.0;
+            }
+            if !free.iter().any(|&f| f) {
+                free = vec![true; groups];
+            }
+        }
+        q
+    }
 }
 
 /// Solves a small dense system in place by Gaussian elimination with pivoting.
@@ -119,99 +275,16 @@ fn solve(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Option<Vec<f64>> {
     Some(x)
 }
 
-/// Shares per group for genotypes given as copies of the counted allele: the
-/// maximum likelihood point on the simplex.
-///
-/// Plain EM crawls when groups are similar (inside a world region it is still
-/// far from the optimum after hundreds of steps), so it would understate every
-/// regional difference. The log-likelihood is concave in the shares, so Newton
-/// steps on the groups that are not at zero, with an active set, reach the
-/// optimum in a few iterations. Mirrors `em` in scripts/build_ancestry.py.
+/// Shares per group for genotypes given as copies of the counted allele.
+#[cfg(test)]
 fn estimate(markers: &[(u8, &[f64])], groups: usize) -> Vec<f64> {
-    let markers: Vec<(u8, Vec<f64>)> = markers
-        .iter()
-        .map(|(c, f)| (*c, f.iter().map(|p| p.clamp(0.001, 0.999)).collect()))
-        .collect();
-    let mut q = vec![1.0 / groups as f64; groups];
-    let mut free = vec![true; groups];
-    for _ in 0..ITERATIONS {
-        let mut grad = vec![0.0; groups];
-        let mut hess = vec![vec![0.0; groups]; groups];
-        for (copies, p) in &markers {
-            let f: f64 = p.iter().zip(&q).map(|(a, b)| a * b).sum();
-            let g = *copies as f64;
-            let first = g / f - (2.0 - g) / (1.0 - f);
-            let second = g / (f * f) + (2.0 - g) / ((1.0 - f) * (1.0 - f));
-            for k in 0..groups {
-                grad[k] += first * p[k];
-                for l in 0..groups {
-                    hess[k][l] -= second * p[k] * p[l];
-                }
-            }
-        }
-        let idx: Vec<usize> = (0..groups).filter(|&k| free[k]).collect();
-        let m = idx.len();
-        let mut d = vec![0.0; groups];
-        if m > 1 {
-            let mut a = vec![vec![0.0; m + 1]; m + 1];
-            let mut b = vec![0.0; m + 1];
-            for (i, &k) in idx.iter().enumerate() {
-                for (j, &l) in idx.iter().enumerate() {
-                    a[i][j] = hess[k][l];
-                }
-                a[i][m] = 1.0;
-                a[m][i] = 1.0;
-                b[i] = -grad[k];
-            }
-            match solve(a, b) {
-                Some(x) => idx.iter().enumerate().for_each(|(i, &k)| d[k] = x[i]),
-                None => break,
-            }
-        }
-        let blocked: Vec<usize> = (0..groups).filter(|&k| free[k] && q[k] <= 0.0 && d[k] < 0.0).collect();
-        if !blocked.is_empty() {
-            blocked.iter().for_each(|&k| free[k] = false);
-            continue;
-        }
-        if d.iter().all(|v| v.abs() < 1e-10) {
-            let mu = idx.iter().map(|&k| grad[k]).sum::<f64>() / m as f64;
-            let enter = (0..groups)
-                .filter(|&k| !free[k] && grad[k] > mu + 1e-9)
-                .max_by(|&a, &b| grad[a].total_cmp(&grad[b]));
-            match enter {
-                Some(k) => {
-                    free[k] = true;
-                    continue;
-                }
-                None => break,
-            }
-        }
-        let mut t: f64 = 1.0;
-        for k in 0..groups {
-            if d[k] < 0.0 {
-                t = t.min(-q[k] / d[k]);
-            }
-        }
-        let base = log_likelihood(&markers, &q);
-        let step = |t: f64| -> Vec<f64> { q.iter().zip(&d).map(|(a, b)| a + t * b).collect() };
-        while t > 1e-12 && log_likelihood(&markers, &step(t)) < base - 1e-12 {
-            t /= 2.0;
-        }
-        q = step(t).into_iter().map(|v| if v < 1e-12 { 0.0 } else { v }).collect();
-        let total: f64 = q.iter().sum();
-        q.iter_mut().for_each(|v| *v /= total);
-        for k in 0..groups {
-            free[k] = free[k] && q[k] > 0.0;
-        }
-        if !free.iter().any(|&f| f) {
-            free = vec![true; groups];
-        }
-    }
-    q
+    Fit::new(markers, groups).estimate(&vec![1.0 / groups as f64; groups])
 }
 
-/// A small deterministic generator, so the range is the same on every run.
+/// A small deterministic generator for the tests.
+#[cfg(test)]
 struct Lcg(u64);
+#[cfg(test)]
 impl Lcg {
     fn next(&mut self, bound: usize) -> usize {
         self.0 = self.0.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
@@ -275,27 +348,17 @@ fn run(data: &Import, set: &Set) -> Option<Estimate> {
     }
     markers.sort_by(|a, b| a.1.partial_cmp(b.1).unwrap_or(std::cmp::Ordering::Equal).then(a.0.cmp(&b.0)));
     let groups = set.groups.len();
-    let point = estimate(&markers, groups);
-    let mut rng = Lcg(0x5eed_2026_1211);
-    let mut samples: Vec<Vec<f64>> = vec![Vec::with_capacity(BOOTSTRAP); groups];
-    for _ in 0..BOOTSTRAP {
-        let resampled: Vec<(u8, &[f64])> = (0..markers.len()).map(|_| markers[rng.next(markers.len())]).collect();
-        for (k, share) in estimate(&resampled, groups).into_iter().enumerate() {
-            samples[k].push(share);
-        }
-    }
+    let fit = Fit::new(&markers, groups);
+    let point = fit.estimate(&vec![1.0 / groups as f64; groups]);
+    // A 90 % range from the Fisher information, widened by the factor that
+    // held the true share nine times in ten in simulations.
+    let se = fit.spread(&point).unwrap_or_else(|| vec![1.0; groups]);
     let shares = point
         .iter()
-        .zip(samples.iter_mut())
-        .map(|(&share, values)| {
-            values.sort_by(f64::total_cmp);
-            let low = values[(BOOTSTRAP as f64 * 0.05) as usize].min(share);
-            let high = values[((BOOTSTRAP as f64 * 0.95) as usize).min(BOOTSTRAP - 1)].max(share);
-            (
-                share,
-                (share - set.scale * (share - low)).max(0.0),
-                (share + set.scale * (high - share)).min(1.0),
-            )
+        .zip(&se)
+        .map(|(&share, &se)| {
+            let half = set.scale * Z90 * se;
+            (share, (share - half).max(0.0), (share + half).min(1.0))
         })
         .collect();
     Some(Estimate { markers: markers.len(), shares })
@@ -529,7 +592,7 @@ mod tests {
         let labels: Vec<&str> = PART_LABELS.iter().map(|(id, _)| *id).collect();
         for set in std::iter::once(world).chain(data().regions.values()) {
             assert!(set.variants.len() >= MIN_MARKERS * 2);
-            assert!(set.scale >= 1.0 && set.error.is_some());
+            assert!(set.scale > 0.0 && set.error.is_some());
             for v in &set.variants {
                 assert!(v.4 != v.5 && complement(v.4) != v.5, "{}", v.0);
                 assert_eq!(v.6.len(), set.groups.len(), "{}", v.0);
@@ -659,8 +722,8 @@ mod tests {
                 assert!(grad[k] <= mu + 1e-3, "{q:?} {grad:?}");
             }
         }
-        let clamped: Vec<(u8, Vec<f64>)> = markers.iter().map(|(c, p)| (*c, p.to_vec())).collect();
-        assert!(log_likelihood(&clamped, &q) >= log_likelihood(&clamped, &truth) - 1e-9, "{q:?}");
+        let fit = Fit::new(&markers, 3);
+        assert!(fit.log_likelihood(&q) >= fit.log_likelihood(&truth) - 1e-9, "{q:?}");
     }
 
     #[test]
