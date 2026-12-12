@@ -205,7 +205,10 @@ export type AncestryRegion = { id: string; share: number; low: number; high: num
 export type AncestryView = {
   markers: number;
   regions: AncestryRegion[];
-  europe?: AncestryRegion[] | null;
+  /** Largest error per person in simulations, on average, 0 to 1. */
+  error?: number | null;
+  /** The parts of the dominant world region. */
+  detail?: { parent: string; regions: AncestryRegion[]; error?: number | null } | null;
 };
 export type LifeArea =
   | "food"

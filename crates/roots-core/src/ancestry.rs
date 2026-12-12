@@ -4,18 +4,19 @@
 //! 1000 Genomes super-populations (Africa, Europe, East Asia, South Asia),
 //! the same model ADMIXTURE uses in projection mode (Alexander et al. 2009).
 //! The shares come from an EM algorithm; the range comes from resampling the
-//! markers (bootstrap). Strand-symmetric markers are left out when the data is
+//! markers (bootstrap). When one world region dominates, a second estimate
+//! with three of its parts runs on its own marker set. Strand-symmetric markers are left out when the data is
 //! built, so a reverse-strand file can be read by complementing its calls.
 use crate::analysis::{Check, Finding, Status};
 use crate::catalog::{Confidence, Method, Plain, Trait};
 use crate::import::{Build, Import};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 
 const DATA: &str = include_str!("../../../catalog/ancestry.json");
 const MIN_MARKERS: usize = 300;
-const ITERATIONS: usize = 300;
+const ITERATIONS: usize = 100;
 const BOOTSTRAP: usize = 40;
 
 #[derive(Deserialize)]
@@ -25,9 +26,12 @@ struct Set {
     /// on the plus strand, frequency of the counted allele per group.
     variants: Vec<(String, String, u32, u32, char, char, Vec<f64>)>,
     /// How much the bootstrap range is widened so that it holds the true
-    /// share nine times in ten in simulations (scripts/calibrate_ancestry.py).
+    /// share nine times in ten in simulations (`build_ancestry.py calibrate`).
     #[serde(default = "one")]
     scale: f64,
+    /// Largest error per person in the same simulations, on average.
+    #[serde(default)]
+    error: Option<f64>,
 }
 
 fn one() -> f64 {
@@ -39,14 +43,15 @@ struct Data {
     release: String,
     #[serde(flatten)]
     world: Set,
-    /// Three parts of Europe, read only for mostly European ancestry.
-    europe: Option<Set>,
+    /// Three parts of each world region, read only when that region dominates.
+    #[serde(default)]
+    regions: BTreeMap<String, Set>,
 }
 
-/// European share from which the split within Europe is shown.
-const EUROPE_FROM: f64 = 0.8;
-/// The split within Europe is shown only when its leading range is narrower than this.
-const EUROPE_WIDEST: f64 = 0.6;
+/// Share of one world region from which its parts are estimated.
+const REGION_FROM: f64 = 0.8;
+/// The parts are shown only when the leading range is narrower than this.
+const REGION_WIDEST: f64 = 0.6;
 
 fn data() -> &'static Data {
     static SET: OnceLock<Data> = OnceLock::new();
@@ -77,38 +82,129 @@ fn complement(base: char) -> char {
     }
 }
 
-/// Shares per group for genotypes given as copies of the counted allele.
+fn log_likelihood(markers: &[(u8, Vec<f64>)], q: &[f64]) -> f64 {
+    markers
+        .iter()
+        .map(|(copies, p)| {
+            let f: f64 = p.iter().zip(q).map(|(a, b)| a * b).sum();
+            let g = *copies as f64;
+            g * f.ln() + (2.0 - g) * (1.0 - f).ln()
+        })
+        .sum()
+}
+
+/// Solves a small dense system in place by Gaussian elimination with pivoting.
+fn solve(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Option<Vec<f64>> {
+    let n = b.len();
+    for col in 0..n {
+        let pivot = (col..n).max_by(|&x, &y| a[x][col].abs().total_cmp(&a[y][col].abs()))?;
+        if a[pivot][col].abs() < 1e-300 {
+            return None;
+        }
+        a.swap(col, pivot);
+        b.swap(col, pivot);
+        for row in col + 1..n {
+            let factor = a[row][col] / a[col][col];
+            for k in col..n {
+                a[row][k] -= factor * a[col][k];
+            }
+            b[row] -= factor * b[col];
+        }
+    }
+    let mut x = vec![0.0; n];
+    for row in (0..n).rev() {
+        let rest: f64 = (row + 1..n).map(|k| a[row][k] * x[k]).sum();
+        x[row] = (b[row] - rest) / a[row][row];
+    }
+    Some(x)
+}
+
+/// Shares per group for genotypes given as copies of the counted allele: the
+/// maximum likelihood point on the simplex.
+///
+/// Plain EM crawls when groups are similar (inside a world region it is still
+/// far from the optimum after hundreds of steps), so it would understate every
+/// regional difference. The log-likelihood is concave in the shares, so Newton
+/// steps on the groups that are not at zero, with an active set, reach the
+/// optimum in a few iterations. Mirrors `em` in scripts/build_ancestry.py.
 fn estimate(markers: &[(u8, &[f64])], groups: usize) -> Vec<f64> {
+    let markers: Vec<(u8, Vec<f64>)> = markers
+        .iter()
+        .map(|(c, f)| (*c, f.iter().map(|p| p.clamp(0.001, 0.999)).collect()))
+        .collect();
     let mut q = vec![1.0 / groups as f64; groups];
+    let mut free = vec![true; groups];
     for _ in 0..ITERATIONS {
-        let mut next = vec![0.0; groups];
-        let mut total = 0.0;
-        for (copies, freqs) in markers {
-            for (count, counted) in [(*copies as f64, true), (2.0 - *copies as f64, false)] {
-                if count == 0.0 {
-                    continue;
+        let mut grad = vec![0.0; groups];
+        let mut hess = vec![vec![0.0; groups]; groups];
+        for (copies, p) in &markers {
+            let f: f64 = p.iter().zip(&q).map(|(a, b)| a * b).sum();
+            let g = *copies as f64;
+            let first = g / f - (2.0 - g) / (1.0 - f);
+            let second = g / (f * f) + (2.0 - g) / ((1.0 - f) * (1.0 - f));
+            for k in 0..groups {
+                grad[k] += first * p[k];
+                for l in 0..groups {
+                    hess[k][l] -= second * p[k] * p[l];
                 }
-                let weights: Vec<f64> = (0..groups)
-                    .map(|k| {
-                        let p = freqs[k].clamp(0.001, 0.999);
-                        q[k] * if counted { p } else { 1.0 - p }
-                    })
-                    .collect();
-                let sum: f64 = weights.iter().sum();
-                if sum <= 0.0 {
-                    continue;
-                }
-                for k in 0..groups {
-                    next[k] += count * weights[k] / sum;
-                }
-                total += count;
             }
         }
-        let updated: Vec<f64> = next.iter().map(|v| v / total).collect();
-        let change: f64 = updated.iter().zip(&q).map(|(a, b)| (a - b).abs()).sum();
-        q = updated;
-        if change < 1e-7 {
-            break;
+        let idx: Vec<usize> = (0..groups).filter(|&k| free[k]).collect();
+        let m = idx.len();
+        let mut d = vec![0.0; groups];
+        if m > 1 {
+            let mut a = vec![vec![0.0; m + 1]; m + 1];
+            let mut b = vec![0.0; m + 1];
+            for (i, &k) in idx.iter().enumerate() {
+                for (j, &l) in idx.iter().enumerate() {
+                    a[i][j] = hess[k][l];
+                }
+                a[i][m] = 1.0;
+                a[m][i] = 1.0;
+                b[i] = -grad[k];
+            }
+            match solve(a, b) {
+                Some(x) => idx.iter().enumerate().for_each(|(i, &k)| d[k] = x[i]),
+                None => break,
+            }
+        }
+        let blocked: Vec<usize> = (0..groups).filter(|&k| free[k] && q[k] <= 0.0 && d[k] < 0.0).collect();
+        if !blocked.is_empty() {
+            blocked.iter().for_each(|&k| free[k] = false);
+            continue;
+        }
+        if d.iter().all(|v| v.abs() < 1e-10) {
+            let mu = idx.iter().map(|&k| grad[k]).sum::<f64>() / m as f64;
+            let enter = (0..groups)
+                .filter(|&k| !free[k] && grad[k] > mu + 1e-9)
+                .max_by(|&a, &b| grad[a].total_cmp(&grad[b]));
+            match enter {
+                Some(k) => {
+                    free[k] = true;
+                    continue;
+                }
+                None => break,
+            }
+        }
+        let mut t: f64 = 1.0;
+        for k in 0..groups {
+            if d[k] < 0.0 {
+                t = t.min(-q[k] / d[k]);
+            }
+        }
+        let base = log_likelihood(&markers, &q);
+        let step = |t: f64| -> Vec<f64> { q.iter().zip(&d).map(|(a, b)| a + t * b).collect() };
+        while t > 1e-12 && log_likelihood(&markers, &step(t)) < base - 1e-12 {
+            t /= 2.0;
+        }
+        q = step(t).into_iter().map(|v| if v < 1e-12 { 0.0 } else { v }).collect();
+        let total: f64 = q.iter().sum();
+        q.iter_mut().for_each(|v| *v /= total);
+        for k in 0..groups {
+            free[k] = free[k] && q[k] > 0.0;
+        }
+        if !free.iter().any(|&f| f) {
+            free = vec![true; groups];
         }
     }
     q
@@ -134,9 +230,9 @@ pub fn calculate(data: &Import) -> Option<Estimate> {
     run(data, &self::data().world)
 }
 
-/// Shares of North-West Europe, Finland and Southern Europe.
-pub fn calculate_europe(data: &Import) -> Option<Estimate> {
-    run(data, self::data().europe.as_ref()?)
+/// Shares of the three parts of one world region (AFR, EUR, EAS or SAS).
+pub fn calculate_within(data: &Import, parent: &str) -> Option<Estimate> {
+    run(data, self::data().regions.get(parent)?)
 }
 
 fn run(data: &Import, set: &Set) -> Option<Estimate> {
@@ -220,8 +316,20 @@ pub struct Region {
 pub struct View {
     pub markers: usize,
     pub regions: Vec<Region>,
-    /// The split within Europe, for mostly European ancestry.
-    pub europe: Option<Vec<Region>>,
+    /// Largest error per person in simulations, on average (0 to 1).
+    pub error: Option<f64>,
+    /// The parts of the dominant world region, when they can be told apart.
+    pub detail: Option<Detail>,
+}
+
+/// Three parts of one world region.
+#[derive(Clone, Debug, Serialize, PartialEq)]
+pub struct Detail {
+    /// AFR, EUR, EAS or SAS.
+    pub parent: String,
+    pub regions: Vec<Region>,
+    /// Largest error per person in simulations, on average (0 to 1).
+    pub error: Option<f64>,
 }
 
 fn regions(estimate: &Estimate, set: &Set) -> Vec<Region> {
@@ -240,7 +348,7 @@ pub fn markers() -> Vec<crate::catalog::Marker> {
     set.world
         .variants
         .iter()
-        .chain(set.europe.iter().flat_map(|e| e.variants.iter()))
+        .chain(set.regions.values().flat_map(|e| e.variants.iter()))
         .filter(|v| seen.insert((v.1.clone(), v.2)))
         .map(|v| crate::catalog::Marker(v.0.clone(), String::new(), v.1.clone(), v.2, v.3, format!("{}{}", v.4, v.5)))
         .collect()
@@ -250,29 +358,35 @@ pub fn markers() -> Vec<crate::catalog::Marker> {
 pub fn analyse(data: &Import) -> (Vec<Finding>, Option<View>) {
     let estimate = calculate(data);
     let set = self::data();
-    let europe = estimate
+    let detail = estimate
         .as_ref()
-        .filter(|e| set.world.groups.iter().position(|g| g == "EUR").is_some_and(|k| e.shares[k].0 >= EUROPE_FROM))
-        .and_then(|_| Some((calculate_europe(data)?, set.europe.as_ref()?)))
-        .map(|(e, s)| regions(&e, s))
-        .filter(|r| {
-            r.iter()
+        .and_then(|e| (0..e.shares.len()).find(|&k| e.shares[k].0 >= REGION_FROM))
+        .and_then(|k| {
+            let parent = set.world.groups[k].clone();
+            let within = set.regions.get(&parent)?;
+            let regions = regions(&calculate_within(data, &parent)?, within);
+            Some(Detail { parent, regions, error: within.error })
+        })
+        .filter(|d| {
+            d.regions
+                .iter()
                 .max_by(|a, b| a.share.total_cmp(&b.share))
-                .is_some_and(|best| best.high - best.low < EUROPE_WIDEST)
+                .is_some_and(|best| best.high - best.low < REGION_WIDEST)
         });
     let view = estimate.as_ref().map(|e| View {
         markers: e.markers,
         regions: regions(e, &set.world),
-        europe: europe.clone(),
+        error: set.world.error,
+        detail: detail.clone(),
     });
-    (findings_for(estimate, europe.as_deref()), view)
+    (findings_for(estimate, detail.as_ref()), view)
 }
 
 pub const ID: &str = "genome-ancestry";
 const TITLE: &str = "Herkunft: deine eigene Schätzung";
 const EVIDENCE: &str = "Schätzung aus Referenzfrequenzen";
 const SUMMARY: &str = "Für jede Weltregion ist bekannt, wie häufig eine Variante dort vorkommt. Aus deinen Genotypen an vielen solchen Stellen schätzt das Modell, welcher Anteil deiner Vorfahren aus welcher Region stammt.";
-const LIMITS: &str = "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Innerhalb Europas unterscheidet das Modell nur grob Nord- und Westeuropa, Finnland und Südeuropa, und nur bei überwiegend europäischer Herkunft. Länder oder Volksgruppen lassen sich so nicht unterscheiden.";
+const LIMITS: &str = "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Innerhalb jeder Region unterscheidet das Modell nur drei grobe Teile, etwa in Europa Nord- und Westeuropa, Finnland und Südeuropa, und nur wenn die Region mindestens 80 % ausmacht. Länder oder Volksgruppen lassen sich so nicht unterscheiden.";
 const POPULATION: &str = "1000 Genomes: Afrika, Europa, Ostasien und Südasien";
 const MESSAGE: &str = "Die Anteile wurden mit festen Referenzfrequenzen geschätzt. Der Bereich enthält den wahren Anteil in Simulationen in 9 von 10 Fällen.";
 const TOO_FEW: &str = "Die Datei enthält zu wenige Referenzstellen für eine Herkunftsschätzung.";
@@ -289,13 +403,23 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
     analyse(data).0
 }
 
-const EUROPE_LABELS: [(&str, &str); 3] = [
+/// Parts of the world regions in German.
+const PART_LABELS: [(&str, &str); 12] = [
     ("NWE", "Nord- und Westeuropa"),
     ("FIN", "Finnland"),
     ("SEU", "Südeuropa"),
+    ("WAF", "Westafrika (Gambia, Sierra Leone)"),
+    ("NGA", "Nigeria"),
+    ("EAF", "Ostafrika (Kenia)"),
+    ("CHN", "China"),
+    ("JPN", "Japan"),
+    ("SEA", "Südostasien (Vietnam, Südchina)"),
+    ("NWS", "Pakistan und Nordwestindien"),
+    ("BGD", "Bangladesch"),
+    ("SIN", "Südindien und Sri Lanka"),
 ];
 
-fn findings_for(estimate: Option<Estimate>, europe: Option<&[Region]>) -> Vec<Finding> {
+fn findings_for(estimate: Option<Estimate>, detail: Option<&Detail>) -> Vec<Finding> {
     let (status, message, checks, headline, meaning, conclusion) = match &estimate {
         Some(e) => {
             let mut order: Vec<usize> = (0..e.shares.len()).collect();
@@ -315,10 +439,13 @@ fn findings_for(estimate: Option<Estimate>, europe: Option<&[Region]>) -> Vec<Fi
                 })
                 .collect();
             let mut checks: Vec<Check> = checks;
-            for region in europe.unwrap_or_default() {
-                let label = EUROPE_LABELS.iter().find(|(id, _)| *id == region.id).map_or(region.id.as_str(), |(_, l)| l);
+            for region in detail.map(|d| d.regions.as_slice()).unwrap_or_default() {
+                let label = PART_LABELS.iter().find(|(id, _)| *id == region.id).map_or(region.id.as_str(), |(_, l)| l);
+                let parent = detail
+                    .and_then(|d| data().world.groups.iter().position(|g| *g == d.parent))
+                    .map_or("", |k| LABELS[k]);
                 checks.push(Check {
-                    id: format!("Europa: {label}"),
+                    id: format!("{parent}: {label}"),
                     gene: String::new(),
                     coordinate: None,
                     call: Some(format!("{} ({}–{})", percent(region.share), percent(region.low), percent(region.high))),
@@ -396,13 +523,22 @@ mod tests {
 
     #[test]
     fn data_is_consistent() {
-        let set = &data().world;
-        assert_eq!(set.groups, ["AFR", "EUR", "EAS", "SAS"]);
-        assert!(set.variants.len() >= MIN_MARKERS * 2);
-        for v in &set.variants {
-            assert!(v.4 != v.5 && complement(v.4) != v.5, "{}", v.0);
-            assert_eq!(v.6.len(), 4, "{}", v.0);
-            assert!(v.6.iter().all(|f| (0.0..=1.0).contains(f)), "{}", v.0);
+        let world = &data().world;
+        assert_eq!(world.groups, ["AFR", "EUR", "EAS", "SAS"]);
+        assert_eq!(data().regions.keys().collect::<Vec<_>>(), ["AFR", "EAS", "EUR", "SAS"]);
+        let labels: Vec<&str> = PART_LABELS.iter().map(|(id, _)| *id).collect();
+        for set in std::iter::once(world).chain(data().regions.values()) {
+            assert!(set.variants.len() >= MIN_MARKERS * 2);
+            assert!(set.scale >= 1.0 && set.error.is_some());
+            for v in &set.variants {
+                assert!(v.4 != v.5 && complement(v.4) != v.5, "{}", v.0);
+                assert_eq!(v.6.len(), set.groups.len(), "{}", v.0);
+                assert!(v.6.iter().all(|f| (0.0..=1.0).contains(f)), "{}", v.0);
+            }
+        }
+        for set in data().regions.values() {
+            assert_eq!(set.groups.len(), 3);
+            assert!(set.groups.iter().all(|g| labels.contains(&g.as_str())), "{:?}", set.groups);
         }
     }
 
@@ -458,27 +594,73 @@ mod tests {
         }
     }
 
+    fn call(v: &(String, String, u32, u32, char, char, Vec<f64>), p: f64) -> Variant {
+        let copies = if p > 0.65 { 2 } else if p > 0.35 { 1 } else { 0 };
+        let call: String = std::iter::repeat_n(v.4, copies).chain(std::iter::repeat_n(v.5, 2 - copies)).collect();
+        Variant { id: v.0.clone(), chromosome: v.1.clone(), position: v.2, alleles: Some(call) }
+    }
+
     #[test]
-    fn europe_is_split_for_european_ancestry() {
-        // World markers at European frequencies, Europe markers at Finnish ones.
-        let mut file = import_for(1);
-        let europe = data().europe.as_ref().expect("europe set");
-        let fin = europe.groups.iter().position(|g| g == "FIN").unwrap();
-        let taken: std::collections::HashSet<u32> = file.rows.iter().map(|r| r.position).collect();
-        for v in &europe.variants {
-            if taken.contains(&v.2) {
-                continue;
+    fn every_region_is_split_into_its_parts() {
+        // World markers at the region's frequencies, regional markers at one part's.
+        let world = &data().world;
+        for (parent, set) in &data().regions {
+            let group = world.groups.iter().position(|g| g == parent).unwrap();
+            for (part, id) in set.groups.iter().enumerate() {
+                let mut file = import_for(group);
+                let taken: std::collections::HashSet<u32> = file.rows.iter().map(|r| r.position).collect();
+                file.rows.extend(set.variants.iter().filter(|v| !taken.contains(&v.2)).map(|v| call(v, v.6[part])));
+                let (_, view) = analyse(&file);
+                let detail = view.unwrap().detail.unwrap_or_else(|| panic!("{parent}/{id}: split shown"));
+                assert_eq!(&detail.parent, parent);
+                let best = detail.regions.iter().max_by(|a, b| a.share.total_cmp(&b.share)).unwrap();
+                assert_eq!(&best.id, id, "{:?}", detail.regions);
+                assert!(detail.regions.iter().all(|r| r.low <= r.share && r.share <= r.high));
             }
-            let p = v.6[fin];
-            let copies = if p > 0.65 { 2 } else if p > 0.35 { 1 } else { 0 };
-            let call: String = std::iter::repeat_n(v.4, copies).chain(std::iter::repeat_n(v.5, 2 - copies)).collect();
-            file.rows.push(Variant { id: v.0.clone(), chromosome: v.1.clone(), position: v.2, alleles: Some(call) });
         }
-        let (_, view) = analyse(&file);
-        let split = view.unwrap().europe.expect("split shown");
-        let best = split.iter().max_by(|a, b| a.share.total_cmp(&b.share)).unwrap();
-        assert_eq!(best.id, "FIN", "{split:?}");
-        assert!(split.iter().all(|r| r.low <= r.share && r.share <= r.high));
+    }
+
+    #[test]
+    fn estimate_reaches_the_optimum_for_similar_groups() {
+        // Three close groups, as inside a world region: at the optimum the
+        // gradient is equal on every group with a share and not larger elsewhere.
+        let mut rng = Lcg(7);
+        let freqs: Vec<Vec<f64>> = (0..3000)
+            .map(|_| {
+                let base = 0.2 + 0.6 * rng.next(1000) as f64 / 1000.0;
+                (0..3).map(|_| (base + 0.1 * (rng.next(1000) as f64 / 1000.0 - 0.5)).clamp(0.01, 0.99)).collect()
+            })
+            .collect();
+        let truth = [0.6, 0.4, 0.0];
+        let markers: Vec<(u8, &[f64])> = freqs
+            .iter()
+            .map(|p| {
+                let f: f64 = p.iter().zip(truth).map(|(a, b)| a * b).sum();
+                let copies = (rng.next(1000) as f64 / 1000.0 < f) as u8 + (rng.next(1000) as f64 / 1000.0 < f) as u8;
+                (copies, p.as_slice())
+            })
+            .collect();
+        let q = estimate(&markers, 3);
+        assert!((q.iter().sum::<f64>() - 1.0).abs() < 1e-9);
+        let mut grad = [0.0; 3];
+        for (copies, p) in &markers {
+            let f: f64 = p.iter().zip(&q).map(|(a, b)| a * b).sum();
+            let g = *copies as f64;
+            for k in 0..3 {
+                grad[k] += (g / f - (2.0 - g) / (1.0 - f)) * p[k];
+            }
+        }
+        let active: Vec<f64> = (0..3).filter(|&k| q[k] > 0.0).map(|k| grad[k]).collect();
+        let mu = active.iter().sum::<f64>() / active.len() as f64;
+        for k in 0..3 {
+            if q[k] > 0.0 {
+                assert!((grad[k] - mu).abs() < 1e-3 * markers.len() as f64 / 100.0, "{q:?} {grad:?}");
+            } else {
+                assert!(grad[k] <= mu + 1e-3, "{q:?} {grad:?}");
+            }
+        }
+        let clamped: Vec<(u8, Vec<f64>)> = markers.iter().map(|(c, p)| (*c, p.to_vec())).collect();
+        assert!(log_likelihood(&clamped, &q) >= log_likelihood(&clamped, &truth) - 1e-9, "{q:?}");
     }
 
     #[test]

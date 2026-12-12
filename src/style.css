@@ -2808,9 +2808,9 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .ancestry-lead { margin: 2px 0 18px; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 .ancestry-copy > .muted { margin: 14px 0 0; font-size: 13px; color: var(--ink); opacity: 0.75; }
 .ancestry-details { margin-top: 6px; font-size: 13px; }
-.europe-split { margin-top: 18px; }
-.europe-split h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
-.europe-split .muted { margin: 8px 0 0; font-size: 12px; }
+.region-split { margin-top: 18px; }
+.region-split h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.region-split .muted { margin: 8px 0 0; font-size: 12px; }
 .share-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .share-bars li {
   --region: var(--accent);
@@ -2823,8 +2823,20 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .share-bars li[data-region="AFR"] { --region: var(--region-AFR); }
 .share-bars li[data-region="EAS"] { --region: var(--region-EAS); }
 .share-bars li[data-region="SAS"] { --region: var(--region-SAS); }
+/* The parts of a world region: its own hue, the leading part full, the others lighter and darker. */
 .share-bars li[data-region="FIN"] { --region: var(--region-FIN); }
 .share-bars li[data-region="SEU"] { --region: var(--region-SEU); }
+.share-bars li[data-region="NGA"] { --region: var(--region-AFR); }
+.share-bars li[data-region="WAF"] { --region: color-mix(in srgb, var(--region-AFR) 60%, var(--map-land)); }
+.share-bars li[data-region="EAF"] { --region: color-mix(in srgb, var(--region-AFR) 70%, var(--ink)); }
+.share-bars li[data-region="CHN"] { --region: var(--region-EAS); }
+.share-bars li[data-region="JPN"] { --region: color-mix(in srgb, var(--region-EAS) 60%, var(--map-land)); }
+.share-bars li[data-region="SEA"] { --region: color-mix(in srgb, var(--region-EAS) 70%, var(--ink)); }
+.share-bars li[data-region="NWS"] { --region: var(--region-SAS); }
+.share-bars li[data-region="BGD"] { --region: color-mix(in srgb, var(--region-SAS) 60%, var(--map-land)); }
+.share-bars li[data-region="SIN"] { --region: color-mix(in srgb, var(--region-SAS) 70%, var(--ink)); }
+/* With a split, both lists share the wider name column so the bars line up. */
+.ancestry-panel[data-split] .share-bars li { grid-template-columns: 170px minmax(0, 1fr) 84px; }
 .share-name { font-size: 14px; font-weight: 600; }
 .share-track { position: relative; height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--elevated) 70%, transparent); }
 .share-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--region); }
@@ -2932,7 +2944,8 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   .file-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .file-stats b { font-size: 18px; }
   .file-absent ul { columns: 1; }
-  .share-bars li { grid-template-columns: 84px minmax(0, 1fr) 70px; gap: 8px; }
+  .share-bars li,
+  .ancestry-panel[data-split] .share-bars li { grid-template-columns: 84px minmax(0, 1fr) 70px; gap: 8px; }
   .pass-sheet { grid-template-columns: minmax(0, 1fr); }
   .pass-qr-card { grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
   .karyo-bars { gap: 2px; height: 100px; }

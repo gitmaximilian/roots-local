@@ -12,7 +12,27 @@ export const regionNames = (): Record<string, string> => ({
   NWE: t("Nord- und Westeuropa"),
   FIN: t("Finnland"),
   SEU: t("Südeuropa"),
+  WAF: t("Westafrika (Gambia, Sierra Leone)"),
+  NGA: t("Nigeria"),
+  EAF: t("Ostafrika (Kenia)"),
+  CHN: t("China"),
+  JPN: t("Japan"),
+  SEA: t("Südostasien (Vietnam, Südchina)"),
+  NWS: t("Pakistan und Nordwestindien"),
+  BGD: t("Bangladesch"),
+  SIN: t("Südindien und Sri Lanka"),
 });
+
+const within = (): Record<string, string> => ({
+  AFR: t("Innerhalb Afrikas"),
+  EUR: t("Innerhalb Europas"),
+  EAS: t("Innerhalb Ostasiens"),
+  SAS: t("Innerhalb Südasiens"),
+});
+
+/** "In simulations the estimate was off by about n points" for an error from 0 to 1. */
+const typicalError = (error?: number | null) =>
+  error == null ? "" : " " + t("In Simulationen lag die Schätzung im Mittel um {n} Prozentpunkte daneben.").replace("{n}", formatNumber(Math.max(1, Math.round(error * 100))));
 
 const percent = (value: number) => `${formatNumber(Math.round(value * 100))} %`;
 
@@ -64,7 +84,7 @@ export function ShareBars({ regions, label }: { regions: AncestryRegion[]; label
 export function AncestryPanel({ view, onOpen }: { view: AncestryView; onOpen?: () => void }) {
   const top = [...view.regions].sort((a, b) => b.share - a.share)[0];
   return (
-    <section className="ancestry-panel" aria-labelledby="ancestry-heading" data-area="origins">
+    <section className="ancestry-panel" aria-labelledby="ancestry-heading" data-area="origins" data-split={view.detail?.regions.length ? "" : undefined}>
       <div className="ancestry-copy">
         <h2 id="ancestry-heading">{t("Woher deine Vorfahren stammen")}</h2>
         <p className="ancestry-lead">
@@ -73,15 +93,19 @@ export function AncestryPanel({ view, onOpen }: { view: AncestryView; onOpen?: (
             : t("Aus mehreren Weltregionen.")}
         </p>
         <ShareBars regions={view.regions} label={t("Anteile nach Weltregion")} />
-        {view.europe && view.europe.length > 0 && (
-          <div className="europe-split">
-            <h3>{t("Innerhalb Europas")}</h3>
-            <ShareBars regions={view.europe} label={t("Anteile innerhalb Europas")} />
-            <p className="muted">{t("Nur ein Hinweis: Die Teile Europas unterscheiden sich genetisch wenig.")}</p>
+        {view.detail && view.detail.regions.length > 0 && (
+          <div className="region-split" data-parent={view.detail.parent}>
+            <h3>{within()[view.detail.parent] ?? view.detail.parent}</h3>
+            <ShareBars regions={view.detail.regions} label={within()[view.detail.parent] ?? view.detail.parent} />
+            <p className="muted">
+              {t("Nur ein Hinweis: Die Teile einer Weltregion unterscheiden sich genetisch wenig.")}
+              {typicalError(view.detail.error)}
+            </p>
           </div>
         )}
         <p className="muted">
           {t("Geschätzt aus {n} Stellen deiner Datei. Die Linie zeigt den Bereich, in dem der Wert mit 90 % Sicherheit liegt.").replace("{n}", formatNumber(view.markers))}
+          {typicalError(view.error)}
         </p>
         {onOpen && (
           <button className="text-button ancestry-details" onClick={onOpen}>{t("Methode und Grenzen")}</button>

@@ -177,8 +177,26 @@
 )
 
 // ---------- Shared pieces of the insights pages ----------
-#let region-color = (AFR: rgb("#b5651d"), EUR: rgb("#2456c9"), EAS: rgb("#0b7a63"), SAS: rgb("#b0284a"), NWE: rgb("#2456c9"), FIN: rgb("#5b7fe0"), SEU: rgb("#1f3a8a"))
-#let region-name(id) = (AFR: tr("Afrika", "Africa"), EUR: tr("Europa", "Europe"), EAS: tr("Ostasien", "East Asia"), SAS: tr("Südasien", "South Asia"), NWE: tr("Nord- und Westeuropa", "North and West Europe"), FIN: tr("Finnland", "Finland"), SEU: tr("Südeuropa", "Southern Europe")).at(id)
+#let region-color = (
+  AFR: rgb("#b5651d"), EUR: rgb("#2456c9"), EAS: rgb("#0b7a63"), SAS: rgb("#b0284a"),
+  NWE: rgb("#2456c9"), FIN: rgb("#5b7fe0"), SEU: rgb("#1f3a8a"),
+  NGA: rgb("#b5651d"), WAF: rgb("#d9a066"), EAF: rgb("#7a4312"),
+  CHN: rgb("#0b7a63"), JPN: rgb("#5fb39f"), SEA: rgb("#07513f"),
+  NWS: rgb("#b0284a"), BGD: rgb("#d77a8e"), SIN: rgb("#761a31"),
+)
+#let region-name(id) = (
+  AFR: tr("Afrika", "Africa"), EUR: tr("Europa", "Europe"), EAS: tr("Ostasien", "East Asia"), SAS: tr("Südasien", "South Asia"),
+  NWE: tr("Nord- und Westeuropa", "North and West Europe"), FIN: tr("Finnland", "Finland"), SEU: tr("Südeuropa", "Southern Europe"),
+  WAF: tr("Westafrika (Gambia, Sierra Leone)", "West Africa (Gambia, Sierra Leone)"), NGA: tr("Nigeria", "Nigeria"), EAF: tr("Ostafrika (Kenia)", "East Africa (Kenya)"),
+  CHN: tr("China", "China"), JPN: tr("Japan", "Japan"), SEA: tr("Südostasien (Vietnam, Südchina)", "South-East Asia (Vietnam, southern China)"),
+  NWS: tr("Pakistan und Nordwestindien", "Pakistan and north-west India"), BGD: tr("Bangladesch", "Bangladesh"), SIN: tr("Südindien und Sri Lanka", "South India and Sri Lanka"),
+).at(id, default: id)
+#let within-name(id) = (AFR: tr("Innerhalb Afrikas", "Within Africa"), EUR: tr("Innerhalb Europas", "Within Europe"), EAS: tr("Innerhalb Ostasiens", "Within East Asia"), SAS: tr("Innerhalb Südasiens", "Within South Asia")).at(id, default: id)
+// "In simulations the estimate was off by n points on average", or nothing.
+#let typical-error(error) = if error == none { "" } else {
+  let n = str(calc.max(1, int(calc.round(error * 100))))
+  tr(" In Simulationen lag die Schätzung im Mittel um " + n + " Prozentpunkte daneben.", " In simulations the estimate was off by " + n + " percentage points on average.")
+}
 #let pct(v) = str(int(calc.round(v * 100))) + " %"
 // Land as dots on a 3° grid; each reference region is filled as strongly as its share.
 #let world-map(regions, width) = {
@@ -203,7 +221,7 @@
   })
 }
 // Bars with the calibrated range as a line with end marks.
-#let share-bars(regions, width: 62mm) = grid(columns: (30mm, width, 1fr), row-gutter: 3mm, column-gutter: 3mm, align: horizon,
+#let share-bars(regions, width: 62mm, name: 30mm) = grid(columns: (name, width, 1fr), row-gutter: 3mm, column-gutter: 3mm, align: horizon,
   ..regions.sorted(key: r => -r.share).map(r => (
     text(size: 9.5pt, region-name(r.id)),
     box(width: width, height: 3.4mm, {
@@ -492,18 +510,23 @@
     #let lead = report.ancestry.regions.sorted(key: r => -r.share).first()
     #text(size: 9pt, weight: "bold", fill: area-ink.origins, tr("Woher deine Vorfahren stammen", "Where your ancestors come from")) \
     #text(size: 16pt, weight: "extrabold")[#if lead.share >= 0.8 [#tr("Vor allem aus ", "Mostly from ")#region-name(lead.id).] else [#tr("Eine Mischung mehrerer Regionen.", "A mix of several regions.")]]
+    #let detail = report.ancestry.at("detail", default: none)
+    // With the split the card still has to fit on the page with the file check.
+    #let (map, name, width) = if detail == none { (150mm, 30mm, 80mm) } else { (100mm, 52mm, 58mm) }
+    #v(2mm)
+    #align(center, world-map(report.ancestry.regions, map))
     #v(3mm)
-    #align(center, world-map(report.ancestry.regions, 150mm))
-    #v(4mm)
-    #share-bars(report.ancestry.regions, width: 80mm)
-    #if report.ancestry.at("europe", default: none) != none [
-      #v(3mm)
-      #text(size: 9.5pt, weight: "bold", tr("Innerhalb Europas, nur ein Hinweis", "Within Europe, just a hint"))
+    #share-bars(report.ancestry.regions, width: width, name: name)
+    #if detail != none [
+      #v(2.5mm)
+      #text(size: 9.5pt, weight: "bold", within-name(detail.parent) + tr(", nur ein Hinweis", ", just a hint"))
       #v(1.5mm)
-      #share-bars(report.ancestry.europe, width: 80mm)
+      #share-bars(detail.regions, width: width, name: name)
+      #v(1mm)
+      #text(size: 8pt, fill: secondary, tr("Die Teile einer Weltregion unterscheiden sich genetisch wenig.", "The parts of a world region differ little genetically.") + typical-error(detail.at("error", default: none)))
     ]
     #v(2mm)
-    #text(size: 8pt, fill: secondary)[#tr("Geschätzt aus ", "Estimated from ")#thousands(report.ancestry.markers)#tr(" Stellen deiner Datei. Die Linie zeigt den Bereich, der in Simulationen den wahren Anteil in 9 von 10 Fällen enthält. Nur vier große Weltregionen; Länder lassen sich so nicht unterscheiden.", " positions in your file. The line shows the range that held the true share in 9 of 10 simulated cases. Only four large world regions; countries cannot be told apart this way.")]
+    #text(size: 8pt, fill: secondary)[#tr("Geschätzt aus ", "Estimated from ")#thousands(report.ancestry.markers)#tr(" Stellen deiner Datei. Die Linie zeigt den Bereich, der in Simulationen den wahren Anteil in 9 von 10 Fällen enthält. Nur vier große Weltregionen; Länder lassen sich so nicht unterscheiden.", " positions in your file. The line shows the range that held the true share in 9 of 10 simulated cases. Only four large world regions; countries cannot be told apart this way.")#typical-error(report.ancestry.at("error", default: none))]
   ]
 ]
 #pagebreak()
@@ -785,32 +808,33 @@
     if not report.options.short { pagebreak(weak: true) }
     heading(level: 1, [#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title])
     if chapter.id == "01" and report.at("ancestry", default: none) != none {
-      let names = (AFR: tr("Afrika", "Africa"), EUR: tr("Europa", "Europe"), EAS: tr("Ostasien", "East Asia"), SAS: tr("Südasien", "South Asia"), NWE: tr("Nord- und Westeuropa", "North and West Europe"), FIN: tr("Finnland", "Finland"), SEU: tr("Südeuropa", "Southern Europe"))
-      let colors = (AFR: rgb("#b5651d"), EUR: rgb("#2456c9"), EAS: rgb("#0b7a63"), SAS: rgb("#b0284a"), NWE: rgb("#2456c9"), FIN: rgb("#5b7fe0"), SEU: rgb("#1f3a8a"))
       let pct(v) = str(calc.round(v * 100)) + " %"
-      let bars(regions) = {
-        let width = 90mm
-        grid(columns: (34mm, width, 1fr), row-gutter: 2.6mm, column-gutter: 4mm, align: horizon,
+      let bars(regions, width: 90mm, name: 34mm) = {
+        grid(columns: (name, width, 1fr), row-gutter: 2.6mm, column-gutter: 4mm, align: horizon,
           ..regions.sorted(key: r => -r.share).map(r => (
-            text(size: 9.5pt, names.at(r.id)),
+            text(size: 9.5pt, region-name(r.id)),
             box(width: width, height: 3.2mm, {
               place(rect(width: 100%, height: 100%, radius: 1.6mm, fill: rgb("#eef1f4")))
-              place(rect(width: calc.max(r.share * width, 0.6mm), height: 100%, radius: 1.6mm, fill: colors.at(r.id)))
+              place(rect(width: calc.max(r.share * width, 0.6mm), height: 100%, radius: 1.6mm, fill: region-color.at(r.id, default: ink)))
               place(dx: r.low * width, dy: 1.6mm - 0.3pt, line(length: calc.max((r.high - r.low) * width, 0.4mm), stroke: 0.6pt + ink))
             }),
             [#text(size: 9.5pt, weight: "bold", pct(r.share)) #text(size: 8pt, fill: secondary)[#pct(r.low)–#pct(r.high)]],
           )).flatten())
       }
       heading(level: 2, tr("Deine Herkunft in Zahlen", "Your ancestry in numbers"))
-      bars(report.ancestry.regions)
-      if report.ancestry.at("europe", default: none) != none {
+      let detail = report.ancestry.at("detail", default: none)
+      let (name, width) = if detail == none { (34mm, 90mm) } else { (52mm, 72mm) }
+      bars(report.ancestry.regions, width: width, name: name)
+      if detail != none {
         v(2mm)
-        text(size: 9.5pt, weight: "semibold", tr("Innerhalb Europas, nur ein Hinweis", "Within Europe, just a hint"))
+        text(size: 9.5pt, weight: "semibold", within-name(detail.parent) + tr(", nur ein Hinweis", ", just a hint"))
         v(1mm)
-        bars(report.ancestry.europe)
+        bars(detail.regions, width: width, name: name)
+        v(1mm)
+        text(size: 8.5pt, fill: secondary, tr("Die Teile einer Weltregion unterscheiden sich genetisch wenig.", "The parts of a world region differ little genetically.") + typical-error(detail.at("error", default: none)))
       }
       v(1mm)
-      text(size: 8.5pt, fill: secondary, tr("Die Linie zeigt den Bereich, der den wahren Anteil in Simulationen in 9 von 10 Fällen enthält. Geschätzt aus ", "The line shows the range that holds the true share in 9 of 10 simulated cases. Estimated from ") + str(report.ancestry.markers) + tr(" Stellen deiner Datei.", " positions in your file."))
+      text(size: 8.5pt, fill: secondary, tr("Die Linie zeigt den Bereich, der den wahren Anteil in Simulationen in 9 von 10 Fällen enthält. Geschätzt aus ", "The line shows the range that holds the true share in 9 of 10 simulated cases. Estimated from ") + thousands(report.ancestry.markers) + tr(" Stellen deiner Datei.", " positions in your file.") + typical-error(report.ancestry.at("error", default: none)))
     }
     if chapter.id == "01" and report.external.origins.len() > 0 {
       heading(level: 2, tr("Übernommene Herkunftsangaben", "Imported ancestry results"))

@@ -2087,10 +2087,19 @@
   "Mehrere Regionen haben einen deutlichen Anteil. Das ist bei vielen Menschen so, etwa wenn Eltern aus verschiedenen Weltregionen stammen.": "Several regions have a clear share. This is true of many people, for example when parents come from different world regions.",
   "Der größte Teil deiner Vorfahren stammt aus einer Weltregion. Kleine Anteile anderer Regionen liegen oft im Rahmen der Messungenauigkeit.": "Most of your ancestors come from one world region. Small shares of other regions are often within the margin of error.",
   "Woher stammen meine Vorfahren?": "Where do my ancestors come from?",
-  "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Innerhalb Europas unterscheidet das Modell nur grob Nord- und Westeuropa, Finnland und Südeuropa, und nur bei überwiegend europäischer Herkunft. Länder oder Volksgruppen lassen sich so nicht unterscheiden.": "There are only four large reference regions. The Americas, Oceania, and North Africa and the Middle East are missing as groups of their own and appear as a mix. Within Europe the model only roughly tells North and West Europe, Finland and Southern Europe apart, and only for mostly European ancestry. Countries or ethnic groups cannot be told apart this way.",
   "Die Anteile wurden mit festen Referenzfrequenzen geschätzt. Der Bereich enthält den wahren Anteil in Simulationen in 9 von 10 Fällen.": "The shares were estimated with fixed reference frequencies. In simulations, the range holds the true share in 9 of 10 cases.",
   "Europa: Nord- und Westeuropa": "Europe: North and West Europe",
   "Europa: Finnland": "Europe: Finland",
   "Europa: Südeuropa": "Europe: Southern Europe",
-  "Hinweis": "Hint"
+  "Hinweis": "Hint",
+  "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Innerhalb jeder Region unterscheidet das Modell nur drei grobe Teile, etwa in Europa Nord- und Westeuropa, Finnland und Südeuropa, und nur wenn die Region mindestens 80 % ausmacht. Länder oder Volksgruppen lassen sich so nicht unterscheiden.": "There are only four large reference regions. The Americas, Oceania, North Africa and the Middle East have no group of their own and appear as a mix. Within each region the model tells apart only three rough parts, in Europe for example North and West Europe, Finland and Southern Europe, and only when that region makes up at least 80 %. Countries or ethnic groups cannot be told apart this way.",
+  "Afrika: Westafrika (Gambia, Sierra Leone)": "Africa: West Africa (Gambia, Sierra Leone)",
+  "Afrika: Nigeria": "Africa: Nigeria",
+  "Afrika: Ostafrika (Kenia)": "Africa: East Africa (Kenya)",
+  "Ostasien: China": "East Asia: China",
+  "Ostasien: Japan": "East Asia: Japan",
+  "Ostasien: Südostasien (Vietnam, Südchina)": "East Asia: South-East Asia (Vietnam, southern China)",
+  "Südasien: Pakistan und Nordwestindien": "South Asia: Pakistan and north-west India",
+  "Südasien: Bangladesch": "South Asia: Bangladesh",
+  "Südasien: Südindien und Sri Lanka": "South Asia: South India and Sri Lanka"
 }

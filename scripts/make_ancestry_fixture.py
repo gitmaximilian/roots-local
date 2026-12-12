@@ -2,7 +2,7 @@
 
 The example person is synthetic: 90 % European (North-West Europe) and 10 %
 South Asian ancestry. Their genotypes at WORLD reference markers and at
-EUROPE markers are drawn from those frequencies with a fixed seed, so the
+markers of the European regional set are drawn from those frequencies with a fixed seed, so the
 example shows the estimate, its range, and the split within Europe.
 
 Rows of the fixture that are not ancestry markers stay as they are; earlier
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "fixtures/synthetic-myheritage.txt"
-WORLD, EUROPE = 400, 350
+WORLD, EUROPE = 1500, 2500
 MIX = {"EUR": 0.9, "SAS": 0.1}
 
 
@@ -46,7 +46,7 @@ def main():
         taken.add((v[1], v[2]))
         p = sum(share * v[6][groups.index(g)] for g, share in MIX.items())
         new.append(call(v, p))
-    europe = data["europe"]
+    europe = data["regions"]["EUR"]
     nwe = europe["groups"].index("NWE")
     candidates = [v for v in europe["variants"] if (v[1], v[2]) not in taken and v[0] not in rule_ids]
     for v in rng.sample(candidates, EUROPE):
