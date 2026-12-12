@@ -73,7 +73,7 @@ export function ShareBars({ regions, label }: { regions: AncestryRegion[]; label
           </span>
           <span className="share-value">
             <b className="num">{percent(r.share)}</b>
-            <small>{percent(r.low)}–{percent(r.high)}</small>
+            {percent(r.low) !== percent(r.high) && <small>{percent(r.low)}–{percent(r.high)}</small>}
           </span>
         </li>
       ))}
@@ -104,7 +104,7 @@ export function AncestryPanel({ view, onOpen }: { view: AncestryView; onOpen?: (
           </div>
         )}
         <p className="muted">
-          {t("Geschätzt aus {n} Stellen deiner Datei. Die Linie zeigt den Bereich, in dem der Wert mit 90 % Sicherheit liegt.").replace("{n}", formatNumber(view.markers))}
+          {t("Geschätzt aus {n} Stellen deiner Datei. Die Linie zeigt den Bereich, der in Simulationen den wahren Anteil in 9 von 10 Fällen enthält.").replace("{n}", formatNumber(view.markers))}
           {typicalError(view.error)}
         </p>
         {onOpen && (

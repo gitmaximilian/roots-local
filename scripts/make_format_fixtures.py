@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[1]
 rows = [
     line.split(",")
     for line in (root / "fixtures/synthetic-myheritage.txt").read_text().splitlines()
-    if line.startswith("rs")
+    if line[:2] == "rs" or line[:1] == "i"
 ]
 out = root / "fixtures/formats"
 out.mkdir(exist_ok=True)

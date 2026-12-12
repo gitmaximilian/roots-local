@@ -66,7 +66,8 @@ SPACING = 50_000
 # Markers per set, from `tune`; the size of the app grows with every marker.
 LIMITS = {"world": 20_000, "EUR": 10_000, "AFR": 10_000, "EAS": 10_000, "SAS": 10_000}
 SYMMETRIC = {frozenset("AT"), frozenset("CG")}
-BOOTSTRAP = 40
+# 90 % two-sided normal quantile for the range from the Fisher information.
+Z90 = 1.6449
 ITERATIONS = 100
 TARGET = 0.9
 
@@ -179,6 +180,26 @@ def em(g, p, k):
     return q
 
 
+def spread(g, p, q):
+    """Standard error of every share from the observed Fisher information.
+
+    The shares sum to one, so the information is taken in the first k-1
+    shares and mapped back. Mirrors `spread` in crates/roots-core/src/ancestry.rs.
+    """
+    p = np.clip(p, 0.001, 0.999)
+    k = len(q)
+    f = p @ q
+    w = g / f**2 + (2 - g) / (1 - f) ** 2
+    info = (p * w[:, None]).T @ p
+    jac = np.vstack([np.eye(k - 1), -np.ones(k - 1)])
+    reduced = jac.T @ info @ jac
+    try:
+        cov = jac @ np.linalg.inv(reduced) @ jac.T
+    except np.linalg.LinAlgError:
+        return np.ones(k)
+    return np.sqrt(np.clip(np.diag(cov), 0, None))
+
+
 def mixtures(k, rng):
     out = [np.eye(k)[i] for i in range(k)]
     for i in range(k):
@@ -208,12 +229,8 @@ def simulate(p, n, chromosomes, positions, limit, people, covered, rng, bootstra
             point = em(g, ref, k)
             low = high = point
             if bootstrap:
-                samples = np.sort(np.array([
-                    em(g[b], ref[b], k)
-                    for b in (rng.integers(0, len(g), len(g)) for _ in range(BOOTSTRAP))
-                ]), 0)
-                low = np.minimum(samples[int(BOOTSTRAP * 0.05)], point)
-                high = np.maximum(samples[min(int(BOOTSTRAP * 0.95), BOOTSTRAP - 1)], point)
+                se = spread(g, ref, point)
+                low, high = point - Z90 * se, point + Z90 * se
             cases.append((q, point, low, high))
     return cases
 
@@ -292,12 +309,14 @@ def calibrate():
         _, p, n = all_sets[name]
         cases = simulate(p, n, chromosomes, positions, len(target["variants"]), people, 0.5, rng)
         raw = coverage(cases, 1.0)
-        scale = 1.0
+        # The smallest factor, in steps of 0.05, at which the range holds the
+        # true share in at least 90 % of cases; it may also narrow the range.
+        scale = 0.3
         while coverage(cases, scale) < TARGET and scale < 8:
-            scale = round(scale + 0.1, 2)
+            scale = round(scale + 0.05, 2)
         target["scale"], target["error"] = scale, round(error(cases), 3)
         print(f"{name}: {len(cases)} simulated people, {len(target['variants'])} markers, half read; "
-              f"largest error per person {error(cases) * 100:.1f} points on average; bootstrap range "
+              f"largest error per person {error(cases) * 100:.1f} points on average; Fisher range "
               f"covers {raw:.0%}, with scale {scale} {coverage(cases, scale):.0%}", flush=True)
 
     one("world", data)

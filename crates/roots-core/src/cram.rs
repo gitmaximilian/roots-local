@@ -412,8 +412,11 @@ where
         None => count(reader.records(&header), &mut sites, cancel)?,
         Some(crai) => {
             // Nearby positions share one query, so a CRAM is decoded about
-            // once even for tens of thousands of positions.
-            const GAP: usize = 250_000;
+            // once even for tens of thousands of positions. The ancestry sets
+            // alone put a site every 55 kb on average, so wide gaps are rare
+            // and a generous limit costs few extra reads but saves hundreds
+            // of queries (each one slow in WebKit).
+            const GAP: usize = 2_000_000;
             let mut reads = 0;
             let mut start = 0;
             while start < sites.len() {

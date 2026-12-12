@@ -51,8 +51,9 @@ export function Finder({
         .some((v) => v.toLowerCase().includes(q));
     });
   }, [base, query, area, notable, medicines]);
+  const idle = !query.trim() && !area && !notable;
   return (
-    <section className="finder" aria-labelledby="finder-heading">
+    <section className="finder" aria-labelledby="finder-heading" data-idle={idle ? "" : undefined}>
       <header className="section-heading">
         <h2 id="finder-heading">{t("Alle Ergebnisse durchsuchen")}</h2>
       </header>
@@ -85,9 +86,10 @@ export function Finder({
       <p className="muted finder-count" role="status">
         {formatNumber(matches.length)} {matches.length === 1 ? t("Ergebnis") : t("Ergebnisse")}
       </p>
-      {!query.trim() && !area && !notable ? null : matches.length > 0 ? (
+      {matches.length > 0 ? (
+        // Without a query or filter a short preview; "show all" opens the rest.
         <ResultList key={`${query}|${area}|${notable}`} findings={matches} showMedical={showMedical}
-          inspected={inspected} grouped={!area} limit={8} onOpen={onOpen} />
+          inspected={inspected} grouped={!area && !idle} limit={idle ? 4 : 8} onOpen={onOpen} />
       ) : (
         <p>{t("Keine passenden Ergebnisse. Versuche ein anderes Wort oder entferne einen Filter.")}</p>
       )}

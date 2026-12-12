@@ -29,7 +29,7 @@ TRAITS = {
         ),
         sources=[("Brooks et al. · PLoS Medicine (2009)", "https://pubmed.ncbi.nlm.nih.gov/19320537/")],
         results=[
-            ("Kein Hinweis auf rotes Gesicht nach Alkohol", "No sign of flushing after alcohol",
+            ("Dein Körper baut Alkohol-Abbauprodukte normal ab", "Your body clears alcohol by-products normally",
              "Du hast die Variante nicht. Dein Körper baut Acetaldehyd normal schnell ab, wie bei fast allen Menschen in Europa.",
              "You do not carry the variant. Your body breaks down acetaldehyde at normal speed, like almost everyone in Europe."),
             ("Du wirst nach Alkohol wahrscheinlich rot", "You probably flush after alcohol",
@@ -60,7 +60,7 @@ TRAITS = {
             "Whatever the result, exercise, a healthy weight and balanced food lower the risk the most. Your GP can measure your long-term blood sugar (HbA1c); that tells far more than this test.",
         ),
         results=[
-            ("Kein erhöhtes Risiko durch diese Variante", "No added risk from this variant",
+            ("Übliches Diabetesrisiko an dieser Stelle", "Usual diabetes risk at this position",
              "Du hast die Risikovariante nicht. Dein Diabetesrisiko hängt trotzdem vor allem von Gewicht, Bewegung, Alter und Familie ab.",
              "You do not carry the risk variant. Your diabetes risk still depends mainly on weight, exercise, age and family."),
             ("Leicht erhöhtes Diabetesrisiko", "Slightly raised diabetes risk",
@@ -92,7 +92,7 @@ TRAITS = {
         ),
         sources=[("Allen et al. · New England Journal of Medicine (2008)", "https://pubmed.ncbi.nlm.nih.gov/18199861/")],
         results=[
-            ("Kein Hinweis auf erbliche Eisenüberladung", "No sign of inherited iron overload",
+            ("Häufigster Typ beim Eisen-Gen HFE", "Most common type of the iron gene HFE",
              "Du hast die häufigste Hämochromatose-Variante nicht. Seltenere Ursachen wurden hier nicht geprüft.",
              "You do not carry the most common haemochromatosis variant. Rarer causes were not checked here."),
             ("Trägerin oder Träger, meist ohne Folgen", "Carrier, usually without consequences",
@@ -156,7 +156,7 @@ TRAITS = {
         ),
         sources=[("GeneReviews: Factor V Leiden Thrombophilia", "https://www.ncbi.nlm.nih.gov/books/NBK1368/")],
         results=[
-            ("Kein Faktor-V-Leiden", "No factor V Leiden",
+            ("Übliche Form des Gerinnungsfaktors V", "Usual form of clotting factor V",
              "Du hast die Variante nicht. Dein Thromboserisiko ist von dieser Stelle aus nicht erhöht.",
              "You do not carry the variant. From this position, your thrombosis risk is not raised."),
             ("Faktor-V-Leiden: eine Kopie", "Factor V Leiden: one copy",
@@ -192,7 +192,7 @@ TRAITS = {
         ),
         effect=dict(allele="A", confidence="moderate", clinical=True),
         results=[
-            ("Kein Hinweis auf schwächere Wirkung von Clopidogrel", "No sign of weaker clopidogrel effect",
+            ("Clopidogrel wirkt wahrscheinlich wie üblich", "Clopidogrel likely works as usual",
              "Du hast die häufigste lahmlegende Variante nicht. Seltenere Varianten wurden hier nicht geprüft.",
              "You do not carry the most common disabling variant. Rarer variants were not checked here."),
             ("Clopidogrel könnte schwächer wirken", "Clopidogrel may work less well",
@@ -219,7 +219,7 @@ TRAITS = {
             "This matters only if chemotherapy with 5-FU, capecitabine or tegafur is planned. Then be sure to show it to the care team before it starts; in many countries testing is done beforehand anyway.",
         ),
         results=[
-            ("Kein DPYD*2A", "No DPYD*2A",
+            ("Üblicher Abbau von Fluorouracil (DPYD*2A)", "Usual breakdown of fluorouracil (DPYD*2A)",
              "Du hast diese Variante nicht. Es gibt weitere DPYD-Varianten; vor einer Chemotherapie wird trotzdem eigens getestet.",
              "You do not carry this variant. There are other DPYD variants; testing is still done separately before chemotherapy."),
             ("DPYD*2A: eine Kopie", "DPYD*2A: one copy",
@@ -246,7 +246,7 @@ TRAITS = {
             "This matters only if chemotherapy with 5-FU, capecitabine or tegafur is planned. Then be sure to show it to the care team before it starts.",
         ),
         results=[
-            ("Kein DPYD*13", "No DPYD*13",
+            ("Üblicher Abbau von Fluorouracil (DPYD*13)", "Usual breakdown of fluorouracil (DPYD*13)",
              "Du hast diese Variante nicht. Vor einer Chemotherapie wird trotzdem eigens getestet.",
              "You do not carry this variant. Testing is still done separately before chemotherapy."),
             ("DPYD*13: eine Kopie", "DPYD*13: one copy",
@@ -390,7 +390,7 @@ TRAITS = {
             "This matters only if you take or are about to take azathioprine, mercaptopurine or thioguanine. Then show the result to the care team; a lab test can confirm it. " + MED_EN,
         ),
         results=[
-            ("Kein Hinweis auf schlechte Verträglichkeit von Thiopurinen", "No sign of poor thiopurine tolerance",
+            ("Thiopurine werden wahrscheinlich gut vertragen", "Thiopurines are likely well tolerated",
              "Du hast die Variante nicht, wie fast alle Menschen in Europa.",
              "You do not carry the variant, like almost everyone in Europe."),
             ("Thiopurine werden schlechter vertragen", "Thiopurines are tolerated less well",
@@ -449,7 +449,7 @@ TRAITS = {
         ),
         sources=[("GeneReviews: Prothrombin Thrombophilia", "https://www.ncbi.nlm.nih.gov/books/NBK1148/")],
         results=[
-            ("Keine Prothrombin-Mutation", "No prothrombin mutation",
+            ("Übliche Form des Prothrombin-Gens", "Usual form of the prothrombin gene",
              "Du hast die Variante nicht. Dein Thromboserisiko ist von dieser Stelle aus nicht erhöht.",
              "You do not carry the variant. From this position, your thrombosis risk is not raised."),
             ("Prothrombin-Mutation: eine Kopie", "Prothrombin mutation: one copy",
@@ -503,7 +503,7 @@ TRAITS = {
             "If you smoke, quitting always pays off, whatever the result. Help with quitting, such as counselling and nicotine replacement, doubles the chances. If you do not smoke, there is nothing to do.",
         ),
         results=[
-            ("Ohne die Abhängigkeits-Variante", "Without the dependence variant",
+            ("Übliches Risiko für Nikotinabhängigkeit an dieser Stelle", "Usual risk of nicotine dependence at this position",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Eine Kopie: bei Rauchenden etwas mehr Zigaretten", "One copy: slightly more cigarettes in smokers",
@@ -534,7 +534,7 @@ TRAITS = {
             "For your heart, blood pressure, cholesterol, smoking, exercise, weight and blood sugar count far more. Have these measured regularly at a health check-up.",
         ),
         results=[
-            ("Ohne die 9p21-Risikovariante", "Without the 9p21 risk variant",
+            ("Niedrigeres Herzrisiko an der Stelle 9p21", "Lower heart risk at the 9p21 position",
              "Du hast die Risikovariante nicht. Dein Herzrisiko hängt trotzdem vor allem vom Lebensstil ab.",
              "You do not carry the risk variant. Your heart risk still depends mainly on lifestyle."),
             ("Eine Kopie: leicht erhöhtes Herzrisiko", "One copy: slightly raised heart risk",
@@ -565,7 +565,7 @@ TRAITS = {
             "Watch for skipped beats, a racing heart or an irregular pulse and have it checked by a doctor. A smartwatch with an ECG function can give hints but does not replace an examination. Blood pressure, weight and little alcohol lower the risk for everyone.",
         ),
         results=[
-            ("Ohne die 4q25-Risikovariante", "Without the 4q25 risk variant",
+            ("Niedrigeres Risiko für Vorhofflimmern an der Stelle 4q25", "Lower atrial fibrillation risk at the 4q25 position",
              "Du hast die Risikovariante nicht.",
              "You do not carry the risk variant."),
             ("Eine Kopie: höheres Risiko für Vorhofflimmern", "One copy: higher risk of atrial fibrillation",
@@ -596,7 +596,7 @@ TRAITS = {
             "Lp(a) can be measured once in a lifetime with a simple blood test; that tells far more than this test. Ask about it at your next health check-up, especially if your family has had early heart attacks.",
         ),
         results=[
-            ("Kein Hinweis auf erhöhtes Lp(a) an dieser Stelle", "No sign of raised Lp(a) at this position",
+            ("Übliches Lp(a) an dieser Stelle", "Usual Lp(a) at this position",
              "Du hast die Variante nicht. Dein Lp(a) kann trotzdem aus anderen Gründen hoch sein; nur eine Messung zeigt das.",
              "You do not carry the variant. Your Lp(a) can still be high for other reasons; only a measurement shows this."),
             ("Lp(a) wahrscheinlich erhöht", "Lp(a) probably raised",
@@ -681,7 +681,7 @@ TRAITS = {
             "Not smoking matters most for carriers. With two copies, have your alpha-1 antitrypsin level measured and talk to your doctor.",
         ),
         results=[
-            ("Keine Z-Variante", "No Z variant",
+            ("Alpha-1-Antitrypsin: übliche Form an der Z-Stelle", "Alpha-1 antitrypsin: usual form at the Z position",
              "Du hast die Z-Variante nicht.",
              "You do not carry the Z variant."),
             ("Trägerin oder Träger der Z-Variante", "Carrier of the Z variant",
@@ -712,7 +712,7 @@ TRAITS = {
             "Not smoking and eating vegetables and fruit protect the eyes. From about 50, regular check-ups with an eye doctor make sense, especially if relatives are affected.",
         ),
         results=[
-            ("Ohne die CFH-Risikovariante", "Without the CFH risk variant",
+            ("Niedrigeres Makula-Risiko bei CFH", "Lower macular risk at CFH",
              "Du hast die Risikovariante nicht.",
              "You do not carry the risk variant."),
             ("Eine Kopie: höheres Risiko für Makuladegeneration", "One copy: higher risk of macular degeneration",
@@ -743,7 +743,7 @@ TRAITS = {
             "Not smoking and eating vegetables and fruit protect the eyes. From about 50, regular check-ups with an eye doctor make sense.",
         ),
         results=[
-            ("Ohne die ARMS2-Risikovariante", "Without the ARMS2 risk variant",
+            ("Niedrigeres Makula-Risiko bei ARMS2", "Lower macular risk at ARMS2",
              "Du hast die Risikovariante nicht.",
              "You do not carry the risk variant."),
             ("Eine Kopie: höheres Risiko für Makuladegeneration", "One copy: higher risk of macular degeneration",
@@ -774,7 +774,7 @@ TRAITS = {
             "Do not go gluten-free on suspicion. If you have stomach trouble, diarrhoea or iron deficiency, get a blood test for coeliac disease while you are still eating gluten. Without a matching inherited factor, coeliac disease is very unlikely.",
         ),
         results=[
-            ("Kein HLA-DQ2.5 an dieser Stelle", "No HLA-DQ2.5 at this position",
+            ("Übliche Form an der Stelle für HLA-DQ2.5", "Usual form at the HLA-DQ2.5 position",
              "An dieser Stelle zeigt sich kein HLA-DQ2.5. Die zweite Form, HLA-DQ8, wird eigens geprüft.",
              "No HLA-DQ2.5 shows at this position. The second form, HLA-DQ8, is checked separately."),
             ("Wahrscheinlich eine Kopie HLA-DQ2.5", "Probably one copy of HLA-DQ2.5",
@@ -805,7 +805,7 @@ TRAITS = {
             "Do not go gluten-free on suspicion. If you have symptoms, get a blood test for coeliac disease while you are still eating gluten.",
         ),
         results=[
-            ("Kein HLA-DQ8 an dieser Stelle", "No HLA-DQ8 at this position",
+            ("Übliche Form an der Stelle für HLA-DQ8", "Usual form at the HLA-DQ8 position",
              "An dieser Stelle zeigt sich kein HLA-DQ8.",
              "No HLA-DQ8 shows at this position."),
             ("Wahrscheinlich eine Kopie HLA-DQ8", "Probably one copy of HLA-DQ8",
@@ -836,7 +836,7 @@ TRAITS = {
             "If you have back pain that is worse at night or in the morning and gets better with movement, or a red, painful eye: get it checked and mention this result. Otherwise there is nothing to do.",
         ),
         results=[
-            ("Kein HLA-B27 an dieser Stelle", "No HLA-B27 at this position",
+            ("Übliche Form an der Stelle für HLA-B27", "Usual form at the HLA-B27 position",
              "An dieser Stelle zeigt sich kein HLA-B27.",
              "No HLA-B27 shows at this position."),
             ("Wahrscheinlich HLA-B27", "Probably HLA-B27",
@@ -867,7 +867,7 @@ TRAITS = {
             "Not smoking lowers the risk of Crohn's disease. If you have lasting diarrhoea, stomach pain or weight loss, get it checked by a doctor.",
         ),
         results=[
-            ("Ohne die NOD2-Variante R702W", "Without the NOD2 variant R702W",
+            ("Übliche Form von NOD2 (R702W)", "Usual form of NOD2 (R702W)",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Eine Kopie: leicht erhöhtes Crohn-Risiko", "One copy: slightly raised Crohn's risk",
@@ -894,7 +894,7 @@ TRAITS = {
             "Usually nothing to do. If a blood test ever shows slightly raised bilirubin, or your eyes turn a little yellow when fasting, mention this result. Before chemotherapy with irinotecan, the care team should know.",
         ),
         results=[
-            ("Kein Gilbert-Typ an dieser Stelle", "No Gilbert type at this position",
+            ("Üblicher Bilirubin-Abbau an dieser Stelle", "Usual bilirubin breakdown at this position",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Eine Kopie: Bilirubin vielleicht etwas höher", "One copy: bilirubin perhaps slightly higher",
@@ -925,7 +925,7 @@ TRAITS = {
             "Plenty of water, little alcohol (especially beer), few sugary drinks and less meat lower uric acid. Have it measured at a health check-up. If you take rosuvastatin, show the result to your doctor.",
         ),
         results=[
-            ("Ohne die Gicht-Variante", "Without the gout variant",
+            ("Übliche Harnsäure-Ausscheidung bei ABCG2", "Usual uric acid excretion at ABCG2",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Eine Kopie: Harnsäure etwas höher", "One copy: uric acid somewhat higher",

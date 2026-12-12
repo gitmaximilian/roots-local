@@ -17,8 +17,10 @@ test("shows genetic scores with percentile and coverage", async ({ page }) => {
   const overview = page.locator(".score-overview");
   await expect(overview.getByRole("heading", { name: "Genetic scores" })).toBeVisible();
   await expect(overview.getByText(/medical scores are hidden/)).toBeVisible();
-  // Five scores first, the rest on request.
-  await expect(overview.locator(".score-row")).toHaveCount(5);
+  // The extremes stand in the comparison above; the full list opens on request.
+  await expect(overview.locator(".score-row")).toHaveCount(0);
+  await overview.getByRole("button", { name: /^Show all/ }).click();
+  expect(await overview.locator(".score-row").count()).toBeGreaterThan(5);
   await expect(overview.getByText(/^(top|bottom) 10%$/).first()).toBeVisible();
   await expect(overview.getByText(/tends to (higher|lower)/).first()).toBeVisible();
   // Every percentile uses the same face with equal-width digits.
@@ -46,6 +48,5 @@ test("shows genetic scores with percentile and coverage", async ({ page }) => {
   await page.getByRole("button", { name: /^(Show|Anzeigen)$/ }).first().click();
   await page.getByRole("button", { name: /I understand, show them|Verstanden, einblenden/ }).click();
   await expect(overview.getByText(/medical scores are hidden/)).toHaveCount(0);
-  await overview.getByRole("button", { name: /^Show all/ }).click();
   expect(await overview.locator(".score-row").count()).toBeGreaterThan(100);
 });

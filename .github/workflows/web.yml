@@ -41,6 +41,13 @@ jobs:
       - run: npm run test:parity -- python
       - run: npx playwright install --with-deps chromium webkit
       - run: ROOTS_TEST_PYTHON=python npm run test:e2e -- --trace off
+      # On failure keep the page snapshots and messages for diagnosis.
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e2e-failures
+          path: test-results/
+          retention-days: 7
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: roots-local-web

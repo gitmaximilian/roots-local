@@ -23,7 +23,7 @@ TRAITS = {
         ),
         sources=[("GeneReviews: HFE Hemochromatosis", "https://www.ncbi.nlm.nih.gov/books/NBK1440/")],
         results=[
-            ("Keine H63D-Variante", "No H63D variant",
+            ("Übliche Form von HFE an der Stelle H63D", "Usual form of HFE at the H63D position",
              "Du hast die Variante H63D nicht.",
              "You do not carry the H63D variant."),
             ("Eine Kopie H63D, meist ohne Folgen", "One copy of H63D, usually without effect",
@@ -51,7 +51,7 @@ TRAITS = {
         ),
         sources=[("GeneReviews: Sickle Cell Disease", "https://www.ncbi.nlm.nih.gov/books/NBK1377/")],
         results=[
-            ("Keine Sichelzell-Variante", "No sickle cell variant",
+            ("Übliche Form des Blutfarbstoff-Gens", "Usual form of the haemoglobin gene",
              "Du hast die Variante HbS nicht.",
              "You do not carry the HbS variant."),
             ("Wahrscheinlich Sichelzell-Anlage", "Probably sickle cell trait",
@@ -79,7 +79,7 @@ TRAITS = {
         ),
         sources=[("GeneReviews: Alpha-1 Antitrypsin Deficiency", "https://www.ncbi.nlm.nih.gov/books/NBK1519/")],
         results=[
-            ("Keine S-Variante", "No S variant",
+            ("Alpha-1-Antitrypsin: übliche Form an der S-Stelle", "Alpha-1 antitrypsin: usual form at the S position",
              "Du hast die S-Variante nicht.",
              "You do not carry the S variant."),
             ("Eine Kopie der S-Variante", "One copy of the S variant",
@@ -107,7 +107,7 @@ TRAITS = {
         ),
         sources=[("MedlinePlus Genetics: Pseudocholinesterase deficiency", "https://medlineplus.gov/genetics/condition/pseudocholinesterase-deficiency/")],
         results=[
-            ("Keine atypische Variante", "No atypical variant",
+            ("Narkosemittel werden wie üblich abgebaut (BCHE)", "Anaesthetics are broken down as usual (BCHE)",
              "Du hast die atypische Variante nicht. Narkosemittel wirken bei dir von dieser Stelle aus normal lang.",
              "You do not carry the atypical variant. From this position, anaesthesia medicines act for the normal time."),
             ("Eine Kopie der atypischen Variante", "One copy of the atypical variant",
@@ -163,7 +163,7 @@ TRAITS = {
         ),
         sources=[("CPIC-Leitlinie: Abacavir und HLA-B", "https://cpicpgx.org/guidelines/guideline-for-abacavir-and-hla-b/")],
         results=[
-            ("Kein Hinweis auf HLA-B*57:01", "No sign of HLA-B*57:01",
+            ("Übliche Form an der Stelle für HLA-B*57:01", "Usual form at the HLA-B*57:01 position",
              "Der Marker zeigt kein HLA-B*57:01.",
              "The marker shows no HLA-B*57:01."),
             ("Wahrscheinlich HLA-B*57:01", "Probably HLA-B*57:01",
