@@ -76,7 +76,7 @@ void ready
     return loadPdf();
   })
   .then(() => post({ type: "ready", part: "pdf" }))
-  .catch(() => undefined);
+  .catch((error: unknown) => console.error("engine start-up failed:", error));
 
 async function handle(request: Request): Promise<unknown> {
   const session = await ready;
@@ -125,12 +125,16 @@ self.onmessage = (event: MessageEvent<Request | { type: "cancel-flag"; flag: Sha
       const transfer = value instanceof Uint8Array ? [value.buffer] : [];
       post({ type: "result", id: message.id, ok: true, value }, transfer);
     },
-    (error: unknown) =>
+    (error: unknown) => {
+      // Strings are messages for the reader; anything else is a fault in an
+      // engine, kept in the console for diagnosis.
+      if (typeof error !== "string") console.error(`${message.method} failed:`, error);
       post({
         type: "result",
         id: message.id,
         ok: false,
         error: typeof error === "string" ? error : "",
-      }),
+      });
+    },
   );
 };

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { started } from "./startup";
 
 test("finding can be closed by its button and by Escape without losing focus", async ({ page, hasTouch }) => {

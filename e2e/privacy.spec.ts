@@ -7,26 +7,12 @@
 // - any request at all happens after start-up (both engines loaded),
 // - anything other than the language choice is stored in the browser,
 // - the same workflow does not also work completely offline.
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { type BrowserContext, type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { started } from "./startup";
-
-// Console output of the page and its workers, attached when a test fails.
-const messages: string[] = [];
-test.beforeEach(({ page }) => {
-  messages.length = 0;
-  page.on("console", (m) => messages.push(`${m.type()}: ${m.text()}`));
-  page.on("pageerror", (e) => messages.push(`pageerror: ${e.message}`));
-  page.on("worker", (w) => w.on("close", () => messages.push(`worker closed: ${w.url()}`)));
-  page.on("crash", () => messages.push("page crashed"));
-});
-test.afterEach(async ({ page }, info) => {
-  if (info.status === info.expectedStatus) return;
-  const busy = await page.locator(".feedback").allInnerTexts().catch(() => []);
-  await info.attach("console", { body: [...messages, `feedback: ${busy.join(" | ")}`].join("\n"), contentType: "text/plain" });
-});
 
 const SAMPLE = fileURLToPath(new URL("../fixtures/synthetic-myheritage.txt", import.meta.url));
 const PYTHON = process.env.ROOTS_TEST_PYTHON;

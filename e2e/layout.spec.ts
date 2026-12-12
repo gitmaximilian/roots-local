@@ -1,5 +1,5 @@
 // Layout regressions found in the design review.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { started } from "./startup";
 
 async function example(page: import("@playwright/test").Page) {

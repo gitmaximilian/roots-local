@@ -1,6 +1,6 @@
 // Built-in genetic scores appear as findings with an estimated percentile.
 // Medical scores join the overview only after the medical opt-in.
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { fileURLToPath } from "node:url";
 import { started } from "./startup";
 
