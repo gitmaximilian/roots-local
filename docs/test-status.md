@@ -4,7 +4,7 @@ Roots Local is a web app. The macOS desktop app (v0.2.0) was retired on 2026-11-
 
 | Check | Result |
 |---|---|
-| Rust core and PDF renderer | 44 tests (22 unit, 22 integration) including PDF content checks across 16 language, length, and privacy combinations, rendered with the same Typst crate and fonts as the browser |
+| Rust core and PDF renderer | 52 tests (30 unit, 22 integration) including PDF content checks across 16 language, length, and privacy combinations, rendered with the same Typst crate and fonts as the browser |
 | Web ↔ native parity | `scripts/parity.mjs`: the analysis model from the shipped WebAssembly is byte-identical to the native core; full report EN and DE, summary report, and medicine pass have identical text |
 | 0.2.0 ↔ 0.3.0 | Model JSON for the synthetic fixture byte-identical in EN and DE; PDF text identical on all pages except the version number |
 | Privacy suite | `e2e/privacy.spec.ts`, 8 runs: Chromium, WebKit, iPhone 15 and Pixel 7 emulation, each online and offline |
@@ -12,6 +12,8 @@ Roots Local is a web app. The macOS desktop app (v0.2.0) was retired on 2026-11-
 | Python | 5 tests for the GWAS importer and Haplogrep helper |
 
 ## Verification log
+
+**2026-12-12, ancestry release.** Rust: 30 unit and 22 integration tests passed. New in `ancestry.rs`: the estimate reaches the likelihood optimum for three close groups (gradient check), every part of all four world regions is found by its split, and the data check covers the regional sets. `build_ancestry.py calibrate` simulated 300 people per set with half of the markers read: largest error per person on average 1.9 points for the world set (20,000 markers, scale 1.1), 14.8 for Europe, 11.8 for Africa, 11.7 for East Asia and 16.9 for South Asia (10,000 markers each, scale 2.4 to 3.2). The previous EM stopped after 200 to 300 steps far from the optimum for similar groups (for example 64 % instead of 96 %), which the old figures included. Unit tests: 13 passed. Parity: 5 identical comparisons. Playwright in Chromium, WebKit, iPhone and Android: 97 passed, 15 skipped. The PDF keeps the file check and the ancestry card with its split on page 2, checked by eye in German.
 
 **2026-12-12, insights release.** Rust: 29 unit and 22 integration tests passed, including the medicine pass on one page with full starter coverage in both languages, and `ancestry.rs` with a new test that the Europe split finds the right region (5 tests). `scripts/calibrate_ancestry.py` simulated 300 people for the world set (4,260 markers, half read): the largest error per person was 5.0 points on average, the plain bootstrap range covered 48 %, with scale 1.5 it covers 92 %. For the Europe set (2,586 markers) the error was 16.7 points and the scale 2.2; the split is therefore shown only when its range is narrower than 60 points. Unit tests: 13 passed. Parity: 5 identical comparisons. Playwright in Chromium, WebKit, iPhone and Android: 97 passed, 15 skipped; the new audit test covers file check, ancestry, search, medicine pass QR and couple check. Preview `01c1a45d` and the custom domain (deployment `309facb8`): 94 passed, 18 skipped each. CI gave the full PDF download and CRAM decoding without an index more time after two timeouts on the shared runner. `scripts/verify_pdf.py` now checks the three columns and the file and ancestry page.
 
