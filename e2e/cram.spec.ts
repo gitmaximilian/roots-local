@@ -103,7 +103,11 @@ test("takes several dropped files", async ({ page }) => {
     await page.evaluate((files) => {
       const transfer = new DataTransfer();
       for (const { name, data } of files) {
-        const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+        // A plain loop: Uint8Array.from with a callback per character took
+        // over 30 s for the 3 MB example in WebKit on the CI runner.
+        const text = atob(data);
+        const bytes = new Uint8Array(text.length);
+        for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
         transfer.items.add(new File([bytes], name));
       }
       for (const type of ["dragenter", "dragover", "drop"]) {

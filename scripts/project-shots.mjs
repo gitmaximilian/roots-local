@@ -25,12 +25,15 @@ const browser = await chromium.launch();
 const wide = { viewport: { width: 1200, height: 750 }, deviceScaleFactor: 1.8 };
 for (const scheme of ["light", "dark"]) {
   const { context, page } = await open(browser, wide, scheme);
-  await page.evaluate(() => {
-    const content = document.querySelector(".content");
-    const target = document.querySelector(".file-check");
-    if (content && target) content.scrollTop += target.getBoundingClientRect().top - 84;
-  });
-  await page.waitForTimeout(300);
+  // Light: the top with the strip of your own letters. Dark: the file check.
+  if (scheme === "dark") {
+    await page.evaluate(() => {
+      const content = document.querySelector(".content");
+      const target = document.querySelector(".file-check");
+      if (content && target) content.scrollTop += target.getBoundingClientRect().top - 84;
+    });
+  }
+  await page.waitForTimeout(scheme === "light" ? 900 : 300);
   await shot(page, `rootslocal-desktop-${scheme}`);
   if (scheme === "light") {
     await shot(page.locator(".ancestry-panel"), "rootslocal-ancestry");
