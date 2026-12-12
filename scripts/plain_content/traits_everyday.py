@@ -246,7 +246,7 @@ TRAITS = {
         ),
         effect=dict(allele="T", confidence="low", clinical=False),
         results=[
-            ("Kein Hinweis auf glatteres Haar an dieser Stelle", "No sign of straighter hair at this position",
+            ("Häufige Form an dieser Haar-Stelle", "Common form at this hair position",
              "Du hast die Variante für glatteres Haar nicht. Das ist der häufigste Typ; ob dein Haar glatt oder lockig ist, entscheiden dann andere Gene.",
              "You do not carry the variant for straighter hair. This is the most common type; other genes then decide whether your hair is straight or curly."),
             ("Leichte Tendenz zu glatterem Haar", "Slight tendency to straighter hair",
@@ -273,7 +273,7 @@ TRAITS = {
             "Nothing to do. If you are curious: in Northern Europe most people carry the variant, in Southern Europe clearly fewer, and in East Asia almost nobody.",
         ),
         results=[
-            ("Ohne die europäische Milch-Variante", "Without the European milk variant",
+            ("Ältere Form des Milch-Gens", "Ancestral form of the milk gene",
              "Du hast die europäische Milch-Variante nicht. So ging es fast allen Menschen vor der Milchwirtschaft, und so ist es weltweit noch heute bei den meisten Erwachsenen.",
              "You do not carry the European milk variant. That was true for almost everyone before dairy farming, and it is still true for most adults worldwide."),
             ("Eine Kopie der europäischen Milch-Variante", "One copy of the European milk variant",
@@ -300,7 +300,7 @@ TRAITS = {
             "If your skin burns quickly, sun protection matters especially for you: shade, clothing, sunscreen. MC1R variants raise the risk of skin cancer even without red hair. Have unusual moles checked by a doctor.",
         ),
         results=[
-            ("Diese Rothaar-Variante fehlt", "This red-hair variant is absent",
+            ("Übliche MC1R-Form an der Stelle R151C", "Usual MC1R form at the R151C position",
              "Du hast die Variante R151C nicht. Andere MC1R-Varianten, etwa R160W, werden eigens geprüft.",
              "You do not carry the variant R151C. Other MC1R variants, such as R160W, are checked separately."),
             ("Eine Kopie einer Rothaar-Variante", "One copy of a red-hair variant",
@@ -354,7 +354,7 @@ TRAITS = {
             "Nothing to do. Whatever your genes: fair skin needs more sun protection, and dark skin makes less vitamin D when there is little sun.",
         ),
         results=[
-            ("Ohne die Variante für hellere Haut", "Without the variant for lighter skin",
+            ("Ältere Form des Hautfarben-Gens SLC24A5", "Ancestral form of the skin colour gene SLC24A5",
              "Du hast die Variante nicht. Das ist in Afrika und Ostasien der häufigste Typ. Deine Hautfarbe bestimmen dann vor allem andere Gene.",
              "You do not carry the variant. This is the most common type in Africa and East Asia. Your skin colour is then decided mainly by other genes."),
             ("Eine Kopie der Variante für hellere Haut", "One copy of the variant for lighter skin",
@@ -408,7 +408,7 @@ TRAITS = {
             "Sun, diet and season matter far more than this variant. If you want to know your vitamin D level, have it measured instead of dosing by the test.",
         ),
         results=[
-            ("Kein Hinweis auf niedrigeres Vitamin D", "No sign of lower vitamin D",
+            ("Üblicher Vitamin-D-Spiegel an dieser Stelle", "Usual vitamin D level at this position",
              "Du hast die Variante nicht, die mit etwas niedrigerem Vitamin D verbunden ist.",
              "You do not carry the variant linked to slightly lower vitamin D."),
             ("Vitamin D im Mittel minimal niedriger", "Vitamin D minimally lower on average",
@@ -435,7 +435,7 @@ TRAITS = {
             "Nothing to do. If you carry the variant, check whether the back of your upper front teeth is slightly shovel-shaped.",
         ),
         results=[
-            ("Ohne die asiatische Haar-Variante", "Without the Asian hair variant",
+            ("Häufigste Haar-Form außerhalb Ostasiens", "Most common hair type outside East Asia",
              "Du hast die Variante nicht, wie fast alle Menschen in Europa und Afrika.",
              "You do not carry the variant, like almost everyone in Europe and Africa."),
             ("Eine Kopie der Variante für dickere Haare", "One copy of the variant for thicker hair",
@@ -462,7 +462,7 @@ TRAITS = {
             "If your skin burns quickly, sun protection matters especially for you: shade, clothing, sunscreen. Have unusual moles checked by a doctor.",
         ),
         results=[
-            ("Diese Rothaar-Variante fehlt", "This red-hair variant is absent",
+            ("Übliche MC1R-Form an der Stelle R160W", "Usual MC1R form at the R160W position",
              "Du hast die Variante R160W nicht.",
              "You do not carry the variant R160W."),
             ("Eine Kopie einer Rothaar-Variante", "One copy of a red-hair variant",
@@ -489,7 +489,7 @@ TRAITS = {
             "Nothing to do. Compare the result with the finding on blue or brown eyes and with your reflection.",
         ),
         results=[
-            ("Ohne die Variante für grüne Augen", "Without the variant for green eyes",
+            ("Häufigster Typ beim Augenfarben-Gen OCA2", "Most common type of the eye colour gene OCA2",
              "Du hast die Variante nicht. Das ist der häufigste Typ.",
              "You do not carry the variant. This is the most common type."),
             ("Tendenz zu grünen oder haselnussbraunen Augen", "Tendency to green or hazel eyes",
@@ -516,7 +516,7 @@ TRAITS = {
             "If your skin burns quickly, sun protection and shade matter especially for you. New freckles in summer show that your skin is getting a lot of sun.",
         ),
         results=[
-            ("Ohne die Sommersprossen-Variante", "Without the freckle variant",
+            ("Häufigster Typ beim Sommersprossen-Gen IRF4", "Most common type of the freckle gene IRF4",
              "Du hast die Variante nicht. Das ist der häufigste Typ.",
              "You do not carry the variant. This is the most common type."),
             ("Tendenz zu Sommersprossen", "Tendency to freckles",
@@ -543,7 +543,7 @@ TRAITS = {
             "If your skin burns quickly, sun protection and shade matter especially for you. Sunglasses also protect light eyes.",
         ),
         results=[
-            ("Ohne die Variante für hellere Augen", "Without the variant for lighter eyes",
+            ("Häufigster Typ beim Augenfarben-Gen TYR", "Most common type of the eye colour gene TYR",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Tendenz zu helleren Augen", "Tendency to lighter eyes",
@@ -570,7 +570,7 @@ TRAITS = {
             "Nothing to do. You can see how light your skin is better than any test; this variant explains only a small part of it.",
         ),
         results=[
-            ("Ohne diese Pigment-Variante", "Without this pigment variant",
+            ("Häufigster Typ beim Pigment-Gen TYR", "Most common type of the pigment gene TYR",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Leichte Tendenz zu hellerer Haut", "Slight tendency to lighter skin",
@@ -597,7 +597,7 @@ TRAITS = {
             "Nothing to do. Many blond children get darker hair later; that is down to other genes and hormones.",
         ),
         results=[
-            ("Ohne die Blond-Variante", "Without the blond variant",
+            ("Häufigster Typ beim Haarfarben-Gen KITLG", "Most common type of the hair colour gene KITLG",
              "Du hast die Blond-Variante nicht.",
              "You do not carry the blond variant."),
             ("Tendenz zu hellerem Haar", "Tendency to lighter hair",
@@ -624,7 +624,7 @@ TRAITS = {
             "Nothing to do. Have a look at the height score among the genetic scores: it adds up many thousands of such positions.",
         ),
         results=[
-            ("Ohne diese Größen-Variante", "Without this height variant",
+            ("Häufige Form des Größen-Gens HMGA2", "Common form of the height gene HMGA2",
              "Du hast die Variante nicht. Das macht im Mittel nur etwa einen Zentimeter Unterschied zu Menschen mit zwei Kopien.",
              "You do not carry the variant. On average this makes only about one centimetre of difference compared with people who carry two copies."),
             ("Eine Kopie: etwa ein halber Zentimeter", "One copy: about half a centimetre",
@@ -706,7 +706,7 @@ TRAITS = {
             "Notice how coffee affects you. If it makes you jittery, try less, tea or decaf.",
         ),
         results=[
-            ("Kein Hinweis auf Kaffee-Unruhe an dieser Stelle", "No sign of coffee jitters at this position",
+            ("Kaffee macht dich wahrscheinlich nicht unruhiger", "Coffee likely does not make you more jittery",
              "Du hast die Variante nicht. In Studien reagierten Menschen mit diesem Typ eher gelassen auf Koffein.",
              "You do not carry the variant. In studies, people with this type tended to react calmly to caffeine."),
             ("Kaum erhöhte Kaffee-Unruhe", "Hardly increased coffee jitters",
@@ -733,7 +733,7 @@ TRAITS = {
             "Nothing to do. If you notice you need more and more coffee, take a break for a few days: afterwards it works more strongly again.",
         ),
         results=[
-            ("Ohne die Variante für mehr Kaffee", "Without the variant for more coffee",
+            ("Durchschnittliche Kaffeemenge laut AHR", "Average coffee intake at AHR",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Etwas mehr Kaffee im Schnitt", "Slightly more coffee on average",
@@ -819,7 +819,7 @@ TRAITS = {
         ),
         sources=[("Frayling et al. · Science (2007)", "https://pubmed.ncbi.nlm.nih.gov/17434869/"), ("Kilpeläinen et al. · PLoS Medicine (2011)", "https://pubmed.ncbi.nlm.nih.gov/22069379/")],
         results=[
-            ("Ohne die FTO-Variante", "Without the FTO variant",
+            ("FTO: die Form mit etwas weniger Gewicht im Mittel", "FTO: the form linked to slightly lower weight",
              "Du hast die Variante nicht. Dein Gewicht hängt trotzdem vor allem von Lebensstil und vielen anderen Genen ab.",
              "You do not carry the variant. Your weight still depends mainly on lifestyle and many other genes."),
             ("Eine Kopie: im Mittel etwa 1,5 kg mehr", "One copy: about 1.5 kg more on average",
@@ -846,7 +846,7 @@ TRAITS = {
             "Nothing special to do. Regular meals with vegetables, protein and fibre help you feel full.",
         ),
         results=[
-            ("Ohne die MC4R-Variante", "Without the MC4R variant",
+            ("MC4R: die Form mit etwas weniger Gewicht im Mittel", "MC4R: the form linked to slightly lower weight",
              "Du hast die Variante nicht.",
              "You do not carry the variant."),
             ("Eine Kopie: kleiner Effekt aufs Gewicht", "One copy: small effect on weight",
@@ -900,7 +900,7 @@ TRAITS = {
             "Nothing to do. How old you get depends mainly on lifestyle, environment and chance: not smoking, exercise and social contact matter far more.",
         ),
         results=[
-            ("Ohne die Langlebigkeits-Variante", "Without the longevity variant",
+            ("Häufige Form von FOXO3", "Common form of FOXO3",
              "Du hast die Variante nicht. Das ist der häufigste Typ und sagt über deine Lebenserwartung nichts aus.",
              "You do not carry the variant. This is the most common type and says nothing about your life expectancy."),
             ("Eine Kopie der Langlebigkeits-Variante", "One copy of the longevity variant",

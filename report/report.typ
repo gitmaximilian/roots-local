@@ -76,7 +76,8 @@
   let digits = str(n)
   let out = ""
   for (i, c) in digits.clusters().enumerate() {
-    if i > 0 and calc.rem(digits.len() - i, 3) == 0 { out += tr(".", ",") }
+    // German as in the app (de-AT): a narrow no-break space between groups.
+    if i > 0 and calc.rem(digits.len() - i, 3) == 0 { out += tr("\u{202f}", ",") }
     out += c
   }
   out
@@ -231,7 +232,7 @@
       place(dx: r.low * width, dy: 0.6mm, line(length: 2.2mm, angle: 90deg, stroke: 0.6pt + ink))
       place(dx: r.high * width, dy: 0.6mm, line(length: 2.2mm, angle: 90deg, stroke: 0.6pt + ink))
     }),
-    [#text(size: 9.5pt, weight: "bold", pct(r.share)) #text(size: 7.5pt, fill: secondary)[#pct(r.low)–#pct(r.high)]],
+    [#text(size: 9.5pt, weight: "bold", pct(r.share)) #if pct(r.low) != pct(r.high) [#text(size: 7.5pt, fill: secondary)[#pct(r.low)–#pct(r.high)]]],
   )).flatten())
 // The four steps of evidence, this result's step marked.
 #let evidence-steps = (
@@ -319,6 +320,40 @@
     }
     #rows.push((tr("Quellen", "Sources"), finding.sources.map(source => link(source.at(1), source.at(0))).join(linebreak())))
     #details(..rows)
+  ]
+}
+
+// A score in a few lines: the text every score shares stands once on the reading page.
+#let score-bands = ((0, 10), (10, 30), (30, 70), (70, 90), (90, 100))
+#let score-band-labels = (
+  tr("untere 10 %", "bottom 10%"),
+  tr("10–30 %", "10–30%"),
+  tr("mittlerer Bereich, 30–70 %", "middle range, 30–70%"),
+  tr("70–90 %", "70–90%"),
+  tr("obere 10 %", "top 10%"),
+)
+#let score-band(p) = score-bands.position(b => p < b.at(1) or b.at(1) == 100)
+#let band-bar(p, width) = {
+  let range = score-bands.at(score-band(p))
+  box(width: width, height: 6pt, radius: 3pt, fill: panel, stroke: 0.5pt + hairline,
+    place(dx: range.at(0) * width / 100, rect(width: (range.at(1) - range.at(0)) * width / 100, height: 6pt, radius: 3pt, fill: theme)))
+}
+#let score-card(f) = {
+  let p = f.score.percentile
+  let plain = field(f, "plain")
+  block(breakable: false, width: 100%, above: 5mm, below: 5mm, inset: (left: 11pt, y: 2pt), stroke: (left: 2pt + theme))[
+    #grid(columns: (1fr, 46mm), column-gutter: 6mm, align: (left + top, left + top),
+      [#text(size: 11pt, weight: "semibold", f.title) \ #text(size: 10pt, weight: "semibold", fill: theme)[#headline(f)]],
+      [#v(2pt) #band-bar(p, 46mm) \ #caption(score-band-labels.at(score-band(p)))],
+    )
+    #v(4pt, weak: true)
+    #set par(spacing: 0.5em)
+    #text(size: 9.5pt, percentile-text(f.score))
+    #if plain != none [
+      #text(size: 9pt)[#plain.about]
+      #if field(plain, "action") != none [#text(size: 9pt)[*#tr("Was du tun kannst", "What you can do"):* #plain.action]]
+    ]
+    #text(size: 7.5pt, fill: secondary)[#f.score.matched / #f.score.total #tr("Genorte in der Datei", "loci in the file") · #f.population · GWAS Catalog #f.score.release · #f.sources.map(source => link(source.at(1), source.at(0))).join(", ")#if f.checks.len() > 0 [ \ #tr("Stärkste Marker", "Strongest markers"): #f.checks.map(c => [#c.id #c.gene#if report.options.include_calls and c.call != none [ #c.call]: #lower(c.status)]).join("; ")]]
   ]
 }
 
@@ -689,37 +724,27 @@
   ).map(r => (text(weight: "semibold", r.at(0)), r.at(1))).flatten()
 )
 #v(5mm)
+#let any-score = report.findings.find(f => field(f, "method") == "score")
+#if any-score != none [
+  #v(4mm)
+  #heading(level: 2, tr("Was für alle genetischen Scores gilt", "What applies to every genetic score"))
+  #set par(spacing: 0.6em)
+  #any-score.summary #any-score.message
+  #if field(any-score, "plain") != none [#any-score.plain.background]
+  #text(fill: secondary)[#any-score.limits]
+  #caption([#tr("Evidenz", "Evidence"): #any-score.evidence. #tr("Jeder Score zeigt einen groben Bereich statt eines genauen Werts.", "Every score shows a coarse range instead of an exact value.")])
+]
+#v(5mm)
 #block(fill: paper, radius: 6pt, inset: 11pt, width: 100%)[
   #tr("Gene sind selten das Schicksal. Bei den meisten Merkmalen zählen Lebensstil, Umwelt und Zufall mehr als einzelne Varianten. Ein Beispiel: Erhöht eine Variante ein Risiko von 2 auf 4 von 100 Menschen, ist das relativ eine Verdoppelung, absolut aber nur 2 von 100 mehr.", "Genes are rarely destiny. For most traits, lifestyle, environment and chance matter more than single variants. An example: if a variant raises a risk from 2 to 4 in 100 people, that doubles it in relative terms, but in absolute terms it is only 2 more in 100.")
 ]
 #pagebreak(weak: true)
 
-#heading(level: 1, [#tr("Auf einen Blick", "At a glance")])
-#let concluded = report.findings.filter(f => f.conclusion != none)
-#if concluded.len() == 0 [
-  #tr("Für diese Datei liegen noch keine Schlussfolgerungen vor.", "There are no conclusions for this file yet.")
-] else [
-  #text(fill: secondary)[#tr("Jede Zeile sagt kurz, was ein Befund für dich bedeutet. Erklärungen, Tipps und Quellen stehen im jeweiligen Kapitel.", "Each row says briefly what a finding means for you. Explanations, tips and sources are in the chapter for each finding.")]
-  #v(4mm)
-  #table(columns: (36%, 1fr), stroke: (x, y) => if y > 0 { (top: 0.5pt + hairline) }, inset: (x: 0pt, y: 7pt), column-gutter: 5mm,
-    caption(tr("Befund", "Finding")),
-    caption(tr("Was es für dich bedeutet", "What it means for you")),
-    ..concluded.map(f => (
-      [#dot(status-color.at(f.status)) #h(4pt) #link(label("finding-" + f.id), text(fill: ink, weight: "medium", f.title))],
-      [#text(weight: "medium", headline(f))#if "meaning" in f and f.meaning != none [ \ #text(size: 8.5pt, fill: secondary, f.meaning)]#if f.confidence != none [ \ #text(size: 8pt, fill: secondary, confidence(f.confidence))]],
-    )).flatten())
-  #if not report.options.include_clinical [
-    #v(2mm)
-    #caption(tr("Medizinische Befunde zu Medikamenten und Erkrankungsrisiken sind ausgeblendet. Sie lassen sich beim Export einschließen.", "Medical findings about medicines and disease risk are hidden. You can include them when exporting."))
-  ]
-]
 #pagebreak(weak: true)
 ]
 
 #if not report.options.short [
   #outline(title: [#tr("Inhalt", "Contents")], depth: 1, indent: auto)
-  #pagebreak(weak: true)
-  #outline(title: [#tr("Unterkapitel", "Sections")], depth: 2, indent: auto)
   #pagebreak(weak: true)
 ]
 
@@ -818,7 +843,7 @@
               place(rect(width: calc.max(r.share * width, 0.6mm), height: 100%, radius: 1.6mm, fill: region-color.at(r.id, default: ink)))
               place(dx: r.low * width, dy: 1.6mm - 0.3pt, line(length: calc.max((r.high - r.low) * width, 0.4mm), stroke: 0.6pt + ink))
             }),
-            [#text(size: 9.5pt, weight: "bold", pct(r.share)) #text(size: 8pt, fill: secondary)[#pct(r.low)–#pct(r.high)]],
+            [#text(size: 9.5pt, weight: "bold", pct(r.share)) #if pct(r.low) != pct(r.high) [#text(size: 8pt, fill: secondary)[#pct(r.low)–#pct(r.high)]]],
           )).flatten())
       }
       heading(level: 2, tr("Deine Herkunft in Zahlen", "Your ancestry in numbers"))
@@ -854,13 +879,24 @@
         ]
       }
     }
+    let empty-sections = ()
+    let hidden-here = ()
+    let missing-here = ()
     for section in chapter.sections {
-      let own = chapter-findings.filter(f => f.section == section.id and (not report.options.short or f.status != "missing"))
+      let all-own = chapter-findings.filter(f => f.section == section.id)
+      hidden-here += all-own.filter(f => f.status != "missing" and hidden-medical(f))
+      missing-here += all-own.filter(f => f.status == "missing" and not hidden-medical(f))
+      hidden-here += all-own.filter(f => f.status == "missing" and hidden-medical(f))
+      // Shown in full: results with an answer. Missing and hidden ones are listed once per chapter.
+      let own = all-own.filter(f => f.status != "missing" and not hidden-medical(f))
       let cross = report.findings.filter(f => section.id in f.cross and (not report.options.short or f.status != "missing"))
       let has-clinvar = section.id == "14.1" and report.clinical != none
       let has-scores = section.id == "14.4" and report.scores.len() > 0
       let has-maternal = section.id == "01.3" and report.maternal_lineage != none
-      if not report.options.short or own.len() > 0 or has-clinvar or has-scores or has-maternal {
+      let special = section.id in ("03.1", "03.4")
+      if own.len() == 0 and not has-clinvar and not has-scores and not has-maternal and not special {
+        empty-sections.push(section)
+      } else {
         heading(level: 2, [#text(fill: secondary, weight: "regular")[#section.id ·] #section.title])
         if not report.options.short { caption(section.scope); parbreak() }
         if has-maternal {
@@ -913,22 +949,42 @@
             #parbreak()
           ]
         }
-        if own.len() == 0 and cross.len() == 0 and not report.options.short and not has-clinvar and not has-scores and not has-maternal {
-          if section.id == "03.1" {
-            [#report.summary.rows #tr("Zeilen aus", "rows from") #report.summary.format · #tr("Referenzgenom", "Reference genome") #(if report.summary.build == none { tr("unbekannt", "unknown") } else { report.summary.build }).]
-          } else if section.id == "03.4" {
-            link(label("method"), [#tr("Siehe Methodik und Abdeckung.", "See methods and coverage.")])
-          } else {
-            caption([#tr("Der aktuelle Katalog enthält hier keine anwendbare Auswertungsregel.", "The active catalog has no applicable rule for this section.")])
-          }
+        if own.len() == 0 and section.id == "03.1" {
+          [#report.summary.rows #tr("Zeilen aus", "rows from") #report.summary.format · #tr("Referenzgenom", "Reference genome") #(if report.summary.build == none { tr("unbekannt", "unknown") } else { report.summary.build }).]
+        } else if own.len() == 0 and section.id == "03.4" {
+          link(label("method"), [#tr("Siehe Methodik und Abdeckung.", "See methods and coverage.")])
         }
         for finding in own {
-          [#card(finding) #label("finding-" + finding.id)]
+          if field(finding, "method") == "score" and field(finding, "score") != none and finding.score.percentile != none {
+            [#score-card(finding) #label("finding-" + finding.id)]
+          } else {
+            [#card(finding) #label("finding-" + finding.id)]
+          }
         }
-        for finding in cross {
-          caption(link(label("finding-" + finding.id), [#tr("Siehe", "See") #finding.title]))
+        let shown-cross = cross.filter(f => f.status != "missing" and not hidden-medical(f))
+        if shown-cross.len() > 0 {
+          caption([#tr("Siehe auch", "See also"): #shown-cross.map(f => link(label("finding-" + f.id), f.title)).join(", ")])
         }
       }
+    }
+    if missing-here.len() > 0 {
+      heading(level: 3, outlined: false, tr("Ohne Ergebnis in deiner Datei", "No result in your file"))
+      caption(tr("Deine Datei enthält die nötigen Stellen nicht vollständig.", "Your file does not fully contain the positions needed."))
+      parbreak()
+      for f in missing-here {
+        let m = report.at("measured", default: (:)).at(f.id, default: none)
+        [#text(size: 9pt)[#box(f.title)#label("finding-" + f.id)]#if m != none [ #caption([· #m.at(0) #tr("von", "of") #m.at(1) #tr("Stellen", "positions")])] \ ]
+      }
+    }
+    if hidden-here.len() > 0 {
+      heading(level: 3, outlined: false, tr("Medizinische Themen, ausgeblendet", "Medical topics, hidden"))
+      caption(tr("Du kannst sie beim Export einschließen.", "You can include them when exporting."))
+      parbreak()
+      text(size: 9pt, hidden-here.map(f => [#box(f.title)#label("finding-" + f.id)]).join(", "))
+    }
+    if empty-sections.len() > 0 and not report.options.short {
+      v(3mm)
+      caption([#tr("Für diese Abschnitte enthält der Katalog noch keine Regel", "The catalog has no rule yet for these sections"): #empty-sections.map(x => box[#x.id · #x.title]).join(", ").])
     }
   }
 }
@@ -949,8 +1005,12 @@
   }
   parbreak()
   heading(level: 1, tr("Variantenregister", "Variant index"))
-  for entry in report.variant_index {
-    link(label("finding-" + entry.at(2)), [#entry.at(0) · #entry.at(1)])
-    linebreak()
-  }
+  columns(3, gutter: 5mm, {
+    set text(size: 7.5pt)
+    set par(spacing: 0.35em, leading: 0.35em)
+    for entry in report.variant_index {
+      link(label("finding-" + entry.at(2)), [#entry.at(0) · #entry.at(1)])
+      linebreak()
+    }
+  })
 }

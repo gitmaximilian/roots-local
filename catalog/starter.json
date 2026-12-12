@@ -959,7 +959,7 @@
           "Du hast zwei Kopien. Dein Körper kann Acetaldehyd kaum abbauen. Schon kleine Mengen Alkohol führen meist zu starker Rötung, Übelkeit und Herzrasen."
         ],
         "headlines": [
-          "Kein Hinweis auf rotes Gesicht nach Alkohol",
+          "Dein Körper baut Alkohol-Abbauprodukte normal ab",
           "Du wirst nach Alkohol wahrscheinlich rot",
           "Du verträgst Alkohol wahrscheinlich sehr schlecht"
         ],
@@ -1135,7 +1135,7 @@
           "Du hast zwei Kopien. Das Risiko ist im Mittel deutlich höher als ohne die Variante. Bewegung und ein gesundes Gewicht senken es wirksam."
         ],
         "headlines": [
-          "Kein erhöhtes Risiko durch diese Variante",
+          "Übliches Diabetesrisiko an dieser Stelle",
           "Leicht erhöhtes Diabetesrisiko",
           "Erhöhtes Diabetesrisiko"
         ],
@@ -1205,7 +1205,7 @@
           "Du hast zwei Kopien, die häufigste erbliche Ursache für Hämochromatose. Viele Menschen mit diesem Typ bleiben gesund, aber ein einfacher Bluttest zeigt, ob sich Eisen anstaut."
         ],
         "headlines": [
-          "Kein Hinweis auf erbliche Eisenüberladung",
+          "Häufigster Typ beim Eisen-Gen HFE",
           "Trägerin oder Träger, meist ohne Folgen",
           "Erbliche Anlage für Eisenüberladung"
         ],
@@ -1336,7 +1336,7 @@
           "Du hast zwei Kopien. Das Thromboserisiko ist deutlich erhöht. Besprich das mit deiner Ärztin oder deinem Arzt, besonders vor Operationen oder bei Hormonen."
         ],
         "headlines": [
-          "Kein Faktor-V-Leiden",
+          "Übliche Form des Gerinnungsfaktors V",
           "Faktor-V-Leiden: eine Kopie",
           "Faktor-V-Leiden: zwei Kopien"
         ],
@@ -1398,7 +1398,7 @@
           "Du hast zwei Kopien, von jedem Elternteil eine. Das ist in Nordeuropa der häufigste Typ."
         ],
         "headlines": [
-          "Ohne die europäische Milch-Variante",
+          "Ältere Form des Milch-Gens",
           "Eine Kopie der europäischen Milch-Variante",
           "Zwei Kopien der europäischen Milch-Variante"
         ],
@@ -1456,7 +1456,7 @@
         "confidence": "moderate",
         "clinical": true,
         "headlines": [
-          "Kein Hinweis auf schwächere Wirkung von Clopidogrel",
+          "Clopidogrel wirkt wahrscheinlich wie üblich",
           "Clopidogrel könnte schwächer wirken",
           "Clopidogrel wirkt wahrscheinlich deutlich schwächer"
         ],
@@ -1512,7 +1512,7 @@
           "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie sollten dann in der Regel nicht gegeben werden."
         ],
         "headlines": [
-          "Kein DPYD*2A",
+          "Üblicher Abbau von Fluorouracil (DPYD*2A)",
           "DPYD*2A: eine Kopie",
           "DPYD*2A: zwei Kopien"
         ],
@@ -1572,7 +1572,7 @@
           "Du hast zwei Kopien. Dein Körper kann diese Krebsmedikamente kaum abbauen. Sie sollten dann in der Regel nicht gegeben werden."
         ],
         "headlines": [
-          "Kein DPYD*13",
+          "Üblicher Abbau von Fluorouracil (DPYD*13)",
           "DPYD*13: eine Kopie",
           "DPYD*13: zwei Kopien"
         ],
@@ -1694,7 +1694,7 @@
           "Du hast zwei Kopien. Das passt stark zu roten Haaren und sehr heller, sonnenempfindlicher Haut."
         ],
         "headlines": [
-          "Diese Rothaar-Variante fehlt",
+          "Übliche MC1R-Form an der Stelle R151C",
           "Eine Kopie einer Rothaar-Variante",
           "Zwei Kopien einer Rothaar-Variante"
         ],
@@ -1764,7 +1764,7 @@
         "confidence": "low",
         "clinical": false,
         "headlines": [
-          "Kein Hinweis auf glatteres Haar an dieser Stelle",
+          "Häufige Form an dieser Haar-Stelle",
           "Leichte Tendenz zu glatterem Haar",
           "Tendenz zu glatterem Haar"
         ],
@@ -2346,7 +2346,7 @@
           "Du hast zwei Kopien. Thiopurine werden sehr schlecht vertragen. Das muss vor einer Behandlung im Labor bestätigt werden."
         ],
         "headlines": [
-          "Kein Hinweis auf schlechte Verträglichkeit von Thiopurinen",
+          "Thiopurine werden wahrscheinlich gut vertragen",
           "Thiopurine werden schlechter vertragen",
           "Thiopurine werden sehr schlecht vertragen"
         ],
@@ -2474,7 +2474,7 @@
           "Du hast zwei Kopien. Das ist sehr selten und mit deutlich erhöhtem Thromboserisiko verbunden. Besprich das mit deiner Ärztin oder deinem Arzt."
         ],
         "headlines": [
-          "Keine Prothrombin-Mutation",
+          "Übliche Form des Prothrombin-Gens",
           "Prothrombin-Mutation: eine Kopie",
           "Prothrombin-Mutation: zwei Kopien"
         ],
@@ -2594,7 +2594,7 @@
           "Du hast zwei Kopien, wie fast alle Menschen in Europa. Sie machen die Haut im Mittel heller."
         ],
         "headlines": [
-          "Ohne die Variante für hellere Haut",
+          "Ältere Form des Hautfarben-Gens SLC24A5",
           "Eine Kopie der Variante für hellere Haut",
           "Zwei Kopien der Variante für hellere Haut"
         ],
@@ -2717,7 +2717,7 @@
           "Du hast zwei Kopien. Im Mittel ist der Vitamin-D-Wert damit etwas niedriger. Ob dein Wert passt, zeigt nur eine Messung."
         ],
         "headlines": [
-          "Kein Hinweis auf niedrigeres Vitamin D",
+          "Üblicher Vitamin-D-Spiegel an dieser Stelle",
           "Vitamin D im Mittel minimal niedriger",
           "Vitamin D im Mittel etwas niedriger"
         ],
@@ -2782,7 +2782,7 @@
           "Du hast zwei Kopien. Sie hängen mit dickeren, glatteren Haaren zusammen, wie sie in Ostasien häufig sind."
         ],
         "headlines": [
-          "Ohne die asiatische Haar-Variante",
+          "Häufigste Haar-Form außerhalb Ostasiens",
           "Eine Kopie der Variante für dickere Haare",
           "Zwei Kopien der Variante für dickere Haare"
         ],
@@ -2910,7 +2910,7 @@
           "Du hast zwei Kopien. Das passt stark zu roten Haaren und sehr heller Haut."
         ],
         "headlines": [
-          "Diese Rothaar-Variante fehlt",
+          "Übliche MC1R-Form an der Stelle R160W",
           "Eine Kopie einer Rothaar-Variante",
           "Zwei Kopien einer Rothaar-Variante"
         ],
@@ -2975,7 +2975,7 @@
           "Du hast zwei Kopien. Sie passen zu grünen oder haselnussbraunen Augen."
         ],
         "headlines": [
-          "Ohne die Variante für grüne Augen",
+          "Häufigster Typ beim Augenfarben-Gen OCA2",
           "Tendenz zu grünen oder haselnussbraunen Augen",
           "Starke Tendenz zu grünen oder haselnussbraunen Augen"
         ],
@@ -3038,7 +3038,7 @@
           "Du hast zwei Kopien. Sie hängen deutlich mit Sommersprossen und sonnenempfindlicher Haut zusammen."
         ],
         "headlines": [
-          "Ohne die Sommersprossen-Variante",
+          "Häufigster Typ beim Sommersprossen-Gen IRF4",
           "Tendenz zu Sommersprossen",
           "Starke Tendenz zu Sommersprossen"
         ],
@@ -3103,7 +3103,7 @@
           "Du hast zwei Kopien. Sie hängen mit blauen Augen und sonnenempfindlicher Haut zusammen."
         ],
         "headlines": [
-          "Ohne die Variante für hellere Augen",
+          "Häufigster Typ beim Augenfarben-Gen TYR",
           "Tendenz zu helleren Augen",
           "Starke Tendenz zu helleren Augen"
         ],
@@ -3162,7 +3162,7 @@
           "Du hast zwei Kopien. Sie hängen mit hellerer Haut zusammen."
         ],
         "headlines": [
-          "Ohne diese Pigment-Variante",
+          "Häufigster Typ beim Pigment-Gen TYR",
           "Leichte Tendenz zu hellerer Haut",
           "Tendenz zu hellerer Haut"
         ],
@@ -3225,7 +3225,7 @@
           "Du hast zwei Kopien. Sie hängen deutlich mit blondem Haar zusammen."
         ],
         "headlines": [
-          "Ohne die Blond-Variante",
+          "Häufigster Typ beim Haarfarben-Gen KITLG",
           "Tendenz zu hellerem Haar",
           "Starke Tendenz zu blondem Haar"
         ],
@@ -3284,7 +3284,7 @@
           "Du hast zwei Kopien. Das macht im Mittel knapp einen Zentimeter aus."
         ],
         "headlines": [
-          "Ohne diese Größen-Variante",
+          "Häufige Form des Größen-Gens HMGA2",
           "Eine Kopie: etwa ein halber Zentimeter",
           "Zwei Kopien: knapp ein Zentimeter"
         ],
@@ -3470,7 +3470,7 @@
           "Du hast zwei Kopien. In Studien machte Kaffee Menschen mit diesem Typ eher ängstlich oder unruhig."
         ],
         "headlines": [
-          "Kein Hinweis auf Kaffee-Unruhe an dieser Stelle",
+          "Kaffee macht dich wahrscheinlich nicht unruhiger",
           "Kaum erhöhte Kaffee-Unruhe",
           "Kaffee macht dich eher unruhig"
         ],
@@ -3535,7 +3535,7 @@
           "Du hast zwei Kopien. Menschen mit diesem Typ trinken im Schnitt mehr Kaffee, wahrscheinlich weil sie Koffein schneller abbauen."
         ],
         "headlines": [
-          "Ohne die Variante für mehr Kaffee",
+          "Durchschnittliche Kaffeemenge laut AHR",
           "Etwas mehr Kaffee im Schnitt",
           "Mehr Kaffee im Schnitt"
         ],
@@ -3732,7 +3732,7 @@
           "Du hast zwei Kopien. Im Mittel bedeutet das etwa drei Kilogramm mehr. Viele Menschen mit diesem Typ haben trotzdem ein normales Gewicht."
         ],
         "headlines": [
-          "Ohne die FTO-Variante",
+          "FTO: die Form mit etwas weniger Gewicht im Mittel",
           "Eine Kopie: im Mittel etwa 1,5 kg mehr",
           "Zwei Kopien: im Mittel etwa 3 kg mehr"
         ],
@@ -3798,7 +3798,7 @@
           "Du hast zwei Kopien. Im Mittel sind BMI und Fettmasse damit etwas höher."
         ],
         "headlines": [
-          "Ohne die MC4R-Variante",
+          "MC4R: die Form mit etwas weniger Gewicht im Mittel",
           "Eine Kopie: kleiner Effekt aufs Gewicht",
           "Zwei Kopien: kleiner Effekt aufs Gewicht"
         ],
@@ -3926,7 +3926,7 @@
           "Du hast zwei Kopien der Variante, die bei sehr alten Menschen häufiger ist. Der Effekt ist klein."
         ],
         "headlines": [
-          "Ohne die Langlebigkeits-Variante",
+          "Häufige Form von FOXO3",
           "Eine Kopie der Langlebigkeits-Variante",
           "Zwei Kopien der Langlebigkeits-Variante"
         ],
@@ -3989,7 +3989,7 @@
           "Du hast zwei Kopien. Rauchende mit diesem Typ werden im Schnitt stärker abhängig. Wer nie anfängt, für den spielt das keine Rolle."
         ],
         "headlines": [
-          "Ohne die Abhängigkeits-Variante",
+          "Übliches Risiko für Nikotinabhängigkeit an dieser Stelle",
           "Eine Kopie: bei Rauchenden etwas mehr Zigaretten",
           "Zwei Kopien: bei Rauchenden stärkere Abhängigkeit"
         ],
@@ -4059,7 +4059,7 @@
           "Du hast zwei Kopien. Das Risiko für Herzkrankheiten ist im Mittel moderat erhöht. Umso mehr lohnt es sich, auf Blutdruck und Cholesterin zu achten."
         ],
         "headlines": [
-          "Ohne die 9p21-Risikovariante",
+          "Niedrigeres Herzrisiko an der Stelle 9p21",
           "Eine Kopie: leicht erhöhtes Herzrisiko",
           "Zwei Kopien: moderat erhöhtes Herzrisiko"
         ],
@@ -4126,7 +4126,7 @@
           "Du hast zwei Kopien. Das Risiko für Vorhofflimmern ist im Mittel deutlich höher. Achte besonders auf einen unregelmäßigen Puls."
         ],
         "headlines": [
-          "Ohne die 4q25-Risikovariante",
+          "Niedrigeres Risiko für Vorhofflimmern an der Stelle 4q25",
           "Eine Kopie: höheres Risiko für Vorhofflimmern",
           "Zwei Kopien: deutlich höheres Risiko für Vorhofflimmern"
         ],
@@ -4196,7 +4196,7 @@
           "Du hast zwei Kopien. Dein Lp(a)-Wert ist damit wahrscheinlich deutlich höher. Eine Messung lohnt sich."
         ],
         "headlines": [
-          "Kein Hinweis auf erhöhtes Lp(a) an dieser Stelle",
+          "Übliches Lp(a) an dieser Stelle",
           "Lp(a) wahrscheinlich erhöht",
           "Lp(a) wahrscheinlich deutlich erhöht"
         ],
@@ -4397,7 +4397,7 @@
           "Du hast zwei Kopien. Das passt zu einem schweren Mangel. Das sollte im Labor bestätigt und ärztlich besprochen werden."
         ],
         "headlines": [
-          "Keine Z-Variante",
+          "Alpha-1-Antitrypsin: übliche Form an der Z-Stelle",
           "Trägerin oder Träger der Z-Variante",
           "Zwei Kopien: wahrscheinlich schwerer Mangel"
         ],
@@ -4463,7 +4463,7 @@
           "Du hast zwei Kopien. Das Risiko für die Augenkrankheit im Alter ist im Mittel deutlich höher."
         ],
         "headlines": [
-          "Ohne die CFH-Risikovariante",
+          "Niedrigeres Makula-Risiko bei CFH",
           "Eine Kopie: höheres Risiko für Makuladegeneration",
           "Zwei Kopien: deutlich höheres Risiko für Makuladegeneration"
         ],
@@ -4530,7 +4530,7 @@
           "Du hast zwei Kopien. Das Risiko für die Augenkrankheit im Alter ist im Mittel deutlich höher."
         ],
         "headlines": [
-          "Ohne die ARMS2-Risikovariante",
+          "Niedrigeres Makula-Risiko bei ARMS2",
           "Eine Kopie: höheres Risiko für Makuladegeneration",
           "Zwei Kopien: deutlich höheres Risiko für Makuladegeneration"
         ],
@@ -4600,7 +4600,7 @@
           "Du trägst wahrscheinlich zwei Kopien von HLA-DQ2.5. Das genetische Risiko ist damit am höchsten, die meisten Menschen mit diesem Typ bekommen trotzdem nie Zöliakie."
         ],
         "headlines": [
-          "Kein HLA-DQ2.5 an dieser Stelle",
+          "Übliche Form an der Stelle für HLA-DQ2.5",
           "Wahrscheinlich eine Kopie HLA-DQ2.5",
           "Wahrscheinlich zwei Kopien HLA-DQ2.5"
         ],
@@ -4671,7 +4671,7 @@
           "Du trägst wahrscheinlich zwei Kopien von HLA-DQ8. Die meisten Menschen mit diesem Typ bekommen trotzdem nie Zöliakie."
         ],
         "headlines": [
-          "Kein HLA-DQ8 an dieser Stelle",
+          "Übliche Form an der Stelle für HLA-DQ8",
           "Wahrscheinlich eine Kopie HLA-DQ8",
           "Wahrscheinlich zwei Kopien HLA-DQ8"
         ],
@@ -4732,7 +4732,7 @@
           "Du trägst wahrscheinlich zwei Kopien von HLA-B27. Das ist selten; die meisten Menschen mit diesem Typ bleiben gesund."
         ],
         "headlines": [
-          "Kein HLA-B27 an dieser Stelle",
+          "Übliche Form an der Stelle für HLA-B27",
           "Wahrscheinlich HLA-B27",
           "Wahrscheinlich zwei Kopien HLA-B27"
         ],
@@ -4799,7 +4799,7 @@
           "Du hast zwei Kopien. Das Risiko für Morbus Crohn ist deutlich erhöht."
         ],
         "headlines": [
-          "Ohne die NOD2-Variante R702W",
+          "Übliche Form von NOD2 (R702W)",
           "Eine Kopie: leicht erhöhtes Crohn-Risiko",
           "Zwei Kopien: deutlich erhöhtes Crohn-Risiko"
         ],
@@ -4867,7 +4867,7 @@
           "Du hast zwei Kopien. Das passt zum Gilbert-Syndrom: Bilirubin kann zeitweise steigen, etwa beim Fasten. Einige Medikamente werden langsamer abgebaut."
         ],
         "headlines": [
-          "Kein Gilbert-Typ an dieser Stelle",
+          "Üblicher Bilirubin-Abbau an dieser Stelle",
           "Eine Kopie: Bilirubin vielleicht etwas höher",
           "Passt zum harmlosen Gilbert-Syndrom"
         ],
@@ -4935,7 +4935,7 @@
           "Du hast zwei Kopien. Deine Harnsäure ist im Mittel deutlich höher und das Gichtrisiko erhöht."
         ],
         "headlines": [
-          "Ohne die Gicht-Variante",
+          "Übliche Harnsäure-Ausscheidung bei ABCG2",
           "Eine Kopie: Harnsäure etwas höher",
           "Zwei Kopien: Harnsäure deutlich höher"
         ],
@@ -5066,7 +5066,7 @@
         "confidence": "high",
         "clinical": true,
         "headlines": [
-          "Keine H63D-Variante",
+          "Übliche Form von HFE an der Stelle H63D",
           "Eine Kopie H63D, meist ohne Folgen",
           "Zwei Kopien H63D, selten etwas mehr Eisen"
         ],
@@ -5135,7 +5135,7 @@
         "confidence": "high",
         "clinical": true,
         "headlines": [
-          "Keine Sichelzell-Variante",
+          "Übliche Form des Blutfarbstoff-Gens",
           "Wahrscheinlich Sichelzell-Anlage",
           "Zwei Kopien HbS: bitte im Labor prüfen"
         ],
@@ -5204,7 +5204,7 @@
         "confidence": "high",
         "clinical": true,
         "headlines": [
-          "Keine S-Variante",
+          "Alpha-1-Antitrypsin: übliche Form an der S-Stelle",
           "Eine Kopie der S-Variante",
           "Zwei Kopien der S-Variante"
         ],
@@ -5273,7 +5273,7 @@
         "confidence": "high",
         "clinical": true,
         "headlines": [
-          "Keine atypische Variante",
+          "Narkosemittel werden wie üblich abgebaut (BCHE)",
           "Eine Kopie der atypischen Variante",
           "Zwei Kopien: Narkosemittel wirken viel länger"
         ],
@@ -5411,7 +5411,7 @@
         "confidence": "moderate",
         "clinical": true,
         "headlines": [
-          "Kein Hinweis auf HLA-B*57:01",
+          "Übliche Form an der Stelle für HLA-B*57:01",
           "Wahrscheinlich HLA-B*57:01",
           "Wahrscheinlich HLA-B*57:01, zwei Kopien"
         ],

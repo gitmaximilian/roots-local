@@ -58,6 +58,7 @@ import { Overview } from "./overview";
 import { CouplePanel } from "./couple";
 import partnerSample from "../fixtures/synthetic-partner.txt?raw";
 import { Finder } from "./finder";
+import { DataGuide } from "./data-guide";
 import { MedicineTable, PassQr, passText, qrRows } from "./med-pass";
 import {
   ResultList,
@@ -852,6 +853,15 @@ function SequenceCoverage({ data }: { data: NonNullable<Report["sequence"]> }) {
   );
 }
 
+/** A rough time left for long imports, from the progress so far. */
+function remaining(progress: number | undefined, started: number) {
+  if (progress === undefined || progress < 0.05 || progress >= 1 || !started) return "";
+  const seconds = ((Date.now() - started) / 1000) * ((1 - progress) / progress);
+  if (seconds < 20) return "";
+  const minutes = Math.ceil(seconds / 60);
+  return " · " + (minutes <= 1 ? t("noch etwa eine Minute") : t("noch etwa {n} Minuten").replace("{n}", String(minutes)));
+}
+
 function App() {
   // Direct links /privacy and /terms open the privacy and terms page.
   const [page, setPage] = useState<Page>(() =>
@@ -883,6 +893,7 @@ function App() {
   const [busy, setBusy] = useState("");
   const running = React.useRef(false);
   const [progress, setProgress] = useState<number>();
+  const started = React.useRef(0);
   const [update, setUpdate] = useState<(onBlocked: () => void) => void>();
   const [navOpen, setNavOpen] = useState(false);
   const sidebar = React.useRef<HTMLElement>(null);
@@ -1022,6 +1033,7 @@ function App() {
   ) {
     if (running.current) return;
     running.current = true;
+    started.current = Date.now();
     setBusy(label);
     setError("");
     setNotice("");
@@ -1608,8 +1620,11 @@ function App() {
               >
                 <span>
                   {busy
-                    ? `${busy} …${progress !== undefined ? ` ${Math.round(progress * 100)} %` : ""}`
+                    ? `${busy} …${progress !== undefined ? ` ${Math.round(progress * 100)} %` : ""}${remaining(progress, started.current)}`
                     : error || notice}
+                  {busy && progress !== undefined && (
+                    <progress className="busy-bar" max={1} value={progress} aria-hidden="true" />
+                  )}
                 </span>
                 {busy ? (
                   !busy.includes("PDF") &&
@@ -1742,8 +1757,10 @@ function App() {
                   {!area && <ReadingGuide />}
                   {!area && (
                     <div id="scores">
+                      {/* The extremes stand under "Where you stand"; here the full list opens. */}
                       <ScoreOverview
                         findings={results}
+                        preview={0}
                         showMedical={showMedical}
                         onOpen={(finding) => setInspected(finding.id)}
                       />
@@ -1818,11 +1835,7 @@ function App() {
                     <div className="intro-import">
                       <h2>{t("Wähle deine Daten")}</h2>
                       <p className="formats">
-                        {t("Genotyp-Rohdaten: rsID, Chromosom, Position und Genotyp")}
-                        <br />
-                        {t("Exporte von 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA oder Living DNA")} · {t("CSV, TSV, TXT oder ZIP")}
-                        <br />
-                        {t("Mehrere Dateien möglich, zusammen oder nacheinander: Rohdaten und optional eine CRAM mit Referenzgenom (FASTA).")}
+                        {t("Die Rohdatendatei deines DNA-Tests, etwa von 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA oder Living DNA. Die ZIP-Datei kannst du direkt öffnen. Hast du dein ganzes Genom sequenzieren lassen, öffne zusätzlich die CRAM-Datei.")}
                       </p>
                       <div className="actions">
                         <button
@@ -1841,6 +1854,7 @@ function App() {
                           {t("Beispiel ansehen")}
                         </button>
                       </div>
+                      <DataGuide />
                     </div>
                   </div>
                   <div className="helix" aria-hidden="true">
@@ -2359,13 +2373,13 @@ function App() {
                 <Heading
                   title={t("Datenquellen")}
                   description={t(
-                    "Lokale Begleitdateien und Referenzkataloge für deine Auswertung.",
+                    "Weitere Dateien, die deine Auswertung ergänzen. Alles bleibt auf deinem Gerät.",
                   )}
                 />
                 <div className="data-grid">
                   <section className="panel data-card">
                     <Dna size={22} />
-                    <h2>{t("Genotypdatei")}</h2>
+                    <h2>{t("Deine DNA-Datei")}</h2>
                     <p>
                       {model
                         ? `${model.summary.format} · ${model.summary.build || t("Build unbekannt")} · ${resultText(model.summary.strand)}`
@@ -2400,77 +2414,72 @@ function App() {
                       )}
                     </div>
                   </section>
-                  <section className="panel data-card">
-                    <Database size={22} />
-                    <h2>{t("Referenzkatalog")}</h2>
-                    <p>
-                      {t("Aktiver Katalog")}
-                      {version}
-                      {t(". Signierte Pakete können lokal geladen werden.")}
-                    </p>
-                    <label className="field">
-                      {t("Öffentlicher Ed25519-Schlüssel")}
-                      <input
-                        value={key}
-                        maxLength={64}
-                        placeholder={t("64 Hex-Zeichen")}
-                        onChange={(e) => setKey(e.target.value)}
-                      />
-                    </label>
-                    <button
-                      className="button secondary"
-                      disabled={!!busy || !/^[0-9a-f]{64}$/i.test(key)}
-                      onClick={() =>
-                        void run(
-                          t("Katalog überprüfen"),
-                          async () => {
-                            const [file] = await pickFiles(".json,.rootscat");
-                            if (!file) return null;
-                            return call<{
-                              version: string;
-                              model: Report | null;
-                            }>("loadCatalog", { file, key });
-                          },
-                          (value) => {
-                            if (value) {
-                              setVersion(value.version);
-                              if (value.model) setReport(value.model);
-                              setNotice(t("Der Katalog wurde übernommen."));
-                            }
-                          },
-                        )
-                      }
-                    >
-                      {t("Paket öffnen")}
-                    </button>
-                    {model && model.gwas_total > 0 && (
-                      <p>
-                        {number.format(
-                          model.findings.filter((finding) => finding.study)
-                            .length,
-                        )}{" "}
-                        {t("passende Studienassoziationen von")}{" "}
-                        {number.format(model.gwas_total)}
-                        {t("GWAS-Katalogeinträgen.")}
-                      </p>
-                    )}
-                  </section>
                   {model && (
                     <>
                       <section className="panel data-card">
+                        <ScanLine size={22} />
+                        <h2>{t("Ganzgenom-Daten")}</h2>
+                        <p>
+                          {t(
+                            "Hast du dein ganzes Genom sequenzieren lassen? Öffne die CRAM-Datei mit dem passenden Referenzgenom (FASTA). Damit füllt die App Lücken deiner Chip-Datei.",
+                          )}
+                        </p>
+                        <button
+                          className="button secondary"
+                          disabled={!!busy}
+                          onClick={addFiles}
+                        >
+                          {t("CRAM öffnen")}
+                        </button>
+                        {model.sequence && (
+                          <SequenceCoverage data={model.sequence} />
+                        )}
+                      </section>
+                      <section className="panel data-card">
                         <GitBranch size={22} />
-                        <h2>{t("Herkunft & Familie")}</h2>
-                        <label className="field">
-                          {t("Vorhandene Herkunftsergebnisse")}
-                          <textarea
-                            value={origins}
-                            onChange={(e) => setOrigins(e.target.value)}
-                            placeholder={t("Region; 42.5\nGenetische Gruppe")}
-                            rows={3}
-                            maxLength={18000}
-                          />
-                        </label>
+                        <h2>{t("Familie vergleichen")}</h2>
+                        <p>{t("Öffne die Rohdaten eines Elternteils oder Kindes. Die App zeigt, wie viel DNA ihr teilt. Mit beiden Eltern ordnet sie deine Varianten den Eltern zu.")}</p>
                         <div className="actions">
+                          <button
+                            className="button secondary"
+                            disabled={!!busy}
+                            onClick={() =>
+                              extra("relatives", t("Begleitdatei einlesen"))
+                            }
+                          >
+                            {t("Liste deiner DNA-Verwandten")}
+                          </button>
+                          <button
+                            className="button secondary"
+                            disabled={!!busy}
+                            onClick={() =>
+                              extra("family", t("Familiendatei vergleichen"))
+                            }
+                          >
+                            {t("Datei eines Verwandten")}
+                          </button>
+                          <button
+                            className="button secondary"
+                            disabled={!!busy}
+                            onClick={() =>
+                              extra("trio", t("Elterndateien abgleichen"))
+                            }
+                          >
+                            {t("Zwei Elterndateien")}
+                          </button>
+                        </div>
+                        <details className="data-more">
+                          <summary>{t("Herkunft deines Testanbieters eintragen")}</summary>
+                          <label className="field">
+                            {t("Eine Region pro Zeile, mit Anteil in Prozent")}
+                            <textarea
+                              value={origins}
+                              onChange={(e) => setOrigins(e.target.value)}
+                              placeholder={t("Osteuropa; 42.5\nSkandinavien; 20")}
+                              rows={3}
+                              maxLength={18000}
+                            />
+                          </label>
                           <button
                             className="button secondary"
                             disabled={!!busy}
@@ -2490,41 +2499,10 @@ function App() {
                           >
                             {t("Herkunft speichern")}
                           </button>
-                          <button
-                            className="button secondary"
-                            disabled={!!busy}
-                            onClick={() =>
-                              extra("relatives", t("Begleitdatei einlesen"))
-                            }
-                          >
-                            {t("Matches oder Segmente")}
-                          </button>
-                          <button
-                            className="button secondary"
-                            disabled={!!busy}
-                            onClick={() =>
-                              extra("family", t("Familiendatei vergleichen"))
-                            }
-                          >
-                            {t("Familiendatei")}
-                          </button>
-                          <button
-                            className="button secondary"
-                            disabled={!!busy}
-                            onClick={() =>
-                              extra("trio", t("Elterndateien abgleichen"))
-                            }
-                          >
-                            {t("Zwei Elterndateien")}
-                          </button>
-                        </div>
-                        <small>
-                          {model.external.origins.length}
-                          {t("Herkunftsangaben ·")}{" "}
-                          {model.external.matches.length} Matches ·{" "}
-                          {model.external.segments.length}
-                          {t("Segmente")}
-                        </small>
+                          <small>
+                            {formatNumber(model.external.origins.length)} {t("Herkunftsangaben")} · {formatNumber(model.external.matches.length)} {t("Matches")} · {formatNumber(model.external.segments.length)} {t("Segmente")}
+                          </small>
+                        </details>
                         {model.family && (
                           <>
                             <p>
@@ -2546,6 +2524,63 @@ function App() {
                           </>
                         )}
                         {model.trio && <TrioSummary trio={model.trio} />}
+                      </section>
+                      <details className="data-advanced">
+                        <summary>{t("Für Fachleute")}</summary>
+                        <p className="muted">{t("Eigene Kataloge, ein Haplogrep-Ergebnis und ein Abgleich mit ClinVar. Für den Alltag brauchst du das nicht.")}</p>
+                        <div className="data-grid">
+                      <section className="panel data-card">
+                        <Database size={22} />
+                        <h2>{t("Referenzkatalog")}</h2>
+                        <p>
+                          {t("Aktiver Katalog")} {version}. {t("Signierte Pakete können lokal geladen werden.")}
+                        </p>
+                        <label className="field">
+                          {t("Öffentlicher Ed25519-Schlüssel")}
+                          <input
+                            value={key}
+                            maxLength={64}
+                            placeholder={t("64 Hex-Zeichen")}
+                            onChange={(e) => setKey(e.target.value)}
+                          />
+                        </label>
+                        <button
+                          className="button secondary"
+                          disabled={!!busy || !/^[0-9a-f]{64}$/i.test(key)}
+                          onClick={() =>
+                            void run(
+                              t("Katalog überprüfen"),
+                              async () => {
+                                const [file] = await pickFiles(".json,.rootscat");
+                                if (!file) return null;
+                                return call<{
+                                  version: string;
+                                  model: Report | null;
+                                }>("loadCatalog", { file, key });
+                              },
+                              (value) => {
+                                if (value) {
+                                  setVersion(value.version);
+                                  if (value.model) setReport(value.model);
+                                  setNotice(t("Der Katalog wurde übernommen."));
+                                }
+                              },
+                            )
+                          }
+                        >
+                          {t("Paket öffnen")}
+                        </button>
+                        {model && model.gwas_total > 0 && (
+                          <p>
+                            {number.format(
+                              model.findings.filter((finding) => finding.study)
+                                .length,
+                            )}{" "}
+                            {t("passende Studienassoziationen von")}{" "}
+                            {number.format(model.gwas_total)}
+                            {t("GWAS-Katalogeinträgen.")}
+                          </p>
+                        )}
                       </section>
                       <section className="panel data-card">
                         <GitBranch size={22} />
@@ -2606,25 +2641,8 @@ function App() {
                           </>
                         )}
                       </section>
-                      <section className="panel data-card">
-                        <ScanLine size={22} />
-                        <h2>{t("Sequenzierdaten")}</h2>
-                        <p>
-                          {t(
-                            "CRAM mit dem passenden Referenzgenom (FASTA). .fai und .crai sind optional, mit dem .crai liest die App nur die Markerstellen. Die App ermittelt die Abdeckung der Katalogmarker.",
-                          )}
-                        </p>
-                        <button
-                          className="button secondary"
-                          disabled={!!busy}
-                          onClick={addFiles}
-                        >
-                          {t("CRAM öffnen")}
-                        </button>
-                        {model.sequence && (
-                          <SequenceCoverage data={model.sequence} />
-                        )}
-                      </section>
+                        </div>
+                      </details>
                     </>
                   )}
                 </div>

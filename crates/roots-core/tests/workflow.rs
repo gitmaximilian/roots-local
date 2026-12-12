@@ -138,30 +138,82 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
         .map(|x| x.item.id.as_str())
         .collect();
     rules.sort_unstable();
+    // The example profile covers every catalog rule.
     assert_eq!(
         rules,
         [
+            "abcg2-urate",
+            "ackr1-duffy-null",
             "actn3",
+            "adh1b",
+            "adora2a-caffeine-anxiety",
+            "ahr-coffee-intake",
             "alcohol",
+            "apoe",
+            "arms2-a69s",
+            "asparagus-smell",
             "bche-atypical",
+            "bco1-beta-carotene",
             "bitter",
+            "cad-9p21",
             "caffeine",
+            "cfh-y402h",
+            "chrna5-nicotine",
             "cilantro",
             "clotting-study",
+            "comt-val158met",
             "cyp2b6",
+            "cyp2c19",
+            "cyp2c19-clopidogrel",
+            "cyp2c9",
+            "cyp3a5-tacrolimus",
+            "cyp4f2-warfarin",
             "diabetes",
+            "dpyd-ile560ser-fluoropyrimidines",
+            "dpyd-splice-fluoropyrimidines",
             "earwax",
+            "edar-hair",
             "eye",
+            "fads1-omega",
+            "foxo3-longevity",
+            "fto-weight",
+            "fut2-secretor",
+            "gc-vitamin-d",
             "hbb-sickle",
             "hfe-h63d",
+            "hla-b27",
             "hla-b5701",
+            "hla-dq2-celiac",
+            "hla-dq8-celiac",
+            "hmga2-height",
+            "irf4-freckles",
             "iron",
+            "kitlg-blond",
             "lactase",
             "lactase-evolution",
+            "lpa-lipoprotein-a",
+            "mc1r-r160w",
+            "mc1r-red-hair",
+            "mc4r-weight",
+            "mthfr-c677t",
             "nat2",
+            "nod2-r702w",
+            "nudt15",
+            "oca2-r419q",
+            "or7d4-androstenone",
+            "pcsk9-r46l",
+            "pitx2-atrial-fibrillation",
+            "prothrombin",
             "serpina1-pi-s",
+            "serpina1-pi-z",
+            "slc24a5-skin",
             "slco",
-            "ugt1a1-gilbert"
+            "tchh-hair-shape",
+            "tpmt",
+            "tyr-light-eyes",
+            "tyr-s192y",
+            "ugt1a1-gilbert",
+            "vkorc1",
         ]
     );
     let by_id = |id: &str| findings.iter().find(|f| f.item.id == id).unwrap();
@@ -186,7 +238,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
     assert_eq!(by_id("alcohol").dosage, Some(0));
     assert_eq!(by_id("diabetes").dosage, Some(1));
     assert!(by_id("caffeine").conclusion.is_some() && by_id("caffeine").headline.is_some());
-    assert!(by_id("cyp2c19-clopidogrel").dosage.is_none());
+    assert_eq!(by_id("cyp2c19-clopidogrel").dosage, Some(1));
     let model = report::Model::new(analysis::summary(&data), catalog.version, findings, true);
     assert_eq!(
         model
@@ -197,7 +249,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
         76
     );
     assert_eq!(model.chapters.len(), 17);
-    assert_eq!(model.summary.rows, 4026);
+    assert_eq!(model.summary.rows, 121051);
     assert_eq!(model.summary.no_call, 1);
     assert_eq!(
         model
@@ -356,7 +408,7 @@ fn zip_and_cancellation_are_safe_and_repeatable() {
     for _ in 0..2 {
         let imported =
             import::file(fs::File::open(&path).unwrap(), &AtomicBool::new(false)).unwrap();
-        assert_eq!(imported.rows.len(), 4026);
+        assert_eq!(imported.rows.len(), 121051);
         assert_eq!(imported.format, "ZIP / CSV");
     }
     fs::write(&path, b"PK\x03\x04not a zip").unwrap();
@@ -878,11 +930,8 @@ fn medicine_pass_is_one_page_and_includes_medicines() {
         return;
     };
     let catalog = Catalog::starter().unwrap();
-    let raw = format!(
-        "{}rs1799853,10,96702047,CC\nrs1057910,10,96741053,AC\nrs9923231,16,31107689,CT\n",
-        std::str::from_utf8(SAMPLE).unwrap()
-    );
-    let data = import::parse(raw.as_bytes(), &AtomicBool::new(false)).unwrap();
+    // The example carries CYP2C9 *1/*3 and one VKORC1 copy.
+    let data = import::parse(SAMPLE, &AtomicBool::new(false)).unwrap();
     let model = report::Model::new(
         analysis::summary(&data),
         catalog.version.clone(),

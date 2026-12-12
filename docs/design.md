@@ -68,4 +68,4 @@ The ranking and the steps come from the core, see [insights-plan.md](insights-pl
 - **Page 1.** The indigo block with the helix, the five most important results, and the note that the report is not a diagnosis.
 - **Following pages.** The area cards, the next steps, the comparison lines, and the sureness legend.
 
-The full report then continues with the reading guide, the table of results, the contents, and the chapters. The short report goes straight to the data overview and the chapters with results. The medicine pass (`report/pass.typ`) use the same font and colours.
+The full report then continues with the reading guide (with the text every score shares), a one-page contents list, and the chapters. Each result with an answer has a card, a score a compact card with its range; topics without a result, hidden medical topics and sections without a rule are listed once at the end of each chapter. The variant index runs in three columns. The short report goes straight to the data overview and the chapters with results. The medicine pass (`report/pass.typ`) use the same font and colours.

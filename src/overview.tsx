@@ -29,9 +29,11 @@ export function Spread({ percentile }: { percentile: number }) {
   );
 }
 
+/** The short result; a score's headline names only the direction, so the topic leads. */
 function headlineOf(finding: Finding, showMedical: boolean) {
   const text = finding.headline ?? visibleConclusion(finding, showMedical);
-  return text ? resultText(text) : resultText(finding.title);
+  if (!text) return resultText(finding.title);
+  return finding.score ? `${resultText(finding.title)}: ${resultText(text)}` : resultText(text);
 }
 
 function Helix() {
@@ -142,6 +144,8 @@ export function Overview({
         Math.abs(b.score!.percentile! - 50) - Math.abs(a.score!.percentile! - 50),
     )
     .slice(0, 6);
+  // Phones show three per column, so the overview stays a few screens long.
+  const shown = typeof matchMedia === "function" && matchMedia("(max-width: 760px)").matches ? 3 : 4;
   const counts = ranked.reduce(
     (sum, entry) => {
       const confidence = byId.get(entry.id)?.confidence;
@@ -211,7 +215,7 @@ export function Overview({
               </header>
               {column.items.length ? (
                 <ol>
-                  {column.items.slice(0, 4).map(({ entry, finding }) => {
+                  {column.items.slice(0, shown).map(({ entry, finding }) => {
                     const area = lifeAreas().find((a) => a.id === entry.area)!;
                     const step = steps.find((s) => s.id === entry.action);
                     return (
@@ -237,9 +241,9 @@ export function Overview({
                     : t("Nichts in dieser Spalte.")}
                 </p>
               )}
-              {column.items.length > 4 && (
+              {column.items.length > shown && (
                 <p className="muted priority-more">
-                  {t("und {n} weitere").replace("{n}", formatNumber(column.items.length - 4))}
+                  {t("und {n} weitere").replace("{n}", formatNumber(column.items.length - shown))}
                 </p>
               )}
             </div>

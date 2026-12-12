@@ -142,15 +142,17 @@ export function ScoreMeter({ score }: { score: NonNullable<Finding["score"]> }) 
   );
 }
 
-/** The most notable genetic scores, furthest from the middle first. */
+/** All genetic scores, furthest from the middle first; `preview` are shown before "show all". */
 export function ScoreOverview({
   findings,
   showMedical,
   onOpen,
+  preview = 5,
 }: {
   findings: Finding[];
   showMedical: boolean;
   onOpen: (finding: Finding) => void;
+  preview?: number;
 }) {
   const [all, setAll] = useState(false);
   const scored = findings.filter((f) => f.score?.z != null);
@@ -159,7 +161,7 @@ export function ScoreOverview({
     .sort((a, b) => Math.abs(b.score!.z!) - Math.abs(a.score!.z!));
   if (!scored.length) return null;
   const hidden = scored.length - visible.length;
-  const shown = all ? visible : visible.slice(0, 5);
+  const shown = all ? visible : visible.slice(0, preview);
   return (
     <section className="score-overview" aria-labelledby="score-heading">
       <header className="section-heading">
@@ -169,7 +171,7 @@ export function ScoreOverview({
         {scored.length} {t("Merkmale aus großen Studien, verglichen mit der Studienpopulation. Am weitesten von der Mitte zuerst. Jeder Score ist eine grobe Schätzung.")}
         {hidden > 0 && ` ${hidden} ${t("medizinische Scores sind ausgeblendet.")}`}
       </p>
-      <ul>
+      {shown.length > 0 && <ul>
         {shown.map((f) => {
           const band = scoreBand(f.score!.z!);
           return (
@@ -187,8 +189,8 @@ export function ScoreOverview({
             </li>
           );
         })}
-      </ul>
-      {visible.length > 5 && (
+      </ul>}
+      {visible.length > preview && (
         <button className="text-button more-findings" aria-expanded={all} onClick={() => setAll(!all)}>
           {all ? t("Weniger anzeigen") : `${t("Alle anzeigen")} (${visible.length})`}
         </button>

@@ -1054,6 +1054,100 @@ main {
 .data-card textarea {
   resize: vertical;
 }
+.data-more summary,
+.data-advanced > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.data-more[open] {
+  display: grid;
+  gap: 10px;
+}
+.data-advanced {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+.data-advanced[open] > summary {
+  margin-bottom: 6px;
+}
+.data-advanced > p {
+  margin: 0 0 12px;
+}
+
+/* ---------- raw data guide ---------- */
+.data-guide {
+  max-width: 640px;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.data-guide > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.data-guide > p {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+.provider-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.provider-list > li {
+  border-bottom: 1px solid var(--line);
+}
+.provider-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 2px;
+  cursor: pointer;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.provider-list summary span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.provider-list ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+/* ---------- progress while reading ---------- */
+.busy-bar {
+  flex: 1 1 120px;
+  max-width: 220px;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  overflow: hidden;
+}
+.busy-bar::-webkit-progress-bar {
+  background: transparent;
+}
+.busy-bar::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+.busy-bar::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy-bar::-webkit-progress-value { transition: none; }
+}
 
 /* ---------- inspector ---------- */
 .inspector {
@@ -2949,4 +3043,16 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   .pass-sheet { grid-template-columns: minmax(0, 1fr); }
   .pass-qr-card { grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
   .karyo-bars { gap: 2px; height: 100px; }
+}
+
+/* On phones each life area shows its lead result; the rest is one tap away,
+   and the steps have their own section below. */
+@media (max-width: 760px) {
+  .area-card .area-more,
+  .area-card .area-do { display: none; }
+}
+/* The idle search preview on phones: one result, then "show all". */
+@media (max-width: 760px) {
+  .finder[data-idle] .result-list:has(> .more-findings[aria-expanded="false"]) li:nth-child(n + 2) { display: none; }
+  .finder[data-idle] .result-meaning { display: none; }
 }
