@@ -111,6 +111,7 @@ test("phone layout: language below the intro, nothing under the dock, list atlas
   // The overview stays short enough to scan: file check, three columns,
   // ancestry with its regional split, areas, search and steps fit in ten
   // screens for the example, which has a result for every catalog rule.
+  await page.evaluate(() => document.fonts.ready);
   const height = await content.evaluate((el) => el.scrollHeight);
   expect(height).toBeLessThan(page.viewportSize()!.height * 10);
   // Atlas: chromosomes as a list with large targets.
