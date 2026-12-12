@@ -54,6 +54,37 @@ function Helix() {
   );
 }
 
+/** The person's own letters at the positions behind their everyday results:
+ * two per position, one from each parent, in the colours of the four bases. */
+function GenomeStrip({ findings, onOpen }: { findings: Finding[]; onOpen: (finding: Finding) => void }) {
+  const picks = findings
+    .filter((f) => f.status === "personal" && f.conclusion && !isMedical(f) && !f.score)
+    .map((f) => ({ finding: f, check: f.checks.find((c) => c.call && /^[ACGT]{2}$/.test(c.call)) }))
+    .filter((p): p is { finding: Finding; check: Finding["checks"][number] } => !!p.check)
+    .slice(0, 10);
+  if (picks.length < 4) return <Helix />;
+  return (
+    <figure className="genome-strip">
+      <ol aria-label={t("Deine Buchstaben an {n} Stellen").replace("{n}", formatNumber(picks.length))}>
+        {picks.map(({ finding, check }) => (
+          <li key={finding.id}>
+            <button onClick={() => onOpen(finding)} title={`${resultText(finding.title)} · ${check.id}`}>
+              <span className="pair" aria-hidden="true">
+                {check.call!.split("").map((base, i) => (
+                  <span key={i} className={`letter ${base}`}>{base}</span>
+                ))}
+              </span>
+              <span className="gene">{check.gene.split(/[\s/]/)[0]}</span>
+              <span className="sr-only">{resultText(finding.title)}: {check.call}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <figcaption>{t("Deine Buchstaben: je einer von Mutter und Vater")}</figcaption>
+    </figure>
+  );
+}
+
 export function Overview({
   model,
   showMedical,
@@ -184,7 +215,7 @@ export function Overview({
             onOpen={onOpen}
           />
         </div>
-        <Helix />
+        <GenomeStrip findings={ranked.map((e) => byId.get(e.id)!).filter(Boolean)} onOpen={onOpen} />
       </section>
 
       {hiddenMedical > 0 && (

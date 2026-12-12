@@ -114,5 +114,6 @@ test("takes several dropped files", async ({ page }) => {
   await drop([cram[0], cram[1]]);
   await expect(item(page, "Raw data")).toContainText("Missing");
   await drop([raw, crai]);
-  await expect(page.getByText(/Reference GRCh37, 0 reads used/)).toBeVisible();
+  // Reading the raw file and the CRAM takes a few seconds on a shared runner.
+  await expect(page.getByText(/Reference GRCh37, 0 reads used/)).toBeVisible({ timeout: 30_000 });
 });

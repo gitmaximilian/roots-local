@@ -3056,3 +3056,96 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   .finder[data-idle] .result-list:has(> .more-findings[aria-expanded="false"]) li:nth-child(n + 2) { display: none; }
   .finder[data-idle] .result-meaning { display: none; }
 }
+
+/* ---------- signature: your own letters ----------
+   The one striking element. Each column is a position behind an everyday
+   result: two letters, one from each parent, in the four base colours. */
+.hero-band:has(.genome-strip) { grid-template-columns: minmax(0, 1fr); }
+.genome-strip {
+  margin: 4px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--hero-ink) 18%, transparent);
+  display: grid;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+.genome-strip ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+}
+.genome-strip button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--hero-muted);
+  cursor: pointer;
+}
+.genome-strip .pair { display: grid; gap: 3px; }
+.genome-strip .letter {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.genome-strip .letter.A { background: #2f9e5e; }
+.genome-strip .letter.C { background: #3d73e0; }
+.genome-strip .letter.G { background: #c98a12; }
+.genome-strip .letter.T { background: #6f7a8c; }
+.genome-strip .gene { font-size: 11px; font-weight: 600; max-width: 6ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.genome-strip button:hover .letter { transform: translateY(-2px); }
+.genome-strip button:hover .gene { color: var(--hero-ink); }
+.genome-strip figcaption { font-size: 13px; color: var(--hero-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .genome-strip .letter { transition: transform 160ms ease-out; }
+  .genome-strip li { animation: letter-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .genome-strip li:nth-child(2) { animation-delay: 40ms; }
+  .genome-strip li:nth-child(3) { animation-delay: 80ms; }
+  .genome-strip li:nth-child(4) { animation-delay: 120ms; }
+  .genome-strip li:nth-child(5) { animation-delay: 160ms; }
+  .genome-strip li:nth-child(6) { animation-delay: 200ms; }
+  .genome-strip li:nth-child(7) { animation-delay: 240ms; }
+  .genome-strip li:nth-child(8) { animation-delay: 280ms; }
+  .genome-strip li:nth-child(9) { animation-delay: 320ms; }
+  .genome-strip li:nth-child(10) { animation-delay: 360ms; }
+  @keyframes letter-in { from { opacity: 0; transform: translateY(8px); } }
+}
+@container content (max-width: 640px) {
+  .genome-strip li:nth-child(n + 7) { display: none; }
+}
+@media (max-width: 760px) {
+  .genome-strip { padding-top: 12px; gap: 6px; }
+  .genome-strip ol { gap: 8px 2px; }
+  .genome-strip button { gap: 4px; padding: 2px; }
+  .genome-strip .letter { width: 30px; height: 30px; font-size: 16px; border-radius: 7px; }
+}
+
+/* Calmer surfaces: sections sit on the page, separated by a hairline, not
+   boxed. Tinted fields stay only where colour carries meaning. */
+.file-check,
+.priority-column,
+.sure-card {
+  background: none;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-top: 1px solid var(--line);
+}
+.priority-column[data-column="act"] {
+  background: none;
+  box-shadow: none;
+  border-top: 3px solid var(--sun);
+}

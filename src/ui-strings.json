@@ -594,5 +594,7 @@
   "Osteuropa; 42.5\nSkandinavien; 20": "Eastern Europe; 42.5\nScandinavia; 20",
   "Signierte Pakete können lokal geladen werden.": "Load signed packages from your device.",
   "Weitere Dateien, die deine Auswertung ergänzen. Alles bleibt auf deinem Gerät.": "More files that add to your analysis. Everything stays on your device.",
-  "Öffne die Rohdaten eines Elternteils oder Kindes. Die App zeigt, wie viel DNA ihr teilt. Mit beiden Eltern ordnet sie deine Varianten den Eltern zu.": "Open the raw data of a parent or child. The app shows how much DNA you share. With both parents it assigns your variants to each parent."
+  "Öffne die Rohdaten eines Elternteils oder Kindes. Die App zeigt, wie viel DNA ihr teilt. Mit beiden Eltern ordnet sie deine Varianten den Eltern zu.": "Open the raw data of a parent or child. The app shows how much DNA you share. With both parents it assigns your variants to each parent.",
+  "Deine Buchstaben an {n} Stellen": "Your letters at {n} positions",
+  "Deine Buchstaben: je einer von Mutter und Vater": "Your letters: one from your mother, one from your father"
 }

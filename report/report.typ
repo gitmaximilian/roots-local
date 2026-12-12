@@ -393,7 +393,10 @@
 #let ov = report.overview
 #let ranked = ov.findings.filter(e => e.id in by-id)
 #let steps = ov.steps
-#let short-headline(f) = if field(f, "headline") != none { f.headline } else if f.conclusion != none { f.conclusion } else { f.title }
+// A score's headline names only the direction, so its topic leads, as in the app.
+#let short-headline(f) = if field(f, "headline") != none {
+  if field(f, "score") != none { f.title + ": " + f.headline } else { f.headline }
+} else if f.conclusion != none { f.conclusion } else { f.title }
 // Three round dots for how well the research backs a result.
 #let sure-dots(value) = {
   let n = (high: 3, moderate: 2, low: 1).at(value)
@@ -426,14 +429,28 @@
   })
 }
 
+// The person's own letters at the positions behind everyday results, as in
+// the app: two per position, one from each parent, in the four base colours.
+#let base-fill = (A: rgb("#2f9e5e"), C: rgb("#3d73e0"), G: rgb("#c98a12"), T: rgb("#6f7a8c"))
+#let strip-picks = ranked.map(e => by-id.at(e.id)).filter(f => f.status == "personal" and f.conclusion != none and not is-clinical(f) and field(f, "score") == none).map(f => (f, f.checks.find(c => c.call != none and c.call.len() == 2 and c.call.clusters().all(b => b in base-fill)))).filter(p => p.at(1) != none)
+#let genome-strip() = {
+  let picks = strip-picks.slice(0, calc.min(10, strip-picks.len()))
+  grid(columns: picks.len(), column-gutter: 2.2mm, row-gutter: 1.2mm,
+    ..picks.map(p => {
+      let (f, c) = p
+      let tile(b) = box(width: 7.4mm, height: 7.4mm, radius: 1.8mm, fill: base-fill.at(b), align(center + horizon, text(size: 11.5pt, weight: "extrabold", fill: white, b)))
+      link(label("finding-" + f.id), stack(spacing: 0.8mm, tile(c.call.at(0)), tile(c.call.at(1)), v(0.6mm), box(width: 7.4mm, align(center, text(size: 5.5pt, weight: "semibold", fill: rgb("#c9d3f5"), c.gene.split(regex("[\\s/]")).first())))))
+    }))
+}
+
 #grid(columns: (auto, 1fr, auto), column-gutter: 3mm, align: horizon,
   mark(7mm),
   text(size: 11pt, weight: "bold")[Roots Local],
   if report.example { box(fill: sun, inset: (x: 8pt, y: 4pt), radius: 8pt, text(size: 8.5pt, weight: "bold")[#tr("Synthetisches Beispielprofil", "Synthetic example profile")]) })
 #v(5mm)
-#block(width: 100%, fill: theme, radius: 7mm, inset: (x: 10mm, y: 9mm), breakable: false)[
+#block(width: 100%, fill: theme, radius: 7mm, inset: (x: 10mm, y: if strip-picks.len() < 4 { 9mm } else { 7mm }), breakable: false)[
   #set text(fill: white)
-  #grid(columns: (1fr, 52mm), column-gutter: 6mm, align: horizon,
+  #grid(columns: if strip-picks.len() < 4 { (1fr, 52mm) } else { (1fr,) }, column-gutter: 6mm, align: horizon,
     [
       #if report.options.name != none [#text(size: 11pt, weight: "semibold", fill: sun, report.options.name) #v(2mm)]
       #text(size: 30pt, weight: "extrabold", tracking: -0.03em)[#par(leading: 0.42em, tr("Was deine DNA für deinen Alltag bedeutet", "What your DNA means for your everyday life"))]
@@ -444,9 +461,17 @@
         #text(fill: white, weight: "extrabold", str(areas-used.len())) #if steps.len() > 0 [#tr("Lebensbereichen,", "areas of life,") #text(fill: white, weight: "extrabold", str(steps.len())) #tr("Vorschläge für dich.", "suggestions for you.")] else [#tr("Lebensbereichen.", "areas of life.")]
       ]
     ],
-    helix(52mm, 34mm))
+    ..if strip-picks.len() < 4 { (helix(52mm, 34mm),) } else { () })
+  #if strip-picks.len() >= 4 [
+    #v(4mm)
+    #line(length: 100%, stroke: 0.5pt + white.transparentize(80%))
+    #v(3mm)
+    #genome-strip()
+    #v(2mm)
+    #text(size: 8.5pt, fill: rgb("#c9d3f5"), tr("Deine Buchstaben: je einer von Mutter und Vater", "Your letters: one from your mother, one from your father"))
+  ]
 ]
-#v(7mm)
+#v(if strip-picks.len() < 4 { 7mm } else { 5mm })
 #let act = ranked.filter(e => e.action != none)
 #let know = ranked.filter(e => e.action == none and e.area in ("medicines", "health", "heart"))
 #let curious = ranked.filter(e => e.action == none and e.area not in ("medicines", "health", "heart"))
@@ -464,7 +489,7 @@
       #text(size: 8pt, fill: secondary, note)
       #v(2.5mm)
       #if entries.len() == 0 [#text(size: 8.5pt, fill: secondary, tr("Medizinische Ergebnisse sind ausgeblendet.", "Medical results are hidden."))]
-      #for entry in entries.slice(0, calc.min(4, entries.len())) {
+      #for entry in entries.slice(0, calc.min(3, entries.len())) {
         let f = by-id.at(entry.id)
         let step = steps.find(s => s.id == entry.action)
         block(below: 2.6mm, breakable: false, grid(columns: (3.2mm, 1fr), column-gutter: 2mm,
@@ -475,7 +500,7 @@
             #if f.confidence != none [ \ #v(0.6mm) #sure-dots(f.confidence)]
           ]))
       }
-      #if entries.len() > 4 [#text(size: 8pt, fill: secondary)[#tr("und", "and") #(entries.len() - 4) #tr("weitere", "more")]]
+      #if entries.len() > 3 [#text(size: 8pt, fill: secondary)[#tr("und", "and") #(entries.len() - 3) #tr("weitere", "more")]]
     ]))
 ]
 #v(1fr)

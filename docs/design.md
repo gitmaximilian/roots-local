@@ -6,7 +6,7 @@ Status: December 11, 2026. Replaces the "Sequence" look with the nucleus radar f
 
 - **Graphics first.** Every result answers "what does this mean for me?" in one short sentence, next to a picture: an area colour, three dots for how sure it is, a dot on a line for where a person stands among 100 people.
 - **No genetic terms on the surface.** Terms such as genotype, percentile, or read depth stay in the details and the reading guide.
-- **One loud element.** The indigo block at the top with the question field and a double helix is the only bold element. Everything below is calm.
+- **One loud element.** The indigo block at the top is the only bold element. Its signature is your own letters: up to ten positions behind everyday results, two letters each (one from each parent) in the four base colours, each opening its result. The helix stands in when a file has too few such letters or the PDF hides genotypes. Everything below is calm: sections sit on the page, separated by a hairline, and tinted fields stay only where colour carries meaning (life areas, ancestry, notes).
 - **Medical results stay opt-in.** A calm note says they are hidden, are not a diagnosis, and that only a lab test confirms them.
 
 ## Plain labels
@@ -51,7 +51,7 @@ An element with `data-area` gets `--tint` and `--tone` for its area. Tint and in
 
 `src/overview.tsx`, in this order:
 
-1. **Top block.** The title, one counting sentence ("13 results in 7 areas of life, 2 suggestions for you"), the question field with suggested questions, and the helix.
+1. **Top block.** The title, one counting sentence ("13 results in 7 areas of life, 2 suggestions for you"), the question field with suggested questions, and the strip of your own letters.
 2. **Medical note**, when medical results are hidden.
 3. **Most important first.** The five highest-ranked results, each with its area, sureness, a comparison line for scores, and the step it leads to.
 4. **Your areas of life.** One card per area with results. Results not already shown at the top come first. The card shows the step that follows from its own results. *See all* opens the area's list; the medicines card opens the medicine pass.
@@ -65,7 +65,7 @@ The ranking and the steps come from the core, see [insights-plan.md](insights-pl
 
 `report/report.typ` opens with the same content:
 
-- **Page 1.** The indigo block with the helix, the five most important results, and the note that the report is not a diagnosis.
+- **Page 1.** The indigo block with the strip of your own letters (the helix when genotypes are hidden), three results per column, and the note that the report is not a diagnosis.
 - **Following pages.** The area cards, the next steps, the comparison lines, and the sureness legend.
 
 The full report then continues with the reading guide (with the text every score shares), a one-page contents list, and the chapters. Each result with an answer has a card, a score a compact card with its range; topics without a result, hidden medical topics and sections without a rule are listed once at the end of each chapter. The variant index runs in three columns. The short report goes straight to the data overview and the chapters with results. The medicine pass (`report/pass.typ`) use the same font and colours.
