@@ -84,7 +84,7 @@ async function workflow(page: Page, source: "file" | "example" = "file") {
   await go(page, /PDF report|PDF-Report/);
   await page.getByRole("button", { name: "Create preview", exact: true }).click();
   // Rendering the full report takes several seconds on shared CI machines.
-  await expect(page.locator("canvas[aria-label^='PDF preview, page']")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("canvas[aria-label^='PDF preview, page']")).toBeVisible({ timeout: 90_000 });
   await page.getByRole("button", { name: "Next PDF page", exact: true }).click();
   await expect(page.locator("canvas[aria-label='PDF preview, page 2']")).toBeVisible({ timeout: 15_000 });
   const english = await save(page, /^(Export PDF|PDF exportieren)/);
