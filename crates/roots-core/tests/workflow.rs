@@ -586,11 +586,7 @@ fn pdf_full_and_short() {
             },
         )
         .unwrap();
-        for (name, bytes) in [
-            ("full", &full),
-            ("short", &short),
-            ("short-medical", &medical),
-        ] {
+        for (name, bytes) in [("full", &full), ("short", &short), ("short-medical", &medical)] {
             std::fs::write(format!("{dir}/report-{name}.pdf"), bytes).unwrap();
         }
     }
@@ -833,14 +829,8 @@ fn verify_pdf_contents(pdf: &mut report::Model, input: &import::Import, python: 
                     );
                     // The everyday headline and the tip follow the same gate.
                     for gated in [
-                        language.select(
-                            "Slightly raised diabetes risk",
-                            "Leicht erhöhtes Diabetesrisiko",
-                        ),
-                        language.select(
-                            "regularly at your check-ups",
-                            "Vorsorgeuntersuchung regelmäßig",
-                        ),
+                        language.select("Slightly raised diabetes risk", "Leicht erhöhtes Diabetesrisiko"),
+                        language.select("regularly at your check-ups", "Vorsorgeuntersuchung regelmäßig"),
                     ] {
                         assert_eq!(
                             text.contains(gated),
@@ -1107,17 +1097,13 @@ fn provider_layouts_give_identical_findings() {
     let cancel = AtomicBool::new(false);
     let reference = import::parse(SAMPLE, &cancel).unwrap();
     let expected = conclusions(&reference);
-    assert!(expected
-        .iter()
-        .any(|(_, status, _)| *status == Status::Personal));
+    assert!(expected.iter().any(|(_, status, _)| *status == Status::Personal));
     for (name, source) in [
         ("synthetic-23andme.txt", "23andMe"),
         ("synthetic-ancestrydna.txt", "AncestryDNA"),
         ("synthetic-livingdna.txt", "Living DNA"),
     ] {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../fixtures/formats")
-            .join(name);
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/formats").join(name);
         let data = import::file(fs::File::open(&path).unwrap(), &cancel).unwrap();
         assert_eq!(data.source, Some(source), "{name}");
         assert_eq!(data.build, Some(import::Build::Grch37), "{name}");
@@ -1145,54 +1131,12 @@ fn provider_layouts_give_identical_findings() {
 fn catalog_1_6_rules_count_effect_alleles_on_both_builds() {
     let catalog = Catalog::starter().unwrap();
     let cases = [
-        (
-            "slc24a5-skin",
-            "rs1426654",
-            "15",
-            48426484,
-            48134287,
-            ["GG", "AG", "AA"],
-        ),
-        (
-            "fut2-secretor",
-            "rs601338",
-            "19",
-            49206674,
-            48703417,
-            ["GG", "AG", "AA"],
-        ),
-        (
-            "gc-vitamin-d",
-            "rs2282679",
-            "4",
-            72608383,
-            71742666,
-            ["TT", "GT", "GG"],
-        ),
-        (
-            "edar-hair",
-            "rs3827760",
-            "2",
-            109513601,
-            108897145,
-            ["AA", "AG", "GG"],
-        ),
-        (
-            "mthfr-c677t",
-            "rs1801133",
-            "1",
-            11856378,
-            11796321,
-            ["GG", "AG", "AA"],
-        ),
-        (
-            "mc1r-r160w",
-            "rs1805008",
-            "16",
-            89986144,
-            89919736,
-            ["CC", "CT", "TT"],
-        ),
+        ("slc24a5-skin", "rs1426654", "15", 48426484, 48134287, ["GG", "AG", "AA"]),
+        ("fut2-secretor", "rs601338", "19", 49206674, 48703417, ["GG", "AG", "AA"]),
+        ("gc-vitamin-d", "rs2282679", "4", 72608383, 71742666, ["TT", "GT", "GG"]),
+        ("edar-hair", "rs3827760", "2", 109513601, 108897145, ["AA", "AG", "GG"]),
+        ("mthfr-c677t", "rs1801133", "1", 11856378, 11796321, ["GG", "AG", "AA"]),
+        ("mc1r-r160w", "rs1805008", "16", 89986144, 89919736, ["CC", "CT", "TT"]),
     ];
     for (id, rs, chr, b37, b38, calls) in cases {
         for (build, position) in [("37", b37), ("38", b38)] {
@@ -1206,11 +1150,7 @@ fn catalog_1_6_rules_count_effect_alleles_on_both_builds() {
                     .into_iter()
                     .find(|f| f.item.id == id)
                     .unwrap();
-                assert_eq!(
-                    finding.dosage,
-                    Some(copies as u8),
-                    "{id} build {build} {call}"
-                );
+                assert_eq!(finding.dosage, Some(copies as u8), "{id} build {build} {call}");
                 assert!(finding.conclusion.is_some(), "{id} build {build} {call}");
             }
         }
@@ -1233,9 +1173,7 @@ fn every_effect_rule_counts_copies_on_both_builds() {
         .collect();
     let mut checked = 0;
     for rule in raw["traits"].as_array().unwrap() {
-        let Some(effect) = rule.get("effect") else {
-            continue;
-        };
+        let Some(effect) = rule.get("effect") else { continue };
         if rule["markers"].as_array().unwrap().len() != 1 {
             continue;
         }
@@ -1243,24 +1181,9 @@ fn every_effect_rule_counts_copies_on_both_builds() {
         let rs = effect["marker"].as_str().unwrap();
         let allele = effect["allele"].as_str().unwrap().chars().next().unwrap();
         let marker = markers[rs];
-        let other = marker[5]
-            .as_str()
-            .unwrap()
-            .chars()
-            .find(|&c| c != allele)
-            .unwrap();
-        let sorted = |a: char, b: char| {
-            if a <= b {
-                format!("{a}{b}")
-            } else {
-                format!("{b}{a}")
-            }
-        };
-        let calls = [
-            sorted(other, other),
-            sorted(other, allele),
-            sorted(allele, allele),
-        ];
+        let other = marker[5].as_str().unwrap().chars().find(|&c| c != allele).unwrap();
+        let sorted = |a: char, b: char| if a <= b { format!("{a}{b}") } else { format!("{b}{a}") };
+        let calls = [sorted(other, other), sorted(other, allele), sorted(allele, allele)];
         for (build, position) in [("37", &marker[3]), ("38", &marker[4])] {
             for (copies, call) in calls.iter().enumerate() {
                 let raw = format!(
@@ -1273,11 +1196,7 @@ fn every_effect_rule_counts_copies_on_both_builds() {
                     .into_iter()
                     .find(|f| f.item.id == id)
                     .unwrap();
-                assert_eq!(
-                    finding.dosage,
-                    Some(copies as u8),
-                    "{id} build {build} {call}"
-                );
+                assert_eq!(finding.dosage, Some(copies as u8), "{id} build {build} {call}");
                 assert!(finding.conclusion.is_some(), "{id} build {build} {call}");
             }
         }
@@ -1308,12 +1227,7 @@ fn trait_scores_follow_effect_alleles_on_both_builds() {
                 // The effect allele raises the score when its weight is positive.
                 let effect = (v[6].as_f64().unwrap() > 0.0) == raising;
                 let base = v[if effect { 4 } else { 5 }].as_str().unwrap();
-                file += &format!(
-                    "{},{},{},{base}{base}\n",
-                    v[0].as_str().unwrap(),
-                    v[1].as_str().unwrap(),
-                    v[column]
-                );
+                file += &format!("{},{},{},{base}{base}\n", v[0].as_str().unwrap(), v[1].as_str().unwrap(), v[column]);
             }
             let data = import::parse(file.as_bytes(), &AtomicBool::new(false)).unwrap();
             let findings = roots_core::trait_scores::evaluate(&data);
@@ -1323,18 +1237,12 @@ fn trait_scores_follow_effect_alleles_on_both_builds() {
             assert_eq!(detail.matched, detail.total);
             percentiles.push(detail.percentile.unwrap());
         }
-        assert!(
-            percentiles[0] == 99.0 && percentiles[1] == 1.0,
-            "build {build}: {percentiles:?}"
-        );
+        assert!(percentiles[0] == 99.0 && percentiles[1] == 1.0, "build {build}: {percentiles:?}");
     }
     let data = import::parse(SAMPLE, &AtomicBool::new(false)).unwrap();
-    assert!(roots_core::trait_scores::evaluate(&data).iter().all(|f| f
-        .score
-        .as_ref()
-        .unwrap()
-        .matched
-        > 0));
+    assert!(roots_core::trait_scores::evaluate(&data)
+        .iter()
+        .all(|f| f.score.as_ref().unwrap().matched > 0));
 }
 
 #[test]
@@ -1349,10 +1257,7 @@ fn context_orders_steps_and_new_results_reach_the_pdf() {
     );
     assert!(model.overview.steps.iter().all(|s| s.fits.is_empty()));
     // The example carries CYP2C9 *1/*3, so a painkiller in the context fits the medicine pass.
-    model.context = serde_json::from_str(
-        r#"{"age":null,"sex":"male","smoking":null,"medicines":["painkiller"]}"#,
-    )
-    .unwrap();
+    model.context = serde_json::from_str(r#"{"age":null,"sex":"male","smoking":null,"medicines":["painkiller"]}"#).unwrap();
     model.refresh_overview();
     let first = &model.overview.steps[0];
     assert_eq!(first.action.id, "medicine-pass");
@@ -1364,11 +1269,7 @@ fn context_orders_steps_and_new_results_reach_the_pdf() {
     let path = directory.path().join("report.pdf");
     let bytes = render(
         &model,
-        report::Options {
-            include_clinical: true,
-            language: roots_core::locale::Language::En,
-            ..Default::default()
-        },
+        report::Options { include_clinical: true, language: roots_core::locale::Language::En, ..Default::default() },
     )
     .unwrap();
     fs::write(&path, bytes).unwrap();
