@@ -23,7 +23,7 @@ The large mark goes away. Above the button sit ten empty letter slots; while a f
 
 ## 3. PDF: everything on a few pages, each with a link
 
-A new chapter "All results at a glance" right after the contents (and at the start of the short report): every result that the report shows, grouped by chapter. Each row: the result's title as a link to its detailed card, the result in a few words, the evidence dots, and the page number. Scores sit in their own compact group. Topics without a result and hidden medical topics are counted with a link to the chapter that lists them.
+A new chapter "All results at a glance" right after the contents (and at the start of the short report): every result that the report shows, grouped by chapter. Each row: the result's title as a link to its detailed card, the result in a few words, the evidence dots, and the page number. Scores sit in their own compact group. Chapter titles link to their chapters. Topics without a result and hidden medical topics are counted below the list.
 
 ## 4. Medicine pass QR code
 
