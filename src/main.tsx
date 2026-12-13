@@ -62,7 +62,7 @@ import { CouplePanel } from "./couple";
 import partnerSample from "../fixtures/synthetic-partner.txt?raw";
 import { Finder } from "./finder";
 import { DataGuide } from "./data-guide";
-import { MedicineTable, PassQr, passText, qrRows } from "./med-pass";
+import { MedicineTable, PassQr, passText, passUrl, qrRows, readPass, ScannedPass } from "./med-pass";
 import {
   ResultList,
   areaOf,
@@ -1216,7 +1216,7 @@ function App() {
     );
   }
   async function pdfBytes(pass: boolean) {
-    const qr = pass && model?.medicines.length ? await qrRows(passText(model.medicines)) : null;
+    const qr = pass && model?.medicines.length ? await qrRows(passUrl(passText(model.medicines))) : null;
     return renderPdf({ ...options, language, pass, qr });
   }
   function previewPdf() {
@@ -1908,7 +1908,7 @@ function App() {
                           <PassQr text={passText(model.medicines)} />
                           <figcaption>
                             <strong>{t("Pass zum Scannen")}</strong>
-                            <span>{t("Der QR-Code enthält diese Liste als kurzen Text, ohne Link und ohne Daten im Internet.")}</span>
+                            <span>{t("Der QR-Code öffnet diese Liste auf jedem Handy. Sie steckt im Code selbst und wird nicht ins Internet gesendet.")}</span>
                           </figcaption>
                         </figure>
                       </div>
@@ -2714,8 +2714,9 @@ function App() {
 }
 
 document.documentElement.lang = getLanguage();
+const scanned = readPass(location.hash);
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    {scanned ? <ScannedPass text={scanned} /> : <App />}
   </React.StrictMode>,
 );
