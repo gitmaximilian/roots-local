@@ -2,9 +2,20 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 13, 2026 catalog 2.0.0: new rules, medicine types from several genes, own context
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `860b1eded676386c` from `a59fb5a` ([gitmaximilian/roots-local#37](https://github.com/gitmaximilian/roots-local/pull/37)) via Pages deployment [0f2990cf](https://0f2990cf.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run, deployed unchanged. Preview [f17e2674](https://f17e2674.rootslocal.pages.dev/) and production each passed 102 end-to-end tests (18 skipped); `/version.txt` stayed on the new build for five minutes and all 27 files of `SHA256SUMS` matched the live site.
+
+Rollback target: build `603b7487b9275d67` ([716317d1](https://716317d1.rootslocal.pages.dev/)).
+
+- Catalog 2.0.0: AB0 blood group, G6PD, APOL1, AR and IFNL3; DPYD activity score, CYP3A5 *3/*6 and warfarin sensitivity from VKORC1 and CYP2C9. [Catalogs](catalogs.md)
+- Optional details about the reader move fitting steps first, in the app and the PDF; they stay in the session's memory.
+- One evidence scale file for the app and the PDF.
+- The portfolio page names the new results (Pages deployment [560560ad](https://560560ad.maximilianauer.pages.dev/), backup `before-rootslocal-context-2026-12-13`); the TranslateOCR 301 redirect still answers.
+
 ## December 13, 2026 lineage release: maternal and paternal line, six world groups, chromosome painting, ancestry-matched scores
 
-[Production](https://rootslocal.maximilianauer.at/) serves build `603b7487b9275d67` from `ce64107` ([gitmaximilian/roots-local#35](https://github.com/gitmaximilian/roots-local/pull/35)) via Pages deployment [716317d1](https://716317d1.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run [49101444606](https://github.com/gitmaximilian/roots-local/actions/runs/49101444606), deployed unchanged. Preview [278dabd8](https://278dabd8.rootslocal.pages.dev/) and the custom domain each passed 98 tests; all 27 served files matched the artifact's `SHA256SUMS`, and `/version.txt` reported the build for five minutes first. The portfolio is unchanged: its text names no number of regions.
+[Production](https://rootslocal.maximilianauer.at/) served build `603b7487b9275d67` from `ce64107` ([gitmaximilian/roots-local#35](https://github.com/gitmaximilian/roots-local/pull/35)) via Pages deployment [716317d1](https://716317d1.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run [49101444606](https://github.com/gitmaximilian/roots-local/actions/runs/49101444606), deployed unchanged. Preview [278dabd8](https://278dabd8.rootslocal.pages.dev/) and the custom domain each passed 98 tests; all 27 served files matched the artifact's `SHA256SUMS`, and `/version.txt` reported the build for five minutes first. The portfolio is unchanged: its text names no number of regions.
 
 Rollback target: build `5dacb3f9b9a62228` ([f32faab3](https://f32faab3.rootslocal.pages.dev/)).
 
