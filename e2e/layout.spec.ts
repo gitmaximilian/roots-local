@@ -97,7 +97,7 @@ test("chapters fold topics without a matching rule into one line", async ({ page
 test("phone layout: language below the intro, nothing under the dock, list atlas", async ({ page }, info) => {
   test.skip(!info.project.use.isMobile, "phone layout");
   await started(page);
-  const heading = await page.getByRole("heading", { name: "Your DNA. Your device." }).boundingBox();
+  const heading = await page.getByRole("heading", { name: "Your DNA, explained clearly." }).boundingBox();
   const language = await page.getByRole("button", { name: "Deutsch", exact: true }).boundingBox();
   expect(language!.y).toBeGreaterThan(heading!.y);
   await page.getByRole("button", { name: "View example", exact: true }).first().click();

@@ -831,6 +831,71 @@
   #pagebreak(weak: true)
 ]
 
+// Every result the report shows, one line each, linked to its full card.
+#let page-of(id) = context {
+  let found = query(label("finding-" + id))
+  if found.len() > 0 {
+    link(label("finding-" + id), text(size: 8.5pt, fill: secondary, str(counter(page).at(found.first().location()).first())))
+  }
+}
+#let dots(value) = {
+  let n = (high: 3, moderate: 2, low: 1).at(value)
+  box(baseline: -0.05em, stack(dir: ltr, spacing: 1.8pt, ..range(3).map(i => circle(radius: 2.2pt, fill: if i < n { theme } else { hairline }))))
+}
+#heading(level: 1, [#tr("Alle Ergebnisse auf einen Blick", "All results at a glance")])
+#text(size: 9pt, fill: secondary, tr("Jedes Ergebnis in einer Zeile. Ein Klick auf den Titel oder die Seitenzahl führt zur ausführlichen Erklärung. Die Punkte zeigen, wie gut die Forschung ist, nicht, wie wichtig das Thema ist.", "Every result in one line. Click the title or the page number to go to the full explanation. The dots show how good the research is, not how important the topic is."))
+#{
+  let shown = report.findings.filter(f => f.status != "missing" and not hidden-medical(f))
+  for chapter in report.chapters {
+    let own = shown.filter(f => f.section.split(".").first() == chapter.id)
+    let extra = chapter.id == "01" and report.at("ancestry", default: none) != none
+    if own.len() == 0 and not extra { continue }
+    let plain = own.filter(f => field(f, "method") != "score" or field(f, "score") == none or f.score.percentile == none)
+    let scores = own.filter(f => f not in plain)
+    block(above: 5mm, below: 2.5mm, sticky: true, context {
+      let target = query(label("chapter-" + chapter.id))
+      if target.len() > 0 {
+        grid(columns: (1fr, 7mm), column-gutter: 3mm, align: (left + bottom, right + bottom),
+          link(label("chapter-" + chapter.id), text(size: 11.5pt, weight: "extrabold", fill: ink, chapter.title)),
+          align(right, link(label("chapter-" + chapter.id), text(size: 8.5pt, fill: secondary, str(counter(page).at(target.first().location()).first())))))
+      } else { text(size: 11.5pt, weight: "extrabold", chapter.title) }
+    })
+    if extra {
+      text(size: 8.5pt, fill: secondary, tr("Herkunft nach Weltregionen, Mutter- und Vaterlinie und die Herkunft entlang der Chromosomen stehen am Anfang des Kapitels.", "Ancestry by world region, maternal and paternal line and ancestry along the chromosomes are at the start of the chapter."))
+      v(2mm)
+    }
+    if plain.len() > 0 {
+      grid(columns: (1fr, 12mm, 7mm), column-gutter: 3mm, row-gutter: 3.4mm, align: (left + top, left + top, right + top),
+        ..plain.map(f => (
+          link(label("finding-" + f.id))[#text(size: 9pt, weight: "semibold", fill: ink, f.title) \ #text(size: 8.5pt, fill: secondary, short-headline(f))],
+          dots(f.confidence),
+          page-of(f.id),
+        )).flatten())
+    }
+    if scores.len() > 0 {
+      v(2mm)
+      text(size: 8.5pt, fill: secondary, tr("Genetische Scores: wie viele von 100 Menschen einen niedrigeren Wert haben.", "Genetic scores: how many of 100 people have a lower value."))
+      v(1.5mm)
+      grid(columns: (1fr, 7mm, 6mm, 1fr, 7mm, 6mm), column-gutter: (2mm, 2mm, 6mm, 2mm, 2mm), row-gutter: 1.8mm,
+        ..scores.map(f => (
+          link(label("finding-" + f.id), text(size: 8.5pt, fill: ink, f.title)),
+          align(right, text(size: 8.5pt, weight: "bold", str(int(calc.round(f.score.percentile))))),
+          align(right, page-of(f.id)),
+        )).flatten())
+    }
+  }
+  let missing = report.findings.filter(f => f.status == "missing" and not hidden-medical(f)).len()
+  let hidden = report.findings.filter(f => hidden-medical(f)).len()
+  if missing > 0 or hidden > 0 {
+    v(4mm)
+    text(size: 8.5pt, fill: secondary)[
+      #if missing > 0 [#missing #tr("Themen ohne Ergebnis in deiner Datei stehen am Ende jedes Kapitels.", "topics without a result in your file are listed at the end of each chapter.")]
+      #if hidden > 0 [#hidden #tr("medizinische Themen sind ausgeblendet.", "medical topics are hidden.")]
+    ]
+  }
+}
+#pagebreak(weak: true)
+
 #heading(level: 1, [#tr("Datenübersicht", "Data overview")])
 #grid(columns: (1fr, 1fr, 1fr), gutter: 7pt,
   box-stat(report.missing, tr("Themen ohne Ergebnis", "Topics without a result")),
@@ -914,7 +979,7 @@
   let has-import = (chapter.id == "01" and (report.external.origins.len() > 0 or report.maternal_lineage != none or report.at("painting", default: none) != none or (report.at("lineages", default: none) != none and (report.lineages.maternal != none or report.lineages.paternal != none)))) or (chapter.id == "02" and report.external.matches.len() + report.external.segments.len() > 0)
   if not report.options.short or has-import or (chapter.id == "14" and (report.scores.len() > 0 or report.clinical != none)) or chapter-findings.any(f => f.status != "missing") {
     if not report.options.short { pagebreak(weak: true) }
-    heading(level: 1, [#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title])
+    [#heading(level: 1, [#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title]) #label("chapter-" + chapter.id)]
     if chapter.id == "01" and report.at("ancestry", default: none) != none {
       let pct(v) = str(calc.round(v * 100)) + " %"
       let bars(regions, width: 90mm, name: 34mm) = {

@@ -638,5 +638,15 @@
   "Rauchen": "Smoking",
   "ja": "yes",
   "nein": "no",
-  "Medikamente, die du gerade nimmst": "Medicines you are taking now"
+  "Medikamente, die du gerade nimmst": "Medicines you are taking now",
+  "Deine DNA, verständlich erklärt.": "Your DNA, explained clearly.",
+  "Öffne die Rohdaten deines DNA-Tests. Die Datei bleibt auf diesem Gerät.": "Open the raw data from your DNA test. The file stays on this device.",
+  "Datei hierher ziehen": "Drop your file here",
+  "TXT, CSV oder ZIP von 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA oder Living DNA. Die ZIP-Datei musst du nicht entpacken.": "TXT, CSV or ZIP from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA or Living DNA. No need to unzip.",
+  "Ganzes Genom sequenziert? Lege die CRAM-Datei mit der FASTA dazu.": "Whole genome sequenced? Add the CRAM file with its FASTA.",
+  "Noch keine Datei?": "No file yet?",
+  "Läuft nur in diesem Browser": "Runs only in this browser",
+  "Mit Quellen und PDF": "With sources and PDF",
+  "Keine Diagnose": "Not a diagnosis",
+  "Deine Daten": "Your data"
 }

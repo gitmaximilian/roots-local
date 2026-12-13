@@ -679,33 +679,9 @@ main {
 }
 
 /* ---------- welcome ---------- */
-.welcome {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 28px;
-  align-items: center;
-  padding: 36px;
-  border-radius: 16px;
-  background: var(--surface);
-}
-.welcome-copy {
-  display: grid;
-  gap: 16px;
-  justify-items: start;
-}
-.welcome-copy h1 {
-  font-size: 34px;
-}
-.formats {
-  color: var(--muted);
-  font-size: 12px;
-}
 .drop-hint {
   color: var(--muted);
   font-size: 12px;
-}
-.helix {
-  justify-self: center;
 }
 .dropping::after {
   content: "";
@@ -1389,9 +1365,6 @@ main {
     position: static;
   }
 
-  .welcome {
-    grid-template-columns: 1fr;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -1716,7 +1689,6 @@ tr.clickable:hover td {
     min-height: 44px;
     justify-content: center;
   }
-  .welcome,
   .atlas,
   .report-layout,
   .browse {
@@ -1728,8 +1700,6 @@ tr.clickable:hover td {
   .variant-table {
     overflow-x: auto;
   }
-  .welcome { padding: 20px; }
-  .welcome-copy h1 { font-size: 28px; }
   .finding summary { flex-wrap: wrap; }
   .finding summary > span:first-child { flex: 1 0 100%; }
   .finding-content { min-width: 0; overflow-wrap: anywhere; }
@@ -1747,11 +1717,6 @@ tr.clickable:hover td {
 
 /* First-session guide and phone navigation */
 .mobile-dock { display: none; }
-.intro-promises { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
-.intro-promises li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
-.intro-promises svg { flex: none; color: var(--accent); }
-.intro-import { display: grid; gap: 8px; width: 100%; padding-top: 16px; border-top: 1px solid var(--line); }
-.intro-import h2, .intro-import p { margin: 0; }
 .palette-backdrop:not([open]) { display: none; }
 .palette-close { min-width: 44px; min-height: 44px; }
 
@@ -1808,9 +1773,6 @@ tr.clickable:hover td {
     border-radius: 28px;
     transform: translateY(110%);
   }
-  .welcome { border: 1px solid var(--line); border-radius: 24px; }
-  .welcome .helix { display: none; }
-  .intro-import .actions { display: grid; width: 100%; }
   .palette-backdrop { padding-top: calc(12px + env(safe-area-inset-top)); }
   #palette-results { max-height: min(360px, 38dvh); }
 }
@@ -2176,7 +2138,6 @@ th.numeric, td.numeric { text-align: right; }
 /* ---------- Sequence identity ---------- */
 h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-.welcome-copy h1 { font-size: 42px; }
 .status.personal { color: var(--result); }
 .status.personal i { background: var(--result); }
 .status.missing { color: var(--none); }
@@ -2213,7 +2174,6 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .base.T { background: var(--base-t); }
 @media (max-width: 760px) {
   h1 { font-size: 30px; }
-  .welcome-copy h1 { font-size: 34px; }
 
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3238,3 +3198,53 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .scanned-pass li span { color: var(--muted); }
 .scanned-pass p { margin: 0; color: var(--muted); font-size: 14px; }
 .scanned-pass-foot { font-size: 12px !important; }
+
+/* ---------- start page: one drop area ----------
+   The one bold thing: empty letter slots that take on the four base
+   colours while a file is over the page. Everything else stays quiet. */
+.welcome { display: grid; gap: 22px; max-width: 680px; margin: 28px 0 0; }
+.welcome .heading h1 { font-size: 44px; }
+.welcome .heading p { font-size: 15px; }
+.dropzone {
+  display: grid; justify-items: start; gap: 12px;
+  padding: 28px; border: 1.5px dashed color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-radius: 20px; background: var(--surface); cursor: pointer;
+  transition: border-color 160ms, background 160ms;
+}
+.dropzone:hover, .dropzone.active, .dropping .dropzone { border-color: var(--accent); }
+.dropzone.active, .dropping .dropzone { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.slots { display: flex; gap: 6px; margin-bottom: 4px; }
+.slot {
+  display: grid; place-items: center; width: 30px; height: 36px; border-radius: 7px;
+  border: 1.5px dashed color-mix(in srgb, var(--faint) 60%, transparent);
+  color: transparent; font-weight: 800; font-size: 15px;
+  transition: background 220ms, border-color 220ms, color 220ms;
+}
+.dropping .slot, .dropzone:hover .slot { border-style: solid; color: var(--base-chip-ink); }
+.dropping .slot.A, .dropzone:hover .slot.A { background: var(--base-a); border-color: var(--base-a); }
+.dropping .slot.C, .dropzone:hover .slot.C { background: var(--base-c); border-color: var(--base-c); }
+.dropping .slot.G, .dropzone:hover .slot.G { background: var(--base-g); border-color: var(--base-g); }
+.dropping .slot.T, .dropzone:hover .slot.T { background: var(--base-t); border-color: var(--base-t); }
+.dropzone h2 { margin: 0; font-size: 22px; }
+.dropzone p { margin: 0; max-width: 58ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.dropzone .dropzone-more { font-size: 13px; color: var(--faint); }
+.dropzone .button { margin: 2px 0 4px; }
+.welcome-next { display: grid; gap: 10px; justify-items: start; color: var(--muted); font-size: 14px; }
+.welcome-next .data-guide { width: 100%; margin: 0; padding: 0; border: 0; }
+.intro-promises { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 16px 0 0; margin: 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.intro-promises li { display: flex; align-items: center; gap: 6px; }
+.intro-promises svg { flex: none; color: var(--accent); }
+@media (hover: none) { .dropzone:hover .slot { border-style: dashed; color: transparent; background: none; border-color: color-mix(in srgb, var(--faint) 60%, transparent); } }
+@media (max-width: 760px) {
+  .welcome { margin-top: 4px; gap: 18px; }
+  .welcome .heading h1 { font-size: 32px; }
+  .dropzone { padding: 20px 18px; cursor: default; }
+  .dropzone h2 { display: none; }
+  .slot { width: 24px; height: 30px; font-size: 13px; }
+  .slots { gap: 5px; }
+  .dropzone .button { width: 100%; justify-content: center; }
+}
+
+/* The hidden-medical note is a quiet line, not a second hero. */
+.medical-hint { padding: 12px 16px; background: none; border: 1px solid var(--line); font-size: 14px; }
+.medical-hint p { margin: 0; }
