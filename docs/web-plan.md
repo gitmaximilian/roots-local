@@ -74,7 +74,7 @@ npm run build          # tsc, vite, scripts/finalize.mjs (SRI, sw.js, SHA256SUMS
 npm run test:e2e       # Playwright privacy suite against the production build
 ```
 
-The [web workflow](../.github/workflows/web.yml) runs the Rust and Python tests, builds the web app, runs the privacy suite, and uploads `dist/` with `SHA256SUMS` as an artifact. Deployment to Cloudflare Pages is a separate manual step after approval.
+The [web workflow](../.github/workflows/web.yml) runs the Rust and Python tests, builds the web app, runs the privacy suite in Chrome and Android on Linux and in Safari and iPhone on macOS against the same build, and uploads `dist/` with `SHA256SUMS` as an artifact. WebKit's Linux build faults in about one WebAssembly run in four, which macOS WebKit never did in the same tests; if the PDF engine faults anyway, the page replaces its worker and renders again. Deployment to Cloudflare Pages is a separate manual step after approval.
 
 The existing Pages project `rootslocal` can receive a Direct Upload on `main`. Associate `rootslocal.maximilianauer.at` through the Pages custom-domain settings and wait for DNS and TLS activation. Verify the live response headers, checksums, and complete privacy suite against the custom domain before publishing the portfolio links. Check for `NEL`, `Report-To`, and `Reporting-Endpoints` on both the document and its workers. Cloudflare can add those headers outside the application. If they persist on the custom host, inspect the Cloudflare zone's Network Error Logging setting before any zone-wide change.
 

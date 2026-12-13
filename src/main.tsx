@@ -29,6 +29,7 @@ import {
   pickFiles,
   isApple,
   registerOffline,
+  renderPdf,
 } from "./platform";
 import { hasCram, missing, OPEN_ACCEPT, sortFiles, type FileSet, type Role, type Sorted } from "./files";
 import { LEGAL_URL, MedicalNotice, Privacy } from "./privacy";
@@ -1214,11 +1215,9 @@ function App() {
   }
   async function pdfBytes(pass: boolean) {
     const qr = pass && model?.medicines.length ? await qrRows(passText(model.medicines)) : null;
-    return call<Uint8Array>("renderPdf", {
-      options: { ...options, language, pass, qr },
-    });
+    return renderPdf({ ...options, language, pass, qr });
   }
-  function renderPdf() {
+  function previewPdf() {
     void run(
       t("PDF-Vorschau erstellen"),
       () => pdfBytes(false),
@@ -2322,7 +2321,7 @@ function App() {
                         <button
                           className="button secondary"
                           disabled={!!busy}
-                          onClick={renderPdf}
+                          onClick={previewPdf}
                         >
                           {t("Vorschau erstellen")}
                         </button>

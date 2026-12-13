@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { started } from "./startup";
 
 test("finding can be closed by its button and by Escape without losing focus", async ({ page, hasTouch }) => {
@@ -173,4 +173,28 @@ test("overview shows the file check, ancestry, search, couple check and the medi
   await couple.getByRole("button", { name: "Load example partner" }).click();
   await expect(couple.getByRole("table").first()).toBeVisible();
   await expect(couple.getByText("25 %").first()).toBeVisible();
+});
+
+test.describe("PDF engine recovery", () => {
+  // Without the service worker every engine download goes to the network, so
+  // the test can make the first one fail.
+  test.use({ serviceWorkers: "block" });
+  test("a PDF engine that failed to start is replaced and the preview still renders", async ({ page, context }) => {
+    let failed = 0;
+    await context.route(/roots_pdf_wasm_bg-[^/]+\.wasm$/, (route) => {
+      if (failed++ === 0) return route.abort();
+      return route.continue();
+    });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-analysis", "ready", { timeout: 60_000 });
+    await page.getByRole("button", { name: "View example", exact: true }).click();
+    await expect(page.getByRole("heading", { name: /What your DNA means for your everyday life/ })).toBeVisible();
+    const menu = page.getByRole("button", { name: "Menu", exact: true });
+    if (await menu.isVisible()) await menu.click();
+    await page.getByRole("navigation").getByRole("button", { name: "PDF report", exact: true }).click();
+    await page.getByRole("button", { name: "Create preview", exact: true }).click();
+    await expect(page.locator("canvas[aria-label^='PDF preview, page']")).toBeVisible({ timeout: 90_000 });
+    expect(failed).toBe(2);
+    await expect(page.getByRole("alert")).toHaveCount(0);
+  });
 });

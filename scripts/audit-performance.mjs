@@ -18,7 +18,8 @@ try {
     const context = await browser.newContext({ locale: "en-US" });
     const page = await context.newPage();
     let analysis;
-    page.on("worker", (worker) => { if (/\/worker-/.test(worker.url())) analysis = worker; });
+    let pdfWorker;
+    page.on("worker", (worker) => { if (/\/worker-/.test(worker.url())) analysis = worker; if (/\/pdf-worker-/.test(worker.url())) pdfWorker = worker; });
     const ready = (part) => page.locator("html[data-" + part + "=ready]").waitFor({state:"attached"});
     const since = (t) => Math.round(performance.now() - t);
     const start = performance.now();
@@ -48,7 +49,7 @@ try {
     await page.getByRole("button", { name: /^Export PDF/ }).click();
     await download;
     const pdfMs = since(pdfStart);
-    const wasmBytes = await analysis?.evaluate(() => globalThis.rootsMemory());
+    const wasmBytes = { ...(await analysis?.evaluate(() => globalThis.rootsMemory())), ...(await pdfWorker?.evaluate(() => globalThis.rootsMemory())) };
     console.log(JSON.stringify({ origin, coldAnalysis, coldPdf, cached, warmAnalysis, warmPdf, importMs, pdfMs, wasmBytes }));
     await context.close();
   }

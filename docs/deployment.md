@@ -2,6 +2,17 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 12, 2026 clear results: provider guide, your own letters, a report a third as long
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `9eb8b897c1a17bc0` from `7a52db9` ([gitmaximilian/roots-local#31](https://github.com/gitmaximilian/roots-local/pull/31)) via Pages deployment [74dd47b4](https://74dd47b4.rootslocal.pages.dev/). Preview [ab57faa3](https://ab57faa3.rootslocal.pages.dev/) passed 93 tests in all four profiles; the one failure, the iPhone height budget, measured before the fonts had loaded and passed five times in a row once the test waited for them. The custom domain passed 94 tests with 18 skipped, all 26 served files matched `SHA256SUMS` (`index.html` through `/`, `_headers` locally), and `/version.txt` reported the new build for five minutes before the tests ran. Portfolio deployment [cd270654](https://cd270654.maximilianauer.pages.dev/) (rollback: fd0112d5) adds the new screenshots and texts; backup `before-rootslocal-clear-2026-12-12/`.
+
+Rollback target: build `89bfcd0fbf24d117` ([309facb8](https://309facb8.rootslocal.pages.dev/)).
+
+- Data sources page in three parts (your DNA file, whole-genome data, family) with a guide per provider; expert tools sit under "For experts".
+- Overview and PDF cover open with your own letters at ten positions; phones show shorter area cards and three results per column.
+- Ancestry ranges come from the Fisher information instead of 40 bootstrap fits: a chip file takes about 20 ms instead of 4.3 s. Indexed CRAM files merge positions closer than 2 Mb into one query (42 instead of 480).
+- The full German PDF has 54 pages instead of 195: compact score cards, one shared note for all scores, chapter lists for missing and hidden topics.
+
 ## December 12, 2026 insights: file check, ancestry map, medicine pass, couple check, everything in the PDF
 
 [Production](https://rootslocal.maximilianauer.at/) serves build `89bfcd0fbf24d117` from `0c3bf70` ([gitmaximilian/roots-local#27](https://github.com/gitmaximilian/roots-local/pull/27)) via Pages deployment [309facb8](https://309facb8.rootslocal.pages.dev/). Preview [01c1a45d](https://01c1a45d.rootslocal.pages.dev/) passed 94 tests with 18 skipped in all four profiles, and so did the custom domain; all 27 files matched `SHA256SUMS` (`index.html` through `/`, `_headers` locally). `/version.txt` reported the new build for five minutes before any asset was fetched on the custom domain. Portfolio deployment [fd0112d5](https://fd0112d5.maximilianauer.pages.dev/) (rollback: d8ccbff9) adds the new screenshots and texts; backup `before-rootslocal-insights-2026-12-11/`.

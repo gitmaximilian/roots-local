@@ -1,7 +1,8 @@
 // CRAM coverage in the browser: the CRAM, FASTA, .fai and optional .crai are
 // picked together and read in slices by the worker. The synthetic files come
 // from the roots-core unit test run with ROOTS_KEEP_CRAM=fixtures/cram.
-import { expect, test, type Page } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { started } from "./startup";

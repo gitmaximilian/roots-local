@@ -1,13 +1,11 @@
 /// <reference lib="webworker" />
-// Runs the Rust analysis and the Typst PDF renderer off the main thread.
+// Runs the Rust analysis off the main thread; pdf-worker.ts lays out the PDF.
 // Files arrive as File objects through postMessage and are read here with
 // FileReaderSync. This worker has no network code: the only requests it makes
 // are for the app's own WebAssembly and font files, from the same origin.
 
 import init, { Session, cram_reference } from "./generated/roots_wasm.js";
 import analysisUrl from "./generated/roots_wasm_bg.wasm?url";
-import pdfUrl from "./generated/roots_pdf_wasm_bg.wasm?url";
-import { fontUrls } from "./fonts";
 import type { Request, Response } from "./protocol";
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -48,35 +46,9 @@ const ready = init({ module_or_path: wasm(analysisUrl) }).then((exports) => {
   return new Session();
 });
 
-type PdfModule = typeof import("./generated/roots_pdf_wasm.js");
-let pdf: Promise<PdfModule> | undefined;
-function loadPdf(): Promise<PdfModule> {
-  pdf ??= (async () => {
-    const module = await import("./generated/roots_pdf_wasm.js");
-    memories.pdf = (await module.default({ module_or_path: wasm(pdfUrl) })).memory;
-    const fonts = await Promise.all(
-      fontUrls.map(async (url) => {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("font");
-        return new Uint8Array(await response.arrayBuffer());
-      }),
-    );
-    module.load_fonts(fonts);
-    return module;
-  })();
-  pdf.catch(() => (pdf = undefined));
-  return pdf;
-}
-
-// Load both engines up front, so that after start-up the app makes no
-// further requests at all, and PDF export works offline.
 void ready
-  .then(() => {
-    post({ type: "ready", part: "analysis" });
-    return loadPdf();
-  })
-  .then(() => post({ type: "ready", part: "pdf" }))
-  .catch(() => undefined);
+  .then(() => post({ type: "ready", part: "analysis" }))
+  .catch((error: unknown) => console.error("engine start-up failed:", error));
 
 async function handle(request: Request): Promise<unknown> {
   const session = await ready;
@@ -106,11 +78,8 @@ async function handle(request: Request): Promise<unknown> {
     case "reset":
       session.reset();
       return null;
-    case "renderPdf": {
-      const data = session.prepare_pdf(JSON.stringify(request.options));
-      const module = await loadPdf();
-      return module.render(!!request.options.pass, data);
-    }
+    case "preparePdf":
+      return session.prepare_pdf(JSON.stringify(request.options));
   }
 }
 
@@ -125,12 +94,16 @@ self.onmessage = (event: MessageEvent<Request | { type: "cancel-flag"; flag: Sha
       const transfer = value instanceof Uint8Array ? [value.buffer] : [];
       post({ type: "result", id: message.id, ok: true, value }, transfer);
     },
-    (error: unknown) =>
+    (error: unknown) => {
+      // Strings are messages for the reader; anything else is a fault in an
+      // engine, kept in the console for diagnosis.
+      if (typeof error !== "string") console.error(`${message.method} failed:`, error);
       post({
         type: "result",
         id: message.id,
         ok: false,
         error: typeof error === "string" ? error : "",
-      }),
+      });
+    },
   );
 };
