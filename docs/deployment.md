@@ -2,9 +2,19 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 13, 2026 easy start: one drop area, working pass QR code, every result at a glance in the PDF
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `617a1de3f15ab488` from `0e1bf97` ([gitmaximilian/roots-local#39](https://github.com/gitmaximilian/roots-local/pull/39), [gitmaximilian/roots-local#40](https://github.com/gitmaximilian/roots-local/pull/40)) via Pages deployment [f350c98f](https://f350c98f.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run, deployed unchanged. Preview [a56f97f5](https://a56f97f5.rootslocal.pages.dev/) passed 106 end-to-end tests (18 skipped); `/version.txt` stayed on the new build for five minutes and all 27 files of `SHA256SUMS` matched the live site.
+
+Rollback target: build `860b1eded676386c` ([0f2990cf](https://0f2990cf.rootslocal.pages.dev/)).
+
+- The medicine pass QR code opens `rootslocal.maximilianauer.at/#pass=…` instead of holding plain text, which phone cameras sent to a web search.
+- Start page with one drop area; sidebar in three groups; "All results at a glance" in the PDF. [Plan](simple-start-plan.md)
+- The first main CI run failed once in the parity step (analysis model different) and passed on rerun with the same commit; local runs and the pull request run were identical. `scripts/parity.mjs` now prints where the two models part, so a repeat can be traced.
+
 ## December 13, 2026 catalog 2.0.0: new rules, medicine types from several genes, own context
 
-[Production](https://rootslocal.maximilianauer.at/) serves build `860b1eded676386c` from `a59fb5a` ([gitmaximilian/roots-local#37](https://github.com/gitmaximilian/roots-local/pull/37)) via Pages deployment [0f2990cf](https://0f2990cf.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run, deployed unchanged. Preview [f17e2674](https://f17e2674.rootslocal.pages.dev/) and production each passed 102 end-to-end tests (18 skipped); `/version.txt` stayed on the new build for five minutes and all 27 files of `SHA256SUMS` matched the live site.
+[Production](https://rootslocal.maximilianauer.at/) served build `860b1eded676386c` from `a59fb5a` ([gitmaximilian/roots-local#37](https://github.com/gitmaximilian/roots-local/pull/37)) via Pages deployment [0f2990cf](https://0f2990cf.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run, deployed unchanged. Preview [f17e2674](https://f17e2674.rootslocal.pages.dev/) and production each passed 102 end-to-end tests (18 skipped); `/version.txt` stayed on the new build for five minutes and all 27 files of `SHA256SUMS` matched the live site.
 
 Rollback target: build `603b7487b9275d67` ([716317d1](https://716317d1.rootslocal.pages.dev/)).
 

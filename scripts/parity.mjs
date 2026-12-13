@@ -40,7 +40,16 @@ const check = (label, ok) => {
 };
 
 native([join(work, "native-en.pdf"), "--synthetic", "--model-json", join(work, "model.json")]);
-check("analysis model (findings, conclusions, coverage)", readFileSync(join(work, "model.json"), "utf8") === webModel);
+const nativeModel = readFileSync(join(work, "model.json"), "utf8");
+check("analysis model (findings, conclusions, coverage)", nativeModel === webModel);
+if (nativeModel !== webModel) {
+  // Show where the two models part, so a rare difference can be traced.
+  let at = 0;
+  while (at < nativeModel.length && nativeModel[at] === webModel[at]) at += 1;
+  console.log(`  first difference at character ${at}`);
+  console.log(`  native: ${nativeModel.slice(Math.max(0, at - 160), at + 160)}`);
+  console.log(`  web:    ${webModel.slice(Math.max(0, at - 160), at + 160)}`);
+}
 
 for (const [label, args, options] of [
   ["full report, English", [], { language: "en" }],
