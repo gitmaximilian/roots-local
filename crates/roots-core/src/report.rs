@@ -51,6 +51,10 @@ pub struct Model {
     pub lineages: crate::haplogroups::Lineages,
     /// Ancestry along the chromosomes, for whole-genome files.
     pub painting: Option<crate::painting::Painting>,
+    /// The reader's own context, only in memory; see `context`.
+    pub context: crate::context::Context,
+    /// The medicines the context can name, with their German names.
+    pub context_medicines: Vec<(crate::context::Medicine, String)>,
 }
 #[derive(Serialize)]
 struct Document {
@@ -68,6 +72,15 @@ struct Document {
     version: &'static str,
 }
 
+/// The one evidence scale: every evidence text of the built-in catalog and
+/// its step, shared with the app.
+pub fn evidence_scale() -> &'static std::collections::HashMap<String, u8> {
+    static SCALE: std::sync::OnceLock<std::collections::HashMap<String, u8>> = std::sync::OnceLock::new();
+    SCALE.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../catalog/evidence-scale.json")).expect("valid built-in evidence scale")
+    })
+}
+
 /// How a result is backed: 3 a treatment guideline, 2 clinically studied,
 /// 1 several large studies, 0 a single study or a score. None for readings
 /// of the whole genome. The app's `evidenceTier` uses the same rules.
@@ -82,6 +95,10 @@ pub fn evidence_tier(finding: &crate::analysis::Finding) -> Option<u8> {
         return Some(0);
     }
     let e = finding.item.evidence.as_str();
+    if let Some(tier) = evidence_scale().get(e) {
+        return Some(*tier);
+    }
+    // Texts from catalogs loaded later, which the scale does not list yet.
     let any = |words: &[&str]| words.iter().any(|w| e.contains(w));
     Some(if any(&["Leitlinie", "Gen-Wirkstoff"]) {
         3
@@ -102,6 +119,7 @@ impl Model {
         example: bool,
     ) -> Self {
         let overview = crate::overview::build(&findings);
+        let context_medicines = crate::context::MEDICINES.iter().map(|(id, name, _)| (*id, (*name).to_owned())).collect();
         let medicines = crate::medicines::pass(&findings);
         Self {
             summary,
@@ -124,6 +142,8 @@ impl Model {
             ancestry: None,
             lineages: Default::default(),
             painting: None,
+            context: Default::default(),
+            context_medicines,
         }
     }
     pub fn apply_catalog(
@@ -187,7 +207,7 @@ impl Model {
 
     /// Ranks the findings again after they changed.
     pub fn refresh_overview(&mut self) {
-        self.overview = crate::overview::build(&self.findings);
+        self.overview = crate::overview::build_with(&self.findings, &self.context);
         self.medicines = crate::medicines::pass(&self.findings);
     }
 }
@@ -267,6 +287,7 @@ fn document(model: &Model, mut options: Options) -> Document {
         for step in &mut model.overview.steps {
             locale::translate(&mut step.action.title);
             locale::translate(&mut step.action.short);
+            step.fits.iter_mut().for_each(locale::translate);
         }
     }
     // A QR code is a square of at most 177 modules (version 40), only for the pass.
@@ -407,4 +428,23 @@ pub fn prepare(model: &Model, options: Options) -> Result<Prepared, String> {
     let document = document(model, options);
     let data = serde_json::to_vec(&document).map_err(|_| "Das Reportmodell ist ungültig.")?;
     Ok(Prepared { pass, data })
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn every_built_in_rule_sits_on_the_evidence_scale() {
+        let scale = super::evidence_scale();
+        assert!(scale.values().all(|tier| *tier <= 3));
+        for item in crate::catalog::Catalog::starter().unwrap().traits().unwrap() {
+            assert!(scale.contains_key(&item.evidence), "{}: {}", item.id, item.evidence);
+            assert_ne!(crate::locale::english(&item.evidence), item.evidence, "no English for {}", item.evidence);
+        }
+        // Medicine rules that a guideline names sit on its step.
+        for item in crate::catalog::Catalog::starter().unwrap().traits().unwrap() {
+            if item.sources.iter().any(|s| s.1.contains("cpicpgx.org")) && item.section.starts_with("15.") {
+                assert_eq!(scale[&item.evidence], 3, "{}", item.id);
+            }
+        }
+    }
 }

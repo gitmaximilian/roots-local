@@ -27,7 +27,11 @@
     { "id": "sun-protect", "area": "looks", "when": "habit", "who": "self", "clinical": false, "title": "Haut gut vor Sonne schützen", "short": "Hoher Schutzfaktor, mittags Schatten." },
     { "id": "stress-breaks", "area": "mind", "when": "habit", "who": "self", "clinical": false, "title": "Unter Druck Pausen einplanen", "short": "Pausen und Schlaf helfen dir, konzentriert zu bleiben." },
     { "id": "carrier-counselling", "area": "health", "when": "situation", "who": "doctor", "clinical": false, "title": "Bei Kinderwunsch genetische Beratung nutzen", "short": "Sie klärt, ob ein Trägertest für dich und deinen Partner sinnvoll ist." },
-    { "id": "morning-light", "area": "mind", "when": "habit", "who": "self", "clinical": false, "title": "Morgens Tageslicht, abends wenig Bildschirm", "short": "Hilft der inneren Uhr, wenn du eher spät müde wirst." }
+    { "id": "morning-light", "area": "mind", "when": "habit", "who": "self", "clinical": false, "title": "Morgens Tageslicht, abends wenig Bildschirm", "short": "Hilft der inneren Uhr, wenn du eher spät müde wirst." },
+    { "id": "blood-group", "area": "health", "when": "situation", "who": "self", "clinical": false, "title": "Blutgruppe mit Rhesusfaktor bestätigen lassen", "short": "Beim Blutspenden bekommst du einen Ausweis. Für Transfusionen zählt nur das Labor." },
+    { "id": "g6pd-test", "area": "medicines", "when": "now", "who": "doctor", "clinical": true, "title": "G6PD-Aktivität im Blut messen lassen", "short": "Zeig das Ergebnis vor neuen Medikamenten. Setz nie selbst etwas ab." },
+    { "id": "kidney-check", "area": "health", "when": "checkup", "who": "doctor", "clinical": true, "title": "Nierenwerte und Eiweiß im Urin messen lassen", "short": "Bei der Vorsorge reichen Bluttest und Urinstreifen. Blutdruck im Blick behalten." },
+    { "id": "hair-dermatologist", "area": "looks", "when": "situation", "who": "doctor", "clinical": false, "title": "Bei Haarausfall früh zur Hautärztin oder zum Hautarzt", "short": "Behandlungen wirken am besten, solange noch Haare da sind." }
   ],
   "rules": {
     "lactase": "milk-test",
@@ -77,7 +81,14 @@
     "cyp2b6": "medicine-pass",
     "hla-b5701": "medicine-pass",
     "nat2": "medicine-pass",
-    "genome-roh": "carrier-counselling"
+    "genome-roh": "carrier-counselling",
+    "abo": "blood-group",
+    "g6pd": "g6pd-test",
+    "apol1": "kidney-check",
+    "ar-hair-loss": "hair-dermatologist",
+    "dpyd": "medicine-pass",
+    "cyp3a5": "medicine-pass",
+    "warfarin": "medicine-pass"
   },
   "scores": [
     { "score": "score-oba-1000968", "at_most": 20, "action": "vitamin-d" },

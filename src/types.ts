@@ -187,6 +187,8 @@ export type Report = {
   ancestry: AncestryView | null;
   lineages: Lineages;
   painting?: Painting | null;
+  context: Context;
+  context_medicines: [Medicine, string][];
 };
 export type CoupleKind = "severe" | "mild" | "situational" | "carrier" | "none";
 export type Couple = {
@@ -204,6 +206,8 @@ export type MedicineEntry = {
   gene: string;
   drugs: [string, string][];
   level: MedicineLevel;
+  /** Single-gene results this combined result speaks for. */
+  covers: string[];
 };
 export type Lineage = {
   haplogroup: string;
@@ -260,6 +264,16 @@ export type Step = {
   short: string;
   reasons: string[];
   rank: number;
+  /** Why the step fits the reader's own context (German catalog text). */
+  fits: string[];
+};
+export type Medicine = string;
+/** What the reader tells about themself; kept only in this tab. */
+export type Context = {
+  age: "under-30" | "30-49" | "50-69" | "70-plus" | null;
+  sex: "female" | "male" | null;
+  smoking: boolean | null;
+  medicines: Medicine[];
 };
 export type Overview = {
   findings: { id: string; area: LifeArea; rank: number; action: string | null; clinical: boolean }[];

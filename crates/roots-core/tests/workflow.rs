@@ -143,6 +143,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
         rules,
         [
             "abcg2-urate",
+            "abo",
             "ackr1-duffy-null",
             "actn3",
             "adh1b",
@@ -150,6 +151,8 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
             "ahr-coffee-intake",
             "alcohol",
             "apoe",
+            "apol1",
+            "ar-hair-loss",
             "arms2-a69s",
             "asparagus-smell",
             "bche-atypical",
@@ -166,9 +169,11 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
             "cyp2c19",
             "cyp2c19-clopidogrel",
             "cyp2c9",
+            "cyp3a5",
             "cyp3a5-tacrolimus",
             "cyp4f2-warfarin",
             "diabetes",
+            "dpyd",
             "dpyd-ile560ser-fluoropyrimidines",
             "dpyd-splice-fluoropyrimidines",
             "earwax",
@@ -178,6 +183,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
             "foxo3-longevity",
             "fto-weight",
             "fut2-secretor",
+            "g6pd",
             "gc-vitamin-d",
             "hbb-sickle",
             "hfe-h63d",
@@ -186,6 +192,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
             "hla-dq2-celiac",
             "hla-dq8-celiac",
             "hmga2-height",
+            "ifnl3",
             "irf4-freckles",
             "iron",
             "kitlg-blond",
@@ -214,6 +221,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
             "tyr-s192y",
             "ugt1a1-gilbert",
             "vkorc1",
+            "warfarin",
         ]
     );
     let by_id = |id: &str| findings.iter().find(|f| f.item.id == id).unwrap();
@@ -249,7 +257,7 @@ fn full_taxonomy_and_four_reviewed_interpretations() {
         76
     );
     assert_eq!(model.chapters.len(), 17);
-    assert_eq!(model.summary.rows, 123240);
+    assert_eq!(model.summary.rows, 123241);
     assert_eq!(model.summary.no_call, 1);
     assert_eq!(
         model
@@ -408,7 +416,7 @@ fn zip_and_cancellation_are_safe_and_repeatable() {
     for _ in 0..2 {
         let imported =
             import::file(fs::File::open(&path).unwrap(), &AtomicBool::new(false)).unwrap();
-        assert_eq!(imported.rows.len(), 123240);
+        assert_eq!(imported.rows.len(), 123241);
         assert_eq!(imported.format, "ZIP / CSV");
     }
     fs::write(&path, b"PK\x03\x04not a zip").unwrap();
@@ -1201,4 +1209,52 @@ fn trait_scores_follow_effect_alleles_on_both_builds() {
     assert!(roots_core::trait_scores::evaluate(&data)
         .iter()
         .all(|f| f.score.as_ref().unwrap().matched > 0));
+}
+
+#[test]
+fn context_orders_steps_and_new_results_reach_the_pdf() {
+    let catalog = Catalog::starter().unwrap();
+    let data = import::parse(SAMPLE, &AtomicBool::new(false)).unwrap();
+    let mut model = report::Model::new(
+        analysis::summary(&data),
+        catalog.version.clone(),
+        analysis::evaluate(&data, &catalog).unwrap(),
+        true,
+    );
+    assert!(model.overview.steps.iter().all(|s| s.fits.is_empty()));
+    // The example carries CYP2C9 *1/*3, so a painkiller in the context fits the medicine pass.
+    model.context = serde_json::from_str(r#"{"age":null,"sex":"male","smoking":null,"medicines":["painkiller"]}"#).unwrap();
+    model.refresh_overview();
+    let first = &model.overview.steps[0];
+    assert_eq!(first.action.id, "medicine-pass");
+    assert_eq!(first.fits, ["Du nimmst gerade Ibuprofen oder Celecoxib."]);
+    let Some(python) = std::env::var_os("ROOTS_TEST_PYTHON") else {
+        return;
+    };
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("report.pdf");
+    let bytes = render(
+        &model,
+        report::Options { include_clinical: true, language: roots_core::locale::Language::En, ..Default::default() },
+    )
+    .unwrap();
+    fs::write(&path, bytes).unwrap();
+    let result = std::process::Command::new(python)
+        .env("PYTHONIOENCODING", "utf-8")
+        .arg("-c")
+        .arg("from pypdf import PdfReader; import sys; r = PdfReader(sys.argv[1]); print(' '.join(' '.join(p.extract_text().split()) for p in r.pages))")
+        .arg(&path)
+        .output()
+        .unwrap();
+    let text = String::from_utf8(result.stdout).unwrap();
+    for expected in [
+        "Fits what you told us: You are taking ibuprofen or celecoxib.",
+        "Probably blood group A",
+        "Usual DPD breakdown (activity score 2)",
+        "Increased sensitivity to warfarin",
+        "No sign of G6PD deficiency",
+        "No APOL1 risk variant",
+    ] {
+        assert!(text.contains(expected), "Missing {expected:?}");
+    }
 }

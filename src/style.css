@@ -3216,3 +3216,15 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .painting-chromosomes .band.AMR { fill: var(--region-AMR); }
 .painting-chromosomes .band.WEA { fill: var(--region-WEA); }
 .subchapter .painting-panel { margin: 12px 0; }
+
+/* The reader's own context: a quiet, optional form above the steps. */
+.context-form { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.context-form summary { cursor: pointer; font-weight: 700; }
+.context-form p { margin: 8px 0 10px; font-size: 14px; }
+.context-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
+.context-fields select { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: inherit; font: inherit; }
+.context-medicines { border: 0; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 16px; }
+.context-medicines legend { font-weight: 500; margin-bottom: 6px; }
+.context-medicines label { display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 32px; }
+.step-group li.fits { box-shadow: inset 0 0 0 2px var(--tone); }
+.step-group li > .step-fits { font-size: 13px; color: var(--ink, inherit); font-weight: 600; }

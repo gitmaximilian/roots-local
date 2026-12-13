@@ -620,5 +620,22 @@
   "Anteil am Genom": "Share of the genome",
   "Aus {n} Stellen deiner Datei. In Simulationen gemischter Herkunft stimmte die Zuordnung an mindestens {a} der Stellen. Blasse Abschnitte sind unsicher; kurze Abschnitte einer seltenen Region können Messrauschen sein.": "From {n} positions in your file. In simulations of mixed ancestry the assignment was right at {a} of the positions or more. Pale stretches are uncertain; short stretches of a rare region can be noise.",
   "Für jeden Abschnitt schätzt das Modell, aus welcher Weltregion die beiden Kopien stammen. Welche Kopie von welchem Elternteil kommt, lässt sich ohne die Eltern nicht sagen; oben und unten sind deshalb beliebig. Europa, Naher Osten und Südasien sind sich zu ähnlich, um sie hier zu trennen, und teilen eine Farbe.": "For each stretch the model estimates which world region the two copies come from. Which copy comes from which parent cannot be told without the parents, so top and bottom are arbitrary. Europe, the Middle East and South Asia are too similar to tell apart here and share one colour.",
-  "Europa, Naher Osten und Südasien": "Europe, Middle East and South Asia"
+  "Europa, Naher Osten und Südasien": "Europe, Middle East and South Asia",
+  "Die Angaben ließen sich nicht übernehmen.": "The details could not be applied.",
+  "Passt zu deinen Angaben:": "Fits what you told us:",
+  "Angaben zu dir ergänzen": "Add details about you",
+  "Freiwillig. Passende Schritte rücken nach vorn; Ergebnisse ändern sich nicht. Die Angaben bleiben nur in diesem Tab und werden nicht gespeichert.": "Optional. Steps that fit move to the front; results do not change. The details stay only in this tab and are not saved.",
+  "Alter": "Age",
+  "keine Angabe": "not given",
+  "unter 30": "under 30",
+  "30 bis 49": "30 to 49",
+  "50 bis 69": "50 to 69",
+  "70 und älter": "70 and older",
+  "Geschlecht": "Sex",
+  "weiblich": "female",
+  "männlich": "male",
+  "Rauchen": "Smoking",
+  "ja": "yes",
+  "nein": "no",
+  "Medikamente, die du gerade nimmst": "Medicines you are taking now"
 }

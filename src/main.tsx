@@ -1658,6 +1658,11 @@ function App() {
                     onShowMedical={() => setShowMedical(true)}
                     onOpen={(finding) => setInspected(finding.id)}
                     onSelectArea={selectArea}
+                    onContext={(context) =>
+                      void call<Report>("setContext", { context: JSON.stringify(context) }).then(setReport, () =>
+                        setNotice(t("Die Angaben ließen sich nicht übernehmen.")),
+                      )
+                    }
                     onOpenPass={() => navigate("pass")}
                     onShowMissing={() => {
                       setQuery("");

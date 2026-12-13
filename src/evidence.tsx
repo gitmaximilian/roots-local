@@ -1,11 +1,17 @@
 import { formatNumber, t } from "./locale";
 import type { Finding } from "./types";
+import scaleJson from "../catalog/evidence-scale.json";
+
+/** The one evidence scale, shared with the PDF: evidence text to step. */
+const scale: Record<string, number> = scaleJson;
 
 /** How a result is backed, from a treatment guideline (3) to a single study (0). */
 export function evidenceTier(f: Finding): number | null {
   if (f.method === "genome") return null;
   if (f.score || f.study) return 0;
   const e = f.evidence;
+  if (e in scale) return scale[e];
+  // Texts from catalogs loaded later, which the scale does not list yet.
   if (/Leitlinie|Gen-Wirkstoff/.test(e)) return 3;
   if (/Klinisch|Risikofaktor|Gut untersucht|Funktionelle Variante/.test(e)) return 2;
   if (/Repliziert|Genomweit|Pigmentierung|Kombination|Bevölkerungsgenetik/.test(e)) return 1;

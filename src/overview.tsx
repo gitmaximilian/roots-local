@@ -1,9 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Stethoscope } from "lucide-react";
 import { formatNumber, resultText, t } from "./locale";
 import { AskDna, areas as lifeAreas } from "./life";
 import { ConfidenceMeter, isMedical, visibleConclusion } from "./finding-ui";
-import type { Confidence, Finding, LifeArea, Report, Step, When } from "./types";
+import type { Confidence, Context, Finding, LifeArea, Report, Step, When } from "./types";
 import { FileCheck } from "./file-check";
 import { AncestryPanel } from "./ancestry-view";
 import { LineagePanel } from "./lineage-view";
@@ -17,6 +17,86 @@ const whenLabel = (when: When) =>
     situation: t("Wenn es dich betrifft"),
     habit: t("Im Alltag"),
   })[when];
+
+const ages = (): [NonNullable<Context["age"]>, string][] => [
+  ["under-30", t("unter 30")],
+  ["30-49", t("30 bis 49")],
+  ["50-69", t("50 bis 69")],
+  ["70-plus", t("70 und älter")],
+];
+
+/** Optional facts about the reader that put the fitting steps first. Kept only in this tab. */
+function ContextForm({ model, onChange }: { model: Report; onChange: (context: Context) => void }) {
+  // Shown at once; the steps follow when the engine has ordered them.
+  const [context, setContext] = useState(model.context);
+  useEffect(() => setContext(model.context), [model.context]);
+  const set = (patch: Partial<Context>) => {
+    const next = { ...context, ...patch };
+    setContext(next);
+    onChange(next);
+  };
+  const given = [context.age, context.sex, context.smoking].filter((v) => v !== null).length + context.medicines.length;
+  return (
+    <details className="context-form" open={given > 0 || undefined}>
+      <summary>
+        {t("Angaben zu dir ergänzen")}
+        {given > 0 && <span className="muted"> ({formatNumber(given)})</span>}
+      </summary>
+      <p className="muted">
+        {t("Freiwillig. Passende Schritte rücken nach vorn; Ergebnisse ändern sich nicht. Die Angaben bleiben nur in diesem Tab und werden nicht gespeichert.")}
+      </p>
+      <div className="context-fields">
+        <label className="field">
+          {t("Alter")}
+          <select value={context.age ?? ""} onChange={(e) => set({ age: (e.target.value || null) as Context["age"] })}>
+            <option value="">{t("keine Angabe")}</option>
+            {ages().map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          {t("Geschlecht")}
+          <select value={context.sex ?? ""} onChange={(e) => set({ sex: (e.target.value || null) as Context["sex"] })}>
+            <option value="">{t("keine Angabe")}</option>
+            <option value="female">{t("weiblich")}</option>
+            <option value="male">{t("männlich")}</option>
+          </select>
+        </label>
+        <label className="field">
+          {t("Rauchen")}
+          <select
+            value={context.smoking === null ? "" : context.smoking ? "yes" : "no"}
+            onChange={(e) => set({ smoking: e.target.value === "" ? null : e.target.value === "yes" })}
+          >
+            <option value="">{t("keine Angabe")}</option>
+            <option value="yes">{t("ja")}</option>
+            <option value="no">{t("nein")}</option>
+          </select>
+        </label>
+      </div>
+      <fieldset className="context-medicines">
+        <legend>{t("Medikamente, die du gerade nimmst")}</legend>
+        {model.context_medicines.map(([id, name]) => (
+          <label key={id}>
+            <input
+              type="checkbox"
+              checked={context.medicines.includes(id)}
+              onChange={(e) =>
+                set({
+                  medicines: e.target.checked
+                    ? [...context.medicines, id]
+                    : context.medicines.filter((m) => m !== id),
+                })
+              }
+            />
+            {resultText(name)}
+          </label>
+        ))}
+      </fieldset>
+    </details>
+  );
+}
 
 /** Where a person lies among 100 people, as a dot on a line. */
 export function Spread({ percentile }: { percentile: number }) {
@@ -94,6 +174,7 @@ export function Overview({
   onOpen,
   onSelectArea,
   onOpenPass,
+  onContext,
   onOpenScores,
   onShowMissing,
 }: {
@@ -104,6 +185,7 @@ export function Overview({
   onOpen: (finding: Finding) => void;
   onSelectArea: (area: LifeArea | undefined) => void;
   onOpenPass: () => void;
+  onContext: (context: Context) => void;
   onOpenScores: () => void;
   onShowMissing: () => void;
 }) {
@@ -350,6 +432,7 @@ export function Overview({
       {steps.length > 0 && (
         <section className="next-steps" aria-labelledby="steps-heading">
           <h2 id="steps-heading">{t("Deine nächsten Schritte")}</h2>
+          <ContextForm model={model} onChange={onContext} />
           <div className="step-columns">
             {whenOrder
               .map((when) => ({ when, items: steps.filter((step) => step.when === when) }))
@@ -359,9 +442,14 @@ export function Overview({
                   <h3>{whenLabel(group.when)}</h3>
                   <ul>
                     {group.items.map((step) => (
-                      <li key={step.id} data-area={step.area}>
+                      <li key={step.id} data-area={step.area} className={step.fits.length > 0 ? "fits" : undefined}>
                         <strong>{resultText(step.title)}</strong>
                         <span>{resultText(step.short)}</span>
+                        {step.fits.length > 0 && (
+                          <span className="step-fits">
+                            {t("Passt zu deinen Angaben:")} {step.fits.map(resultText).join(" ")}
+                          </span>
+                        )}
                         <span className="step-why">
                           {t("Weil:")}{" "}
                           {reasonNames(step).map(({ finding, label }, i) => (

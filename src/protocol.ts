@@ -34,6 +34,7 @@ type Call =
     }
   | { method: "importExtra"; kind: ExtraKind; files: File[] }
   | { method: "saveOrigins"; entries: string }
+  | { method: "setContext"; context: string }
   | { method: "loadCatalog"; file: File; key: string }
   | { method: "cramReference"; file: File }
   | { method: "reset" }

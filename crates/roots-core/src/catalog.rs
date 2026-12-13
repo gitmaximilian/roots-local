@@ -308,7 +308,7 @@ impl Catalog {
                 || *new == 0
                 || !matches!(
                     alleles.as_str(),
-                    "AC" | "AG" | "AT" | "CG" | "CT" | "GT" | "ACGT"
+                    "AC" | "AG" | "AT" | "CG" | "CT" | "GT" | "DI" | "ACGT"
                 )
                 || gene.is_empty()
                 || gene.len() > 150

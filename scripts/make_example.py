@@ -87,9 +87,18 @@ def main():
         elif rsid in old:
             call = old[rsid]
         else:
+            # New markers draw from their own generator, so the rest of the
+            # example stays as it was.
+            own = random.Random(rsid)
             a, b = alleles[0], alleles[1]
             nfe = freqs[rsid].get("gnomADg:nfe") or freqs[rsid]["1000GENOMES:phase_3:EUR"]
-            call = draw(a, b, nfe.get(a, 0.0))
+            p = nfe.get(a, 0.0)
+            # The example is male: one X copy, written as two equal letters.
+            if chromosome == "X":
+                call = (a if own.random() < p else b) * 2
+            else:
+                copies = sum(own.random() < p for _ in range(2))
+                call = "".join(sorted(a * copies + b * (2 - copies)))
         add(rsid, chromosome, g37, call)
     rule_ids = {r[0] for r in rows}
 

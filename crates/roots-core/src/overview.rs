@@ -127,6 +127,9 @@ pub struct Step {
     /// Finding ids, most important first.
     pub reasons: Vec<String>,
     pub rank: f64,
+    /// Why the step fits the reader's own context, in German; empty if it
+    /// does not.
+    pub fits: Vec<String>,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -173,6 +176,17 @@ fn action_for(finding: &Finding) -> Option<&'static str> {
     set.rules.get(&finding.item.id).map(String::as_str)
 }
 
+/// Like `build`, then moves the steps that fit the reader's context to the
+/// front, keeping their order otherwise.
+pub fn build_with(findings: &[Finding], context: &crate::context::Context) -> Overview {
+    let mut overview = build(findings);
+    for step in &mut overview.steps {
+        step.fits = context.fits(&step.action.id, &step.reasons);
+    }
+    overview.steps.sort_by_key(|step| step.fits.is_empty());
+    overview
+}
+
 /// Ranks findings and merges the steps they lead to.
 pub fn build(findings: &[Finding]) -> Overview {
     let set = actions();
@@ -209,6 +223,7 @@ pub fn build(findings: &[Finding]) -> Overview {
             action: action.clone(),
             reasons: vec![finding.id.clone()],
             rank: finding.rank,
+            fits: Vec::new(),
         });
     }
     Overview {
