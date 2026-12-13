@@ -592,6 +592,40 @@ fn pdf_full_and_short() {
     }
 }
 
+/// No result card breaks across pages and no heading ends a page, in the
+/// full, short and medical reports of both languages.
+#[test]
+fn pdf_cards_and_headings_stay_whole() {
+    use roots_core::locale::Language;
+    let catalog = Catalog::starter().unwrap();
+    let data = import::parse(SAMPLE, &AtomicBool::new(false)).unwrap();
+    let model = report::Model::new(
+        analysis::summary(&data),
+        catalog.version.clone(),
+        analysis::evaluate(&data, &catalog).unwrap(),
+        true,
+    );
+    for language in [Language::De, Language::En] {
+        for (short, include_clinical) in
+            [(false, false), (true, false), (false, true), (true, true)]
+        {
+            let options = report::Options {
+                short,
+                include_clinical,
+                language,
+                ..Default::default()
+            };
+            let prepared = report::prepare(&model, options).unwrap();
+            let problems =
+                roots_pdf::layout_problems(prepared.data, roots_pdf::Fonts::bundled()).unwrap();
+            assert!(
+                problems.is_empty(),
+                "{language:?} short={short} medical={include_clinical}: {problems:?}"
+            );
+        }
+    }
+}
+
 #[test]
 fn additive_score_requires_full_matching_build_and_alleles() {
     use roots_core::pgs::{calculate, Score, Term};
