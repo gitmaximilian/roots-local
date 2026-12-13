@@ -6,6 +6,7 @@ import { ConfidenceMeter, isMedical, visibleConclusion } from "./finding-ui";
 import type { Confidence, Finding, LifeArea, Report, Step, When } from "./types";
 import { FileCheck } from "./file-check";
 import { AncestryPanel } from "./ancestry-view";
+import { LineagePanel } from "./lineage-view";
 
 const whenOrder: When[] = ["now", "checkup", "yearly", "situation", "habit"];
 const whenLabel = (when: When) =>
@@ -291,6 +292,8 @@ export function Overview({
           }}
         />
       )}
+
+      {model.lineages && <LineagePanel lineages={model.lineages} compact />}
 
       {areas.length > 0 && (
         <section aria-labelledby="areas-heading">

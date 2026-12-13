@@ -116,7 +116,7 @@ fn run() -> Result<(), String> {
             BufReader::new(open(&reference)?),
             Some(open(&index)?),
             crai,
-            &[catalog.markers()?, roots_core::trait_scores::markers(), roots_core::ancestry::markers()].concat(),
+            &[catalog.markers()?, roots_core::trait_scores::markers(), roots_core::ancestry::markers(), roots_core::haplogroups::markers()].concat(),
             &cancel,
         )?;
         println!(

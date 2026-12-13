@@ -2,13 +2,18 @@
 
 Input: data/ancestry-source/freqs/*.json from scripts/fetch_ancestry_source.py,
 1000 Genomes phase 3 frequencies of all 26 populations for the SNPs of the
-Illumina 660Q chip set, with GRCh37 and GRCh38 positions.
+Illumina 660Q chip set, with GRCh37 and GRCh38 positions; and
+data/gnomad-hgdp/ancestry/*.json from scripts/fetch_gnomad_hgdp.py, allele
+counts of the 78 HGDP and 1000 Genomes populations in the gnomAD v3.1.2
+high-coverage genomes for 61,703 candidates among those SNPs.
 
 Sets:
 
-- world: Africa, Europe, East Asia and South Asia. Each group is the
-  sample-size weighted mean of its populations; the admixed populations
-  (ACB, ASW and the Americas) are left out.
+- world: Africa, Europe, East Asia and South Asia (the 1000 Genomes
+  populations below), the Middle East (HGDP Bedouin, Druze, Palestinian) and
+  the Americas (HGDP Maya, Pima, Karitiana, Surui, Colombian), all from the
+  gnomAD genomes. Each group pools the allele counts of its populations; the
+  admixed populations (ACB, ASW, MXL, PUR, CLM, PEL, Mozabite) are left out.
 - one regional set per world group, used only when that group dominates:
   Europe (North-West, Finland, South), Africa (far West, Nigeria, East),
   East Asia (China, Japan, mainland South-East Asia), South Asia (North-West,
@@ -62,6 +67,15 @@ REGIONS = {
     "EAS": {"CHN": ["CHB", "CHS"], "JPN": ["JPT"], "SEA": ["CDX", "KHV"]},
     "SAS": {"NWS": ["GIH", "PJL"], "BGD": ["BEB"], "SIN": ["STU", "ITU"]},
 }
+GNOMAD = ROOT / "data/gnomad-hgdp/ancestry"
+WORLD_GNOMAD = {
+    "AFR": ["yri", "esn", "gwd", "msl", "lwk"],
+    "EUR": ["ceu", "gbr", "fin", "ibs", "tsi"],
+    "EAS": ["chb", "chs", "jpt", "cdx", "khv"],
+    "SAS": ["gih", "pjl", "beb", "stu", "itu"],
+    "MID": ["bedouin", "druze", "palestinian"],
+    "AMR": ["maya", "pima", "karitiana", "surui", "colombian"],
+}
 SPACING = 50_000
 # Markers per set, from `tune`; the size of the app grows with every marker.
 LIMITS = {"world": 20_000, "EUR": 10_000, "AFR": 10_000, "EAS": 10_000, "SAS": 10_000}
@@ -106,14 +120,21 @@ def grouped(freqs, pops, groups):
 
 
 def score(p):
-    """Largest difference between two groups, relative to the binomial spread."""
+    """Largest difference between two groups, relative to the binomial spread; -1 without data."""
     mean = p.mean(1).clip(0.02, 0.98)
-    return (p.max(1) - p.min(1)) / np.sqrt(mean * (1 - mean))
+    out = (p.max(1) - p.min(1)) / np.sqrt(mean * (1 - mean))
+    return np.where(np.isnan(out), -1.0, out)
 
 
 def pick(p, chromosomes, positions, limit):
+    """Markers by rank, at most one per SPACING; for more than four groups in turns per pair of groups."""
+    if p.shape[1] > 4:
+        return pick_pairs(p, chromosomes, positions, limit)
     chosen, taken = [], {}
-    for i in np.argsort(-score(p), kind="stable"):
+    ranked = score(p)
+    for i in np.argsort(-ranked, kind="stable"):
+        if ranked[i] < 0:
+            break
         near = taken.setdefault(chromosomes[i], [])
         if any(abs(positions[i] - q) < SPACING for q in near):
             continue
@@ -121,6 +142,40 @@ def pick(p, chromosomes, positions, limit):
         chosen.append(i)
         if len(chosen) == limit:
             break
+    return np.array(sorted(chosen))
+
+
+def pick_pairs(p, chromosomes, positions, limit):
+    """Each pair of groups takes its next best marker in turn, so close pairs
+    such as Europe and the Middle East get as many markers as distant ones."""
+    k = p.shape[1]
+    valid = ~np.isnan(p).any(1)
+    orders = []
+    for a in range(k):
+        for b in range(a + 1, k):
+            mean = ((p[:, a] + p[:, b]) / 2).clip(0.02, 0.98)
+            gap = np.where(valid, np.abs(p[:, a] - p[:, b]) / np.sqrt(mean * (1 - mean)), -1.0)
+            orders.append(iter(np.argsort(-gap, kind="stable")))
+    chosen, taken, used = [], {}, set()
+    while len(chosen) < limit and orders:
+        for order in list(orders):
+            for i in order:
+                if not valid[i]:
+                    orders.remove(order)
+                    break
+                if i in used:
+                    continue
+                near = taken.setdefault(chromosomes[i], [])
+                if any(abs(positions[i] - q) < SPACING for q in near):
+                    continue
+                near.append(positions[i])
+                used.add(i)
+                chosen.append(i)
+                break
+            else:
+                orders.remove(order)
+            if len(chosen) == limit:
+                break
     return np.array(sorted(chosen))
 
 
@@ -218,7 +273,9 @@ def simulate(p, n, chromosomes, positions, limit, people, covered, rng, bootstra
     shapes = mixtures(k, rng)
     cases = []
     for _ in range(max(1, people // len(shapes))):
-        reference = rng.binomial(n.astype(int), p) / n
+        valid = ~np.isnan(p).any(1)
+        reference = rng.binomial(n.astype(int), np.where(valid[:, None], p, 0.5)) / n
+        reference[~valid] = np.nan
         idx = pick(reference, chromosomes, positions, limit)
         for q in shapes:
             # The person's own population is not the reference sample either.
@@ -248,11 +305,39 @@ def coverage(cases, scale):
     return float(np.mean(hits))
 
 
+def world_gnomad(rows):
+    """Group frequencies of the counted allele from the gnomAD counts, and alleles per group.
+
+    Rows without a PASS record or with fewer than 80 % of a group's usual
+    allele number get NaN and are never picked.
+    """
+    counts = {}
+    for path in sorted(GNOMAD.glob("*.json")):
+        counts.update(json.loads(path.read_text()))
+    k = len(WORLD_GNOMAD)
+    p = np.full((len(rows), k), np.nan)
+    an = np.zeros((len(rows), k))
+    for i, (rsid, _, _, _, counted, other) in enumerate(rows):
+        record = counts.get(rsid)
+        if not record or {record["ref"], record["alt"]} != {counted, other}:
+            continue
+        for j, members in enumerate(WORLD_GNOMAD.values()):
+            ac = sum(record["pops"].get(m, [0, 0])[0] for m in members)
+            n = sum(record["pops"].get(m, [0, 0])[1] for m in members)
+            if n:
+                f = ac / n
+                p[i, j] = f if counted == record["alt"] else 1 - f
+                an[i, j] = n
+    usual = np.array([np.median(an[an[:, j] > 0, j]) for j in range(k)])
+    p[(an < 0.8 * usual).any(1)] = np.nan
+    return p, usual
+
+
 def sets():
     rows, pops, freqs = load()
     chromosomes = np.array([r[1] for r in rows])
     positions = np.array([r[2] for r in rows])
-    out = {"world": (list(WORLD), *grouped(freqs, pops, WORLD))}
+    out = {"world": (list(WORLD_GNOMAD), *world_gnomad(rows))}
     for parent, groups in REGIONS.items():
         out[parent] = (list(groups), *grouped(freqs, pops, groups))
     return rows, chromosomes, positions, out
@@ -286,7 +371,8 @@ def build():
                 "error": (old or {}).get("error"), "variants": variants}
 
     out = {
-        "release": "1000 Genomes phase 3 via Ensembl REST, Illumina 660Q sites, December 2026",
+        "release": "World: gnomAD v3.1.2 HGDP + 1000 Genomes genomes; regions: 1000 Genomes phase 3 "
+                   "via Ensembl REST; Illumina 660Q sites, December 2026",
         **entry("world", *all_sets["world"], previous),
         "regions": {
             parent: entry(parent, *all_sets[parent], (previous.get("regions") or {}).get(parent))

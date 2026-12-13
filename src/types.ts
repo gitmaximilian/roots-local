@@ -51,6 +51,8 @@ export type Finding = {
     z: number | null;
     disease: boolean;
     release: string;
+    /** Compared with people of the same ancestry mix instead of the study population. */
+    ancestry?: boolean;
   };
   study?: {
     reported_trait: string;
@@ -183,6 +185,8 @@ export type Report = {
   couple: Couple | null;
   medicines: MedicineEntry[];
   ancestry: AncestryView | null;
+  lineages: Lineages;
+  painting?: Painting | null;
 };
 export type CoupleKind = "severe" | "mild" | "situational" | "carrier" | "none";
 export type Couple = {
@@ -201,7 +205,33 @@ export type MedicineEntry = {
   drugs: [string, string][];
   level: MedicineLevel;
 };
+export type Lineage = {
+  haplogroup: string;
+  /** Larger groups above it, oldest first. */
+  path: string[];
+  /** mtDNA: Kulczynski score. Y: derived calls on the path as a share of all calls there. */
+  quality: number;
+  tested: number;
+  found: number;
+  expected: number;
+  extra: number;
+  release: string;
+};
+export type Lineages = {
+  maternal: Lineage | null;
+  paternal: Lineage | null;
+  mt_calls: number;
+  y_calls: number;
+  pattern: "xx" | "xy" | null;
+};
 export type AncestryRegion = { id: string; share: number; low: number; high: number };
+export type Painting = {
+  markers: number;
+  lengths: [string, number][];
+  segments: { chromosome: string; start: number; end: number; first: string; second: string; certainty: number }[];
+  shares: [string, number][];
+  accuracy: number;
+};
 export type AncestryView = {
   markers: number;
   regions: AncestryRegion[];

@@ -1,8 +1,11 @@
 //! Continental ancestry estimate from the file itself.
 //!
-//! Supervised admixture with fixed reference allele frequencies from four
-//! 1000 Genomes super-populations (Africa, Europe, East Asia, South Asia),
-//! the same model ADMIXTURE uses in projection mode (Alexander et al. 2009).
+//! Supervised admixture with fixed reference allele frequencies of six world
+//! groups from the gnomAD HGDP + 1000 Genomes genomes: Africa, Europe, East
+//! Asia and South Asia (1000 Genomes populations), the Middle East (Bedouin,
+//! Druze, Palestinian) and the Americas (Maya, Pima, Karitiana, Surui,
+//! Colombian), the same model ADMIXTURE uses in projection mode (Alexander
+//! et al. 2009).
 //! The shares are the maximum likelihood point, found with Newton steps; the
 //! range comes from the Fisher information, widened by a factor calibrated in
 //! simulations. When one world region dominates, a second estimate with three
@@ -65,14 +68,24 @@ pub fn release() -> &'static str {
     &data().release
 }
 
-/// Group labels in German, in data order.
-const LABELS: [&str; 4] = ["Afrika", "Europa", "Ostasien", "Südasien"];
-const HEADLINES: [&str; 4] = [
-    "Deine Vorfahren stammen vor allem aus Afrika",
-    "Deine Vorfahren stammen vor allem aus Europa",
-    "Deine Vorfahren stammen vor allem aus Ostasien",
-    "Deine Vorfahren stammen vor allem aus Südasien",
+/// Group labels and headlines in German, by group id.
+const GROUPS: [(&str, &str, &str); 6] = [
+    ("AFR", "Afrika", "Deine Vorfahren stammen vor allem aus Afrika"),
+    ("EUR", "Europa", "Deine Vorfahren stammen vor allem aus Europa"),
+    ("EAS", "Ostasien", "Deine Vorfahren stammen vor allem aus Ostasien"),
+    ("SAS", "Südasien", "Deine Vorfahren stammen vor allem aus Südasien"),
+    ("MID", "Naher Osten und Nordafrika", "Deine Vorfahren stammen vor allem aus dem Nahen Osten oder Nordafrika"),
+    ("AMR", "Amerika (indigen)", "Deine Vorfahren stammen vor allem von den indigenen Völkern Amerikas"),
 ];
+
+fn label(id: &str) -> &'static str {
+    GROUPS.iter().find(|g| g.0 == id).map_or("", |g| g.1)
+}
+
+fn headline(id: &str) -> &'static str {
+    GROUPS.iter().find(|g| g.0 == id).map_or(MIXED, |g| g.2)
+}
+
 const MIXED: &str = "Deine Vorfahren stammen aus mehreren Weltregionen";
 
 fn complement(base: char) -> char {
@@ -308,7 +321,9 @@ pub fn calculate_within(data: &Import, parent: &str) -> Option<Estimate> {
     run(data, self::data().regions.get(parent)?)
 }
 
-fn run(data: &Import, set: &Set) -> Option<Estimate> {
+/// The genotype (copies of the counted allele) at each reference position the
+/// file reads, by index into `set.variants`; conflicting rows are left out.
+fn genotypes(data: &Import, set: &Set) -> Option<Vec<(usize, u8)>> {
     let build = data.build?;
     let reverse = data.strand == "Rückwärtsstrang";
     let wanted: HashMap<(&str, u32), usize> = set
@@ -339,9 +354,59 @@ fn run(data: &Import, set: &Set) -> Option<Estimate> {
             })
             .or_insert(copies);
     }
-    let mut markers: Vec<(u8, &[f64])> = seen
+    let mut out: Vec<(usize, u8)> = seen.into_iter().filter_map(|(i, c)| c.map(|c| (i, c))).collect();
+    out.sort_unstable();
+    Some(out)
+}
+
+/// One world reference position the file reads: chromosome, position in the
+/// file's build, copies of the counted allele and the group frequencies.
+pub(crate) struct WorldCall {
+    pub chromosome: &'static str,
+    pub position: u32,
+    pub copies: u8,
+    pub freqs: &'static [f64],
+}
+
+/// The world groups and the genotypes at their reference positions.
+pub(crate) fn world_calls(data: &Import) -> Option<(&'static [String], Vec<WorldCall>)> {
+    let set = &self::data().world;
+    let build = data.build?;
+    let calls = genotypes(data, set)?
         .into_iter()
-        .filter_map(|(index, copies)| copies.map(|c| (c, set.variants[index].6.as_slice())))
+        .map(|(i, copies)| {
+            let v = &set.variants[i];
+            WorldCall {
+                chromosome: v.1.as_str(),
+                position: if build == Build::Grch37 { v.2 } else { v.3 },
+                copies,
+                freqs: v.6.as_slice(),
+            }
+        })
+        .collect();
+    Some((set.groups.as_slice(), calls))
+}
+
+#[cfg(test)]
+pub(crate) fn world_groups() -> &'static [String] {
+    &data().world.groups
+}
+
+/// Chromosome, GRCh37 position and group frequencies of every world position.
+#[cfg(test)]
+pub(crate) fn world_variants() -> Vec<(&'static str, u32, &'static [f64])> {
+    data().world.variants.iter().map(|v| (v.1.as_str(), v.2, v.6.as_slice())).collect()
+}
+
+/// Number of world reference positions.
+pub(crate) fn world_size() -> usize {
+    data().world.variants.len()
+}
+
+fn run(data: &Import, set: &Set) -> Option<Estimate> {
+    let mut markers: Vec<(u8, &[f64])> = genotypes(data, set)?
+        .into_iter()
+        .map(|(index, copies)| (copies, set.variants[index].6.as_slice()))
         .collect();
     if markers.len() < MIN_MARKERS {
         return None;
@@ -449,8 +514,8 @@ pub const ID: &str = "genome-ancestry";
 const TITLE: &str = "Herkunft: deine eigene Schätzung";
 const EVIDENCE: &str = "Schätzung aus Referenzfrequenzen";
 const SUMMARY: &str = "Für jede Weltregion ist bekannt, wie häufig eine Variante dort vorkommt. Aus deinen Genotypen an vielen solchen Stellen schätzt das Modell, welcher Anteil deiner Vorfahren aus welcher Region stammt.";
-const LIMITS: &str = "Es gibt nur vier große Referenzregionen. Amerika, Ozeanien und Nordafrika und der Nahe Osten fehlen als eigene Gruppen und erscheinen als Mischung. Innerhalb jeder Region unterscheidet das Modell nur drei grobe Teile, etwa in Europa Nord- und Westeuropa, Finnland und Südeuropa, und nur wenn die Region mindestens 80 % ausmacht. Länder oder Volksgruppen lassen sich so nicht unterscheiden.";
-const POPULATION: &str = "1000 Genomes: Afrika, Europa, Ostasien und Südasien";
+const LIMITS: &str = "Es gibt sechs große Referenzregionen. Ozeanien, Zentralasien und Sibirien fehlen als eigene Gruppen und erscheinen als Mischung. Für den Nahen Osten stehen Beduinen, Drusen und Palästinenser, für Amerika Maya, Pima, Karitiana, Surui und Piapoco aus Kolumbien, je nur einige Dutzend Menschen. Innerhalb von Afrika, Europa, Ost- und Südasien unterscheidet das Modell nur drei grobe Teile, etwa in Europa Nord- und Westeuropa, Finnland und Südeuropa, und nur wenn die Region mindestens 80 % ausmacht. Länder oder Volksgruppen lassen sich so nicht unterscheiden.";
+const POPULATION: &str = "gnomAD HGDP und 1000 Genomes: Afrika, Europa, Ostasien, Südasien, Naher Osten und indigenes Amerika";
 const MESSAGE: &str = "Die Anteile wurden mit festen Referenzfrequenzen geschätzt. Der Bereich enthält den wahren Anteil in Simulationen in 9 von 10 Fällen.";
 const TOO_FEW: &str = "Die Datei enthält zu wenige Referenzstellen für eine Herkunftsschätzung.";
 const ABOUT: &str = "Aus welchen großen Weltregionen deine Vorfahren stammen, geschätzt direkt aus deiner Datei. Anders als bei Testanbietern gibt es keine Länder, dafür bleibt alles auf deinem Gerät.";
@@ -493,7 +558,7 @@ fn findings_for(estimate: Option<Estimate>, detail: Option<&Detail>) -> Vec<Find
                 .map(|&k| {
                     let (share, low, high) = e.shares[k];
                     Check {
-                        id: LABELS[k].to_owned(),
+                        id: label(&data().world.groups[k]).to_owned(),
                         gene: String::new(),
                         coordinate: None,
                         call: Some(format!("{} ({}–{})", percent(share), percent(low), percent(high))),
@@ -503,12 +568,10 @@ fn findings_for(estimate: Option<Estimate>, detail: Option<&Detail>) -> Vec<Find
                 .collect();
             let mut checks: Vec<Check> = checks;
             for region in detail.map(|d| d.regions.as_slice()).unwrap_or_default() {
-                let label = PART_LABELS.iter().find(|(id, _)| *id == region.id).map_or(region.id.as_str(), |(_, l)| l);
-                let parent = detail
-                    .and_then(|d| data().world.groups.iter().position(|g| *g == d.parent))
-                    .map_or("", |k| LABELS[k]);
+                let part = PART_LABELS.iter().find(|(id, _)| *id == region.id).map_or(region.id.as_str(), |(_, l)| l);
+                let parent = detail.map_or("", |d| label(&d.parent));
                 checks.push(Check {
-                    id: format!("{parent}: {label}"),
+                    id: format!("{parent}: {part}"),
                     gene: String::new(),
                     coordinate: None,
                     call: Some(format!("{} ({}–{})", percent(region.share), percent(region.low), percent(region.high))),
@@ -520,9 +583,9 @@ fn findings_for(estimate: Option<Estimate>, detail: Option<&Detail>) -> Vec<Find
                 Status::Personal,
                 MESSAGE,
                 checks,
-                if main { HEADLINES[top] } else { MIXED },
+                if main { headline(&data().world.groups[top]) } else { MIXED },
                 if main { MAIN_MEANING } else { MIXED_MEANING },
-                if main { HEADLINES[top] } else { MIXED },
+                if main { headline(&data().world.groups[top]) } else { MIXED },
             )
         }
         None => (Status::Missing, TOO_FEW, Vec::new(), "", "", ""),
@@ -540,6 +603,14 @@ fn findings_for(estimate: Option<Estimate>, detail: Option<&Detail>) -> Vec<Find
             limits: LIMITS.into(),
             population: POPULATION.into(),
             sources: vec![
+                (
+                    "Koenig et al. · Genome Research (2024)".into(),
+                    "https://doi.org/10.1101/gr.278378.123".into(),
+                ),
+                (
+                    "Bergström et al. · Science (2020)".into(),
+                    "https://doi.org/10.1126/science.aay5012".into(),
+                ),
                 (
                     "1000 Genomes Project · Nature (2015)".into(),
                     "https://pubmed.ncbi.nlm.nih.gov/26432245/".into(),
@@ -587,7 +658,8 @@ mod tests {
     #[test]
     fn data_is_consistent() {
         let world = &data().world;
-        assert_eq!(world.groups, ["AFR", "EUR", "EAS", "SAS"]);
+        assert_eq!(world.groups, ["AFR", "EUR", "EAS", "SAS", "MID", "AMR"]);
+        assert!(world.groups.iter().all(|g| !label(g).is_empty()));
         assert_eq!(data().regions.keys().collect::<Vec<_>>(), ["AFR", "EAS", "EUR", "SAS"]);
         let labels: Vec<&str> = PART_LABELS.iter().map(|(id, _)| *id).collect();
         for set in std::iter::once(world).chain(data().regions.values()) {
@@ -649,9 +721,9 @@ mod tests {
 
     #[test]
     fn each_reference_group_is_found() {
-        for group in 0..4 {
+        for group in 0..6 {
             let estimate = calculate(&import_for(group)).expect("enough markers");
-            let best = (0..4).max_by(|a, b| estimate.shares[*a].0.total_cmp(&estimate.shares[*b].0)).unwrap();
+            let best = (0..6).max_by(|a, b| estimate.shares[*a].0.total_cmp(&estimate.shares[*b].0)).unwrap();
             assert_eq!(best, group, "{:?}", estimate.shares);
             assert!(estimate.shares[group].0 > 0.7, "{:?}", estimate.shares);
         }

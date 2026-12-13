@@ -47,6 +47,10 @@ pub struct Model {
     pub medicines: Vec<crate::medicines::Entry>,
     /// The ancestry estimate as numbers, when the file has enough markers.
     pub ancestry: Option<crate::ancestry::View>,
+    /// Maternal and paternal haplogroups read from the file itself.
+    pub lineages: crate::haplogroups::Lineages,
+    /// Ancestry along the chromosomes, for whole-genome files.
+    pub painting: Option<crate::painting::Painting>,
 }
 #[derive(Serialize)]
 struct Document {
@@ -118,6 +122,8 @@ impl Model {
             overview,
             medicines,
             ancestry: None,
+            lineages: Default::default(),
+            painting: None,
         }
     }
     pub fn apply_catalog(
@@ -126,11 +132,19 @@ impl Model {
         catalog: &crate::catalog::Catalog,
     ) -> Result<(), String> {
         let (gwas_total, mut findings) = crate::analysis::evaluate_with_coverage(data, catalog)?;
-        findings.extend(crate::trait_scores::evaluate(data));
-        findings.extend(crate::genome::evaluate(data));
         let (ancestry, view) = crate::ancestry::analyse(data);
+        // Scores are compared with people of the same ancestry mix when there is an estimate.
+        let shares: Option<std::collections::HashMap<String, f64>> =
+            view.as_ref().map(|v| v.regions.iter().map(|r| (r.id.clone(), r.share)).collect());
+        findings.extend(crate::trait_scores::evaluate_with(data, shares.as_ref()));
+        findings.extend(crate::genome::evaluate(data));
         findings.extend(ancestry);
+        self.painting = view.as_ref().and_then(|v| {
+            let shares: Vec<f64> = v.regions.iter().map(|r| r.share).collect();
+            crate::painting::paint(data, &shares)
+        });
         self.ancestry = view;
+        self.lineages = crate::haplogroups::analyse(data);
         self.findings = findings;
         if let Some(trio) = &self.trio {
             crate::analysis::resolve_bitter_phase(&mut self.findings, trio);

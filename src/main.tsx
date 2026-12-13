@@ -56,6 +56,8 @@ import {
 } from "./finding-ui";
 import { Atlas } from "./atlas";
 import { Overview } from "./overview";
+import { LineagePanel } from "./lineage-view";
+import { PaintingPanel } from "./painting-view";
 import { CouplePanel } from "./couple";
 import partnerSample from "../fixtures/synthetic-partner.txt?raw";
 import { Finder } from "./finder";
@@ -2073,23 +2075,27 @@ function App() {
                           {(() => {
                             const sections = chapter.sections.map((section) => {
                               const maternal = section.id === "01.3" ? model?.maternal_lineage : null;
+                              const lineages = section.id === "01.3" && model?.lineages && (model.lineages.maternal || model.lineages.paternal) ? model.lineages : null;
+                              const painting = section.id === "01.2" ? model?.painting ?? null : null;
                               const findings = visible.filter((item) => item.section === section.id);
                               const cross = visible.filter((item) => item.cross.includes(section.id));
                               const scores = section.id === "14.4" ? model?.scores ?? [] : [];
-                              const empty = Boolean(model) && !findings.length && !cross.length && !maternal && !scores.length;
-                              return { section, maternal, findings, cross, scores, empty };
+                              const empty = Boolean(model) && !findings.length && !cross.length && !maternal && !lineages && !painting && !scores.length;
+                              return { section, maternal, lineages, painting, findings, cross, scores, empty };
                             });
                             const filled = sections.filter((entry) => !entry.empty);
                             const empty = sections.filter((entry) => entry.empty);
                             return (
                               <>
-                                {filled.map(({ section, maternal, findings, cross, scores }) => (
+                                {filled.map(({ section, maternal, lineages, painting, findings, cross, scores }) => (
                                   <section className="subchapter" key={section.id}>
                                     <h3>
                                       <span className="mono">{section.id}</span>{" "}
                                       {section.title}
                                     </h3>
                                     <p>{section.scope}</p>
+                                    {painting && <PaintingPanel painting={painting} />}
+                                    {lineages && <LineagePanel lineages={lineages} />}
                                     {maternal && <MaternalResult data={maternal} />}
                                     {scores.map((score) => (
                                       <div className="score" key={score.id}>
