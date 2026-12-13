@@ -2,6 +2,18 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 13, 2026 PDF: whole result cards, technical details appendix, summary in colour
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `18b3ce385080f4fc` from `14926ae` ([gitmaximilian/roots-local#42](https://github.com/gitmaximilian/roots-local/pull/42)) via Pages deployment [b69b6c1a](https://b69b6c1a.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run, deployed unchanged. Preview [31feae66](https://31feae66.rootslocal.pages.dev/) passed 106 end-to-end tests (18 skipped). Production passed 105; the WebKit test "no request after start-up" failed right after the switch and passed on rerun. All 26 files of `SHA256SUMS` matched the live site.
+
+Rollback target: build `617a1de3f15ab488` ([f350c98f](https://f350c98f.rootslocal.pages.dev/)).
+
+- Result cards never break across pages; headings stay with what follows; chapters without a shown result share a page; the running header names the chapter. [Plan](pdf-polish-plan.md)
+- The technical part of every card moved to the appendix "Technical details", linked both ways.
+- "All results at a glance" shows the life-area colour, yellow rows with the next step, the dose note for medicines and the score position.
+- `roots_pdf::layout_problems` with the test `pdf_cards_and_headings_stay_whole` guards the page flow.
+- The pull request's Safari job failed once in the iPhone CRAM test and passed on rerun; the change does not touch the app code.
+
 ## December 13, 2026 easy start: one drop area, working pass QR code, every result at a glance in the PDF
 
 [Production](https://rootslocal.maximilianauer.at/) serves build `617a1de3f15ab488` from `0e1bf97` ([gitmaximilian/roots-local#39](https://github.com/gitmaximilian/roots-local/pull/39), [gitmaximilian/roots-local#40](https://github.com/gitmaximilian/roots-local/pull/40)) via Pages deployment [f350c98f](https://f350c98f.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run, deployed unchanged. Preview [a56f97f5](https://a56f97f5.rootslocal.pages.dev/) passed 106 end-to-end tests (18 skipped); `/version.txt` stayed on the new build for five minutes and all 27 files of `SHA256SUMS` matched the live site.
