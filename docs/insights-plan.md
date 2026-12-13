@@ -12,8 +12,8 @@ Starting point: a whole-genome CRAM (about 2 GB from MyHeritage) changed nothing
 | W2 | Genotypes from the CRAM | Done, validated on synthetic data only |
 | W3 | More catalog rules | Open: every new medical rule needs dbSNP and study checks |
 | W4 | Medicine types from several genes (star alleles, diplotypes) | Open |
-| W5 | Calibrated scores (reference distribution instead of a normal approximation) | Open: needs 1000 Genomes reference data |
-| W6 | Ancestry and haplogroups from the file itself | Open: needs reference panels |
+| W5 | Calibrated scores (reference distribution instead of a normal approximation) | Done: the expected mean and spread come from allele frequencies matched to the ancestry estimate (gnomAD HGDP + 1000 Genomes) |
+| W6 | Ancestry and haplogroups from the file itself | Done: six world groups, ancestry along the chromosomes for whole genomes, maternal and paternal haplogroups from PhyloTree and YFull |
 | W7 | Own context: age, sex, lifestyle, medicines taken | Open |
 | W8 | One evidence scale and plain language everywhere | Partly done: plain confidence labels in the app and the PDF |
 | D | New design for the app and the PDF | Done, see [design.md](design.md) |
@@ -59,6 +59,6 @@ Validation status: the caller and the merge are tested on synthetic reads. A com
 
 - **W3, more rules.** Candidates are listed in the [redesign plan](redesign-plan.md#2-categories). Each rule needs a verified plus-strand effect allele, GRCh37 and GRCh38 positions, and positive, negative, and unresolved tests.
 - **W4, medicine types.** Combine the markers of CYP2C19, CYP2C9, and CYP2D6 into star-allele diplotypes and metabolizer types, following [PharmCAT](https://pharmcat.clinpgx.org/methods/). This needs phase or a validated haplotype method.
-- **W5, calibrated scores.** Replace the normal approximation with the score distribution in 1000 Genomes samples, per population.
-- **W6, ancestry.** Estimate ancestry and maternal and paternal haplogroups from the raw data or the CRAM with a reference panel.
+- **W5, calibrated scores.** Done: each effect-allele frequency is the mix of the six world group frequencies in the person's own shares, see [catalogs](catalogs.md#built-in-genetic-scores).
+- **W6, ancestry.** Done: see [catalogs](catalogs.md#interpretation-rules).
 - **W7, own context.** Optional inputs that make steps more specific, kept only in the browser tab.

@@ -1,9 +1,13 @@
 //! Genetic scores per trait from independent GWAS Catalog lead variants.
 //!
 //! Each score uses one study, so all weights share a unit. The expected value
-//! and spread come from the effect-allele frequencies, which gives a position
-//! relative to the study population. Linkage between the variants is limited
-//! by keeping one variant per 500 kb when the data is built.
+//! and spread come from the effect-allele frequencies. With an ancestry
+//! estimate, each frequency is the mix of the six reference groups in the
+//! person's own shares (catalog/score-reference.json), so the score is
+//! compared with people of the same ancestry; otherwise the study frequency
+//! is used and the comparison is with the study population. Linkage between
+//! the variants is limited by keeping one variant per 500 kb when the data is
+//! built.
 use crate::analysis::{Check, Finding, Status};
 use crate::catalog::{Confidence, Method, Trait};
 use crate::import::{Build, Import, Variant};
@@ -12,6 +16,8 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 const DATA: &str = include_str!("../../../catalog/gwas-scores.json");
+/// Effect-allele frequencies per world group, from gnomAD HGDP + 1000 Genomes.
+const REFERENCE: &str = include_str!("../../../catalog/score-reference.json");
 /// What each score measures and what a person can do, in everyday words.
 const PLAIN: &str = include_str!("../../../catalog/score-plain.json");
 /// Minimum number of genotyped loci, and minimum share of the score's loci.
@@ -57,6 +63,9 @@ pub struct ScoreDetail {
     /// True when the trait is a disease, false for a measurement.
     pub disease: bool,
     pub release: String,
+    /// True when the comparison is with people of the person's own ancestry
+    /// mix, false when it is with the study population.
+    pub ancestry: bool,
 }
 
 #[derive(Deserialize)]
@@ -69,6 +78,32 @@ struct ScorePlain {
 fn plain() -> &'static HashMap<String, ScorePlain> {
     static PLAIN_SET: OnceLock<HashMap<String, ScorePlain>> = OnceLock::new();
     PLAIN_SET.get_or_init(|| serde_json::from_str(PLAIN).expect("valid built-in score texts"))
+}
+
+#[derive(Deserialize)]
+struct Reference {
+    groups: Vec<String>,
+    /// rsID → counted allele and its frequency per group.
+    variants: HashMap<String, (char, Vec<f64>)>,
+}
+
+fn reference() -> &'static Reference {
+    static SET: OnceLock<Reference> = OnceLock::new();
+    SET.get_or_init(|| serde_json::from_str(REFERENCE).expect("valid built-in score reference"))
+}
+
+/// The frequency of `effect` for a person with these group shares, or None
+/// when the variant has no reference frequencies.
+fn mixed_frequency(rsid: &str, effect: char, shares: &HashMap<String, f64>) -> Option<f64> {
+    let set = reference();
+    let (counted, freqs) = set.variants.get(rsid)?;
+    let f: f64 = set.groups.iter().zip(freqs).map(|(g, f)| shares.get(g).copied().unwrap_or(0.0) * f).sum();
+    let total: f64 = set.groups.iter().map(|g| shares.get(g).copied().unwrap_or(0.0)).sum();
+    if total <= 0.0 {
+        return None;
+    }
+    let f = (f / total).clamp(0.001, 0.999);
+    Some(if *counted == effect { f } else { 1.0 - f })
 }
 
 fn data() -> &'static Data {
@@ -100,6 +135,22 @@ const DISEASE: [&str; 5] = [
 ];
 pub const SUMMARY: &str = "Der Score fasst unabhängige Varianten aus der größten Studie zu diesem Merkmal im GWAS-Katalog zusammen. Jede Variante zählt mit ihrem Effekt aus der Studie.";
 pub const LIMITS: &str = "Ein genetischer Score erklärt meist nur einen kleinen Teil der Unterschiede zwischen Menschen. Lebensstil, Umwelt und seltene Varianten fehlen. Der Vergleich gilt für die Studienpopulation, meist europäischer Abstammung, und ist keine Diagnose.";
+pub const LIMITS_MATCHED: &str = "Ein genetischer Score erklärt meist nur einen kleinen Teil der Unterschiede zwischen Menschen. Lebensstil, Umwelt und seltene Varianten fehlen. Verglichen wird mit Menschen deiner Herkunftsmischung. Die Effekte stammen aber aus der Studie, meist mit Menschen europäischer Abstammung, und passen für andere Herkunft weniger gut. Keine Diagnose.";
+const MEASURE_MATCHED: [&str; 5] = [
+    "Dein Score ist niedriger als bei den meisten Menschen deiner Herkunft. Das deutet leicht auf niedrigere Werte hin.",
+    "Dein Score liegt etwas unter der Mitte bei Menschen deiner Herkunft.",
+    "Dein Score liegt im mittleren Bereich bei Menschen deiner Herkunft.",
+    "Dein Score liegt etwas über der Mitte bei Menschen deiner Herkunft.",
+    "Dein Score ist höher als bei den meisten Menschen deiner Herkunft. Das deutet leicht auf höhere Werte hin.",
+];
+const DISEASE_MATCHED: [&str; 5] = [
+    "Dein Score ist niedriger als bei den meisten Menschen deiner Herkunft. Über dein persönliches Risiko sagt das wenig.",
+    "Dein Score liegt etwas unter der Mitte bei Menschen deiner Herkunft. Über dein persönliches Risiko sagt das wenig.",
+    "Dein Score liegt im mittleren Bereich bei Menschen deiner Herkunft.",
+    "Dein Score liegt etwas über der Mitte bei Menschen deiner Herkunft. Über dein persönliches Risiko sagt das wenig.",
+    "Dein Score ist höher als bei den meisten Menschen deiner Herkunft. Das ist keine Diagnose und sagt wenig über dein persönliches Risiko.",
+];
+const MESSAGE_MATCHED: &str = "Die Kopien der Effektallele wurden aus der Rohdatei gezählt, mit den Effekten der Studie gewichtet und mit dem Durchschnitt verglichen, der bei deiner Herkunftsmischung zu erwarten ist.";
 /// Everyday headline per score range, for measurements and for diseases.
 const MEASURE_HEADLINE: [&str; 5] = [
     "Genetisch eher niedrigere Werte",
@@ -174,8 +225,14 @@ pub fn markers() -> Vec<crate::catalog::Marker> {
     out
 }
 
-/// Scores every built-in trait against the imported genotypes.
+/// Scores every built-in trait against the study population.
 pub fn evaluate(data: &Import) -> Vec<Finding> {
+    evaluate_with(data, None)
+}
+
+/// Scores every built-in trait; with ancestry shares by group id, against
+/// people of the same ancestry mix.
+pub fn evaluate_with(data: &Import, shares: Option<&HashMap<String, f64>>) -> Vec<Finding> {
     let Some(build) = data.build else {
         return Vec::new();
     };
@@ -231,6 +288,7 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
                     continue;
                 }
                 used.insert(*locus);
+                let frequency = shares.and_then(|q| mixed_frequency(rsid, *effect, q)).unwrap_or(*frequency);
                 let copies = bases.iter().filter(|b| *b == effect).count() as f64;
                 sum += copies * weight;
                 mean += 2.0 * frequency * weight;
@@ -263,7 +321,13 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
             let z = enough.then(|| (sum - mean) / variance.sqrt());
             contributions.sort_by(|a, b| b.0.total_cmp(&a.0));
             let checks = contributions.into_iter().take(SHOWN).map(|(_, c)| c).collect();
-            let texts = if score.disease { &DISEASE } else { &MEASURE };
+            let matched_ancestry = shares.is_some();
+            let texts = match (score.disease, matched_ancestry) {
+                (true, true) => &DISEASE_MATCHED,
+                (true, false) => &DISEASE,
+                (false, true) => &MEASURE_MATCHED,
+                (false, false) => &MEASURE,
+            };
             let headlines = if score.disease { &DISEASE_HEADLINE } else { &MEASURE_HEADLINE };
             let words = plain().get(&score.id)?;
             Some(Finding {
@@ -275,7 +339,7 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
                     method: Method::Score,
                     evidence: EVIDENCE.into(),
                     summary: SUMMARY.into(),
-                    limits: LIMITS.into(),
+                    limits: if matched_ancestry { LIMITS_MATCHED } else { LIMITS }.into(),
                     population: score.sample.clone(),
                     sources: vec![
                         (score.citation.clone(), format!("https://pubmed.ncbi.nlm.nih.gov/{}/", score.pmid)),
@@ -301,7 +365,12 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
                     area: None,
                 },
                 status: if enough { Status::Personal } else { Status::Missing },
-                message: if enough { MESSAGE } else { TOO_FEW }.into(),
+                message: match (enough, matched_ancestry) {
+                    (false, _) => TOO_FEW,
+                    (true, true) => MESSAGE_MATCHED,
+                    (true, false) => MESSAGE,
+                }
+                .into(),
                 checks,
                 conclusion: z.map(|z| texts[category(z)].to_owned()),
                 meaning: None,
@@ -319,6 +388,7 @@ pub fn evaluate(data: &Import) -> Vec<Finding> {
                     z: z.map(|z| (z * 100.0).round() / 100.0),
                     disease: score.disease,
                     release: set.release.clone(),
+                    ancestry: matched_ancestry,
                 }),
             })
         })
@@ -343,6 +413,55 @@ mod tests {
         for score in &data().traits {
             let words = texts.get(&score.id).unwrap_or_else(|| panic!("{}", score.id));
             assert!(words.about.chars().count() <= 400 && words.action.chars().count() <= 600, "{}", score.id);
+        }
+    }
+
+    /// People drawn from one group's frequencies land around the middle when
+    /// compared with their own group, for every group.
+    #[test]
+    fn ancestry_matched_scores_are_centred() {
+        let set = reference();
+        let mut seed = 11u64;
+        let mut unit = move || {
+            seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+            (seed >> 11) as f64 / (1u64 << 53) as f64
+        };
+        for (g, id) in set.groups.iter().enumerate() {
+            let shares: HashMap<String, f64> = [(id.clone(), 1.0)].into();
+            let (mut matched, mut study) = (Vec::new(), Vec::new());
+            for _ in 0..10 {
+                let mut rows = Vec::new();
+                for score in &data().traits {
+                    for v in &score.variants {
+                        let Some((counted, freqs)) = set.variants.get(&v.0) else { continue };
+                        let other = if *counted == v.4 { v.5 } else { v.4 };
+                        let call: String = (0..2).map(|_| if unit() < freqs[g] { *counted } else { other }).collect();
+                        rows.push(Variant { id: v.0.clone(), chromosome: v.1.clone(), position: v.2, alleles: Some(call) });
+                    }
+                }
+                let import = Import {
+                    build: Some(Build::Grch37),
+                    assumed_build: false,
+                    source: None,
+                    format: "test",
+                    strand: "Vorwärtsstrang",
+                    rows,
+                    skipped: 0,
+                };
+                matched.extend(evaluate_with(&import, Some(&shares)).iter().filter_map(|f| f.score.as_ref()?.z));
+                study.extend(evaluate(&import).iter().filter_map(|f| f.score.as_ref()?.z));
+            }
+            let mean = |z: &[f64]| z.iter().sum::<f64>() / z.len() as f64;
+            let spread = |z: &[f64]| (z.iter().map(|x| (x - mean(z)).powi(2)).sum::<f64>() / z.len() as f64).sqrt();
+            let off = |z: &[f64]| z.iter().map(|x| x.abs()).sum::<f64>() / z.len() as f64;
+            eprintln!(
+                "{id}: matched mean z {:.2}, sd {:.2}, mean |z| {:.2}; study mean |z| {:.2}",
+                mean(&matched),
+                spread(&matched),
+                off(&matched),
+                off(&study)
+            );
+            assert!(mean(&matched).abs() < 0.15 && (0.8..1.2).contains(&spread(&matched)), "{id}");
         }
     }
 

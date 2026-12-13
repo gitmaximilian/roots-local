@@ -377,8 +377,13 @@ where
     let mut sites = Vec::new();
     // Chromosome name → index of its first reference sequence, e.g. "1" for "chr1".
     let mut contigs: HashMap<String, usize> = HashMap::new();
-    for (index, key) in header.reference_sequences().keys().enumerate() {
+    for (index, (key, sequence)) in header.reference_sequences().iter().enumerate() {
         if let Some(name) = std::str::from_utf8(key.as_ref()).ok().and_then(chromosome) {
+            // The haplogroup tree counts positions on rCRS; the old hg19
+            // chrM (16,571 bases, another sequence) is left out.
+            if name == "MT" && sequence.length().get() != 16_569 {
+                continue;
+            }
             contigs.entry(name).or_insert(index);
         }
     }

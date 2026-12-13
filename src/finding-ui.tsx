@@ -19,7 +19,7 @@ const terms = () => ({
   genotype: t("Die zwei Buchstaben an einer Stelle deiner DNA, je einer von jedem Elternteil."),
   locus: t("Eine Stelle im Genom, die in einer Studie mit dem Merkmal zusammenhing."),
   score: t("Ein Score zählt viele kleine Erbanlagen zusammen. Jede einzelne wirkt winzig, zusammen zeigen sie eine grobe Tendenz."),
-  percentile: t("Wie viel Prozent der Studienpopulation einen niedrigeren Score haben."),
+  percentile: t("Wie viel Prozent der Vergleichsgruppe einen niedrigeren Score haben: Menschen deiner Herkunft, wenn sie geschätzt werden konnte, sonst die Studienpopulation."),
   relative: t("Um wie viel ein Risiko steigt, verglichen mit Menschen ohne die Variante. 2-fach heißt doppelt so häufig, sagt aber nicht, wie häufig."),
   absolute: t("Wie viele von 100 Menschen es tatsächlich trifft. Erst diese Zahl zeigt, ob ein Risiko groß oder klein ist."),
 });
@@ -130,7 +130,9 @@ export function ScoreMeter({ score }: { score: NonNullable<Finding["score"]> }) 
           <p className="muted">
             {t("Grobe Schätzung mit geringer Sicherheit. Ein")}{" "}
             <Term name="percentile">{t("Perzentil")}</Term>{" "}
-            {t("von 90 hieße: 90 % der Studienpopulation liegen darunter.")}
+            {score.ancestry
+              ? t("von 90 hieße: 90 % der Menschen deiner Herkunft liegen darunter.")
+              : t("von 90 hieße: 90 % der Studienpopulation liegen darunter.")}
           </p>
         </>
       )}
@@ -168,7 +170,10 @@ export function ScoreOverview({
         <h2 id="score-heading">{t("Genetische Scores")}</h2>
       </header>
       <p className="muted">
-        {scored.length} {t("Merkmale aus großen Studien, verglichen mit der Studienpopulation. Am weitesten von der Mitte zuerst. Jeder Score ist eine grobe Schätzung.")}
+        {scored.length}{" "}
+        {scored.some((f) => f.score?.ancestry)
+          ? t("Merkmale aus großen Studien, verglichen mit Menschen deiner Herkunft. Am weitesten von der Mitte zuerst. Jeder Score ist eine grobe Schätzung.")
+          : t("Merkmale aus großen Studien, verglichen mit der Studienpopulation. Am weitesten von der Mitte zuerst. Jeder Score ist eine grobe Schätzung.")}
         {hidden > 0 && ` ${hidden} ${t("medizinische Scores sind ausgeblendet.")}`}
       </p>
       {shown.length > 0 && <ul>
@@ -232,8 +237,10 @@ export function shareText(share: number) {
 }
 
 /** The percentile as a count out of 100 people. */
-export function percentileText(percentile: number) {
-  return t("Von 100 Menschen der Studie haben etwa {n} einen niedrigeren Score als du.")
+export function percentileText(percentile: number, ancestry = false) {
+  return (ancestry
+    ? t("Von 100 Menschen deiner Herkunft haben etwa {n} einen niedrigeren Score als du.")
+    : t("Von 100 Menschen der Studie haben etwa {n} einen niedrigeren Score als du."))
     .replace("{n}", formatNumber(Math.round(percentile)));
 }
 
@@ -260,7 +267,7 @@ export function PlainWords({ finding, showMedical }: { finding: Finding; showMed
   const hidden = isMedical(finding) && !showMedical;
   const percentile = !hidden && finding.score?.percentile != null ? finding.score.percentile : null;
   const meaning = percentile != null
-    ? `${percentileText(percentile)} ${scoreDirectionSentence(finding.score!)}`
+    ? `${percentileText(percentile, finding.score!.ancestry)} ${scoreDirectionSentence(finding.score!)}`
     : fallbackMeaning(finding, hidden);
   const share = !hidden && finding.conclusion && finding.share != null ? shareText(finding.share) : null;
   const numbers = !hidden && finding.plain?.numbers ? resultText(finding.plain.numbers) : null;

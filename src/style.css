@@ -2794,6 +2794,9 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   --region-EUR: #2456c9;
   --region-EAS: #0b7a63;
   --region-SAS: #b0284a;
+  --region-MID: #7446b8;
+  --region-AMR: #a8841a;
+  --region-WEA: #4a5fae;
   --region-NWE: #2456c9;
   --region-FIN: #5b7fe0;
   --region-SEU: #1f3a8a;
@@ -2805,6 +2808,9 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
     --region-EUR: #8aacff;
     --region-EAS: #4fd1b0;
     --region-SAS: #ff8fa8;
+    --region-MID: #c3a2ff;
+    --region-AMR: #e6c454;
+    --region-WEA: #9aaaf0;
     --region-NWE: #8aacff;
     --region-FIN: #bccdff;
     --region-SEU: #5f84f5;
@@ -2917,6 +2923,8 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .share-bars li[data-region="AFR"] { --region: var(--region-AFR); }
 .share-bars li[data-region="EAS"] { --region: var(--region-EAS); }
 .share-bars li[data-region="SAS"] { --region: var(--region-SAS); }
+.share-bars li[data-region="MID"] { --region: var(--region-MID); }
+.share-bars li[data-region="AMR"] { --region: var(--region-AMR); }
 /* The parts of a world region: its own hue, the leading part full, the others lighter and darker. */
 .share-bars li[data-region="FIN"] { --region: var(--region-FIN); }
 .share-bars li[data-region="SEU"] { --region: var(--region-SEU); }
@@ -2948,6 +2956,8 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .world-map .dot.EUR { fill: var(--region-EUR); }
 .world-map .dot.EAS { fill: var(--region-EAS); }
 .world-map .dot.SAS { fill: var(--region-SAS); }
+.world-map .dot.MID { fill: var(--region-MID); }
+.world-map .dot.AMR { fill: var(--region-AMR); }
 .world-map .dot.other { fill: var(--map-land); }
 
 /* Couple check: one Punnett square per trait someone carries. */
@@ -3149,3 +3159,60 @@ h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   box-shadow: none;
   border-top: 3px solid var(--sun);
 }
+
+/* Maternal and paternal line: the way down the tree as a line of steps. */
+.lineage-panel {
+  display: grid;
+  gap: 16px;
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.lineage-panel h2 { margin: 0; font-size: 14px; font-weight: 700; color: var(--tone); }
+.lineage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.lineage h3 { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.lineage p { margin: 6px 0 0; font-size: 14px; max-width: 60ch; }
+.lineage .lineage-name { margin: 2px 0 10px; font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.lineage-path { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font-size: 12px; color: var(--muted); }
+.lineage-path li { display: flex; align-items: center; }
+.lineage-path li + li::before { content: ""; width: 14px; height: 2px; margin: 0 5px; border-radius: 1px; background: currentColor; opacity: 0.45; }
+.lineage-path li[aria-current] { color: var(--ink); font-weight: 700; }
+.lineage-panel > .muted { margin: 0; font-size: 13px; color: var(--ink); opacity: 0.75; max-width: 80ch; }
+.lineage-panel .lineage-source { font-size: 12px; }
+.subchapter .lineage-panel { margin: 12px 0; }
+.lineage-panel[data-compact] .lineage-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.lineage-panel[data-compact] .lineage p:not(.lineage-name) { font-size: 13px; }
+.lineage-panel[data-compact] .lineage .lineage-name { margin-bottom: 4px; font-size: 22px; }
+
+/* Ancestry along the chromosomes: two stripes per autosome, one per copy. */
+.painting-panel {
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.painting-panel h2 { margin: 0; font-size: 14px; font-weight: 700; color: var(--tone); }
+.painting-panel > .muted { margin: 0; font-size: 13px; color: var(--ink); opacity: 0.75; max-width: 80ch; }
+.painting-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
+.painting-legend li { display: flex; align-items: center; gap: 6px; }
+.painting-legend .swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--region, var(--muted)); }
+.painting-legend li[data-region="AFR"] { --region: var(--region-AFR); }
+.painting-legend li[data-region="EUR"] { --region: var(--region-EUR); }
+.painting-legend li[data-region="EAS"] { --region: var(--region-EAS); }
+.painting-legend li[data-region="SAS"] { --region: var(--region-SAS); }
+.painting-legend li[data-region="MID"] { --region: var(--region-MID); }
+.painting-legend li[data-region="AMR"] { --region: var(--region-AMR); }
+.painting-legend li[data-region="WEA"] { --region: var(--region-WEA); }
+.painting-chromosomes { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.painting-chromosomes li { display: grid; grid-template-columns: 2.2em 1fr; align-items: center; }
+.painting-name { font-size: 11px; color: var(--muted); text-align: right; padding-right: 8px; font-variant-numeric: tabular-nums; }
+.painting-chromosomes svg { display: block; height: 14px; border-radius: 4px; overflow: hidden; background: var(--line, #d9dde6); }
+.painting-chromosomes .band.AFR { fill: var(--region-AFR); }
+.painting-chromosomes .band.EUR { fill: var(--region-EUR); }
+.painting-chromosomes .band.EAS { fill: var(--region-EAS); }
+.painting-chromosomes .band.SAS { fill: var(--region-SAS); }
+.painting-chromosomes .band.MID { fill: var(--region-MID); }
+.painting-chromosomes .band.AMR { fill: var(--region-AMR); }
+.painting-chromosomes .band.WEA { fill: var(--region-WEA); }
+.subchapter .painting-panel { margin: 12px 0; }

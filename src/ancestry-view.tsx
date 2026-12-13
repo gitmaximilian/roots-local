@@ -2,13 +2,16 @@ import { formatNumber, t } from "./locale";
 import { WORLD } from "./world-dots";
 import type { AncestryRegion, AncestryView } from "./types";
 
-const CODE: Record<string, string> = { a: "AFR", e: "EUR", o: "EAS", s: "SAS" };
+const CODE: Record<string, string> = { a: "AFR", e: "EUR", o: "EAS", s: "SAS", m: "MID", n: "AMR" };
 
 export const regionNames = (): Record<string, string> => ({
   AFR: t("Afrika"),
   EUR: t("Europa"),
   EAS: t("Ostasien"),
   SAS: t("Südasien"),
+  MID: t("Naher Osten und Nordafrika"),
+  AMR: t("Amerika (indigen)"),
+  WEA: t("Europa, Naher Osten und Südasien"),
   NWE: t("Nord- und Westeuropa"),
   FIN: t("Finnland"),
   SEU: t("Südeuropa"),

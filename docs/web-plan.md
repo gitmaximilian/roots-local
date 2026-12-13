@@ -58,7 +58,7 @@ At widths up to 760 px the sidebar becomes a sheet opened from a menu button, th
 | ClinVar VCF (plain or gzip) and ClinGen CSV | ✓ | ✓ |
 | Family file, two parent files | ✓ | ✓ (both parent files picked together) |
 | CRAM with indexed FASTA | ✓ (FASTA plain or bgzip) | ✓ uncompressed FASTA plus `.fai`, picked together; read with random access through `File.slice`, so memory stays bounded |
-| Haplogrep classification | ✓ helper with Java | ✗ needs Java. Importing a finished Haplogrep summary works. |
+| Haplogroups | ✓ helper with Java (Haplogrep) | ✓ maternal and paternal haplogroup in the Rust core from PhyloTree 17 and YFull; importing a finished Haplogrep summary still works |
 | Native menu, Finder drag and drop | ✓ | Replaced by keyboard shortcuts and browser drag and drop |
 
 ## Hosting

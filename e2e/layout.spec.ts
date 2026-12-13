@@ -109,11 +109,12 @@ test("phone layout: language below the intro, nothing under the dock, list atlas
   const last = (await page.locator(".quality-note").boundingBox())!;
   expect(last.y + last.height).toBeLessThanOrEqual(dock.y);
   // The overview stays short enough to scan: file check, three columns,
-  // ancestry with its regional split, areas, search and steps fit in ten
-  // screens for the example, which has a result for every catalog rule.
+  // ancestry with six regions and its regional split, the short maternal and
+  // paternal line, areas, search and steps fit in eleven screens for the
+  // example, which has a result for every catalog rule.
   await page.evaluate(() => document.fonts.ready);
   const height = await content.evaluate((el) => el.scrollHeight);
-  expect(height).toBeLessThan(page.viewportSize()!.height * 10);
+  expect(height).toBeLessThan(page.viewportSize()!.height * 11);
   // Atlas: chromosomes as a list with large targets.
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Atlas" }).click();

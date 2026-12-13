@@ -9,7 +9,10 @@ app can read from a full chip file:
 - the variants of every genetic score, drawn from their study frequency;
 - ancestry: 90 % North-West European and 10 % South Asian at the world
   markers, North-West European at the European regional markers;
-- a male X and Y pattern (one X copy, Y calls) outside the pseudoautosomal regions;
+- a male X pattern (one X copy) outside the pseudoautosomal regions;
+- haplogroups: Y calls at tree SNPs of catalog/haplogroups.json, derived on
+  the path to Y_HAPLOGROUP and ancestral elsewhere, and mitochondrial calls
+  with the differences of MT_HAPLOGROUP from rCRS, as a chip reads them;
 - filler positions so the genome-wide diversity measure has enough calls, with
   three planted runs of homozygosity.
 
@@ -26,7 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "fixtures/synthetic-myheritage.txt"
 MIX = {"EUR": 0.9, "SAS": 0.1}
 AUTOSOMAL_TARGET = 120_000
-X_CALLS, Y_CALLS = 900, 150
+X_CALLS, Y_CALLS, MT_CALLS = 900, 1_200, 1_000
+Y_HAPLOGROUP, MT_HAPLOGROUP = "R-P312", "U5a1"
 # GRCh37 chromosome lengths, for filler positions.
 LENGTHS = [249250621, 243199373, 198022430, 191154276, 180915260, 171115067, 159138663, 146364022,
            141213431, 135534747, 135006516, 133851895, 115169878, 107349540, 102531392, 90354753,
@@ -131,9 +135,33 @@ def main():
         serial += 1
         base = rng.choice("ACGT")
         add(f"i{serial}", "X", position, base * 2)
-    for _ in range(Y_CALLS):
+    trees = json.loads((ROOT / "catalog/haplogroups.json").read_text())
+
+    def path(nodes, name):
+        index = next(i for i, n in enumerate(nodes) if n[0] == name)
+        out = set()
+        while index >= 0:
+            out.add(index)
+            index = nodes[index][1]
+        return out
+
+    y_nodes = trees["y"]["nodes"]
+    y_path = path(y_nodes, Y_HAPLOGROUP)
+    snps = [(i in y_path, s) for i, n in enumerate(y_nodes) for s in n[2] if s[0]]
+    chosen = [x for x in snps if x[0]] + rng.sample([x for x in snps if not x[0]], Y_CALLS)
+    for derived, (g37, _g38, bases) in sorted(chosen, key=lambda x: x[1][0]):
         serial += 1
-        add(f"i{serial}", "Y", rng.randrange(2_700_000, 28_000_000), rng.choice("ACGT") * 2)
+        add(f"i{serial}", "Y", g37, bases[1 if derived else 0] * 2)
+    mt = trees["mt"]
+    rcrs = mt["rcrs"]
+    state = {}
+    for i in sorted(path(mt["nodes"], MT_HAPLOGROUP)):
+        for change in mt["nodes"][i][2]:
+            state[int(change[:-1])] = change[-1]
+    positions = sorted({int(c[:-1]) for n in mt["nodes"] for c in n[2]})
+    for position in sorted(set(rng.sample(positions, MT_CALLS)) | set(state)):
+        serial += 1
+        add(f"i{serial}", "MT", position, state.get(position, rcrs[position - 1]) * 2)
 
     # Runs of homozygosity: every non-rule call inside a run becomes homozygous.
     out = []

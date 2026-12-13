@@ -98,7 +98,11 @@
 #let percentile-text(score) = {
   let n = str(calc.round(score.percentile))
   let middle = score.z != none and calc.abs(score.z) < 0.5244
-  tr("Von 100 Menschen der Studie haben etwa " + n + " einen niedrigeren Score als du. ", "Of 100 people in the study, about " + n + " have a lower score than you. ") + if middle {
+  (if score.at("ancestry", default: false) {
+    tr("Von 100 Menschen deiner Herkunft haben etwa " + n + " einen niedrigeren Score als du. ", "Of 100 people of your ancestry, about " + n + " have a lower score than you. ")
+  } else {
+    tr("Von 100 Menschen der Studie haben etwa " + n + " einen niedrigeren Score als du. ", "Of 100 people in the study, about " + n + " have a lower score than you. ")
+  }) + if middle {
     tr("Damit liegst du im Mittelfeld, wie die meisten Menschen.", "That puts you in the middle, like most people.")
   } else {
     tr("Das ist eine leichte Tendenz, keine Vorhersage: Die Gene erklären nur einen kleinen Teil der Unterschiede.", "This is a slight tendency, not a prediction: genes explain only a small part of the differences.")
@@ -131,55 +135,56 @@
 #let details(..pairs) = grid(columns: (29mm, 1fr), column-gutter: 4mm, row-gutter: 5pt,
   ..pairs.pos().map(r => (caption(r.at(0)), text(size: 8.5pt, r.at(1)))).flatten())
 #let world-rows = (
-  "...................xx..x..x.xxxxxx...xxxxxxxxxxxxxxxe.............................x...........xxx.......................",
-  "...................xx...x.xxxxx.xx.......xxxxxxxxxxxe.........................x........xxxxxxxxxxxxx.x.....x............",
-  "......xxxx............xxxx..x.xxxxxxx.....xxxxxxxxx.................ee............xx.xxxxxxxxxxxxxxxxxxxxxxxxxxxx.......",
-  "x....xxxxxxxxxxxxxxxxxxxxxxxxxxxx.x.xxx...xxxxxxx................eeeeeeeex..xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "......xxxxxxxxxxxxxxxxxxxxxxxxxxx.xxxx.....xxx.......ee.........eee.eeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.",
-  ".....xxxxxxxxxxxxxxxxxxxxxxxx.....xx........xx................eeee.eeeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.x.xxx..",
-  "........x.....xxxxxxxxxxxxxxx.....xxx.x...................e...e.ee..eeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx......x......",
-  "................xxxxxxxxxxxxxxx...xxxxxx..................e.....e..eeeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xx......",
-  ".................xxxxxxxxxxxxxxxx.xxxxxxx................e.eeeeeeeeeeeeeexxxxxxxxxxxxxxxxxxooooooooooooooooo....x.......",
-  "...................xxxxxxxxxxxxxxxxxxx.....................eeeeeeeeeeeeeexxxxxxxxxxxxxxxxxxooooooooooooooooo............",
-  "...................xxxxxxxxxxxxxxxxxxx.....................eeeeeeeeeee.e.xxxxxxxxxxxxxxxxxxooooooooooooooo.o............",
-  "...................xxxxxxxxxxxxxxxxxx....................e.eee.eeeeee....xxxxxxxxxxxxxxxxxxoooooooooooooo..o............",
-  "...................xxxxxxxxxxxxxxxx......................eee.....eee..xxxxxxxxxxxxxxxxxxxxxooooooooo.oo.................",
-  "...................xxxxxxxxxxxxxxxx......................eee....e..e.xxxxxxxxxxxxxxxxxxxxxxoooooooooo.o...o.............",
-  "....................xxxxxxxxxxxxxx........................aaaaa.........xxxxxxxxsssssssssssooooooooo....oo..............",
-  ".....................xxxxxxxxxxxx........................aaaaaaaa..aa...xxxxxxxxsssssssssssoooooooooo..o................",
-  ".......................xxxxx....x.......................aaaaaaaaaaaaaaa.xxxx.xxxsssssssssssoooooooooo...................",
-  "........................xxxx...........................aaaaaaaaaaaaaaaaxxxxxx...sssssssssssooooooooo....................",
-  ".........................xx......x.....................aaaaaaaaaaaaaaaax.xxxxxxx...sssssss.ooooooo......................",
-  ".........................xxx..x.....x..................aaaaaaaaaaaaaaaax..xxxxx.....ssss...oooo.o.......................",
-  "...........................xxxx.......................aaaaaaaaaaaaaaaaaxx.xxxx......sss....ooooo....o...................",
-  "..............................xx......................aaaaaaaaaaaaaaaaaxxxxx.........ss......ooo........................",
-  "...............................x...xxx.x...............aaaaaaaaaaaaaaaaaaaaaa........ss........o........................",
-  "..................................xxxxxx................aaaaaaaaaaaaaaaaaaaaa........................o..................",
-  "..................................xxxxxxxxx..............a....aaaaaaaaaaaaaa................o.....oo....................",
-  "..................................xxxxxxxxx....................aaaaaaaaaaaa..................oo.ooo.....................",
-  ".................................xxxxxxxxxxxx..................aaaaaaaaaaa....................o..oo.o...o...............",
-  ".................................xxxxxxxxxxxxxx.................aaaaaaaaa.....................o..........ooo............",
-  ".................................xxxxxxxxxxxxxxx................aaaaaaaaa.......................oo........ooo...........",
-  "..................................xxxxxxxxxxxxxx................aaaaaaaaa...............................................",
-  "...................................xxxxxxxxxxxx.................aaaaaaaaaa..a..........................xx..x............",
-  "....................................xxxxxxxxxxx.................aaaaaaaaa..aa........................xxxxx.xx...........",
-  ".....................................xxxxxxxxxx.................aaaaaaaa...a........................xxxxxxxxx...........",
-  ".....................................xxxxxxxxx...................aaaaaaa..aa......................xxxxxxxxxxxx..........",
-  "....................................xxxxxxxx.....................aaaaaa...........................xxxxxxxxxxxxx.........",
-  "....................................xxxxxxxx.....................aaaaaa...........................xxxxxxxxxxxxx.........",
-  "....................................xxxxxxx.......................aaaa.............................xxxxxxxxxxxx.........",
-  "....................................xxxxxx........................a................................x......xxxx..........",
-  "...................................xxxxxx..................................................................xxx........x.",
-  "...................................xxxx...............................................................................x.",
-  "....................................xx...............................................................................x..",
-  "...................................xxx..............................................................................x...",
-  "...................................xx...................................................................................",
-  "...................................xx...................................................................................",
+  "...................nn..n..n.nnnnnn...xxxxxxxxxxxxxxxe.............................x...........xxx.......................",
+  "...................nn...n.nnnnn.nn.......xxxxxxxxxxxe.........................x........xxxxxxxxxxxxx.x.....x............",
+  "......nnnn............nnnn..n.nnnnnxx.....xxxxxxxxx.................ee............xx.xxxxxxxxxxxxxxxxxxxxxxxxxxxx.......",
+  "n....nnnnnnnnnnnnnnnnnnnnnnnnnnnn.n.xxx...xxxxxxx................eeeeeeeex..xxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......nnnnnnnnnnnnnnnnnnnnnnnnnnn.nxxx.....xxx.......ee.........eee.eeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.",
+  ".....nnnnnnnnnnnnnnnnnnnnnnnn.....nx........xx................eeee.eeeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.x.xxx..",
+  "........n.....nnnnnnnnnnnnnnn.....nnn.n...................e...e.ee..eeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx......x......",
+  "................nnnnnnnnnnnnnnn...nnnnnn..................e.....e..eeeeeexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xx......",
+  ".................nnnnnnnnnnnnnnnn.nnnnnnn................e.eeeeeeeeeeeeeexxxxxxxxxxxxxxxxxxooooooooooooooooo....x.......",
+  "...................nnnnnnnnnnnnnnnnnnn.....................eeeeeeeeeeeeeexxxxxxxxxxxxxxxxxxooooooooooooooooo............",
+  "...................nnnnnnnnnnnnnnnnnnn.....................eeeeeeeeeee.e.xxxxxxxxxxxxxxxxxxooooooooooooooo.o............",
+  "...................nnnnnnnnnnnnnnnnnn....................e.eee.eeeeee....xxxxxxxxxxxxxxxxxxoooooooooooooo..o............",
+  "...................nnnnnnnnnnnnnnnn......................eee.....eee..mmmmmmmmmmmxxxxxxxxxxooooooooo.oo.................",
+  "...................nnnnnnnnnnnnnnnn......................eee....e..e.mmmmmmmmmmmmxxxxxxxxxxoooooooooo.o...o.............",
+  "....................nnnnnnnnnnnnnn........................mmmmm.........mmmmmmmmsssssssssssooooooooo....oo..............",
+  ".....................nnnnnnnnnnnn........................mmmmmmmm..mm...mmmmmmmmsssssssssssoooooooooo..o................",
+  ".......................nnnnn....n.......................mmmmmmmmmmmmmmm.mmmm.mmmsssssssssssoooooooooo...................",
+  "........................nnnn...........................mmmmmmmmmmmmmmmmmmmmmm...sssssssssssooooooooo....................",
+  ".........................nn......n.....................mmmmmmmmmmmmmmmmm.mmmmmmm...sssssss.ooooooo......................",
+  ".........................nnn..n.....n..................aaaaaaaaaaaaaaaam..mmmmm.....ssss...oooo.o.......................",
+  "...........................nnnn.......................aaaaaaaaaaaaaaaaamm.mmmm......sss....ooooo....o...................",
+  "..............................nn......................aaaaaaaaaaaaaaaaammmmm.........ss......ooo........................",
+  "...............................n...nnn.n...............aaaaaaaaaaaaaaaaaaaaaa........ss........o........................",
+  "..................................nnnnnn................aaaaaaaaaaaaaaaaaaaaa........................o..................",
+  "..................................nnnnnnnnn..............a....aaaaaaaaaaaaaa................o.....oo....................",
+  "..................................nnnnnnnnn....................aaaaaaaaaaaa..................oo.ooo.....................",
+  ".................................nnnnnnnnnnnn..................aaaaaaaaaaa....................o..oo.o...o...............",
+  ".................................nnnnnnnnnnnnnn.................aaaaaaaaa.....................o..........ooo............",
+  ".................................nnnnnnnnnnnnnnn................aaaaaaaaa.......................oo........ooo...........",
+  "..................................nnnnnnnnnnnnnn................aaaaaaaaa...............................................",
+  "...................................nnnnnnnnnnnn.................aaaaaaaaaa..a..........................xx..x............",
+  "....................................nnnnnnnnnnn.................aaaaaaaaa..aa........................xxxxx.xx...........",
+  ".....................................nnnnnnnnnn.................aaaaaaaa...a........................xxxxxxxxx...........",
+  ".....................................nnnnnnnnn...................aaaaaaa..aa......................xxxxxxxxxxxx..........",
+  "....................................nnnnnnnn.....................aaaaaa...........................xxxxxxxxxxxxx.........",
+  "....................................nnnnnnnn.....................aaaaaa...........................xxxxxxxxxxxxx.........",
+  "....................................nnnnnnn.......................aaaa.............................xxxxxxxxxxxx.........",
+  "....................................nnnnnn........................a................................x......xxxx..........",
+  "...................................nnnnnn..................................................................xxx........x.",
+  "...................................nnnn...............................................................................x.",
+  "....................................nn...............................................................................x..",
+  "...................................nnn..............................................................................x...",
+  "...................................nn...................................................................................",
+  "...................................nn...................................................................................",
 )
 
 // ---------- Shared pieces of the insights pages ----------
 #let region-color = (
   AFR: rgb("#b5651d"), EUR: rgb("#2456c9"), EAS: rgb("#0b7a63"), SAS: rgb("#b0284a"),
+  MID: rgb("#7446b8"), AMR: rgb("#a8841a"), WEA: rgb("#4a5fae"),
   NWE: rgb("#2456c9"), FIN: rgb("#5b7fe0"), SEU: rgb("#1f3a8a"),
   NGA: rgb("#b5651d"), WAF: rgb("#d9a066"), EAF: rgb("#7a4312"),
   CHN: rgb("#0b7a63"), JPN: rgb("#5fb39f"), SEA: rgb("#07513f"),
@@ -187,12 +192,64 @@
 )
 #let region-name(id) = (
   AFR: tr("Afrika", "Africa"), EUR: tr("Europa", "Europe"), EAS: tr("Ostasien", "East Asia"), SAS: tr("Südasien", "South Asia"),
+  MID: tr("Naher Osten und Nordafrika", "Middle East and North Africa"), AMR: tr("Amerika (indigen)", "Americas (Indigenous)"), WEA: tr("Europa, Naher Osten und Südasien", "Europe, Middle East and South Asia"),
   NWE: tr("Nord- und Westeuropa", "North and West Europe"), FIN: tr("Finnland", "Finland"), SEU: tr("Südeuropa", "Southern Europe"),
   WAF: tr("Westafrika (Gambia, Sierra Leone)", "West Africa (Gambia, Sierra Leone)"), NGA: tr("Nigeria", "Nigeria"), EAF: tr("Ostafrika (Kenia)", "East Africa (Kenya)"),
   CHN: tr("China", "China"), JPN: tr("Japan", "Japan"), SEA: tr("Südostasien (Vietnam, Südchina)", "South-East Asia (Vietnam, southern China)"),
   NWS: tr("Pakistan und Nordwestindien", "Pakistan and north-west India"), BGD: tr("Bangladesch", "Bangladesh"), SIN: tr("Südindien und Sri Lanka", "South India and Sri Lanka"),
 ).at(id, default: id)
 #let within-name(id) = (AFR: tr("Innerhalb Afrikas", "Within Africa"), EUR: tr("Innerhalb Europas", "Within Europe"), EAS: tr("Innerhalb Ostasiens", "Within East Asia"), SAS: tr("Innerhalb Südasiens", "Within South Asia")).at(id, default: id)
+
+// Ancestry along the chromosomes: two stripes per autosome, one per copy.
+#let painting-block(painting) = {
+  let longest = calc.max(..painting.lengths.map(l => l.at(1)))
+  let width = 150mm
+  let pct(v) = str(int(calc.round(v * 100))) + " %"
+  [
+    #for (id, share) in painting.shares [
+      #box(width: 3mm, height: 3mm, radius: 0.6mm, fill: region-color.at(id, default: secondary)) #h(1mm) #text(size: 8.5pt)[#region-name(id) *#pct(share)*] #h(4mm)
+    ]
+    #v(2mm)
+    #for (name, length) in painting.lengths {
+      let w = width * length / longest
+      let segments = painting.segments.filter(s => s.chromosome == name)
+      grid(columns: (7mm, auto), align: horizon, column-gutter: 1mm,
+        align(right, text(size: 7pt, fill: secondary, name)),
+        box(width: w, height: 3.4mm, radius: 0.8mm, clip: true, fill: rgb("#d9dde6"), {
+          for s in segments {
+            let x = w * s.start / length
+            let sw = w * (s.end - s.start) / length
+            let alpha = if s.certainty < 0.6 { 55% } else { 0% }
+            place(dx: x, dy: 0mm, rect(width: sw, height: 1.6mm, fill: region-color.at(s.first, default: secondary).transparentize(alpha)))
+            place(dx: x, dy: 1.8mm, rect(width: sw, height: 1.6mm, fill: region-color.at(s.second, default: secondary).transparentize(alpha)))
+          }
+        }))
+      v(0.8mm, weak: true)
+    }
+  ]
+}
+// Maternal and paternal line: name, the way down the tree and how well the file fits.
+#let lineage-block(lineages) = {
+  let pct(v) = str(calc.round(v * 100)) + " %"
+  let one(title, l, empty) = [
+    #text(size: 8.5pt, weight: "bold", fill: secondary, title) \
+    #if l != none [
+      #text(size: 15pt, weight: "extrabold", l.haplogroup) \
+      #text(size: 8pt, fill: secondary, (l.path + (l.haplogroup,)).join(" › "))
+    ] else [#text(size: 9pt, empty)]
+  ]
+  let mt = lineages.maternal
+  let y = lineages.paternal
+  grid(columns: (1fr, 1fr), column-gutter: 8mm,
+    [
+      #one(tr("Mutterlinie", "Maternal line"), mt, if lineages.mt_calls > 0 { tr("Zu wenige Stellen der Mitochondrien-DNA.", "Too few positions of mitochondrial DNA.") } else { tr("Keine Mitochondrien-DNA in der Datei.", "No mitochondrial DNA in the file.") })
+      #if mt != none [ \ #text(size: 8pt)[#tr("Übereinstimmung mit dem Stammbaum ", "Match with the tree ")#pct(mt.quality)#tr(", aus ", ", from ")#thousands(mt.tested)#tr(" gelesenen Stellen.", " positions read.")#if mt.quality < 0.8 [ #tr("Unsicher: Die Datei passt zu keinem Zweig gut.", "Uncertain: the file fits no branch well.")]]]
+    ],
+    [
+      #one(tr("Vaterlinie", "Paternal line"), y, if lineages.pattern == "xx" { tr("Frauen haben kein Y-Chromosom. Die Vaterlinie lässt sich über einen männlichen Verwandten bestimmen.", "Women have no Y chromosome. The paternal line can be found through a male relative.") } else if lineages.y_calls > 0 { tr("Zu wenige Stellen des Y-Chromosoms.", "Too few positions of the Y chromosome.") } else { tr("Kein Y-Chromosom in der Datei.", "No Y chromosome in the file.") })
+      #if y != none [ \ #text(size: 8pt)[#str(y.found) #tr("von", "of") #str(y.expected) #tr("geprüften Stellen auf dem Weg dorthin passen.", "checked positions on the way there fit.")]]
+    ])
+}
 // "In simulations the estimate was off by n points on average", or nothing.
 #let typical-error(error) = if error == none { "" } else {
   let n = str(calc.max(1, int(calc.round(error * 100))))
@@ -201,7 +258,7 @@
 #let pct(v) = str(int(calc.round(v * 100))) + " %"
 // Land as dots on a 3° grid; each reference region is filled as strongly as its share.
 #let world-map(regions, width) = {
-  let codes = (a: "AFR", e: "EUR", o: "EAS", s: "SAS")
+  let codes = (a: "AFR", e: "EUR", o: "EAS", s: "SAS", m: "MID", n: "AMR")
   let share = (:)
   for r in regions { share.insert(r.id, r.share) }
   let cols = world-rows.first().len()
@@ -586,7 +643,7 @@
       #text(size: 8pt, fill: secondary, tr("Die Teile einer Weltregion unterscheiden sich genetisch wenig.", "The parts of a world region differ little genetically.") + typical-error(detail.at("error", default: none)))
     ]
     #v(2mm)
-    #text(size: 8pt, fill: secondary)[#tr("Geschätzt aus ", "Estimated from ")#thousands(report.ancestry.markers)#tr(" Stellen deiner Datei. Die Linie zeigt den Bereich, der in Simulationen den wahren Anteil in 9 von 10 Fällen enthält. Nur vier große Weltregionen; Länder lassen sich so nicht unterscheiden.", " positions in your file. The line shows the range that held the true share in 9 of 10 simulated cases. Only four large world regions; countries cannot be told apart this way.")#typical-error(report.ancestry.at("error", default: none))]
+    #text(size: 8pt, fill: secondary)[#tr("Geschätzt aus ", "Estimated from ")#thousands(report.ancestry.markers)#tr(" Stellen deiner Datei. Die Linie zeigt den Bereich, der in Simulationen den wahren Anteil in 9 von 10 Fällen enthält. Nur sechs große Weltregionen; Länder lassen sich so nicht unterscheiden.", " positions in your file. The line shows the range that held the true share in 9 of 10 simulated cases. Only six large world regions; countries cannot be told apart this way.")#typical-error(report.ancestry.at("error", default: none))]
   ]
 ]
 #pagebreak()
@@ -742,7 +799,7 @@
     (tr("Zwei Kopien", "Two copies"), tr("Du hast jedes Gen zweimal, eine Kopie von der Mutter und eine vom Vater. Deshalb kannst du eine Variante null-, ein- oder zweimal haben.", "You have every gene twice, one copy from your mother and one from your father. That is why you can carry a variant zero, one or two times.")),
     (tr("Genotyp", "Genotype"), tr("Die zwei Buchstaben an einer Stelle deiner DNA, je einer von jedem Elternteil, zum Beispiel AG.", "The two letters at one place in your DNA, one from each parent, for example AG.")),
     (tr("Score", "Score"), tr("Ein Score zählt viele kleine Erbanlagen zusammen. Jede einzelne wirkt winzig, zusammen zeigen sie eine grobe Tendenz.", "A score adds up many small inherited factors. Each one has a tiny effect; together they show a rough tendency.")),
-    (tr("Perzentil", "Percentile"), tr("Ein Perzentil von 80 heißt: Von 100 Menschen der Studie haben etwa 80 einen niedrigeren Score als du. 50 ist genau die Mitte.", "A percentile of 80 means: of 100 people in the study, about 80 have a lower score than you. 50 is exactly the middle.")),
+    (tr("Perzentil", "Percentile"), tr("Ein Perzentil von 80 heißt: Von 100 Menschen der Vergleichsgruppe haben etwa 80 einen niedrigeren Score als du. Verglichen wird mit Menschen deiner Herkunft, wenn die Herkunft geschätzt werden konnte, sonst mit der Studie. 50 ist genau die Mitte.", "A percentile of 80 means: of 100 people in the comparison group, about 80 have a lower score than you. The comparison is with people of your ancestry when it could be estimated, otherwise with the study. 50 is exactly the middle.")),
     (tr("Relatives Risiko", "Relative risk"), tr("Um wie viel ein Risiko steigt, verglichen mit Menschen ohne die Variante. 2-fach heißt doppelt so häufig, sagt aber nicht, wie häufig.", "How much a risk rises compared with people without the variant. Twofold means twice as common, but not how common.")),
     (tr("Absolutes Risiko", "Absolute risk"), tr("Wie viele von 100 Menschen es tatsächlich trifft. Erst diese Zahl zeigt, ob ein Risiko groß oder klein ist.", "How many in 100 people are actually affected. Only this number shows whether a risk is large or small.")),
     (tr("Sicherheit", "Confidence"), tr("Wie gut die Regel hinter einem Befund belegt ist, nicht wie wahrscheinlich etwas bei dir eintritt.", "How well the rule behind a finding is supported, not how likely something is to happen to you.")),
@@ -853,7 +910,7 @@
 
 #for chapter in report.chapters {
   let chapter-findings = report.findings.filter(f => f.section.split(".").first() == chapter.id)
-  let has-import = (chapter.id == "01" and (report.external.origins.len() > 0 or report.maternal_lineage != none)) or (chapter.id == "02" and report.external.matches.len() + report.external.segments.len() > 0)
+  let has-import = (chapter.id == "01" and (report.external.origins.len() > 0 or report.maternal_lineage != none or report.at("painting", default: none) != none or (report.at("lineages", default: none) != none and (report.lineages.maternal != none or report.lineages.paternal != none)))) or (chapter.id == "02" and report.external.matches.len() + report.external.segments.len() > 0)
   if not report.options.short or has-import or (chapter.id == "14" and (report.scores.len() > 0 or report.clinical != none)) or chapter-findings.any(f => f.status != "missing") {
     if not report.options.short { pagebreak(weak: true) }
     heading(level: 1, [#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title])
@@ -918,12 +975,26 @@
       let has-clinvar = section.id == "14.1" and report.clinical != none
       let has-scores = section.id == "14.4" and report.scores.len() > 0
       let has-maternal = section.id == "01.3" and report.maternal_lineage != none
+      let lineages = report.at("lineages", default: none)
+      let has-lineages = section.id == "01.3" and lineages != none and (lineages.maternal != none or lineages.paternal != none)
+      let painting = report.at("painting", default: none)
+      let has-painting = section.id == "01.2" and painting != none
       let special = section.id in ("03.1", "03.4")
-      if own.len() == 0 and not has-clinvar and not has-scores and not has-maternal and not special {
+      if own.len() == 0 and not has-clinvar and not has-scores and not has-maternal and not has-lineages and not has-painting and not special {
         empty-sections.push(section)
       } else {
         heading(level: 2, [#text(fill: secondary, weight: "regular")[#section.id ·] #section.title])
         if not report.options.short { caption(section.scope); parbreak() }
+        if has-painting {
+          block(width: 100%, fill: area-tint.origins, radius: 4mm, inset: 5mm, breakable: false, painting-block(painting))
+          text(size: 8.5pt, fill: secondary, tr("Für jeden Abschnitt schätzt ein Modell, aus welcher Weltregion die beiden Kopien des Chromosoms stammen. Welche Kopie von welchem Elternteil kommt, lässt sich ohne die Eltern nicht sagen; oben und unten sind deshalb beliebig. Europa, Naher Osten und Südasien sind sich zu ähnlich, um sie hier zu trennen, und teilen eine Farbe. Aus ", "For each stretch a model estimates which world region the two copies of the chromosome come from. Which copy comes from which parent cannot be told without the parents, so top and bottom are arbitrary. Europe, the Middle East and South Asia are too similar to tell apart here and share one colour. From ") + thousands(painting.markers) + tr(" Stellen deiner Datei. In Simulationen gemischter Herkunft stimmte die Zuordnung an mindestens ", " positions in your file. In simulations of mixed ancestry the assignment was right at ") + str(int(calc.round(painting.accuracy * 100))) + tr(" % der Stellen. Blasse Abschnitte sind unsicher.", " % of the positions or more. Pale stretches are uncertain."))
+          parbreak()
+        }
+        if has-lineages {
+          block(width: 100%, fill: area-tint.origins, radius: 4mm, inset: 5mm, breakable: false, lineage-block(lineages))
+          text(size: 8.5pt, fill: secondary, tr("Die Mitochondrien-DNA erbst du nur von deiner Mutter, das Y-Chromosom nur ein Sohn von seinem Vater. Eine Haplogruppe ist der Zweig dieser einen Linie im Stammbaum der Menschheit. Sie beschreibt nur eine von vielen Tausend Ahnenlinien und sagt nichts über Aussehen, Gesundheit oder Volkszugehörigkeit.", "You inherit mitochondrial DNA only from your mother, and a son inherits the Y chromosome only from his father. A haplogroup is the branch of this one line in the family tree of humankind. It describes just one of many thousands of ancestral lines and says nothing about looks, health or ethnicity.") + " " + (lineages.maternal, lineages.paternal).filter(l => l != none).map(l => l.release).join(" · ") + ".")
+          parbreak()
+        }
         if has-maternal {
           let result = report.maternal_lineage
           [
