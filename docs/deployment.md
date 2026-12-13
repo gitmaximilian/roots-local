@@ -2,6 +2,16 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 13, 2026 PDF worker: the build CI tested is the build that is live
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `5dacb3f9b9a62228` from `4380cfb` ([gitmaximilian/roots-local#33](https://github.com/gitmaximilian/roots-local/pull/33)) via Pages deployment [f32faab3](https://f32faab3.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run [49053395340](https://github.com/gitmaximilian/roots-local/actions/runs/49053395340), deployed unchanged: a build on macOS gives different WebAssembly bytes than the Linux build, even with the same Rust 1.100.1, so from now on the CI artifact is what goes live. That run passed 52 tests in Chrome and Android on Linux and 49 in Safari and iPhone on macOS. Preview [b86a90c7](https://b86a90c7.rootslocal.pages.dev/) and the custom domain each passed 98 tests with 16 skipped; all 26 served files matched the artifact's `SHA256SUMS`, and `/version.txt` reported the build for five minutes first. A local build of the same commit (`57ac42791bd9c9a8`, deployment 37897643) was live for twenty minutes before and passed the same 98 tests. The portfolio is unchanged.
+
+Rollback target: build `9eb8b897c1a17bc0` ([74dd47b4](https://74dd47b4.rootslocal.pages.dev/)).
+
+- The PDF engine runs in a worker of its own. When it faults or fails to start, the page replaces the worker and renders again, up to two times.
+- WebKit's Linux build faulted in about one WebAssembly run in four on CI since the larger engines of December 11, in both engines and at random points. It did so with or without memory reserved up front, an MVP-only build, fast memory or the optimizing JIT; macOS WebKit passed 40 of 40 on CI and locally. Safari and iPhone tests now run on macOS.
+- Every failing end-to-end test writes the page and worker console next to its snapshot.
+
 ## December 12, 2026 clear results: provider guide, your own letters, a report a third as long
 
 [Production](https://rootslocal.maximilianauer.at/) serves build `9eb8b897c1a17bc0` from `7a52db9` ([gitmaximilian/roots-local#31](https://github.com/gitmaximilian/roots-local/pull/31)) via Pages deployment [74dd47b4](https://74dd47b4.rootslocal.pages.dev/). Preview [ab57faa3](https://ab57faa3.rootslocal.pages.dev/) passed 93 tests in all four profiles; the one failure, the iPhone height budget, measured before the fonts had loaded and passed five times in a row once the test waited for them. The custom domain passed 94 tests with 18 skipped, all 26 served files matched `SHA256SUMS` (`index.html` through `/`, `_headers` locally), and `/version.txt` reported the new build for five minutes before the tests ran. Portfolio deployment [cd270654](https://cd270654.maximilianauer.pages.dev/) (rollback: fd0112d5) adds the new screenshots and texts; backup `before-rootslocal-clear-2026-12-12/`.
