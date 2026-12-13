@@ -690,6 +690,7 @@
         block(width: 100%, fill: panel, radius: (right: 3mm), stroke: (left: 2.5pt + area-ink.at(s.area)), inset: (x: 4mm, y: 2.8mm), below: 2mm, breakable: false)[
           #text(size: 10.5pt, weight: "bold", s.title) \
           #text(size: 9.5pt, fill: secondary, s.short) \
+          #if s.at("fits", default: ()).len() > 0 [#text(size: 8.5pt, weight: "bold")[#tr("Passt zu deinen Angaben:", "Fits what you told us:") #s.fits.join(" ")] \ ]
           #text(size: 8.5pt)[#tr("Weil:", "Because:") #s.reasons.slice(0, calc.min(3, s.reasons.len())).filter(id => id in by-id).map(id => link(label("finding-" + id), text(fill: theme, short-headline(by-id.at(id))))).join(", ")]
         ]
       }

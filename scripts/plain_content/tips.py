@@ -309,3 +309,58 @@ TIPS["nat2"] = ("medicines", {
     'Langsamer Acetylierer (NAT2)': ('Zeig das Ergebnis, wenn du Isoniazid, Hydralazin oder Sulfasalazin bekommen sollst; oft passt eine niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab.', 'Show the result if you are to receive isoniazid, hydralazine or sulfasalazine; a lower dose often suits. Never change or stop a medicine on your own.'),
     'Wahrscheinlich langsamer Acetylierer (NAT2)': ('Zeig das Ergebnis, wenn du Isoniazid, Hydralazin oder Sulfasalazin bekommen sollst; oft passt eine niedrigere Dosis. Ändere oder setze Medikamente nie selbst ab.', 'Show the result if you are to receive isoniazid, hydralazine or sulfasalazine; a lower dose often suits. Never change or stop a medicine on your own.'),
 })
+
+# Rules added in catalog 2.0.0.
+TIPS.update({
+    "g6pd": ("medicines", {
+        "Eine X-Kopie mit G6PD-Mangel-Variante": med(
+            "Lass die G6PD-Aktivität im Blut messen. Zeig das Ergebnis, bevor du Rasburicase, Primaquin oder Dapson bekommst.",
+            "Have the G6PD activity measured in the blood. Show the result before you receive rasburicase, primaquine or dapsone."),
+        "Deutlich weniger G6PD-Aktivität wahrscheinlich": med(
+            "Lass den G6PD-Mangel mit einem Bluttest bestätigen. Zeig das Ergebnis vor jedem neuen Medikament, vor allem bei Rasburicase, Primaquin, Tafenoquin oder Dapson, und meide Saubohnen.",
+            "Have the G6PD deficiency confirmed with a blood test. Show the result before any new medicine, above all rasburicase, primaquine, tafenoquine or dapsone, and avoid fava beans."),
+    }),
+    "apol1": ("prevention", {
+        "Zwei APOL1-Risikovarianten": (
+            "Lass bei der Vorsorge Kreatinin, eGFR und Eiweiß im Urin messen und halte deinen Blutdruck im Blick. Sprich mit deiner Ärztin oder deinem Arzt über das Ergebnis.",
+            "At check-ups, have creatinine, eGFR and protein in the urine measured and keep an eye on your blood pressure. Talk to your doctor about the result."),
+    }),
+    "ar-hair-loss": ("everyday", {
+        "Häufige Haarausfall-Form von AR": (
+            "Wenn dich beginnender Haarausfall stört, sprich früh mit einer Hautärztin oder einem Hautarzt. Behandlungen wirken am besten, solange noch Haare da sind.",
+            "If early hair loss bothers you, talk to a dermatologist early. Treatments work best while the hair is still there."),
+    }),
+    "dpyd": ("medicines", {
+        "Etwas langsamerer DPD-Abbau (Aktivitätswert 1,5)": med(
+            "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Die Startdosis wird dann meist halbiert.",
+            "Important before chemotherapy with 5-FU or capecitabine: show the result to the care team. The starting dose is then usually halved."),
+        "Langsamerer DPD-Abbau (Aktivitätswert 1)": med(
+            "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Die Startdosis wird dann meist halbiert.",
+            "Important before chemotherapy with 5-FU or capecitabine: show the result to the care team. The starting dose is then usually halved."),
+        "Deutlich langsamerer DPD-Abbau (Aktivitätswert 0,5)": med(
+            "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Diese Mittel sind dann meist nicht geeignet.",
+            "Important before chemotherapy with 5-FU or capecitabine: show the result to the care team. These medicines are then usually not suitable."),
+        "Kaum DPD-Abbau (Aktivitätswert 0)": med(
+            "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Diese Mittel sind dann meist nicht geeignet.",
+            "Important before chemotherapy with 5-FU or capecitabine: show the result to the care team. These medicines are then usually not suitable."),
+    }),
+    "cyp3a5": ("medicines", {
+        "Du bildest CYP3A5": TIPS["cyp3a5-tacrolimus"][1]["Du bildest CYP3A5"],
+        "Du bildest CYP3A5 teilweise": TIPS["cyp3a5-tacrolimus"][1]["Du bildest CYP3A5 teilweise"],
+    }),
+    "warfarin": ("medicines", {
+        "Erhöhte Empfindlichkeit für Warfarin": med(
+            "Wenn du Warfarin bekommen sollst, zeig das Ergebnis vorher. Du brauchst wahrscheinlich eine niedrigere Startdosis.",
+            "If you are to take warfarin, show the result beforehand. You probably need a lower starting dose."),
+        "Deutlich erhöhte Empfindlichkeit für Warfarin": med(
+            "Zeig das Ergebnis, bevor du Warfarin bekommst. Du brauchst wahrscheinlich eine deutlich niedrigere Startdosis.",
+            "Show the result before you take warfarin. You probably need a clearly lower starting dose."),
+    }),
+})
+
+_BLOOD = (
+    "Für eine Transfusion zählt nur der Laborbefund. Beim Blutspenden bekommst du einen Ausweis mit Blutgruppe und Rhesusfaktor.",
+    "For a transfusion only the lab result counts. When you donate blood you get a card with your blood group and Rhesus factor.",
+)
+TIPS["abo"] = ("everyday", {h: _BLOOD for h in (
+    "Wahrscheinlich Blutgruppe 0", "Wahrscheinlich Blutgruppe A", "Wahrscheinlich Blutgruppe B", "Wahrscheinlich Blutgruppe AB")})

@@ -213,7 +213,19 @@ fn check(
         check.status = "Rückwärtsstrang bei A/T- oder C/G-Marker nicht eindeutig";
         return check;
     }
-    if let Some(rows) = at_pos.get(&(chromosome, position)) {
+    // Insertions and deletions are written at different positions by
+    // different vendors, so their rows are also found by rsID.
+    let indel = allowed.contains(['D', 'I']);
+    let by_id: Vec<&Variant>;
+    let rows = match at_pos.get(&(chromosome, position)) {
+        Some(rows) => Some(rows),
+        None if indel => {
+            by_id = data.rows.iter().filter(|row| row.id == *id && row.chromosome == *chromosome).collect();
+            (!by_id.is_empty()).then_some(&by_id)
+        }
+        None => None,
+    };
+    if let Some(rows) = rows {
         let first = rows[0];
         if rows
             .iter()
@@ -227,6 +239,11 @@ fn check(
             if reverse {
                 bytes.iter_mut().for_each(|b| *b = complement(*b));
                 bytes.sort_unstable();
+            }
+            // A single X copy outside the pseudoautosomal regions may be
+            // written as one letter; it counts like two equal letters.
+            if bytes.len() == 1 && chromosome == "X" && !in_par(data.build, position) {
+                bytes.push(bytes[0]);
             }
             let alleles = String::from_utf8(bytes).unwrap_or_default();
             if alleles.len() == 2 && alleles.bytes().all(|c| allowed.as_bytes().contains(&c)) {
@@ -425,4 +442,72 @@ pub fn evaluate_with_coverage(
         });
     }
     Ok((gwas_total, findings))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::import::Variant;
+
+    fn run(rows: &[(&str, &str, u32, &str)]) -> Vec<Finding> {
+        let data = Import {
+            build: Some(Build::Grch37),
+            assumed_build: false,
+            source: None,
+            format: "test",
+            strand: "Vorwärtsstrang",
+            rows: rows
+                .iter()
+                .map(|(id, chr, pos, call)| Variant { id: (*id).into(), chromosome: (*chr).into(), position: *pos, alleles: Some((*call).into()) })
+                .collect(),
+            skipped: 0,
+        };
+        evaluate(&data, &Catalog::starter().unwrap()).unwrap()
+    }
+
+    fn headline(found: &[Finding], id: &str) -> Option<String> {
+        found.iter().find(|f| f.item.id == id && f.status == Status::Personal)?.headline.clone()
+    }
+
+    #[test]
+    fn one_letter_x_calls_count_as_one_copy_twice() {
+        // G6PD A− in a man, written as one letter.
+        let found = run(&[("rs1050828", "X", 153764217, "T"), ("rs5030868", "X", 153762634, "G")]);
+        assert_eq!(headline(&found, "g6pd").as_deref(), Some("Deutlich weniger G6PD-Aktivität wahrscheinlich"));
+        let found = run(&[("rs6152", "X", 66765627, "A")]);
+        let f = found.iter().find(|f| f.item.id == "ar-hair-loss").unwrap();
+        assert_eq!(f.dosage, Some(0));
+        // One letter on an autosome stays unreadable.
+        let found = run(&[("rs12979860", "19", 39738787, "C")]);
+        assert_eq!(headline(&found, "ifnl3"), None);
+    }
+
+    #[test]
+    fn indels_are_found_by_id_where_vendors_place_them_differently() {
+        let found = run(&[("rs8176719", "9", 136132909, "DI"), ("rs8176746", "9", 136131322, "GT")]);
+        assert_eq!(headline(&found, "abo").as_deref(), Some("Wahrscheinlich Blutgruppe B"));
+        // Another rsID at the shifted position is not taken.
+        let found = run(&[("rs999", "9", 136132909, "DI"), ("rs8176746", "9", 136131322, "GT")]);
+        assert_eq!(headline(&found, "abo"), None);
+    }
+
+    #[test]
+    fn blood_groups_and_apol1() {
+        let abo = |o: &str, b: &str| {
+            headline(&run(&[("rs8176719", "9", 136132908, o), ("rs8176746", "9", 136131322, b)]), "abo")
+        };
+        assert_eq!(abo("DD", "GG").as_deref(), Some("Wahrscheinlich Blutgruppe 0"));
+        assert_eq!(abo("DI", "GG").as_deref(), Some("Wahrscheinlich Blutgruppe A"));
+        assert_eq!(abo("II", "GG").as_deref(), Some("Wahrscheinlich Blutgruppe A"));
+        assert_eq!(abo("II", "TT").as_deref(), Some("Wahrscheinlich Blutgruppe B"));
+        assert_eq!(abo("II", "GT").as_deref(), Some("Wahrscheinlich Blutgruppe AB"));
+        assert_eq!(abo("DD", "GT"), None);
+        let apol1 = |g1: &str, g2: &str| {
+            headline(&run(&[("rs73885319", "22", 36661906, g1), ("rs71785313", "22", 36662042, g2)]), "apol1")
+        };
+        assert_eq!(apol1("AA", "II").as_deref(), Some("Keine APOL1-Risikovariante"));
+        assert_eq!(apol1("AA", "DI").as_deref(), Some("Eine APOL1-Risikovariante"));
+        assert_eq!(apol1("AG", "DI").as_deref(), Some("Zwei APOL1-Risikovarianten"));
+        assert_eq!(apol1("GG", "DI"), None);
+    }
 }

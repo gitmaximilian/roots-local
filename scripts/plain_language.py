@@ -1,7 +1,8 @@
 """Writes the plain-language texts into the catalog.
 
 Sources:
-- scripts/plain_content/traits_everyday.py and traits_health.py: titles,
+- scripts/plain_content/traits_everyday.py, traits_health.py, traits_more.py
+  and traits_types.py: titles,
   gene labels, explanations, tips and per-result headlines and meanings
   for every starter rule.
 - scripts/plain_content/tips.py: recommendations that depend on the
@@ -33,15 +34,17 @@ from plain_content.tips import TIPS  # noqa: E402
 from plain_content.traits_everyday import TRAITS as EVERYDAY  # noqa: E402
 from plain_content.traits_health import TRAITS as HEALTH  # noqa: E402
 from plain_content.traits_more import TRAITS as MORE  # noqa: E402
+from plain_content.traits_types import TRAITS as TYPES  # noqa: E402
 
-TRAITS = {**EVERYDAY, **HEALTH, **MORE}
-assert len(TRAITS) == len(EVERYDAY) + len(HEALTH) + len(MORE), "duplicate trait ids"
+TRAITS = {**EVERYDAY, **HEALTH, **MORE, **TYPES}
+assert len(TRAITS) == len(EVERYDAY) + len(HEALTH) + len(MORE) + len(TYPES), "duplicate trait ids"
 
 # Population whose frequencies are shown, and rules where a frequency per
 # result would be misleading: TPMT *3B and *3C sit on one haplotype, and the
-# three TAS2R38 markers are inherited together.
+# three TAS2R38 markers are inherited together. G6PD and AR sit on the X
+# chromosome, where the share differs between men and women.
 POPULATION = "gnomADg:nfe"
-NO_SHARE = {"tpmt", "bitter"}
+NO_SHARE = {"tpmt", "bitter", "g6pd", "ar-hair-loss"}
 # NAT2: the slow alleles *5, *6, *7 and *14 sit on separate haplotypes, so the
 # share per result follows from the haplotype frequencies (gnomAD nfe: 0.4469,
 # 0.2921, 0.0257, 0.0004; fast 0.2349) and not from independent markers.

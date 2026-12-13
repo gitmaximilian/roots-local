@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "2.0.0",
   "markers": [
     [
       "rs4988235",
@@ -632,6 +632,94 @@
       18257704,
       18400194,
       "AG"
+    ],
+    [
+      "rs8176719",
+      "ABO",
+      "9",
+      136132908,
+      133257521,
+      "DI"
+    ],
+    [
+      "rs8176746",
+      "ABO",
+      "9",
+      136131322,
+      133255935,
+      "GT"
+    ],
+    [
+      "rs1050828",
+      "G6PD",
+      "X",
+      153764217,
+      154536002,
+      "CT"
+    ],
+    [
+      "rs5030868",
+      "G6PD",
+      "X",
+      153762634,
+      154534419,
+      "AG"
+    ],
+    [
+      "rs73885319",
+      "APOL1",
+      "22",
+      36661906,
+      36265860,
+      "AG"
+    ],
+    [
+      "rs71785313",
+      "APOL1",
+      "22",
+      36662042,
+      36265996,
+      "DI"
+    ],
+    [
+      "rs6152",
+      "AR",
+      "X",
+      66765627,
+      67545785,
+      "AG"
+    ],
+    [
+      "rs12979860",
+      "IFNL3",
+      "19",
+      39738787,
+      39248147,
+      "CT"
+    ],
+    [
+      "rs67376798",
+      "DPYD",
+      "1",
+      97547947,
+      97082391,
+      "AT"
+    ],
+    [
+      "rs56038477",
+      "DPYD",
+      "1",
+      98039419,
+      97573863,
+      "CT"
+    ],
+    [
+      "rs10264272",
+      "CYP3A5",
+      "7",
+      99262835,
+      99665212,
+      "CT"
     ]
   ],
   "traits": [
@@ -5613,6 +5701,658 @@
         "about": "Das Leberenzym NAT2 macht einige Medikamente unwirksam, indem es eine kleine Gruppe anhängt. Dazu gehören das Tuberkulose-Mittel Isoniazid, das Blutdruckmittel Hydralazin und Sulfasalazin gegen Darm- und Gelenkentzündungen. Wer zwei langsame Varianten hat, ist ein langsamer Acetylierer.",
         "action": "Zeig das Ergebnis, wenn du Isoniazid, Hydralazin oder Sulfasalazin bekommen sollst. Ändere oder setze Medikamente nie selbst ab.",
         "background": "In Europa ist etwa jeder zweite Mensch ein langsamer Acetylierer, in Ostasien nur etwa jeder zehnte. Bei langsamem Abbau bleiben diese Mittel länger im Blut; Isoniazid schädigt dann häufiger Leber und Nerven."
+      },
+      "area": "medicines"
+    },
+    {
+      "id": "abo",
+      "section": "09.4",
+      "title": "Blutgruppe im AB0-System",
+      "markers": [
+        "rs8176719",
+        "rs8176746"
+      ],
+      "method": "single",
+      "evidence": "Gut untersuchte Variante",
+      "summary": "Die Deletion rs8176719 erzeugt das Allel 0, die Variante rs8176746 kennzeichnet das Allel B. Aus beiden Positionen folgt die AB0-Blutgruppe.",
+      "limits": "Untergruppen wie A2, das seltene 0-Allel O2 oder cis-AB werden nicht erkannt; O2 erscheint als A. Manche Chips lesen die Deletion unsicher. Der Rhesusfaktor ist aus diesen Daten nicht ablesbar. Vor einer Transfusion bestimmt immer das Labor die Blutgruppe.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs8176719",
+          "https://www.ncbi.nlm.nih.gov/snp/rs8176719"
+        ],
+        [
+          "dbSNP rs8176746",
+          "https://www.ncbi.nlm.nih.gov/snp/rs8176746"
+        ],
+        [
+          "Yamamoto et al. 1990, Nature",
+          "https://pubmed.ncbi.nlm.nih.gov/2333095/"
+        ],
+        [
+          "ISBT: Blutgruppen-Terminologie",
+          "https://www.isbtweb.org/isbt-working-parties/rcibgt.html"
+        ]
+      ],
+      "questions": [
+        "Welche Blutgruppe habe ich?"
+      ],
+      "outcomes": [
+        {
+          "calls": [
+            "DD/GG"
+          ],
+          "conclusion": "AB0: zwei Allele 0, Blutgruppe 0",
+          "message": "Gezählt wurden die 0-Deletion (rs8176719) und der B-Marker (rs8176746); die übrigen Kopien gelten als A. Untergruppen sind nicht erfasst.",
+          "confidence": "moderate",
+          "headline": "Wahrscheinlich Blutgruppe 0",
+          "plain": "Du hast zwei Kopien der Form 0. Deine Blutgruppe ist wahrscheinlich 0.",
+          "tip": "Für eine Transfusion zählt nur der Laborbefund. Beim Blutspenden bekommst du einen Ausweis mit Blutgruppe und Rhesusfaktor.",
+          "share": 0.342
+        },
+        {
+          "calls": [
+            "DI/GG",
+            "II/GG"
+          ],
+          "conclusion": "AB0: mindestens ein Allel A, kein B, Blutgruppe A",
+          "message": "Gezählt wurden die 0-Deletion (rs8176719) und der B-Marker (rs8176746); die übrigen Kopien gelten als A. Untergruppen sind nicht erfasst.",
+          "confidence": "moderate",
+          "headline": "Wahrscheinlich Blutgruppe A",
+          "plain": "Du hast mindestens eine Kopie der Form A und keine B. Deine Blutgruppe ist wahrscheinlich A.",
+          "tip": "Für eine Transfusion zählt nur der Laborbefund. Beim Blutspenden bekommst du einen Ausweis mit Blutgruppe und Rhesusfaktor.",
+          "share": 0.5053
+        },
+        {
+          "calls": [
+            "DI/GT",
+            "II/TT"
+          ],
+          "conclusion": "AB0: mindestens ein Allel B, kein A, Blutgruppe B",
+          "message": "Gezählt wurden die 0-Deletion (rs8176719) und der B-Marker (rs8176746); die übrigen Kopien gelten als A. Untergruppen sind nicht erfasst.",
+          "confidence": "moderate",
+          "headline": "Wahrscheinlich Blutgruppe B",
+          "plain": "Du hast mindestens eine Kopie der Form B und keine A. Deine Blutgruppe ist wahrscheinlich B.",
+          "tip": "Für eine Transfusion zählt nur der Laborbefund. Beim Blutspenden bekommst du einen Ausweis mit Blutgruppe und Rhesusfaktor.",
+          "share": 0.0687
+        },
+        {
+          "calls": [
+            "II/GT"
+          ],
+          "conclusion": "AB0: je ein Allel A und B, Blutgruppe AB",
+          "message": "Gezählt wurden die 0-Deletion (rs8176719) und der B-Marker (rs8176746); die übrigen Kopien gelten als A. Untergruppen sind nicht erfasst.",
+          "confidence": "moderate",
+          "headline": "Wahrscheinlich Blutgruppe AB",
+          "plain": "Du hast je eine Kopie der Formen A und B. AB ist die seltenste Blutgruppe.",
+          "tip": "Für eine Transfusion zählt nur der Laborbefund. Beim Blutspenden bekommst du einen Ausweis mit Blutgruppe und Rhesusfaktor.",
+          "share": 0.0195
+        }
+      ],
+      "gene": "ABO",
+      "plain": {
+        "about": "Die Blutgruppe zeigt, welche Zuckerketten auf deinen roten Blutkörperchen sitzen. Das Gen ABO hat drei Hauptformen: A, B und 0. Aus deinen zwei Kopien ergibt sich die Blutgruppe A, B, AB oder 0.",
+        "action": "Nichts zu tun. Für eine Bluttransfusion zählt immer nur die Blutgruppe aus dem Labor. Den Rhesusfaktor zeigt diese Datei nicht.",
+        "background": "Die Form 0 entsteht durch eine winzige Lücke im Gen, die das Enzym ausschaltet. B unterscheidet sich von A an wenigen Stellen. A und B setzen sich gegen 0 durch: Wer A und 0 trägt, hat Blutgruppe A."
+      },
+      "area": "everyday"
+    },
+    {
+      "id": "g6pd",
+      "section": "15.3",
+      "title": "Rote Blutkörperchen und Medikamente: G6PD",
+      "markers": [
+        "rs1050828",
+        "rs5030868"
+      ],
+      "method": "single",
+      "evidence": "Gen-Wirkstoff-Beziehung in Leitlinie",
+      "summary": "G6PD liegt auf dem X-Chromosom. Die Varianten A− (c.202G>A, rs1050828) und Mediterranean (c.563C>T, rs5030868) verringern die Enzymaktivität; Rasburicase, Primaquin, Dapson und Saubohnen können dann eine Hämolyse auslösen.",
+      "limits": "Es gibt über 200 G6PD-Varianten; nur zwei häufige werden geprüft. Bei Frauen mit einer Kopie schwankt die Aktivität stark. Zwei Varianten bei einer Frau werden auf verschiedenen X-Kopien angenommen. Ein Enzymtest im Blut zeigt die tatsächliche Aktivität.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs1050828",
+          "https://www.ncbi.nlm.nih.gov/snp/rs1050828"
+        ],
+        [
+          "dbSNP rs5030868",
+          "https://www.ncbi.nlm.nih.gov/snp/rs5030868"
+        ],
+        [
+          "CPIC-Leitlinie: G6PD",
+          "https://cpicpgx.org/guidelines/cpic-guideline-for-g6pd/"
+        ],
+        [
+          "MedlinePlus: G6PD-Mangel",
+          "https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/"
+        ]
+      ],
+      "questions": [
+        "Vertrage ich Medikamente, die rote Blutkörperchen belasten?"
+      ],
+      "clinical": true,
+      "outcomes": [
+        {
+          "calls": [
+            "CC/GG"
+          ],
+          "conclusion": "G6PD: keine der zwei geprüften Mangel-Varianten",
+          "message": "Gezählt wurden A− und Mediterranean. Bei Männern zählt die eine X-Kopie doppelt.",
+          "confidence": "moderate",
+          "headline": "Kein Hinweis auf G6PD-Mangel",
+          "plain": "Du hast an den zwei geprüften Stellen die übliche Form. Seltenere G6PD-Varianten prüft diese Auswertung nicht."
+        },
+        {
+          "calls": [
+            "CC/AG",
+            "CT/GG"
+          ],
+          "conclusion": "G6PD: eine X-Kopie mit Mangel-Variante",
+          "message": "Gezählt wurden A− und Mediterranean. Bei Männern zählt die eine X-Kopie doppelt.",
+          "confidence": "moderate",
+          "headline": "Eine X-Kopie mit G6PD-Mangel-Variante",
+          "plain": "Eine deiner beiden X-Kopien trägt eine Mangel-Variante. Die Aktivität schwankt dann stark, von fast normal bis deutlich verringert. Ein Bluttest zeigt, wie viel Enzym du hast.",
+          "tip": "Lass die G6PD-Aktivität im Blut messen. Zeig das Ergebnis, bevor du Rasburicase, Primaquin oder Dapson bekommst. Ändere oder setze Medikamente nie selbst ab."
+        },
+        {
+          "calls": [
+            "CC/AA",
+            "CT/AG",
+            "TT/GG"
+          ],
+          "conclusion": "G6PD: alle X-Kopien mit Mangel-Variante",
+          "message": "Gezählt wurden A− und Mediterranean. Bei Männern zählt die eine X-Kopie doppelt.",
+          "confidence": "moderate",
+          "headline": "Deutlich weniger G6PD-Aktivität wahrscheinlich",
+          "plain": "Alle deine X-Kopien tragen eine Mangel-Variante. Dann ist die G6PD-Aktivität meist deutlich verringert, und einige Medikamente sowie Saubohnen können rote Blutkörperchen zerstören.",
+          "tip": "Lass den G6PD-Mangel mit einem Bluttest bestätigen. Zeig das Ergebnis vor jedem neuen Medikament, vor allem bei Rasburicase, Primaquin, Tafenoquin oder Dapson, und meide Saubohnen. Ändere oder setze Medikamente nie selbst ab."
+        }
+      ],
+      "gene": "G6PD",
+      "plain": {
+        "about": "Das Enzym G6PD schützt die roten Blutkörperchen vor Schäden. Das Gen liegt auf dem X-Chromosom: Männer haben eine Kopie, Frauen zwei. Geprüft werden die zwei häufigsten Varianten, die das Enzym schwächen.",
+        "action": "Ohne gefundene Variante ist nichts zu tun. Mit einer Variante: Lass die G6PD-Aktivität im Blut messen und zeig das Ergebnis vor neuen Medikamenten.",
+        "background": "Bei G6PD-Mangel können bestimmte Medikamente, Saubohnen oder schwere Infekte rote Blutkörperchen zerstören. Weltweit haben etwa 400 Millionen Menschen diesen Mangel, vor allem mit Vorfahren aus Afrika, dem Mittelmeerraum und Asien. Er hat sich dort gehalten, weil er etwas vor Malaria schützt."
+      },
+      "area": "medicines"
+    },
+    {
+      "id": "apol1",
+      "section": "10.4",
+      "title": "Nieren-Risiko: APOL1 G1 und G2",
+      "markers": [
+        "rs73885319",
+        "rs71785313"
+      ],
+      "method": "single",
+      "evidence": "Gut belegter Risikofaktor",
+      "summary": "Die Varianten G1 (rs73885319) und G2 (rs71785313, Deletion von sechs Basen) in APOL1 schützen vor der Afrikanischen Schlafkrankheit. Zwei Risikovarianten erhöhen das Risiko für mehrere Nierenerkrankungen deutlich.",
+      "limits": "Manche Chips lesen die Deletion G2 nicht oder unsicher. Die meisten Menschen mit zwei Risikovarianten bekommen keine Nierenerkrankung. G1 und G2 liegen nie auf derselben Genkopie.",
+      "population": "Kohorten mit afrikanischer Herkunft",
+      "sources": [
+        [
+          "dbSNP rs73885319",
+          "https://www.ncbi.nlm.nih.gov/snp/rs73885319"
+        ],
+        [
+          "dbSNP rs71785313",
+          "https://www.ncbi.nlm.nih.gov/snp/rs71785313"
+        ],
+        [
+          "Genovese et al. 2010, Science",
+          "https://pubmed.ncbi.nlm.nih.gov/20647424/"
+        ],
+        [
+          "Friedman & Pollak 2021, CJASN",
+          "https://pubmed.ncbi.nlm.nih.gov/32616495/"
+        ]
+      ],
+      "questions": [
+        "Ist mein Nieren-Risiko durch APOL1 erhöht?"
+      ],
+      "clinical": true,
+      "outcomes": [
+        {
+          "calls": [
+            "AA/II"
+          ],
+          "conclusion": "APOL1: keine Risikovariante",
+          "message": "Gezählt wurden G1 (rs73885319) und G2 (rs71785313).",
+          "confidence": "moderate",
+          "headline": "Keine APOL1-Risikovariante",
+          "plain": "Du hast weder G1 noch G2. Dein Nieren-Risiko ist durch APOL1 nicht erhöht.",
+          "share": 0.9992
+        },
+        {
+          "calls": [
+            "AA/DI",
+            "AG/II"
+          ],
+          "conclusion": "APOL1: eine Risikovariante (G1 oder G2)",
+          "message": "Gezählt wurden G1 (rs73885319) und G2 (rs71785313).",
+          "confidence": "moderate",
+          "headline": "Eine APOL1-Risikovariante",
+          "plain": "Du hast eine Risikovariante. Eine Kopie erhöht das Nieren-Risiko kaum.",
+          "share": 0.0008
+        },
+        {
+          "calls": [
+            "AA/DD",
+            "AG/DI",
+            "GG/II"
+          ],
+          "conclusion": "APOL1: zwei Risikovarianten",
+          "message": "Gezählt wurden G1 (rs73885319) und G2 (rs71785313).",
+          "confidence": "moderate",
+          "headline": "Zwei APOL1-Risikovarianten",
+          "plain": "Du hast zwei Risikovarianten. Damit sind einige Nierenerkrankungen deutlich häufiger, auch wenn die meisten Menschen mit diesem Ergebnis gesund bleiben.",
+          "tip": "Lass bei der Vorsorge Kreatinin, eGFR und Eiweiß im Urin messen und halte deinen Blutdruck im Blick. Sprich mit deiner Ärztin oder deinem Arzt über das Ergebnis.",
+          "share": 0.0
+        }
+      ],
+      "gene": "APOL1",
+      "plain": {
+        "about": "APOL1 bildet ein Eiweiß im Blut, das vor einem Parasiten aus Afrika schützt. Zwei Varianten, G1 und G2, verstärken diesen Schutz, können aber die Nieren belasten.",
+        "action": "Mit zwei Risikovarianten: Lass bei der Vorsorge Nierenwerte und Eiweiß im Urin messen und achte auf deinen Blutdruck. Sonst ist nichts zu tun.",
+        "background": "Wer zwei Risikovarianten hat, bekommt mehrere Nierenerkrankungen deutlich häufiger, zum Beispiel bei Bluthochdruck. Trotzdem bleiben die meisten Menschen mit zwei Varianten gesund. G1 und G2 kommen fast nur bei Menschen mit Vorfahren aus West- und Zentralafrika vor."
+      },
+      "area": "prevention"
+    },
+    {
+      "id": "ar-hair-loss",
+      "section": "04.2",
+      "title": "Erblicher Haarausfall: AR",
+      "markers": [
+        "rs6152"
+      ],
+      "method": "research",
+      "evidence": "Replizierter genetischer Zusammenhang",
+      "summary": "Die Variante rs6152 im Androgenrezeptor-Gen AR auf dem X-Chromosom ist mit erblichem Haarausfall bei Männern verbunden; das häufige Allel G ist das Risiko-Allel.",
+      "limits": "Erblicher Haarausfall hängt von vielen Genen ab; dieser Marker erklärt nur einen Teil. Für Frauen ist der Zusammenhang schwächer untersucht.",
+      "population": "Europäische Studienpopulationen",
+      "sources": [
+        [
+          "dbSNP rs6152",
+          "https://www.ncbi.nlm.nih.gov/snp/rs6152"
+        ],
+        [
+          "Hillmer et al. 2005, Am J Hum Genet",
+          "https://pubmed.ncbi.nlm.nih.gov/15902657/"
+        ]
+      ],
+      "questions": [
+        "Neige ich zu erblichem Haarausfall?"
+      ],
+      "gene": "AR",
+      "plain": {
+        "about": "Das Gen AR bildet den Empfänger für männliche Hormone. An der Haarwurzel bestimmt er mit, ob Haare unter dem Einfluss dieser Hormone dünner werden.",
+        "action": "Nichts zu tun. Wenn dich Haarausfall stört, erklärt eine Hautärztin oder ein Hautarzt die Behandlungen. Sie wirken am besten, wenn sie früh beginnen.",
+        "background": "Bis zum Alter von 50 hat etwa jeder zweite Mann erblichen Haarausfall. AR liegt auf dem X-Chromosom, das Männer von der Mutter erben. Viele weitere Gene, auch vom Vater, wirken mit."
+      },
+      "effect": {
+        "marker": "rs6152",
+        "allele": "G",
+        "conclusions": [
+          "Keine X-Kopie mit dem Allel G an rs6152 (AR)",
+          "Eine von zwei X-Kopien mit dem Allel G an rs6152 (AR)",
+          "Alle X-Kopien mit dem Allel G an rs6152 (AR)"
+        ],
+        "confidence": "moderate",
+        "clinical": false,
+        "headlines": [
+          "Seltenere Form von AR, weniger Neigung zu Haarausfall",
+          "Eine X-Kopie mit der häufigen Haarausfall-Form",
+          "Häufige Haarausfall-Form von AR"
+        ],
+        "plain": [
+          "Du trägst an dieser Stelle die seltenere Form. Sie geht mit etwas weniger erblichem Haarausfall einher. Andere Gene wirken trotzdem mit.",
+          "Eine deiner beiden X-Kopien trägt die Form, die bei Männern mit erblichem Haarausfall verbunden ist. Bei Frauen ist der Einfluss gering.",
+          "Alle deine X-Kopien tragen die Form, die mit erblichem Haarausfall bei Männern verbunden ist. In Europa trifft das auf die meisten Männer zu. Ob und wann Haare ausfallen, hängt von vielen weiteren Genen ab."
+        ],
+        "tips": [
+          null,
+          null,
+          "Wenn dich beginnender Haarausfall stört, sprich früh mit einer Hautärztin oder einem Hautarzt. Behandlungen wirken am besten, solange noch Haare da sind."
+        ]
+      },
+      "area": "everyday"
+    },
+    {
+      "id": "ifnl3",
+      "section": "11.4",
+      "title": "Hepatitis C ausheilen: IFNL3",
+      "markers": [
+        "rs12979860"
+      ],
+      "method": "research",
+      "evidence": "Gen-Wirkstoff-Beziehung in Leitlinie",
+      "summary": "rs12979860 vor dem Gen IFNL3 (IL28B) beeinflusst, ob der Körper Hepatitis C von selbst ausheilt und wie gut Interferon wirkt. Der Genotyp CC ist am günstigsten.",
+      "limits": "Hepatitis C wird heute meist ohne Interferon behandelt; dort spielt das Ergebnis kaum eine Rolle. Die Variante sagt nichts darüber, ob man sich ansteckt.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs12979860",
+          "https://www.ncbi.nlm.nih.gov/snp/rs12979860"
+        ],
+        [
+          "CPIC-Leitlinie: Interferon und IFNL3",
+          "https://cpicpgx.org/guidelines/guideline-for-peg-interferon-alpha-based-regimens-and-ifnl3/"
+        ],
+        [
+          "Thomas et al. 2009, Nature",
+          "https://pubmed.ncbi.nlm.nih.gov/19759533/"
+        ]
+      ],
+      "questions": [
+        "Wie gut wird mein Körper mit Hepatitis C fertig?"
+      ],
+      "gene": "IFNL3",
+      "plain": {
+        "about": "Das Gen IFNL3 bildet einen Botenstoff, der Viren in der Leber bekämpft. Eine Stelle davor zeigt, wie gut der Körper mit dem Hepatitis-C-Virus fertig wird.",
+        "action": "Meist nichts zu tun. Nur wenn eine Hepatitis-C-Behandlung mit Interferon geplant ist, zeig das Ergebnis dem Behandlungsteam.",
+        "background": "Ein Teil der Menschen heilt eine Hepatitis C ohne Behandlung aus. Mit dem Typ CC gelingt das deutlich häufiger. Früher bestimmte der Typ auch die Dauer einer Interferon-Behandlung; heutige Tabletten heilen fast alle, unabhängig vom Typ."
+      },
+      "effect": {
+        "marker": "rs12979860",
+        "allele": "T",
+        "conclusions": [
+          "IFNL3 rs12979860: CC, der günstige Typ",
+          "IFNL3 rs12979860: CT",
+          "IFNL3 rs12979860: TT"
+        ],
+        "confidence": "high",
+        "clinical": true,
+        "headlines": [
+          "Günstiger IFNL3-Typ (CC)",
+          "Mittlerer IFNL3-Typ (CT)",
+          "Weniger günstiger IFNL3-Typ (TT)"
+        ],
+        "plain": [
+          "Du hast zweimal C. Menschen mit diesem Typ heilen Hepatitis C öfter von selbst aus und sprachen besser auf die frühere Interferon-Therapie an.",
+          "Du hast je einmal C und T. Hepatitis C heilt bei diesem Typ seltener von selbst aus als bei CC.",
+          "Du hast zweimal T. Hepatitis C heilt bei diesem Typ seltener von selbst aus. Die heutigen Tabletten gegen Hepatitis C wirken trotzdem sehr gut."
+        ],
+        "shares": [
+          0.4692,
+          0.4316,
+          0.0992
+        ]
+      }
+    },
+    {
+      "id": "dpyd",
+      "section": "15.1",
+      "title": "DPD-Aktivität: vier Varianten zusammen",
+      "markers": [
+        "rs3918290",
+        "rs55886062",
+        "rs67376798",
+        "rs56038477"
+      ],
+      "method": "single",
+      "evidence": "Gen-Wirkstoff-Beziehung in Leitlinie",
+      "summary": "Der DPYD-Aktivitätswert nach CPIC fasst *2A (rs3918290), *13 (rs55886062), c.2846A>T (rs67376798) und HapB3 (rs56038477) zusammen. Er bestimmt die Startdosis von Fluoropyrimidinen.",
+      "limits": "Seltene DPYD-Varianten werden nicht geprüft. c.2846A>T ist ein A/T-Marker und in Dateien auf dem Rückwärtsstrang nicht lesbar. Mehr als zwei Varianten passen nicht zu zwei Genkopien und bleiben offen. Vor einer Chemotherapie testet das Labor trotzdem eigens.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs67376798",
+          "https://www.ncbi.nlm.nih.gov/snp/rs67376798"
+        ],
+        [
+          "dbSNP rs56038477",
+          "https://www.ncbi.nlm.nih.gov/snp/rs56038477"
+        ],
+        [
+          "CPIC-Leitlinie: Fluoropyrimidine und DPYD",
+          "https://cpicpgx.org/guidelines/guideline-for-fluoropyrimidines-and-dpyd/"
+        ]
+      ],
+      "questions": [
+        "Wie gut baue ich 5-FU und Capecitabin ab?"
+      ],
+      "clinical": true,
+      "outcomes": [
+        {
+          "calls": [
+            "CC/AA/TT/CC"
+          ],
+          "conclusion": "DPYD-Aktivitätswert 2: keine der vier geprüften Varianten",
+          "message": "Aktivitätswert nach CPIC: *2A und *13 zählen je −1, c.2846A>T und HapB3 je −0,5. Zwei Varianten gelten als auf verschiedenen Genkopien.",
+          "confidence": "moderate",
+          "headline": "Üblicher DPD-Abbau (Aktivitätswert 2)",
+          "plain": "Du hast keine der vier Varianten, auf die europäische Labore vor einer Chemotherapie testen. Dein DPD baut 5-FU und Capecitabin wahrscheinlich normal ab.",
+          "share": 0.9355
+        },
+        {
+          "calls": [
+            "CC/AA/AT/CC",
+            "CC/AA/TT/CT"
+          ],
+          "conclusion": "DPYD-Aktivitätswert 1,5",
+          "message": "Aktivitätswert nach CPIC: *2A und *13 zählen je −1, c.2846A>T und HapB3 je −0,5. Zwei Varianten gelten als auf verschiedenen Genkopien.",
+          "confidence": "moderate",
+          "headline": "Etwas langsamerer DPD-Abbau (Aktivitätswert 1,5)",
+          "plain": "Du hast eine Kopie einer leichten Variante. Leitlinien empfehlen dann, mit der halben Dosis zu beginnen und nach Verträglichkeit zu steigern.",
+          "tip": "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Die Startdosis wird dann meist halbiert. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0523
+        },
+        {
+          "calls": [
+            "CC/AA/AA/CC",
+            "CC/AA/AT/CT",
+            "CC/AA/TT/TT",
+            "CC/AC/TT/CC",
+            "CT/AA/TT/CC"
+          ],
+          "conclusion": "DPYD-Aktivitätswert 1",
+          "message": "Aktivitätswert nach CPIC: *2A und *13 zählen je −1, c.2846A>T und HapB3 je −0,5. Zwei Varianten gelten als auf verschiedenen Genkopien.",
+          "confidence": "moderate",
+          "headline": "Langsamerer DPD-Abbau (Aktivitätswert 1)",
+          "plain": "Dein DPD arbeitet etwa halb so stark. Leitlinien empfehlen dann, mit der halben Dosis zu beginnen.",
+          "tip": "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Die Startdosis wird dann meist halbiert. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0117
+        },
+        {
+          "calls": [
+            "CC/AC/AT/CC",
+            "CC/AC/TT/CT",
+            "CT/AA/AT/CC",
+            "CT/AA/TT/CT"
+          ],
+          "conclusion": "DPYD-Aktivitätswert 0,5",
+          "message": "Aktivitätswert nach CPIC: *2A und *13 zählen je −1, c.2846A>T und HapB3 je −0,5. Zwei Varianten gelten als auf verschiedenen Genkopien.",
+          "confidence": "moderate",
+          "headline": "Deutlich langsamerer DPD-Abbau (Aktivitätswert 0,5)",
+          "plain": "Dein DPD arbeitet nur noch schwach. Leitlinien raten dann von 5-FU und Capecitabin ab oder nur zu einer stark verringerten Dosis mit Messung des Blutspiegels.",
+          "tip": "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Diese Mittel sind dann meist nicht geeignet. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0006
+        },
+        {
+          "calls": [
+            "CC/CC/TT/CC",
+            "CT/AC/TT/CC",
+            "TT/AA/TT/CC"
+          ],
+          "conclusion": "DPYD-Aktivitätswert 0",
+          "message": "Aktivitätswert nach CPIC: *2A und *13 zählen je −1, c.2846A>T und HapB3 je −0,5. Zwei Varianten gelten als auf verschiedenen Genkopien.",
+          "confidence": "moderate",
+          "headline": "Kaum DPD-Abbau (Aktivitätswert 0)",
+          "plain": "Dein Körper kann 5-FU und Capecitabin kaum abbauen. Diese Mittel sollten dann nicht gegeben werden.",
+          "tip": "Wichtig vor einer Chemotherapie mit 5-FU oder Capecitabin: Zeig das Ergebnis dem Behandlungsteam. Diese Mittel sind dann meist nicht geeignet. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0
+        }
+      ],
+      "gene": "DPYD",
+      "plain": {
+        "about": "Das Enzym DPD baut die Krebsmedikamente 5-FU und Capecitabin ab. Vier bekannte Varianten im Gen DPYD schwächen es. Zusammen ergeben sie einen Aktivitätswert von 0 bis 2.",
+        "action": "Nur wichtig, wenn eine Chemotherapie mit 5-FU, Capecitabin oder Tegafur geplant ist. Dann zeig das Ergebnis dem Behandlungsteam vor Beginn.",
+        "background": "Ein Wert von 2 heißt volle Aktivität. Jede schwere Variante zieht 1 ab, jede leichte 0,5. Europäische Behörden empfehlen seit 2020, vor einer Behandlung auf DPD-Mangel zu testen, weil zu langsamer Abbau lebensgefährlich sein kann."
+      },
+      "area": "medicines"
+    },
+    {
+      "id": "cyp3a5",
+      "section": "15.1",
+      "title": "CYP3A5-Typ: *3 und *6 zusammen",
+      "markers": [
+        "rs776746",
+        "rs10264272"
+      ],
+      "method": "single",
+      "evidence": "Gen-Wirkstoff-Beziehung in Leitlinie",
+      "summary": "Der CYP3A5-Typ nach CPIC aus *3 (rs776746) und *6 (rs10264272): zwei funktionierende Kopien ergeben einen normalen, eine einen mittleren und keine einen schwachen Abbau.",
+      "limits": "*7 und seltenere Varianten werden nicht geprüft. Liegen *3 und *6 zusammen vor, gelten sie als auf verschiedenen Genkopien.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "dbSNP rs10264272",
+          "https://www.ncbi.nlm.nih.gov/snp/rs10264272"
+        ],
+        [
+          "CPIC-Leitlinie",
+          "https://cpicpgx.org/guidelines/guideline-for-tacrolimus-and-CYP3A5/"
+        ]
+      ],
+      "questions": [
+        "Bilde ich das Enzym CYP3A5?"
+      ],
+      "clinical": true,
+      "outcomes": [
+        {
+          "calls": [
+            "TT/CC"
+          ],
+          "conclusion": "CYP3A5: zwei funktionierende Kopien",
+          "message": "Gezählt wurden *3 und *6; die übrigen Kopien gelten als funktionierend.",
+          "confidence": "moderate",
+          "headline": "Du bildest CYP3A5",
+          "plain": "Beide Genkopien funktionieren. Tacrolimus wird schneller abgebaut; Leitlinien empfehlen eine höhere Anfangsdosis, die dann über den Blutspiegel angepasst wird.",
+          "tip": "Nur wichtig nach einer Organtransplantation: Zeig das Ergebnis, wenn du Tacrolimus bekommst. Oft ist eine höhere Startdosis nötig. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0047
+        },
+        {
+          "calls": [
+            "CT/CC",
+            "TT/CT"
+          ],
+          "conclusion": "CYP3A5: eine funktionierende Kopie",
+          "message": "Gezählt wurden *3 und *6; die übrigen Kopien gelten als funktionierend.",
+          "confidence": "moderate",
+          "headline": "Du bildest CYP3A5 teilweise",
+          "plain": "Eine Genkopie funktioniert. Auch das reicht, um Tacrolimus schneller abzubauen; Leitlinien empfehlen dann ebenfalls eine höhere Anfangsdosis.",
+          "tip": "Nur wichtig nach einer Organtransplantation: Zeig das Ergebnis, wenn du Tacrolimus bekommst. Oft ist eine höhere Startdosis nötig. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.1281
+        },
+        {
+          "calls": [
+            "CC/CC",
+            "CT/CT",
+            "TT/TT"
+          ],
+          "conclusion": "CYP3A5: keine funktionierende Kopie",
+          "message": "Gezählt wurden *3 und *6; die übrigen Kopien gelten als funktionierend.",
+          "confidence": "moderate",
+          "headline": "Du bildest kein CYP3A5",
+          "plain": "Keine deiner Genkopien bildet CYP3A5, wie bei den meisten Menschen in Europa. Tacrolimus wird in der üblichen Dosis begonnen.",
+          "share": 0.8656
+        }
+      ],
+      "gene": "CYP3A5",
+      "plain": {
+        "about": "CYP3A5 baut Tacrolimus und einige andere Medikamente ab. Zwei Varianten schalten eine Genkopie aus: *3, in Europa sehr häufig, und *6, vor allem in Afrika.",
+        "action": "Nur wichtig, wenn du Tacrolimus bekommst. Dann zeig das Ergebnis dem Transplantationsteam; die Dosis wird dort ohnehin über den Blutspiegel eingestellt.",
+        "background": "Die meisten Europäer bilden kein CYP3A5, die meisten Menschen in Afrika schon. *6 kommt fast nur bei Menschen mit afrikanischen Vorfahren vor. Ohne diese Stelle würden manche als Bildner gelten, die keine sind."
+      },
+      "area": "medicines"
+    },
+    {
+      "id": "warfarin",
+      "section": "15.2",
+      "title": "Warfarin-Empfindlichkeit: VKORC1 und CYP2C9 zusammen",
+      "markers": [
+        "rs9923231",
+        "rs1799853",
+        "rs1057910"
+      ],
+      "method": "single",
+      "evidence": "Gen-Wirkstoff-Beziehung in Leitlinie",
+      "summary": "Die Dosistabelle der US-Zulassung von Warfarin ordnet VKORC1 −1639G>A und CYP2C9 *2 und *3 drei Bereichen der Startdosis zu; CPIC nutzt dieselben Gene. Genannt wird nur der Bereich, keine Dosis.",
+      "limits": "Alter, Gewicht, andere Medikamente und CYP4F2 verändern die Dosis ebenfalls. Seltene CYP2C9-Varianten wie *5, *6, *8 und *11 werden nicht geprüft. Die Dosis legt immer die Ärztin oder der Arzt fest.",
+      "population": "Mehrere untersuchte Populationen",
+      "sources": [
+        [
+          "CPIC-Leitlinie: Warfarin",
+          "https://cpicpgx.org/guidelines/guideline-for-warfarin-and-cyp2c9-and-vkorc1/"
+        ],
+        [
+          "FDA: Pharmakogenomische Biomarker in Zulassungen",
+          "https://www.fda.gov/drugs/science-and-research-drugs/table-pharmacogenomic-biomarkers-drug-labeling"
+        ]
+      ],
+      "questions": [
+        "Wie empfindlich bin ich für Warfarin?"
+      ],
+      "clinical": true,
+      "outcomes": [
+        {
+          "calls": [
+            "CC/CC/AA",
+            "CC/CT/AA",
+            "CT/CC/AA"
+          ],
+          "conclusion": "Warfarin: übliche Startdosis (VKORC1 und CYP2C9)",
+          "message": "Eingeordnet nach der Dosistabelle der US-Zulassung. Je eine Kopie von *2 und *3 gilt als *2/*3.",
+          "confidence": "moderate",
+          "headline": "Übliche Empfindlichkeit für Warfarin",
+          "plain": "Dein VKORC1- und CYP2C9-Typ passt zur üblichen Startdosis von Warfarin.",
+          "share": 0.6448
+        },
+        {
+          "calls": [
+            "CC/CC/AC",
+            "CC/CT/AC",
+            "CC/TT/AA",
+            "CT/CC/AC",
+            "CT/CT/AA",
+            "CT/TT/AA",
+            "TT/CC/AA",
+            "TT/CT/AA"
+          ],
+          "conclusion": "Warfarin: niedrigere Startdosis (VKORC1 und CYP2C9)",
+          "message": "Eingeordnet nach der Dosistabelle der US-Zulassung. Je eine Kopie von *2 und *3 gilt als *2/*3.",
+          "confidence": "moderate",
+          "headline": "Erhöhte Empfindlichkeit für Warfarin",
+          "plain": "Dein VKORC1- und CYP2C9-Typ spricht für eine niedrigere Startdosis von Warfarin. Die Dosis wird dann über den INR-Wert eingestellt.",
+          "tip": "Wenn du Warfarin bekommen sollst, zeig das Ergebnis vorher. Du brauchst wahrscheinlich eine niedrigere Startdosis. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.3166
+        },
+        {
+          "calls": [
+            "CC/CC/CC",
+            "CT/CC/CC",
+            "CT/CT/AC",
+            "TT/CC/AC",
+            "TT/CC/CC",
+            "TT/CT/AC",
+            "TT/TT/AA"
+          ],
+          "conclusion": "Warfarin: deutlich niedrigere Startdosis (VKORC1 und CYP2C9)",
+          "message": "Eingeordnet nach der Dosistabelle der US-Zulassung. Je eine Kopie von *2 und *3 gilt als *2/*3.",
+          "confidence": "moderate",
+          "headline": "Deutlich erhöhte Empfindlichkeit für Warfarin",
+          "plain": "Dein VKORC1- und CYP2C9-Typ spricht für eine deutlich niedrigere Startdosis von Warfarin. Ohne Anpassung steigt das Blutungsrisiko.",
+          "tip": "Zeig das Ergebnis, bevor du Warfarin bekommst. Du brauchst wahrscheinlich eine deutlich niedrigere Startdosis. Ändere oder setze Medikamente nie selbst ab.",
+          "share": 0.0356
+        }
+      ],
+      "gene": "VKORC1, CYP2C9",
+      "plain": {
+        "about": "Wie viel Warfarin jemand braucht, hängt vor allem von zwei Genen ab: VKORC1 ist das Ziel des Medikaments, CYP2C9 baut es ab. Die US-Zulassung von Warfarin ordnet beide zusammen drei Dosisbereichen zu.",
+        "action": "Nur wichtig, wenn du Warfarin bekommen sollst. Dann zeig das Ergebnis vor Beginn; die Dosis wird ohnehin über den INR-Wert eingestellt.",
+        "background": "In Deutschland und Österreich wird statt Warfarin meist Phenprocoumon (Marcumar) gegeben; dafür zählt vor allem VKORC1, das eigene Ergebnis dazu. Neuere Blutverdünner wie Apixaban hängen nicht von diesen Genen ab."
       },
       "area": "medicines"
     }

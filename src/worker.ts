@@ -69,6 +69,8 @@ async function handle(request: Request): Promise<unknown> {
       return JSON.parse(session.import_extra(request.kind, request.files));
     case "assumeBuild":
       return JSON.parse(session.assume_build(request.build));
+    case "setContext":
+      return JSON.parse(session.set_context(request.context));
     case "saveOrigins":
       return JSON.parse(session.save_origins(request.entries));
     case "cramReference":

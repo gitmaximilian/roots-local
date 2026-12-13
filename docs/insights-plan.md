@@ -10,12 +10,12 @@ Starting point: a whole-genome CRAM (about 2 GB from MyHeritage) changed nothing
 |---|---|---|
 | W1 | Next steps: link results to concrete actions | Done |
 | W2 | Genotypes from the CRAM | Done, validated on synthetic data only |
-| W3 | More catalog rules | Open: every new medical rule needs dbSNP and study checks |
-| W4 | Medicine types from several genes (star alleles, diplotypes) | Open |
+| W3 | More catalog rules | Done in catalog 2.0.0: blood group, G6PD, APOL1, AR, IFNL3, see [catalogs](catalogs.md#interpretation-rules) |
+| W4 | Medicine types from several genes (star alleles, diplotypes) | Done for DPYD, CYP3A5 and warfarin (VKORC1 + CYP2C9); CYP2D6 stays out |
 | W5 | Calibrated scores (reference distribution instead of a normal approximation) | Done: the expected mean and spread come from allele frequencies matched to the ancestry estimate (gnomAD HGDP + 1000 Genomes) |
 | W6 | Ancestry and haplogroups from the file itself | Done: six world groups, ancestry along the chromosomes for whole genomes, maternal and paternal haplogroups from PhyloTree and YFull |
-| W7 | Own context: age, sex, lifestyle, medicines taken | Open |
-| W8 | One evidence scale and plain language everywhere | Partly done: plain confidence labels in the app and the PDF |
+| W7 | Own context: age, sex, lifestyle, medicines taken | Done: `crates/roots-core/src/context.rs`, kept in memory only |
+| W8 | One evidence scale and plain language everywhere | Done: one scale file for the app and the PDF, plain texts for every rule |
 | D | New design for the app and the PDF | Done, see [design.md](design.md) |
 
 ## W1: next steps
@@ -61,4 +61,4 @@ Validation status: the caller and the merge are tested on synthetic reads. A com
 - **W4, medicine types.** Combine the markers of CYP2C19, CYP2C9, and CYP2D6 into star-allele diplotypes and metabolizer types, following [PharmCAT](https://pharmcat.clinpgx.org/methods/). This needs phase or a validated haplotype method.
 - **W5, calibrated scores.** Done: each effect-allele frequency is the mix of the six world group frequencies in the person's own shares, see [catalogs](catalogs.md#built-in-genetic-scores).
 - **W6, ancestry.** Done: see [catalogs](catalogs.md#interpretation-rules).
-- **W7, own context.** Optional inputs that make steps more specific, kept only in the browser tab.
+- **W7, own context.** Done: age range, sex, smoking and twelve medicine groups, all optional. The engine moves the steps that fit to the front of their group and names the reason ("You are taking ibuprofen or celecoxib."); results never change. The context lives in the analysis session's memory and the PDF made from it; closing the tab drops it.

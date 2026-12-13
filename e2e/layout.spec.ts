@@ -33,7 +33,7 @@ test("search marks stay inline and the active result stays readable", async ({ p
   const search = page.getByRole("button", { name: "Search", exact: true }).first();
   await search.click();
   await page.getByRole("dialog").getByRole("combobox").fill("milk");
-  const option = page.getByRole("option").first();
+  const option = page.getByRole("dialog").getByRole("option").first();
   await expect(option).toHaveAttribute("aria-selected", "true");
   const label = option.locator(".palette-label > span").first();
   const mark = label.locator("mark").first();
@@ -110,11 +110,12 @@ test("phone layout: language below the intro, nothing under the dock, list atlas
   expect(last.y + last.height).toBeLessThanOrEqual(dock.y);
   // The overview stays short enough to scan: file check, three columns,
   // ancestry with six regions and its regional split, the short maternal and
-  // paternal line, areas, search and steps fit in eleven screens for the
-  // example, which has a result for every catalog rule.
+  // paternal line, areas, search, the folded own-context form and the steps
+  // fit in twelve screens for the example, which has a result for every
+  // catalog rule.
   await page.evaluate(() => document.fonts.ready);
   const height = await content.evaluate((el) => el.scrollHeight);
-  expect(height).toBeLessThan(page.viewportSize()!.height * 11);
+  expect(height).toBeLessThan(page.viewportSize()!.height * 12);
   // Atlas: chromosomes as a list with large targets.
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Atlas" }).click();
@@ -195,4 +196,22 @@ test("the question field keeps its room, also with the inspector open", async ({
       if (inspector) await page.keyboard.press("Escape");
     }
   }
+});
+
+test("own context moves fitting steps first and stays out of the results", async ({ page }) => {
+  await example(page);
+  await page.locator(".medical-hint").getByRole("button", { name: "Show" }).click();
+  await page.getByRole("button", { name: "I understand, show them" }).click();
+  const before = await page.locator(".finding-card, .priority-item").allTextContents();
+  const form = page.locator(".context-form");
+  await form.locator("summary").click();
+  await form.getByRole("checkbox", { name: "Ibuprofen or celecoxib" }).check();
+  // The example carries CYP2C9 *1/*3, so the medicine pass now fits and says why.
+  const fitting = page.locator(".step-group li.fits");
+  await expect(fitting).toHaveCount(1);
+  await expect(fitting).toContainText("Fits what you told us: You are taking ibuprofen or celecoxib.");
+  await expect(page.locator(".step-group").filter({ has: page.locator("li.fits") }).locator("li").first()).toHaveClass(/fits/);
+  expect(await page.locator(".finding-card, .priority-item").allTextContents()).toEqual(before);
+  await form.getByRole("checkbox", { name: "Ibuprofen or celecoxib" }).uncheck();
+  await expect(fitting).toHaveCount(0);
 });

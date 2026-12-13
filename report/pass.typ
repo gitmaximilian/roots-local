@@ -60,7 +60,7 @@
         chip(e.level, small: dense),
       )
     }).flatten())
-  #let rest = medicines.filter(f => not entries.any(e => e.id == f.id))
+  #let rest = medicines.filter(f => not entries.any(e => e.id == f.id or f.id in e.at("covers", default: ())))
   #if rest.len() > 0 [
     #v(2mm)
     #text(size: 8.5pt)[*#tr("Weitere Ergebnisse:", "Other results:")* #rest.map(f => [#gene(f): #(if f.at("headline", default: none) != none { f.headline } else { f.conclusion })]).join("; ")]

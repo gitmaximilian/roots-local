@@ -356,6 +356,15 @@ impl Session {
         json(model)
     }
 
+    /// Sets the reader's own context and orders the steps by it. The context
+    /// stays in this session's memory only.
+    pub fn set_context(&mut self, context: &str) -> Result<String, String> {
+        let model = self.model.as_mut().ok_or(NO_PROFILE)?;
+        model.context = serde_json::from_str(context).map_err(|_| "Ungültige Angaben.".to_string())?;
+        model.refresh_overview();
+        json(model)
+    }
+
     pub fn save_origins(&mut self, entries: &str) -> Result<String, String> {
         let model = self.model.as_mut().ok_or(NO_PROFILE)?;
         model.external.origins = external::origins(entries)?.origins;
