@@ -10,6 +10,7 @@ import starterCatalog from "../catalog/starter.json";
 import englishChapters from "../catalog/report-structure.en.json";
 import germanChapters from "../catalog/report-structure.de.json";
 import React, {
+  Fragment,
   createContext,
   Suspense,
   useContext,
@@ -36,7 +37,7 @@ import { LEGAL_URL, MedicalNotice, Privacy } from "./privacy";
 import { PdfPreview, preparePdfPreview } from "./pdf-preview";
 import { usePanelFocus } from "./panel-focus";
 import type { ExtraKind } from "./protocol";
-import { Logo, Mark } from "./brand";
+import { Logo } from "./brand";
 import { CommandPalette, type Command } from "./command-palette";
 import {
   ConfidenceMeter,
@@ -214,11 +215,17 @@ const defaultOptions: Options = {
 const navigation = (): { id: Page; label: string; Icon: LucideIcon }[] => [
   { id: "home", label: t("Übersicht"), Icon: Layers },
   { id: "chapters", label: t("Kapitel"), Icon: BookOpen },
+  { id: "pass", label: t("Medikamentenpass"), Icon: Pill },
+  { id: "report", label: t("PDF-Report"), Icon: FileText },
+  { id: "data", label: t("Datenquellen"), Icon: Database },
   { id: "atlas", label: t("Atlas"), Icon: MapIcon },
   { id: "variants", label: t("Varianten"), Icon: ScanLine },
-  { id: "report", label: t("PDF-Report"), Icon: FileText },
-  { id: "pass", label: t("Medikamentenpass"), Icon: Pill },
-  { id: "data", label: t("Datenquellen"), Icon: Database },
+];
+/** The sidebar in three groups: results, the person's files, tools for experts. */
+const navGroups = (): { label: string; ids: Page[] }[] => [
+  { label: t("Ergebnisse"), ids: ["home", "chapters", "pass", "report"] },
+  { label: t("Deine Daten"), ids: ["data"] },
+  { label: t("Für Fachleute"), ids: ["atlas", "variants"] },
 ];
 
 function Heading({
@@ -1508,43 +1515,33 @@ function App() {
             <span>Roots Local</span>
           </button>
           <nav aria-label={t("Hauptnavigation")}>
-            <div className="group">{t("Bibliothek")}</div>
-            {navigation()
-              .filter(({ id }) => id !== "data")
-              .map(({ id, label, Icon }) => (
-                <button
-                  key={id}
-                  className={page === id ? "selected" : ""}
-                  aria-current={page === id ? "page" : undefined}
-                  onClick={() => {
-                    if (id === "variants") setVariantJump(undefined);
-                    navigate(id);
-                  }}
-                  disabled={(id === "variants" || id === "atlas") && !dataReady}
-                >
-                  <Icon size={16} />
-                  <span>{label}</span>
-                  {id === "chapters" && model && (
-                    <span className="count num" title={t("Ergebnisse, genetische Scores und Studienhinweise")}>
-                      {tally.results + tally.scores + tally.hints}
-                    </span>
-                  )}
-                </button>
-              ))}
-            <div className="group">{t("Quellen")}</div>
-            {navigation()
-              .filter(({ id }) => id === "data")
-              .map(({ id, label, Icon }) => (
-                <button
-                  key={id}
-                  className={page === id ? "selected" : ""}
-                  aria-current={page === id ? "page" : undefined}
-                  onClick={() => navigate(id)}
-                >
-                  <Icon size={16} />
-                  <span>{label}</span>
-                </button>
-              ))}
+            {navGroups().map((group) => (
+              <Fragment key={group.label}>
+                <div className="group">{group.label}</div>
+                {navigation()
+                  .filter(({ id }) => group.ids.includes(id))
+                  .map(({ id, label, Icon }) => (
+                    <button
+                      key={id}
+                      className={page === id ? "selected" : ""}
+                      aria-current={page === id ? "page" : undefined}
+                      onClick={() => {
+                        if (id === "variants") setVariantJump(undefined);
+                        navigate(id);
+                      }}
+                      disabled={(id === "variants" || id === "atlas") && !dataReady}
+                    >
+                      <Icon size={16} />
+                      <span>{label}</span>
+                      {id === "chapters" && model && (
+                        <span className="count num" title={t("Ergebnisse, genetische Scores und Studienhinweise")}>
+                          {tally.results + tally.scores + tally.hints}
+                        </span>
+                      )}
+                    </button>
+                  ))}
+              </Fragment>
+            ))}
           </nav>
           {phone && <section className="mobile-settings" aria-label={t("Einstellungen")}>
             <h2>{t("Einstellungen")}</h2>
@@ -1826,46 +1823,47 @@ function App() {
                 </>
               ) : (
                 <section className="welcome">
-                  <div className="welcome-copy">
-                    <Heading
-                      title={t("Deine DNA. Dein Gerät.")}
-                      description={t(
-                        "Öffne die Rohdaten deines DNA-Tests und erkunde Herkunft, Merkmale und Forschungsbefunde.",
-                      )}
-                    />
-                    <ul className="intro-promises">
-                      <li><LockKeyhole size={18} aria-hidden="true" />{t("Die Analyse läuft im Browser auf diesem Gerät.")}</li>
-                      <li><FileText size={18} aria-hidden="true" />{t("Ergebnisse mit Quellen, Grenzen und PDF-Export.")}</li>
-                      <li><CircleHelp size={18} aria-hidden="true" />{t("Zur Information und zum Lernen. Kein Medizinprodukt, keine Diagnose.")}{" "}<button type="button" className="text-button" onClick={() => navigate("privacy")}>{t("Mehr dazu")}</button></li>
-                    </ul>
-                    <div className="intro-import">
-                      <h2>{t("Wähle deine Daten")}</h2>
-                      <p className="formats">
-                        {t("Die Rohdatendatei deines DNA-Tests, etwa von 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA oder Living DNA. Die ZIP-Datei kannst du direkt öffnen. Hast du dein ganzes Genom sequenzieren lassen, öffne zusätzlich die CRAM-Datei.")}
-                      </p>
-                      <div className="actions">
-                        <button
-                          className="button"
-                          disabled={!!busy}
-                          onClick={() => importData(false)}
-                        >
-                          {t("DNA-Datei öffnen")}
-                          <ArrowRight size={16} />
-                        </button>
-                        <button
-                          className="button secondary"
-                          disabled={!!busy}
-                          onClick={() => importData(true)}
-                        >
-                          {t("Beispiel ansehen")}
-                        </button>
-                      </div>
-                      <DataGuide />
+                  <Heading
+                    title={t("Deine DNA, verständlich erklärt.")}
+                    description={t("Öffne die Rohdaten deines DNA-Tests. Die Datei bleibt auf diesem Gerät.")}
+                  />
+                  <div
+                    className={`dropzone${dropping ? " active" : ""}`}
+                    onClick={(event) => {
+                      if (busy || (event.target as HTMLElement).closest("button, a, details")) return;
+                      importData(false);
+                    }}
+                  >
+                    <div className="slots" aria-hidden="true">
+                      {[..."ACGTTGCAGT"].map((base, i) => (
+                        <span key={i} className={`slot ${base}`} style={{ transitionDelay: `${i * 30}ms` }}>{base}</span>
+                      ))}
                     </div>
+                    <h2>{t("Datei hierher ziehen")}</h2>
+                    <button className="button" disabled={!!busy} onClick={() => importData(false)}>
+                      {t("DNA-Datei öffnen")}
+                    </button>
+                    <p>
+                      {t("TXT, CSV oder ZIP von 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA oder Living DNA. Die ZIP-Datei musst du nicht entpacken.")}
+                    </p>
+                    <p className="dropzone-more">
+                      {t("Ganzes Genom sequenziert? Lege die CRAM-Datei mit der FASTA dazu.")}
+                    </p>
                   </div>
-                  <div className="helix" aria-hidden="true">
-                    <Mark size={200} />
+                  <div className="welcome-next">
+                    <span>
+                      {t("Noch keine Datei?")}{" "}
+                      <button type="button" className="text-button" disabled={!!busy} onClick={() => importData(true)}>
+                        {t("Beispiel ansehen")}
+                      </button>
+                    </span>
+                    <DataGuide />
                   </div>
+                  <ul className="intro-promises">
+                    <li><LockKeyhole size={16} aria-hidden="true" />{t("Läuft nur in diesem Browser")}</li>
+                    <li><FileText size={16} aria-hidden="true" />{t("Mit Quellen und PDF")}</li>
+                    <li><CircleHelp size={16} aria-hidden="true" />{t("Keine Diagnose")}{" "}<button type="button" className="text-button" onClick={() => navigate("privacy")}>{t("Mehr dazu")}</button></li>
+                  </ul>
                   {phone && <div className="welcome-language">{languageControl}</div>}
                 </section>
               ))}

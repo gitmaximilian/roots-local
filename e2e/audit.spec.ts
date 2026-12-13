@@ -112,9 +112,9 @@ test("phone dock, first-use guide, and first-tap controls", async ({ page }, inf
   await page.setViewportSize({ width: 320, height: 650 });
   const dock = page.getByRole("navigation", { name: "Quick navigation" });
   await expect(dock).toBeInViewport();
-  await expect(page.getByRole("heading", { name: "Choose your data" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open DNA file", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Deutsch", exact: true }).tap();
-  await expect(page.getByRole("heading", { name: "Wähle deine Daten" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "DNA-Datei öffnen", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "English", exact: true }).tap();
   const search = page.getByRole("button", { name: "Search", exact: true });
   await search.tap();
