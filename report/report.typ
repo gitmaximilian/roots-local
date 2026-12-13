@@ -884,7 +884,20 @@
   box(baseline: -0.05em, stack(dir: ltr, spacing: 1.8pt, ..range(3).map(i => circle(radius: 2.2pt, fill: if i < n { theme } else { hairline }))))
 }
 #heading(level: 1, [#tr("Alle Ergebnisse auf einen Blick", "All results at a glance")])
-#text(size: 9pt, fill: secondary, tr("Jedes Ergebnis in einer Zeile. Ein Klick auf den Titel oder die Seitenzahl führt zur ausführlichen Erklärung. Die Punkte zeigen, wie gut die Forschung ist, nicht, wie wichtig das Thema ist.", "Every result in one line. Click the title or the page number to go to the full explanation. The dots show how good the research is, not how important the topic is."))
+#text(size: 9pt, fill: secondary, tr("Jedes Ergebnis in einer Zeile. Ein Klick auf den Titel oder die Seitenzahl führt zur ausführlichen Erklärung.", "Every result in one line. Click the title or the page number to go to the full explanation."))
+// The legend: what each colour and mark means.
+#let glance-areas = area-order.filter(a => ranked.any(e => e.area == a))
+#block(width: 100%, above: 4mm, below: 2mm, fill: panel, radius: 3mm, inset: (x: 4mm, y: 3mm), breakable: false, {
+  set text(size: 8.5pt)
+  grid(columns: (auto, 1fr), column-gutter: 4mm, row-gutter: 2.4mm, align: (left + horizon, left + horizon),
+    text(weight: "bold", tr("Farbe", "Colour")),
+    glance-areas.map(a => box[#box(baseline: -0.05em, circle(radius: 1.3mm, fill: area-ink.at(a))) #h(1mm) #area-name(a)]).join(h(3.5mm)),
+    text(weight: "bold", tr("Gelb", "Yellow")),
+    [#box(baseline: 0.15em, rect(width: 6mm, height: 3mm, radius: 1mm, fill: sun.lighten(55%))) #h(1mm) #tr("Hier lohnt sich ein Schritt; was du tun kannst, steht in der Zeile.", "A step is worth taking here; the row says what you can do.")],
+    text(weight: "bold", tr("Punkte", "Dots")),
+    [#sure-dots("high") #h(3mm) #sure-dots("moderate") #h(3mm) #sure-dots("low") #h(3mm) #text(fill: secondary, tr("Wie gut die Forschung ist, nicht wie wichtig das Thema ist.", "How good the research is, not how important the topic is."))],
+  )
+})
 #{
   let shown = report.findings.filter(f => f.status != "missing" and not hidden-medical(f))
   for chapter in report.chapters {
@@ -905,21 +918,33 @@
       text(size: 8.5pt, fill: secondary, tr("Herkunft nach Weltregionen, Mutter- und Vaterlinie und die Herkunft entlang der Chromosomen stehen am Anfang des Kapitels.", "Ancestry by world region, maternal and paternal line and ancestry along the chromosomes are at the start of the chapter."))
       v(2mm)
     }
-    if plain.len() > 0 {
-      grid(columns: (1fr, 12mm, 7mm), column-gutter: 3mm, row-gutter: 3.4mm, align: (left + top, left + top, right + top),
-        ..plain.map(f => (
-          link(label("finding-" + f.id))[#text(size: 9pt, weight: "semibold", fill: ink, f.title) \ #text(size: 8.5pt, fill: secondary, short-headline(f))],
-          dots(f.confidence),
+    for f in plain {
+      let entry = ranked.find(e => e.id == f.id)
+      let area = if entry != none { entry.area } else { none }
+      let step = if entry != none and entry.action != none { steps.find(s => s.id == entry.action) } else { none }
+      let med = report.at("medicines", default: ()).find(m => m.id == f.id)
+      let tone = if area != none { area-ink.at(area) } else { secondary }
+      block(width: 100%, breakable: false, above: 0pt, below: 1.2mm, radius: 2mm, inset: (x: 2mm, y: 1.7mm),
+        fill: if step != none { sun.lighten(55%) } else { none },
+        grid(columns: (2.6mm, 1fr, auto, 7mm), column-gutter: 2.5mm, align: (left + top, left + top, right + top, right + top),
+          box(inset: (top: 1mm), circle(radius: 1.3mm, fill: tone)),
+          link(label("finding-" + f.id))[
+            #text(size: 9pt, weight: "semibold", fill: ink, f.title) \
+            #text(size: 8.5pt, weight: "medium", fill: tone.darken(10%), short-headline(f))
+            #if step != none [ \ #text(size: 8.5pt, fill: ink)[*#tr("Was du tun kannst:", "What you can do:")* #step.title]]
+          ],
+          [#if med != none [#med-chip(med.level) #h(2mm)]#dots(f.confidence)],
           page-of(f.id),
-        )).flatten())
+        ))
     }
     if scores.len() > 0 {
       v(2mm)
-      text(size: 8.5pt, fill: secondary, tr("Genetische Scores: wie viele von 100 Menschen einen niedrigeren Wert haben.", "Genetic scores: how many of 100 people have a lower value."))
+      text(size: 8.5pt, fill: secondary, tr("Genetische Scores: Der Punkt zeigt, wie viele von 100 Menschen einen niedrigeren Wert haben; der Strich ist die Mitte.", "Genetic scores: the dot shows how many of 100 people have a lower value; the line is the middle."))
       v(1.5mm)
-      grid(columns: (1fr, 7mm, 6mm, 1fr, 7mm, 6mm), column-gutter: (2mm, 2mm, 6mm, 2mm, 2mm), row-gutter: 1.8mm,
+      grid(columns: (1fr, 16mm, 6mm, 5mm, 1fr, 16mm, 6mm, 5mm), column-gutter: (2mm, 2mm, 1.5mm, 6mm, 2mm, 2mm, 1.5mm), row-gutter: 2.2mm, align: horizon,
         ..scores.map(f => (
           link(label("finding-" + f.id), text(size: 8.5pt, fill: ink, f.title)),
+          spread(f.score.percentile),
           align(right, text(size: 8.5pt, weight: "bold", str(int(calc.round(f.score.percentile))))),
           align(right, page-of(f.id)),
         )).flatten())

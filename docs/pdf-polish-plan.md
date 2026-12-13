@@ -28,6 +28,8 @@ Rules for the page flow:
 
 Changed during the build: the first version kept the technical rows inside the unbreakable card. Cards then filled about 60 % of a page, so only one fitted per page and the full report grew from 42 to 48 pages, half of them half empty. With the technical part in the appendix two cards fit on a page.
 
+Added on request: the summary "All results at a glance" shows meaning by colour. Each row carries the life-area colour of the overview, rows with a next step are tinted sun yellow and say what to do, medicine rows show the dose chip of the medicine table, and scores get the line with the middle and the person's dot. A legend at the top explains colour, yellow and dots.
+
 Rejected after review:
 
 - *Always unbreakable without a size check:* a card taller than a page would run off the page and lose text. The measured split costs one `layout` call per card.
