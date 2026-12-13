@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import qrcode from "qrcode-generator";
 import { getLanguage, t } from "./locale";
 import type { Finding, MedicineEntry, MedicineLevel } from "./types";
+import { passUrl, qrRows } from "./pass-link";
+export { passUrl, qrRows, readPass } from "./pass-link";
 
 export const levelLabels = (): Record<MedicineLevel, string> => ({
   strong: t("Vorher ärztlich klären"),
@@ -66,24 +67,39 @@ export function passText(entries: MedicineEntry[]) {
     .join("\n");
 }
 
-/** The QR modules for a text as rows of "0" and "1", encoded as UTF-8. */
-export async function qrRows(text: string): Promise<string[]> {
-  const bytes = new TextEncoder().encode(text);
-  const qr = qrcode(0, "M");
-  qr.addData(String.fromCharCode(...bytes), "Byte");
-  qr.make();
-  const n = qr.getModuleCount();
-  return Array.from({ length: n }, (_, y) =>
-    Array.from({ length: n }, (_, x) => (qr.isDark(y, x) ? "1" : "0")).join(""),
+/** A scanned pass, shown on its own without any DNA data. */
+export function ScannedPass({ text }: { text: string }) {
+  const [title, ...rest] = text.split("\n");
+  const note = rest.length > 1 ? rest[rest.length - 1] : undefined;
+  const lines = note ? rest.slice(0, -1) : rest;
+  return (
+    <main className="scanned-pass">
+      <h1>{title}</h1>
+      <ul>
+        {lines.map((line) => {
+          const at = line.indexOf(": ");
+          return at > 0 ? (
+            <li key={line}><strong>{line.slice(0, at)}</strong><span>{line.slice(at + 2)}</span></li>
+          ) : (
+            <li key={line}><span>{line}</span></li>
+          );
+        })}
+      </ul>
+      {note && <p>{note}</p>}
+      <p className="scanned-pass-foot">
+        {t("Diese Seite hat nur gelesen, was im QR-Code steht. Nichts davon wurde ins Internet gesendet.")}{" "}
+        <a href="/">Roots Local</a>
+      </p>
+    </main>
   );
 }
 
-/** A QR code drawn from the text, without network access. */
+/** A QR code for the text's address, made without network access. */
 export function PassQr({ text }: { text: string }) {
   const [cells, setCells] = useState<boolean[][]>();
   useEffect(() => {
     let live = true;
-    void qrRows(text).then((rows) => {
+    void qrRows(passUrl(text)).then((rows) => {
       if (live) setCells(rows.map((row) => [...row].map((bit) => bit === "1")));
     });
     return () => {

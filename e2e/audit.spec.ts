@@ -198,3 +198,15 @@ test.describe("PDF engine recovery", () => {
     await expect(page.getByRole("alert")).toHaveCount(0);
   });
 });
+
+test("a scanned medicine pass opens as a readable page without any DNA data", async ({ page }) => {
+  const text = "Roots Local · Medicine pass\nCYP2C19: Have the dose checked – Clopidogrel\nFrom consumer raw data. For information only.";
+  const b64 = Buffer.from(text, "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await page.goto(`/#pass=${b64}`);
+  await expect(page.getByRole("heading", { name: "Roots Local · Medicine pass" })).toBeVisible();
+  await expect(page.getByText("CYP2C19")).toBeVisible();
+  await expect(page.getByText("Have the dose checked – Clopidogrel")).toBeVisible();
+  expect(requests.some((u) => u.includes(b64))).toBe(false);
+});

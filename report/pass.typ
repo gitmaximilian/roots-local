@@ -81,7 +81,7 @@
           }
         }
       }),
-      [#text(weight: "semibold")[#tr("Pass zum Scannen", "Pass to scan")] \ #text(size: 9pt, fill: secondary)[#tr("Der QR-Code enthält diese Seite als kurzen Text, ohne Link und ohne Daten im Internet. Eine Kamera-App zeigt ihn an.", "The QR code holds this page as short text, with no link and no data on the internet. A camera app shows it.")]],
+      [#text(weight: "semibold")[#tr("Pass zum Scannen", "Pass to scan")] \ #text(size: 9pt, fill: secondary)[#tr("Mit der Handykamera scannen: Die Liste öffnet sich auf rootslocal.maximilianauer.at. Sie steckt im Code selbst und wird nicht ins Internet gesendet.", "Scan with a phone camera: the list opens on rootslocal.maximilianauer.at. It is stored in the code itself and is not sent to the internet.")]],
     )
   ]
   #v(3mm)
