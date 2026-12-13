@@ -16,11 +16,12 @@
 #show heading: set text(fill: ink)
 #show heading.where(level: 1): it => {
   set text(size: 24pt, weight: "extrabold", tracking: -0.02em)
-  block(above: 12mm, below: 7mm, it.body)
+  block(above: 12mm, below: 7mm, sticky: true, [#metadata("head") <layout-mark> #it.body])
 }
+#show heading.where(level: 3): it => block(above: 6mm, below: 2.5mm, sticky: true, text(size: 10.5pt, weight: "bold", it.body))
 #show heading.where(level: 2): it => {
   set text(size: 14pt, weight: "bold")
-  block(above: 8mm, below: 3mm, it.body)
+  block(above: 8mm, below: 3mm, sticky: true, [#metadata("head") <layout-mark> #it.body])
 }
 #show link: set text(fill: theme)
 #show raw: set text(font: "DejaVu Sans Mono", size: 0.9em)
@@ -28,7 +29,13 @@
   paper: "a4", margin: (x: 18mm, top: 18mm, bottom: 18mm),
   header: context if counter(page).get().first() > 1 {
     set text(size: 8pt, fill: secondary)
-    grid(columns: (1fr, auto), align: (left, right), [Roots Local], tr("DNA-Report", "DNA report"))
+    let here-page = here().page()
+    // The chapter that opens on this page, else the one still running.
+    let all = query(heading.where(level: 1))
+    let opening = all.filter(h => h.location().page() == here-page)
+    let before = all.filter(h => h.location().page() < here-page)
+    let name = if opening.len() > 0 { opening.first().body } else if before.len() > 0 { before.last().body } else { tr("DNA-Report", "DNA report") }
+    grid(columns: (1fr, auto), column-gutter: 8mm, align: (left, right), [Roots Local], name)
   },
   footer: context if counter(page).get().first() > 1 {
     set text(size: 8pt, fill: secondary)
@@ -127,13 +134,13 @@
   }
   if rows.len() > 0 {
     set par(spacing: 0.6em)
-    block(breakable: true, width: 100%, fill: paper, radius: 6pt, inset: (x: 11pt, y: 10pt), above: 9pt, below: 9pt,
+    block(breakable: false, width: 100%, fill: paper, radius: 6pt, inset: (x: 11pt, y: 10pt), above: 9pt, below: 9pt,
       grid(columns: (30mm, 1fr), column-gutter: 4mm, row-gutter: 8pt,
         ..rows.map(r => (text(size: 8.5pt, weight: "semibold", fill: theme, r.at(0)), text(size: 9.5pt, r.at(1)))).flatten()))
   }
 }
-#let details(..pairs) = grid(columns: (29mm, 1fr), column-gutter: 4mm, row-gutter: 5pt,
-  ..pairs.pos().map(r => (caption(r.at(0)), text(size: 8.5pt, r.at(1)))).flatten())
+#let details(..pairs) = grid(columns: (22mm, 1fr), column-gutter: 3mm, row-gutter: 5pt,
+  ..pairs.pos().map(r => (text(size: 7.5pt, fill: secondary, r.at(0)), text(size: 8pt, r.at(1)))).flatten())
 #let world-rows = (
   "...................nn..n..n.nnnnnn...xxxxxxxxxxxxxxxe.............................x...........xxx.......................",
   "...................nn...n.nnnnn.nn.......xxxxxxxxxxxe.........................x........xxxxxxxxxxxxx.x.....x............",
@@ -314,11 +321,25 @@
   box(fill: bg, inset: (x: 2mm, y: 1.1mm), radius: 3pt, text(size: 8pt, weight: "semibold", fill: fg, label))
 }
 
+// One result as one unit on the page: it never breaks, unless it is taller
+// than the page body; then it breaks once, between the reader part and the
+// technical part. The marks let the layout check find split units.
+#let unit(color, body) = layout(size => {
+  let whole = block(breakable: false, width: 100%, inset: (left: 12pt, y: 2pt), stroke: (left: 2pt + color), body)
+  let tall = measure(whole, width: size.width).height > 235mm
+  block(width: 100%, above: 7mm, below: 7mm, breakable: tall, {
+    [#metadata(if tall { "start-split" } else { "start" }) <layout-mark>]
+    if tall { block(breakable: true, width: 100%, inset: (left: 12pt, y: 2pt), stroke: (left: 2pt + color), body) } else { whole }
+    [#metadata("end") <layout-mark>]
+  })
+})
 #let card(finding) = {
   let color = status-color.at(finding.status)
-  block(breakable: true, width: 100%, above: 6mm, below: 6mm, inset: (left: 12pt, y: 2pt), stroke: (left: 2pt + color))[
-    #pill(finding.status)
-    #if finding.confidence != none [ #h(4pt) #caption(confidence(finding.confidence)) ]
+  let reader = [
+    #let tier = report.at("evidence", default: (:)).at(finding.id, default: none)
+    #grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
+      [#pill(finding.status)#if finding.confidence != none [ #h(4pt) #caption(confidence(finding.confidence))]],
+      if tier != none { evidence-ladder(tier) })
     #v(6pt, weak: true)
     #text(size: 12.5pt, weight: "semibold")[#finding.title #gene-tag(finding)]
     #if finding.conclusion != none [
@@ -343,17 +364,30 @@
       #h(0.6em) #caption([#tr("Geschätzter Bereich", "Estimated range"): #labels.at(band)])
       #v(6pt, weak: true)
     ]
-    #text(size: 9pt, fill: secondary)[#finding.summary #finding.message]
-    #v(7pt, weak: true)
-    #let rows = ()
-    #if finding.conclusion != none and field(finding, "headline") != none {
+  ]
+  unit(color, [
+    #reader
+    #v(2pt)
+    #context {
+      let target = query(label("detail-" + finding.id))
+      if target.len() > 0 {
+        let page = str(counter(page).at(target.first().location()).first())
+        link(label("detail-" + finding.id), text(size: 8pt, fill: secondary)[#tr("Fachliche Details, Marker und Quellen: Seite", "Technical details, markers and sources: page") #page])
+      }
+    }
+  ])
+}
+// The technical part of a result, in the appendix "Technical details".
+#let technical(finding) = {
+    let rows = ()
+    if finding.conclusion != none and field(finding, "headline") != none {
       rows.push((tr("Fachlicher Befund", "Technical finding"), finding.conclusion))
     }
-    #{
+    {
       rows += (
         (tr("Evidenz", "Evidence"), {
           let tier = report.at("evidence", default: (:)).at(finding.id, default: none)
-          if tier != none [#evidence-ladder(tier) \ #text(size: 8.5pt, fill: secondary, evidence-steps.at(tier).at(1)) \ ]
+          if tier != none [#box(fill: theme, radius: 2pt, inset: (x: 1.4mm, y: 0.6mm), text(size: 7pt, weight: "bold", fill: white, evidence-steps.at(tier).at(0))) #h(1mm) #text(size: 7.5pt, fill: secondary, evidence-steps.at(tier).at(1)) \ ]
           finding.evidence
           let m = report.at("measured", default: (:)).at(finding.id, default: none)
           if m != none [ \ #text(size: 8.5pt, fill: secondary)[#tr("Gemessen", "Measured"): #m.at(0) #tr("von", "of") #m.at(1) #tr("nötigen Stellen", "needed positions")]]
@@ -362,22 +396,33 @@
         (tr("Grenzen", "Limits"), finding.limits),
       )
     }
-    #if "score" in finding and finding.score.percentile != none {
+    if "score" in finding and finding.score.percentile != none {
       rows.push((tr("Abdeckung", "Coverage"), [#finding.score.matched / #finding.score.total #tr("Genorte des Scores in der Datei", "of the score's loci in the file"), GWAS Catalog #finding.score.release]))
     }
-    #if "study" in finding {
+    if "study" in finding {
       rows.push((tr("Merkmal in der Studie", "Reported trait"), finding.study.reported_trait))
       rows.push((tr("Signifikanz", "Significance"), [p = #finding.study.p_value]))
       if finding.study.effect != "" {
         rows.push((tr("Berichteter Effekt", "Reported effect"), [#finding.study.effect #finding.study.effect_context]))
       }
     }
-    #if finding.checks.len() > 0 {
+    if finding.checks.len() > 0 {
       rows.push((tr("Marker", "Markers"), finding.checks.map(check => [#raw(check.id) #check.gene#if check.coordinate != none [, #check.coordinate]: #check.status#if check.call != none [ #h(2pt) #raw(check.call)]]).join(linebreak())))
     }
-    #rows.push((tr("Quellen", "Sources"), finding.sources.map(source => link(source.at(1), source.at(0))).join(linebreak())))
-    #details(..rows)
-  ]
+    rows.push((tr("Quellen", "Sources"), finding.sources.map(source => link(source.at(1), source.at(0))).join(linebreak())))
+    block(width: 100%, breakable: false, above: 5mm, below: 0pt)[
+      #metadata("start") <layout-mark>
+      #link(label("finding-" + finding.id), text(size: 9.5pt, weight: "bold", fill: ink, finding.title))
+      #h(4pt) #link(label("finding-" + finding.id), text(size: 7.5pt, fill: secondary, context {
+        let target = query(label("finding-" + finding.id))
+        if target.len() > 0 [#tr("Seite", "page") #counter(page).at(target.first().location()).first()]
+      }))
+      #v(3pt, weak: true)
+      #text(size: 8pt, fill: secondary)[#finding.summary #finding.message]
+      #v(4pt, weak: true)
+      #details(..rows)
+      #metadata("end") <layout-mark>
+    ]
 }
 
 // A score in a few lines: the text every score shares stands once on the reading page.
@@ -399,6 +444,7 @@
   let p = f.score.percentile
   let plain = field(f, "plain")
   block(breakable: false, width: 100%, above: 5mm, below: 5mm, inset: (left: 11pt, y: 2pt), stroke: (left: 2pt + theme))[
+    #metadata("start") <layout-mark>
     #grid(columns: (1fr, 46mm), column-gutter: 6mm, align: (left + top, left + top),
       [#text(size: 11pt, weight: "semibold", f.title) \ #text(size: 10pt, weight: "semibold", fill: theme)[#headline(f)]],
       [#v(2pt) #band-bar(p, 46mm) \ #caption(score-band-labels.at(score-band(p)))],
@@ -411,6 +457,7 @@
       #if field(plain, "action") != none [#text(size: 9pt)[*#tr("Was du tun kannst", "What you can do"):* #plain.action]]
     ]
     #text(size: 7.5pt, fill: secondary)[#f.score.matched / #f.score.total #tr("Genorte in der Datei", "loci in the file") · #f.population · GWAS Catalog #f.score.release · #f.sources.map(source => link(source.at(1), source.at(0))).join(", ")#if f.checks.len() > 0 [ \ #tr("Stärkste Marker", "Strongest markers"): #f.checks.map(c => [#c.id #c.gene#if report.options.include_calls and c.call != none [ #c.call]: #lower(c.status)]).join("; ")]]
+    #metadata("end") <layout-mark>
   ]
 }
 
@@ -650,8 +697,7 @@
 
 #let areas-used = area-order.filter(a => ranked.any(e => e.area == a))
 #if areas-used.len() > 0 [
-  #text(size: 18pt, weight: "extrabold")[#tr("Deine Lebensbereiche", "Your areas of life")]
-  #v(4mm)
+  #block(below: 4mm, sticky: true, text(size: 18pt, weight: "extrabold")[#tr("Deine Lebensbereiche", "Your areas of life")])
   #grid(columns: (1fr, 1fr), gutter: 4mm,
     ..areas-used.map(a => {
       let entries = ranked.filter(e => e.area == a)
@@ -679,13 +725,11 @@
 ]
 
 #if steps.len() > 0 [
-  #v(8mm)
-  #text(size: 18pt, weight: "extrabold")[#tr("Deine nächsten Schritte", "Your next steps")]
-  #v(3mm)
+  #block(above: 8mm, below: 3mm, sticky: true, text(size: 18pt, weight: "extrabold")[#tr("Deine nächsten Schritte", "Your next steps")])
   #for w in when-order {
     let items = steps.filter(s => s.when == w)
     if items.len() > 0 {
-      block(below: 2mm, text(size: 11pt, weight: "bold", when-name(w)))
+      block(below: 2mm, sticky: true, text(size: 11pt, weight: "bold", when-name(w)))
       for s in items {
         block(width: 100%, fill: panel, radius: (right: 3mm), stroke: (left: 2.5pt + area-ink.at(s.area)), inset: (x: 4mm, y: 2.8mm), below: 2mm, breakable: false)[
           #text(size: 10.5pt, weight: "bold", s.title) \
@@ -731,8 +775,7 @@
   ])
 #if report.at("medicines", default: ()).len() > 0 or report.at("couple", default: none) != none { pagebreak() }
 #if report.at("medicines", default: ()).len() > 0 [
-  #text(size: 18pt, weight: "extrabold")[#tr("Deine Medikamente", "Your medicines")]
-  #v(1.5mm)
+  #block(below: 1.5mm, sticky: true, text(size: 18pt, weight: "extrabold")[#tr("Deine Medikamente", "Your medicines")])
   #text(size: 8.5pt, fill: secondary, tr("Nur zur Information: was Studien und Leitlinien zu deinen Genvarianten sagen. Ändere nie selbst eine Dosis. Den Medikamentenpass mit QR-Code gibt es als eigene Seite.", "For information only: what studies and guidelines say about your gene variants. Never change a dose on your own. The medicine pass with a QR code is available as a page of its own."))
   #v(3mm)
   #table(columns: (1fr, 20%, 36%), stroke: (x, y) => if y > 0 { (top: 0.5pt + hairline) }, inset: (x: 0pt, y: 5pt), column-gutter: 4mm,
@@ -753,9 +796,7 @@
   #let clear = results.filter(r => r.first != none and r.second != none and r not in shown)
   #let unread = results.filter(r => r.first == none or r.second == none)
   #let pct(v) = str(int(calc.round(v * 100))) + " %"
-  #v(8mm)
-  #text(size: 18pt, weight: "extrabold")[#tr("Paar-Check", "Couple check")]
-  #v(1.5mm)
+  #block(above: 8mm, below: 1.5mm, sticky: true, text(size: 18pt, weight: "extrabold")[#tr("Paar-Check", "Couple check")])
   #text(size: 8.5pt, fill: secondary, tr("Was ihr gemeinsam an ein Kind weitergeben könntet, für vier gut untersuchte Anlagen, die ein Chip direkt liest. Jedes Feld ist ein mögliches Kind mit gleicher Chance.", "What you could pass on together to a child, for four well-studied conditions a chip reads directly. Each cell is a possible child with the same chance."))
   #v(3mm)
   #grid(columns: (1fr, 1fr), gutter: 4mm,
@@ -978,7 +1019,8 @@
   let chapter-findings = report.findings.filter(f => f.section.split(".").first() == chapter.id)
   let has-import = (chapter.id == "01" and (report.external.origins.len() > 0 or report.maternal_lineage != none or report.at("painting", default: none) != none or (report.at("lineages", default: none) != none and (report.lineages.maternal != none or report.lineages.paternal != none)))) or (chapter.id == "02" and report.external.matches.len() + report.external.segments.len() > 0)
   if not report.options.short or has-import or (chapter.id == "14" and (report.scores.len() > 0 or report.clinical != none)) or chapter-findings.any(f => f.status != "missing") {
-    if not report.options.short { pagebreak(weak: true) }
+    let shows = has-import or chapter-findings.any(f => f.status != "missing" and not hidden-medical(f)) or chapter.id in ("03", "14") and (report.scores.len() > 0 or report.clinical != none or chapter.id == "03")
+    if not report.options.short and shows { pagebreak(weak: true) } else { v(6mm, weak: true) }
     [#heading(level: 1, [#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title]) #label("chapter-" + chapter.id)]
     if chapter.id == "01" and report.at("ancestry", default: none) != none {
       let pct(v) = str(calc.round(v * 100)) + " %"
@@ -1050,7 +1092,7 @@
         empty-sections.push(section)
       } else {
         heading(level: 2, [#text(fill: secondary, weight: "regular")[#section.id ·] #section.title])
-        if not report.options.short { caption(section.scope); parbreak() }
+        if not report.options.short { block(sticky: true, below: 1.1em, caption(section.scope)) }
         if has-painting {
           block(width: 100%, fill: area-tint.origins, radius: 4mm, inset: 5mm, breakable: false, painting-block(painting))
           text(size: 8.5pt, fill: secondary, tr("Für jeden Abschnitt schätzt ein Modell, aus welcher Weltregion die beiden Kopien des Chromosoms stammen. Welche Kopie von welchem Elternteil kommt, lässt sich ohne die Eltern nicht sagen; oben und unten sind deshalb beliebig. Europa, Naher Osten und Südasien sind sich zu ähnlich, um sie hier zu trennen, und teilen eine Farbe. Aus ", "For each stretch a model estimates which world region the two copies of the chromosome come from. Which copy comes from which parent cannot be told without the parents, so top and bottom are arbitrary. Europe, the Middle East and South Asia are too similar to tell apart here and share one colour. From ") + thousands(painting.markers) + tr(" Stellen deiner Datei. In Simulationen gemischter Herkunft stimmte die Zuordnung an mindestens ", " positions in your file. In simulations of mixed ancestry the assignment was right at ") + str(int(calc.round(painting.accuracy * 100))) + tr(" % der Stellen. Blasse Abschnitte sind unsicher.", " % of the positions or more. Pale stretches are uncertain."))
@@ -1131,8 +1173,7 @@
     }
     if missing-here.len() > 0 {
       heading(level: 3, outlined: false, tr("Ohne Ergebnis in deiner Datei", "No result in your file"))
-      caption(tr("Deine Datei enthält die nötigen Stellen nicht vollständig.", "Your file does not fully contain the positions needed."))
-      parbreak()
+      block(sticky: true, below: 0.8em, caption(tr("Deine Datei enthält die nötigen Stellen nicht vollständig.", "Your file does not fully contain the positions needed.")))
       for f in missing-here {
         let m = report.at("measured", default: (:)).at(f.id, default: none)
         [#text(size: 9pt)[#box(f.title)#label("finding-" + f.id)]#if m != none [ #caption([· #m.at(0) #tr("von", "of") #m.at(1) #tr("Stellen", "positions")])] \ ]
@@ -1140,8 +1181,7 @@
     }
     if hidden-here.len() > 0 {
       heading(level: 3, outlined: false, tr("Medizinische Themen, ausgeblendet", "Medical topics, hidden"))
-      caption(tr("Du kannst sie beim Export einschließen.", "You can include them when exporting."))
-      parbreak()
+      block(sticky: true, below: 0.8em, caption(tr("Du kannst sie beim Export einschließen.", "You can include them when exporting.")))
       text(size: 9pt, hidden-here.map(f => [#box(f.title)#label("finding-" + f.id)]).join(", "))
     }
     if empty-sections.len() > 0 and not report.options.short {
@@ -1150,6 +1190,21 @@
     }
   }
 }
+
+// ---------- Technical details of every result card, in the order of the cards ----------
+#let carded = report.chapters.map(chapter => (chapter, chapter.sections.map(section => report.findings.filter(f => f.section == section.id and f.status != "missing" and not hidden-medical(f) and not (field(f, "method") == "score" and field(f, "score") != none and f.score.percentile != none))).flatten()))
+#if carded.any(c => c.at(1).len() > 0) [
+  #pagebreak(weak: true)
+  #heading(level: 1, [#tr("Fachliche Details", "Technical details")]) <details>
+  #text(size: 9pt, fill: secondary, tr("Für Fachleute und zum Nachprüfen: zu jedem Ergebnis der fachliche Befund, die Evidenz, die Studienpopulation, die Grenzen, die gelesenen Marker und die Quellen. Ein Klick auf den Titel führt zurück zur Erklärung.", "For experts and for checking: for every result the technical finding, the evidence, the study population, the limits, the markers read and the sources. Click a title to go back to its explanation."))
+  #columns(2, gutter: 7mm, {
+    for (chapter, list) in carded {
+      if list.len() == 0 { continue }
+      block(above: 7mm, below: 0pt, sticky: true, text(size: 10.5pt, weight: "extrabold")[#text(fill: secondary, weight: "regular")[#chapter.id ·] #chapter.title])
+      for f in list [#technical(f) #label("detail-" + f.id)]
+    }
+  })
+]
 
 #pagebreak(weak: true)
 #heading(level: 1, [#tr("Methodik & Abdeckung", "Methods & coverage")]) <method>

@@ -146,7 +146,8 @@ Stable chapter and section IDs used in the app, PDF, and catalog. The outline de
 - Report date, provider, report version, and catalog version.
 - Summary, clickable contents, and PDF bookmarks.
 - All 17 chapters with individual results, research associations, and coverage gaps.
-- Data source, coverage, status, evidence, method, and references for every finding.
+- Every finding as one card that never breaks across pages: status, how sure, the evidence step, and the plain-language rows. Its technical part (technical finding, evidence, study population, limits, markers, sources) sits in the appendix "Technical details" in two columns, linked both ways.
+- Page flow: headings stay with what follows, chapters without a shown result share a page, and the running header names the current chapter. `roots_pdf::layout_problems` checks this in the Rust tests.
 - One primary location per finding with cross-references and a searchable index by trait, disease, gene, and variant.
 - Research appendix, coverage, methodology, model versions, and sources.
 

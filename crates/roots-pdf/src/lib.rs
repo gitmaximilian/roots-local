@@ -147,6 +147,57 @@ impl World for ReportWorld<'_> {
 /// Compiles the report (or the medicine pass when `pass` is set) from the
 /// prepared `report.json` data.
 pub fn render(pass: bool, data: Vec<u8>, fonts: &Fonts) -> Result<Vec<u8>, String> {
+    let document = compile(pass, data, fonts)?;
+    typst_pdf::pdf(&document, &typst_pdf::PdfOptions::default())
+        .map_err(|_| "Der Report konnte nicht gerendert werden.".into())
+}
+
+/// Page-flow problems of a laid-out report, for tests: a result unit whose
+/// start and end lie on different pages, and a heading whose next unit or
+/// heading starts on a later page. The template marks both with
+/// `<layout-mark>` metadata ("head", "start", "start-split", "end"). A unit
+/// too tall for one page is marked "start-split" and reported as such.
+pub fn layout_problems(data: Vec<u8>, fonts: &Fonts) -> Result<Vec<String>, String> {
+    use typst::foundations::{Label, Selector, Value};
+    use typst::introspection::{Introspector, MetadataElem};
+    use typst::utils::PicoStr;
+    let document = compile(false, data, fonts)?;
+    let introspector = document.introspector();
+    let label = Label::new(PicoStr::intern("layout-mark")).ok_or("label")?;
+    let marks: Vec<(String, usize, f64)> = introspector
+        .query(&Selector::Label(label))
+        .iter()
+        .filter_map(|mark| {
+            let kind = match &mark.to_packed::<MetadataElem>()?.value {
+                Value::Str(text) => text.to_string(),
+                _ => return None,
+            };
+            let position = introspector.position(mark.location()?)?;
+            Some((kind, position.page.get(), position.point.y.to_mm()))
+        })
+        .collect();
+    let mut problems = Vec::new();
+    for pair in marks.windows(2) {
+        let ((kind, page, y), (next, next_page, _)) = (&pair[0], &pair[1]);
+        match (kind.as_str(), next.as_str()) {
+            ("start", "end") if page != next_page => {
+                problems.push(format!("unit split across pages {page}-{next_page}"))
+            }
+            ("start-split", _) => problems.push(format!("unit taller than a page on page {page}")),
+            // A heading with less than 30 mm of the page body below it and the
+            // next result or heading on a later page stands alone.
+            ("head", "start" | "start-split" | "head") if page != next_page && *y > 249.0 => {
+                problems.push(format!(
+                    "heading alone at the end of page {page} ({y:.0} mm)"
+                ))
+            }
+            _ => {}
+        }
+    }
+    Ok(problems)
+}
+
+fn compile(pass: bool, data: Vec<u8>, fonts: &Fonts) -> Result<PagedDocument, String> {
     let template = if pass { PASS } else { REPORT };
     let world = ReportWorld {
         main: Source::new(file_id("/report.typ"), template.to_owned()),
@@ -161,8 +212,7 @@ pub fn render(pass: bool, data: Vec<u8>, fonts: &Fonts) -> Result<Vec<u8>, Strin
             eprintln!("typst: {} {:?} {:?}", e.message, e.hints, e.trace);
         }
         let _ = errors;
-        "Der Report konnte nicht gerendert werden."
+        "Der Report konnte nicht gerendert werden.".to_string()
     })?;
-    typst_pdf::pdf(&document, &typst_pdf::PdfOptions::default())
-        .map_err(|_| "Der Report konnte nicht gerendert werden.".into())
+    Ok(document)
 }
