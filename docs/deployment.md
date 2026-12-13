@@ -2,9 +2,17 @@
 
 Roots Local v0.3.0 is a static web app. The browser reads local inputs and runs the Rust analysis and Typst PDF engines in WebAssembly. The repository retains desktop history through the v0.2.0 release.
 
+## December 13, 2026 lineage release: maternal and paternal line, six world groups, chromosome painting, ancestry-matched scores
+
+[Production](https://rootslocal.maximilianauer.at/) serves build `603b7487b9275d67` from `ce64107` ([gitmaximilian/roots-local#35](https://github.com/gitmaximilian/roots-local/pull/35)) via Pages deployment [716317d1](https://716317d1.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run [49101444606](https://github.com/gitmaximilian/roots-local/actions/runs/49101444606), deployed unchanged. Preview [278dabd8](https://278dabd8.rootslocal.pages.dev/) and the custom domain each passed 98 tests; all 27 served files matched the artifact's `SHA256SUMS`, and `/version.txt` reported the build for five minutes first. The portfolio is unchanged: its text names no number of regions.
+
+Rollback target: build `5dacb3f9b9a62228` ([f32faab3](https://f32faab3.rootslocal.pages.dev/)).
+
+- The WebAssembly core grew to 16.0 MB (4.3 MB with Brotli) with the haplogroup trees (1.7 MB) and the score reference frequencies (1.8 MB).
+
 ## December 13, 2026 PDF worker: the build CI tested is the build that is live
 
-[Production](https://rootslocal.maximilianauer.at/) serves build `5dacb3f9b9a62228` from `4380cfb` ([gitmaximilian/roots-local#33](https://github.com/gitmaximilian/roots-local/pull/33)) via Pages deployment [f32faab3](https://f32faab3.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run [49053395340](https://github.com/gitmaximilian/roots-local/actions/runs/49053395340), deployed unchanged: a build on macOS gives different WebAssembly bytes than the Linux build, even with the same Rust 1.100.1, so from now on the CI artifact is what goes live. That run passed 52 tests in Chrome and Android on Linux and 49 in Safari and iPhone on macOS. Preview [b86a90c7](https://b86a90c7.rootslocal.pages.dev/) and the custom domain each passed 98 tests with 16 skipped; all 26 served files matched the artifact's `SHA256SUMS`, and `/version.txt` reported the build for five minutes first. A local build of the same commit (`57ac42791bd9c9a8`, deployment 37897643) was live for twenty minutes before and passed the same 98 tests. The portfolio is unchanged.
+[Production](https://rootslocal.maximilianauer.at/) served build `5dacb3f9b9a62228` from `4380cfb` ([gitmaximilian/roots-local#33](https://github.com/gitmaximilian/roots-local/pull/33)) via Pages deployment [f32faab3](https://f32faab3.rootslocal.pages.dev/). It is the `roots-local-web` artifact of the main CI run [49053395340](https://github.com/gitmaximilian/roots-local/actions/runs/49053395340), deployed unchanged: a build on macOS gives different WebAssembly bytes than the Linux build, even with the same Rust 1.100.1, so from now on the CI artifact is what goes live. That run passed 52 tests in Chrome and Android on Linux and 49 in Safari and iPhone on macOS. Preview [b86a90c7](https://b86a90c7.rootslocal.pages.dev/) and the custom domain each passed 98 tests with 16 skipped; all 26 served files matched the artifact's `SHA256SUMS`, and `/version.txt` reported the build for five minutes first. A local build of the same commit (`57ac42791bd9c9a8`, deployment 37897643) was live for twenty minutes before and passed the same 98 tests. The portfolio is unchanged.
 
 Rollback target: build `9eb8b897c1a17bc0` ([74dd47b4](https://74dd47b4.rootslocal.pages.dev/)).
 
